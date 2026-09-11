@@ -23,18 +23,23 @@ export const integrations: IntegrationEntry[] = [
   {id: "shopify", label: "Shopify", planned: true},
 ];
 
-export function composioLogo(id: string, theme?: "dark"): string {
+const localLogoIds = new Set(["monid"]);
+
+export function integrationLogo(id: string, base = "", theme?: "dark"): string {
+  if (localLogoIds.has(id)) {
+    return `${base.replace(/\/$/, "")}/logos/${id}.png`;
+  }
   return `https://logos.composio.dev/api/${id}${theme === "dark" ? "?theme=dark" : ""}`;
 }
 
-export function integrationSidebarItems(): {href: string; icon?: string; label: string}[] {
+export function integrationSidebarItems(base = "/docs"): {href: string; icon?: string; label: string}[] {
   return [
     {label: "All", href: "/resources/integrations"},
     ...integrations
       .map((entry) => ({
         label: entry.planned ? `${entry.label} (planned)` : entry.label,
         href: `/resources/integrations/${entry.id}`,
-        icon: composioLogo(entry.id),
+        icon: integrationLogo(entry.id, base),
       }))
       .sort((left, right) => left.label.localeCompare(right.label)),
   ];

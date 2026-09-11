@@ -1,5 +1,5 @@
 ---
-import {composioLogo, integrations} from "../integrations/catalog";
+import {integrationLogo, integrations} from "../integrations/catalog";
 import {formatCountLabel, loadResourceCoverage} from "./generated";
 
 const docsBase = (import.meta.env.BASE_URL || "/docs").replace(/\/$/, "");
@@ -19,8 +19,8 @@ const cards = integrations
     {cards.map((card) => (
       <li>
         <a class:list={["card", card.planned && "card--planned"]} href={toDocsHref(card.href)}>
-          <img class="logo-light" src={composioLogo(card.id)} width="56" height="56" alt="" />
-          <img class="logo-dark" src={composioLogo(card.id, "dark")} width="56" height="56" alt="" />
+          <img class="logo-light" src={integrationLogo(card.id, docsBase)} width="56" height="56" alt="" />
+          <img class="logo-dark" src={integrationLogo(card.id, docsBase, "dark")} width="56" height="56" alt="" />
           <span class="copy">
             <h2>{card.label}</h2>
             {card.planned ? (

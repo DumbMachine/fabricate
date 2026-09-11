@@ -93,22 +93,22 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 			return fmt.Errorf("monid scenario: clear %s: %w", table, err)
 		}
 	}
-	if err := insertMetadata(tx, "user", state.User); err != nil {
+	if err := saveMetadata(ctx, tx, "user", state.User); err != nil {
 		return err
 	}
-	if err := insertMetadata(tx, "workspace", state.Workspace); err != nil {
+	if err := saveMetadata(ctx, tx, "workspace", state.Workspace); err != nil {
 		return err
 	}
-	if err := insertMetadata(tx, "wallet", state.Wallet); err != nil {
+	if err := saveMetadata(ctx, tx, "wallet", state.Wallet); err != nil {
 		return err
 	}
 	for _, item := range state.Activities {
-		if err := insertJSON(tx, `INSERT INTO activities(id, body) VALUES(?, ?)`, itemID(item, "id"), item); err != nil {
+		if err := insertJSON(ctx, tx, `INSERT INTO activities(id, body) VALUES(?, ?)`, itemString(item, "id"), item); err != nil {
 			return fmt.Errorf("monid scenario: insert activity: %w", err)
 		}
 	}
 	for _, item := range state.Categories {
-		if err := insertJSON(tx, `INSERT INTO categories(id, body) VALUES(?, ?)`, itemID(item, "id"), item); err != nil {
+		if err := insertJSON(ctx, tx, `INSERT INTO categories(id, body) VALUES(?, ?)`, itemString(item, "id"), item); err != nil {
 			return fmt.Errorf("monid scenario: insert category: %w", err)
 		}
 	}
@@ -118,12 +118,12 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 		if provider == "" || endpoint == "" {
 			return fmt.Errorf("monid scenario: endpoint requires provider and endpoint")
 		}
-		if err := insertJSON(tx, `INSERT INTO endpoints(provider, endpoint, body) VALUES(?, ?, ?)`, provider, endpoint, item); err != nil {
+		if err := insertJSON(ctx, tx, `INSERT INTO endpoints(provider, endpoint, body) VALUES(?, ?, ?)`, provider, endpoint, item); err != nil {
 			return fmt.Errorf("monid scenario: insert endpoint %s %s: %w", provider, endpoint, err)
 		}
 	}
 	for i, item := range state.Results {
-		id := itemID(item, "id")
+		id := itemString(item, "id")
 		if id == "" {
 			id = fmt.Sprintf("result-%04d", i+1)
 		}
@@ -132,17 +132,17 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 		if provider == "" || endpoint == "" {
 			return fmt.Errorf("monid scenario: result requires provider and endpoint")
 		}
-		if err := insertJSON(tx, `INSERT INTO results(id, provider, endpoint, body) VALUES(?, ?, ?, ?)`, id, provider, endpoint, item); err != nil {
+		if err := insertJSON(ctx, tx, `INSERT INTO results(id, provider, endpoint, body) VALUES(?, ?, ?, ?)`, id, provider, endpoint, item); err != nil {
 			return fmt.Errorf("monid scenario: insert result %s: %w", id, err)
 		}
 	}
 	for _, item := range state.Runs {
-		id := itemID(item, "runId")
+		id := itemString(item, "runId")
 		created := itemString(item, "createdAt")
 		if id == "" || created == "" {
 			return fmt.Errorf("monid scenario: run requires runId and createdAt")
 		}
-		if err := insertJSON(tx, `INSERT INTO runs(id, created_at, body) VALUES(?, ?, ?)`, id, created, item); err != nil {
+		if err := insertJSON(ctx, tx, `INSERT INTO runs(id, created_at, body) VALUES(?, ?, ?)`, id, created, item); err != nil {
 			return fmt.Errorf("monid scenario: insert run %s: %w", id, err)
 		}
 	}
@@ -210,70 +210,6 @@ func decodeState(raw []byte) (fixtureState, error) {
 		return fixtureState{}, fmt.Errorf("monid scenario: required objects or arrays are missing")
 	}
 	return state, nil
-}
-
-func insertMetadata(tx *sql.Tx, key string, item map[string]any) error {
-	return insertJSON(tx, `INSERT INTO metadata(key, body) VALUES(?, ?)`, key, item)
-}
-
-func insertJSON(tx *sql.Tx, query string, args ...any) error {
-	item := args[len(args)-1]
-	raw, err := json.Marshal(item)
-	if err != nil {
-		return err
-	}
-	args[len(args)-1] = string(raw)
-	_, err = tx.Exec(query, args...)
-	return err
-}
-
-func loadMetadata(ctx context.Context, db *sql.DB, key string) (map[string]any, error) {
-	item, err := scanJSON(db.QueryRowContext(ctx, `SELECT body FROM metadata WHERE key=?`, key))
-	if err != nil {
-		return nil, fmt.Errorf("monid scenario: dump %s: %w", key, err)
-	}
-	return item, nil
-}
-
-func listJSON(ctx context.Context, db *sql.DB, query string, args ...any) ([]map[string]any, error) {
-	rows, err := db.QueryContext(ctx, query, args...)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	items := []map[string]any{}
-	for rows.Next() {
-		var raw string
-		if err := rows.Scan(&raw); err != nil {
-			return nil, err
-		}
-		item, err := decodeMap(raw)
-		if err != nil {
-			return nil, err
-		}
-		items = append(items, item)
-	}
-	return items, rows.Err()
-}
-
-func scanJSON(row *sql.Row) (map[string]any, error) {
-	var raw string
-	if err := row.Scan(&raw); err != nil {
-		return nil, err
-	}
-	return decodeMap(raw)
-}
-
-func decodeMap(raw string) (map[string]any, error) {
-	item := map[string]any{}
-	if err := json.Unmarshal([]byte(raw), &item); err != nil {
-		return nil, err
-	}
-	return item, nil
-}
-
-func itemID(item map[string]any, key string) string {
-	return itemString(item, key)
 }
 
 func itemString(item map[string]any, key string) string {

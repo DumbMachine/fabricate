@@ -1,4 +1,5 @@
 ---
+import {integrationLogo} from "../../../../packages/docs-content/resources/integrations/catalog";
 import CommandCopy from "../components/CommandCopy.astro";
 import Header from "../components/Header.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -145,7 +146,7 @@ const faqs = [
                       <li class="service">
                         <img
                           class="service-icon"
-                          src={`https://logos.composio.dev/api/${icon}`}
+                          src={integrationLogo(icon)}
                           width="28"
                           height="28"
                           alt=""

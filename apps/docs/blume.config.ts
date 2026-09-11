@@ -81,7 +81,7 @@ export default defineConfig({
             label: "Integrations",
             display: "group",
             collapsed: false,
-            items: integrationSidebarItems(),
+            items: integrationSidebarItems(docsBase),
           },
           {
             label: "Environments",

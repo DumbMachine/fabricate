@@ -94,12 +94,9 @@ paths:
               input: {email: dana@northwind.example}
       responses:
         '200':
-          description: Terminal sync run. HTTP status mirrors the provider status.
-          content:
-            application/json:
-              schema: {$ref: '#/components/schemas/Run'}
-        '202':
-          description: Async run accepted. Poll GET /v1/runs/{runId}.
+          description: >-
+            Terminal sync run. Always HTTP 200 with status COMPLETED; the
+            provider status is providerResponse.httpStatus.
           content:
             application/json:
               schema: {$ref: '#/components/schemas/Run'}

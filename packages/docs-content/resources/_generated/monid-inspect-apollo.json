@@ -66,7 +66,7 @@
   },
   "provenance": {
     "algorithm": "docs-examples-root-v1",
-    "digest": "sha256:3dbddbd8c5513026145a8992b663a63f3369c26132fb72ddbec0e4825565b110",
+    "digest": "sha256:dff2554113ebf90142fa5fa8f8c685ed865a2675d965291cf76f59bf495780f9",
     "roots": [
       {
         "path": "cli/run.go",
@@ -98,7 +98,7 @@
       },
       {
         "path": "resources/monid",
-        "digest": "sha256:74a189ee4e0815c4079f075464dd1544676065672883af770b5dc2d53fdaba0c"
+        "digest": "sha256:6a93ed3bcf58a424c7c4829f5a39aa5d9bb9e8d4fd168d140a9bb781495fa32a"
       },
       {
         "path": "scenario",

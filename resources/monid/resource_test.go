@@ -3,6 +3,7 @@ package monid
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -194,6 +195,21 @@ func TestAcmeWorkspaceReadWriteRead(t *testing.T) {
 		t.Fatalf("run = %d %s", created.Code, created.Body.String())
 	}
 
+	var wallet struct {
+		Balance struct{ Value float64 }
+	}
+	if err := json.Unmarshal(request(t, handler, http.MethodGet, "/v1/wallet/balance", "", testToken).Body.Bytes(), &wallet); err != nil {
+		t.Fatal(err)
+	}
+	if wallet.Balance.Value >= 25 {
+		t.Fatalf("wallet was not debited: %+v", wallet)
+	}
+
+	stopped := request(t, handler, http.MethodPost, "/v1/runs/monid.run-0001/stop", "", testToken)
+	if stopped.Code != http.StatusConflict {
+		t.Fatalf("stop completed run = %d %s", stopped.Code, stopped.Body.String())
+	}
+
 	persisted := request(t, handler, http.MethodGet, "/v1/runs/monid.run-0001", "", testToken)
 	if persisted.Code != http.StatusOK || !strings.Contains(persisted.Body.String(), `"dana@northwind.example"`) {
 		t.Fatalf("persisted run = %d %s", persisted.Code, persisted.Body.String())
@@ -237,16 +253,14 @@ func TestCatalogRunMatchesSeededResult(t *testing.T) {
     "workspace": {"workspaceId": "org_acme", "name": "Acme", "slug": "acme-inc", "metadata": {}, "createdAt": "2026-01-15T09:00:00.000Z", "updatedAt": "2026-01-15T09:00:00.000Z"},
     "wallet": {"balance": {"value": 10, "currency": "USD"}, "held": {"value": 0, "currency": "USD"}},
     "activities": [],
-    "categories": [{"id": "people-enrichment", "displayName": "People Search & Enrichment", "description": "Find people.", "endpointCount": 1, "kind": "category"}],
+    "categories": [{"id": "people-enrichment", "displayName": "People Search & Enrichment", "description": "Find people.", "kind": "category"}],
     "endpoints": [{
       "provider": "apollo",
-      "providerDisplayName": "Apollo",
+      "providerName": "Apollo",
       "endpoint": "/people/match",
-      "displayName": "Apollo People Enrichment",
-      "displayDescription": "Enrich one person from an email or name.",
+      "summary": "Apollo People Enrichment",
       "method": "POST",
       "description": "Enrich one person with verified contact and profile data.",
-      "execution": "sync",
       "price": {"type": "PER_CALL", "amount": {"value": 0.05, "currency": "USD"}},
       "tags": ["verified"],
       "categories": ["apollo", "people-enrichment"],
@@ -281,7 +295,7 @@ func TestCatalogRunMatchesSeededResult(t *testing.T) {
 	}
 
 	miss := request(t, handler, http.MethodPost, "/v1/run", `{"provider":"apollo","endpoint":"/people/match","input":{"email":"nobody@missing.example"}}`, testToken)
-	if miss.Code != http.StatusNotFound || !strings.Contains(miss.Body.String(), `"status":"COMPLETED"`) {
+	if miss.Code != http.StatusOK || !strings.Contains(miss.Body.String(), `"status":"COMPLETED"`) || !strings.Contains(miss.Body.String(), `"httpStatus":404`) {
 		t.Fatalf("run miss = %d %s", miss.Code, miss.Body.String())
 	}
 
@@ -299,5 +313,52 @@ func TestCatalogRunMatchesSeededResult(t *testing.T) {
 	listed := request(t, handler, http.MethodGet, "/public/v1/endpoints?category=people-enrichment", "", "")
 	if listed.Code != http.StatusOK || !strings.Contains(listed.Body.String(), `"total":1`) {
 		t.Fatalf("public endpoints = %d %s", listed.Code, listed.Body.String())
+	}
+}
+
+func TestRunRejectedWhenWalletCannotCoverPrice(t *testing.T) {
+	raw := []byte(`{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "monid.broke.v1",
+  "$resource": "monid",
+  "$resourceVersion": "v1",
+  "state": {
+    "user": {"userId": "user_val", "username": "val", "metadata": {}, "createdAt": "2026-01-15T09:00:00.000Z", "updatedAt": "2026-01-15T09:00:00.000Z"},
+    "workspace": {"workspaceId": "org_acme", "name": "Acme", "slug": "acme-inc", "metadata": {}, "createdAt": "2026-01-15T09:00:00.000Z", "updatedAt": "2026-01-15T09:00:00.000Z"},
+    "wallet": {"balance": {"value": 0, "currency": "USD"}, "held": {"value": 0, "currency": "USD"}},
+    "activities": [],
+    "categories": [],
+    "endpoints": [{
+      "provider": "apollo",
+      "endpoint": "/people/match",
+      "description": "Enrich one person.",
+      "price": {"type": "PER_CALL", "amount": {"value": 0.05, "currency": "USD"}},
+      "tags": [],
+      "categories": ["apollo"]
+    }],
+    "results": [{
+      "id": "apollo-match-dana",
+      "provider": "apollo",
+      "endpoint": "/people/match",
+      "when": {"email": "dana@northwind.example"},
+      "httpStatus": 200,
+      "output": {"person": {"name": "Dana Whitfield"}}
+    }],
+    "runs": []
+  }
+}`)
+	doc, err := scenario.Parse(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	handler := newTestHandler(t, openTestDB(t, doc), &testIDs{})
+	got := request(t, handler, http.MethodPost, "/v1/run", `{"provider":"apollo","endpoint":"/people/match","input":{"email":"dana@northwind.example"}}`, testToken)
+	if got.Code != http.StatusPaymentRequired || !strings.Contains(got.Body.String(), "insufficient wallet balance") {
+		t.Fatalf("broke run = %d %s", got.Code, got.Body.String())
+	}
+	listed := request(t, handler, http.MethodGet, "/v1/runs", "", testToken)
+	if listed.Code != http.StatusOK || strings.Contains(listed.Body.String(), `"runId"`) {
+		t.Fatalf("insufficient funds must not persist a run: %s", listed.Body.String())
 	}
 }
