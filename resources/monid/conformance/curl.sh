@@ -35,15 +35,17 @@ read_json() {
 whoami=$(read_json "$base/v1/auth/whoami")
 echo "$whoami" | jq -e '.. | strings | select(. == "val@acme.example")' >/dev/null
 
-balance=$(read_json "$base/v1/wallet/balance")
-echo "$balance" | jq -e '.balance.value == 25' >/dev/null
+inspect=$(read_json -X POST "$base/v1/inspect" -d '{"provider":"apollo","endpoint":"/people/match"}')
+echo "$inspect" | jq -e '.id == "apollo:/people/match"' >/dev/null
 
-listed=$(read_json "$base/v1/runs")
-echo "$listed" | jq -e '.items | type == "array"' >/dev/null
+created=$(read_json -X POST "$base/v1/run" -d '{"provider":"apollo","endpoint":"/people/match","input":{"email":"dana@northwind.example"}}')
+echo "$created" | jq -e '.status == "COMPLETED"' >/dev/null
+echo "$created" | jq -e '.. | strings | select(. == "Dana Whitfield")' >/dev/null
+created_id=$(echo "$created" | jq -r '.runId')
+test -n "$created_id"
 
-created=$(read_json -X POST "$base/v1/discover" -d '{"query":"people enrichment","limit":5}')
-echo "$created" | jq -e '.query == "people enrichment"' >/dev/null
-echo "$created" | jq -e '.count == 0' >/dev/null
+persisted=$(read_json "$base/v1/runs/$created_id")
+echo "$persisted" | jq -e '.. | strings | select(. == "dana@northwind.example")' >/dev/null
 
 python3 - "$mode" <<'PY'
 import json, os, sys
@@ -67,7 +69,7 @@ if path:
         },
         "integration": "monid",
         "modes": {},
-        "operationLabels": {"read": "Read identity", "write": "Discover endpoints", "persistence": "Confirm empty catalog"},
+        "operationLabels": {"read": "Inspect Apollo people match", "write": "Enrich Dana Whitfield", "persistence": "Confirm the run"},
         "verification": {
             "kind": "curl",
             "label": "HTTP client",

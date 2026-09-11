@@ -180,33 +180,48 @@ func TestAcmeWorkspaceReadWriteRead(t *testing.T) {
 	}
 
 	discover := request(t, handler, http.MethodPost, "/v1/discover", `{"query":"people enrichment"}`, testToken)
-	if discover.Code != http.StatusOK || !strings.Contains(discover.Body.String(), `"count":0`) {
+	if discover.Code != http.StatusOK || !strings.Contains(discover.Body.String(), `"/people/match"`) {
 		t.Fatalf("discover = %d %s", discover.Code, discover.Body.String())
 	}
 
 	inspect := request(t, handler, http.MethodPost, "/v1/inspect", `{"provider":"apollo","endpoint":"/people/match"}`, testToken)
-	if inspect.Code != http.StatusNotFound {
-		t.Fatalf("inspect missing endpoint = %d %s", inspect.Code, inspect.Body.String())
+	if inspect.Code != http.StatusOK || !strings.Contains(inspect.Body.String(), `"apollo:/people/match"`) {
+		t.Fatalf("inspect = %d %s", inspect.Code, inspect.Body.String())
 	}
 
 	created := request(t, handler, http.MethodPost, "/v1/run", `{"provider":"apollo","endpoint":"/people/match","input":{"email":"dana@northwind.example"}}`, testToken)
-	if created.Code != http.StatusNotFound || !strings.Contains(created.Body.String(), "endpoint not found") {
-		t.Fatalf("run missing endpoint = %d %s", created.Code, created.Body.String())
+	if created.Code != http.StatusOK || !strings.Contains(created.Body.String(), `"Dana Whitfield"`) {
+		t.Fatalf("run = %d %s", created.Code, created.Body.String())
+	}
+
+	persisted := request(t, handler, http.MethodGet, "/v1/runs/monid.run-0001", "", testToken)
+	if persisted.Code != http.StatusOK || !strings.Contains(persisted.Body.String(), `"dana@northwind.example"`) {
+		t.Fatalf("persisted run = %d %s", persisted.Code, persisted.Body.String())
 	}
 
 	listed := request(t, handler, http.MethodGet, "/v1/runs", "", testToken)
-	if listed.Code != http.StatusOK || !strings.Contains(listed.Body.String(), `"items":[]`) {
+	if listed.Code != http.StatusOK || !strings.Contains(listed.Body.String(), `"monid.run-0001"`) {
 		t.Fatalf("list runs = %d %s", listed.Code, listed.Body.String())
 	}
 
 	categories := request(t, handler, http.MethodGet, "/public/v1/categories", "", "")
-	if categories.Code != http.StatusOK || !strings.Contains(categories.Body.String(), `"totalEndpointCount":0`) {
+	if categories.Code != http.StatusOK || !strings.Contains(categories.Body.String(), `"people-enrichment"`) {
 		t.Fatalf("public categories = %d %s", categories.Code, categories.Body.String())
 	}
 
-	endpoints := request(t, handler, http.MethodGet, "/public/v1/endpoints", "", "")
-	if endpoints.Code != http.StatusOK || !strings.Contains(endpoints.Body.String(), `"items":[]`) {
+	endpoints := request(t, handler, http.MethodGet, "/public/v1/endpoints?category=apollo", "", "")
+	if endpoints.Code != http.StatusOK || !strings.Contains(endpoints.Body.String(), `"total":3`) {
 		t.Fatalf("public endpoints = %d %s", endpoints.Code, endpoints.Body.String())
+	}
+
+	pdl := request(t, handler, http.MethodPost, "/v1/run", `{"provider":"pdl","endpoint":"/v5/person/enrich","input":{"email":"dana@northwind.example"}}`, testToken)
+	if pdl.Code != http.StatusOK || !strings.Contains(pdl.Body.String(), `"pdl_dana_whitfield"`) {
+		t.Fatalf("pdl enrich = %d %s", pdl.Code, pdl.Body.String())
+	}
+
+	hunter := request(t, handler, http.MethodPost, "/v1/run", `{"provider":"hunterio","endpoint":"/email-finder","input":{"first_name":"Dana","last_name":"Whitfield","domain":"northwind.example"}}`, testToken)
+	if hunter.Code != http.StatusOK || !strings.Contains(hunter.Body.String(), `"score":96`) {
+		t.Fatalf("hunter finder = %d %s", hunter.Code, hunter.Body.String())
 	}
 }
 

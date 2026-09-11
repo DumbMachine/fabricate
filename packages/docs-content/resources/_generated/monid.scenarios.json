@@ -5,9 +5,9 @@
       "id": "monid.acme-workspace.v1",
       "counts": {
         "activities": 1,
-        "categories": 0,
-        "endpoints": 0,
-        "results": 0,
+        "categories": 5,
+        "endpoints": 8,
+        "results": 11,
         "runs": 0
       }
     },

@@ -38,6 +38,28 @@ The response is Val's Acme workspace identity:
 
 <CommandOutput id="monid-whoami" showCommand={false} />
 
+Inspect Apollo people enrichment:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-monid.yaml | \
+  fab run /dev/stdin --proxy -- \
+    curl -sS -H "Content-Type: application/json" \
+      -d '{"provider":"apollo","endpoint":"/people/match"}' \
+      https://api.monid.ai/v1/inspect
+```
+
+<CommandOutput id="monid-inspect-apollo" showCommand={false} />
+
+Run that endpoint to enrich Dana Whitfield at Northwind:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-monid.yaml | \
+  fab run /dev/stdin --proxy -- \
+    curl -sS -H "Content-Type: application/json" \
+      -d '{"provider":"apollo","endpoint":"/people/match","input":{"email":"dana@northwind.example"}}' \
+      https://api.monid.ai/v1/run
+```
+
 ### Start it through the proxy
 
 Use this when your app uses the normal Monid URLs. This one-paste check
@@ -57,11 +79,11 @@ Fabricate handles `api.monid.ai` locally. Other hosts are forwarded unchanged.
   resource="monid"
   descriptions={{
     "monid.minimal.v1": "Empty Monid catalog and wallet for a clean test.",
-    "monid.acme-workspace.v1": "Val at Acme with a prepaid wallet and an empty endpoint catalog.",
+    "monid.acme-workspace.v1": "Val at Acme with a prepaid wallet and Apollo, Hunter, and People Data Labs people-enrichment tools for Dana, Priya, and Harper.",
   }}
 />
 
-Peek at the committed Acme workspace. The table fetches the official
+Peek at the committed Acme people-enrichment catalog. The table fetches the official
 scenario JSON and stops at 25 rows.
 
 ### Seeded data
@@ -69,7 +91,7 @@ scenario JSON and stops at 25 rows.
 <ScenarioPeek
   resource="monid"
   scenario="acme-workspace.v1"
-  collection="activities"
+  collection="endpoints"
 />
 
 ## Compatibility verification

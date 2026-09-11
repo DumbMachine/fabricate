@@ -29,9 +29,9 @@
     }
   },
   "operationLabels": {
-    "read": "Read identity",
-    "write": "Discover endpoints",
-    "persistence": "Confirm empty catalog"
+    "read": "Inspect Apollo people match",
+    "write": "Enrich Dana Whitfield",
+    "persistence": "Confirm the run"
   },
   "verification": {
     "kind": "curl",
@@ -39,6 +39,6 @@
     "client": "curl@8",
     "title": "HTTP API verification"
   },
-  "testedAt": "2026-09-11T15:20:45.391Z",
-  "testedCommit": "2261439fe2ddfcb3bdf8b1b4cc7672ba9a3f6110"
+  "testedAt": "2026-09-11T15:26:45.253Z",
+  "testedCommit": "4c28ba72e07f305633825c04e7204221b7175f12"
 }
