@@ -1,0 +1,14 @@
+{
+  "id": "monid-whoami",
+  "title": "Read workspace identity",
+  "environment": "environments/acme-monid.yaml",
+  "environmentLabel": "Acme Monid",
+  "proxy": true,
+  "outputPath": "packages/docs-content/resources/_generated/monid-whoami.json",
+  "publishedCommand": "curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-monid.yaml \\\n  | fab run /dev/stdin --proxy -- \\\n    curl -sS https://api.monid.ai/v1/auth/whoami",
+  "argv": [
+    "curl",
+    "-sS",
+    "https://api.monid.ai/v1/auth/whoami"
+  ]
+}

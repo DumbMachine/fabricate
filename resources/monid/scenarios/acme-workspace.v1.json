@@ -1,0 +1,42 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "monid.acme-workspace.v1",
+  "$resource": "monid",
+  "$resourceVersion": "v1",
+  "state": {
+    "user": {
+      "userId": "user_val",
+      "username": "val",
+      "email": "val@acme.example",
+      "metadata": {},
+      "createdAt": "2026-01-15T09:00:00.000Z",
+      "updatedAt": "2026-03-01T12:00:00.000Z"
+    },
+    "workspace": {
+      "workspaceId": "org_acme",
+      "name": "Acme, Inc.",
+      "slug": "acme-inc",
+      "metadata": {},
+      "createdAt": "2026-01-15T09:00:00.000Z",
+      "updatedAt": "2026-03-01T12:00:00.000Z"
+    },
+    "wallet": {
+      "balance": {"value": 25, "currency": "USD"},
+      "held": {"value": 0, "currency": "USD"}
+    },
+    "activities": [
+      {
+        "id": "act_acme_topup",
+        "type": "Top-Up",
+        "amount": 25,
+        "currency": "USD",
+        "createdAt": "2026-08-01T10:00:00.000Z"
+      }
+    ],
+    "categories": [],
+    "endpoints": [],
+    "results": [],
+    "runs": []
+  }
+}

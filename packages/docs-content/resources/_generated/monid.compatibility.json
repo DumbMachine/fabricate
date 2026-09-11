@@ -1,0 +1,44 @@
+{
+  "api": "Monid API",
+  "environment": {
+    "label": "Acme Monid",
+    "manifest": "environments/acme-monid.yaml",
+    "messages": 0
+  },
+  "integration": "monid",
+  "modes": {
+    "direct": {
+      "messagesAfter": 0,
+      "messagesBefore": 0,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    },
+    "proxy": {
+      "messagesAfter": 0,
+      "messagesBefore": 0,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    }
+  },
+  "operationLabels": {
+    "read": "Read identity",
+    "write": "Discover endpoints",
+    "persistence": "Confirm empty catalog"
+  },
+  "verification": {
+    "kind": "curl",
+    "label": "HTTP client",
+    "client": "curl@8",
+    "title": "HTTP API verification"
+  },
+  "testedAt": "2026-09-11T15:20:45.391Z",
+  "testedCommit": "2261439fe2ddfcb3bdf8b1b4cc7672ba9a3f6110"
+}

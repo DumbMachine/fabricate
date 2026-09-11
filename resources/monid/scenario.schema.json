@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "user",
+    "workspace",
+    "wallet",
+    "activities",
+    "categories",
+    "endpoints",
+    "results",
+    "runs"
+  ],
+  "properties": {
+    "user": {
+      "type": "object"
+    },
+    "workspace": {
+      "type": "object"
+    },
+    "wallet": {
+      "type": "object"
+    },
+    "activities": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

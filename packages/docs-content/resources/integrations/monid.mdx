@@ -1,0 +1,86 @@
+---
+title: Monid
+description: Discover, inspect, and run data endpoints.
+sidebar:
+  icon: https://logos.composio.dev/api/monid
+---
+
+<ResourceCoverage resource="monid" />
+
+Discover, inspect, and run data endpoints. Local Monid v1 that keeps
+workspace, wallet, catalog, and run state across requests.
+
+## Integration
+
+| | Details |
+| --- | --- |
+| API | Monid v1 |
+| Auth | Synthetic bearer token |
+| Hosts | `api.monid.ai` |
+| Direct URL | Yes |
+| Transparent proxy | Yes |
+
+### Start it with a direct URL
+
+Use `fab run` without `--proxy`. The command below downloads Fabricate's
+example manifest directly, so you do not need to clone this repository.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-monid.yaml | \
+  fab run /dev/stdin -- \
+    sh -c 'curl -sS -H "Authorization: Bearer $FAB_MONID_TOKEN" "$FAB_MONID_URL/v1/auth/whoami"'
+```
+
+The service is named `monid` in the example manifest, so the variables are
+`FAB_MONID_URL` and `FAB_MONID_TOKEN`.
+
+The response is Val's Acme workspace identity:
+
+<CommandOutput id="monid-whoami" showCommand={false} />
+
+### Start it through the proxy
+
+Use this when your app uses the normal Monid URLs. This one-paste check
+calls Monid's production hostname. Omit `$FAB_MONID_TOKEN`; the proxy replaces `Authorization` on that host with the environment's ephemeral token.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-monid.yaml | \
+  fab run /dev/stdin --proxy -- \
+    curl -sS https://api.monid.ai/v1/auth/whoami
+```
+
+Fabricate handles `api.monid.ai` locally. Other hosts are forwarded unchanged.
+
+## Scenarios
+
+<ResourceScenarios
+  resource="monid"
+  descriptions={{
+    "monid.minimal.v1": "Empty Monid catalog and wallet for a clean test.",
+    "monid.acme-workspace.v1": "Val at Acme with a prepaid wallet and an empty endpoint catalog.",
+  }}
+/>
+
+Peek at the committed Acme workspace. The table fetches the official
+scenario JSON and stops at 25 rows.
+
+### Seeded data
+
+<ScenarioPeek
+  resource="monid"
+  scenario="acme-workspace.v1"
+  collection="activities"
+/>
+
+## Compatibility verification
+
+Fabricate works through any client that can reach an API: `curl`, application
+code, or an official SDK. We continuously test integrations to ensure they
+behave as expected. The latest Monid check ran against the Acme Monid
+environment with curl:
+
+<IntegrationCompatibility resource="monid" />
+
+## Supported operations
+
+<SupportedOperations resource="monid" />

@@ -1,0 +1,9 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: acme-monid
+
+services:
+  monid:
+    resource: monid
+    scenario: monid.acme-workspace.v1

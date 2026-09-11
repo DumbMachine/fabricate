@@ -1,0 +1,78 @@
+{
+  "integration": "monid",
+  "api": "Monid v1",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/public/v1/categories",
+      "operationId": "PublicCategories",
+      "summary": "List public catalog categories."
+    },
+    {
+      "method": "GET",
+      "path": "/public/v1/endpoints",
+      "operationId": "PublicEndpoints",
+      "summary": "Browse public catalog endpoints."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/auth/whoami",
+      "operationId": "AuthWhoami",
+      "summary": "Return the identity behind the current credentials."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/auth/workspaces",
+      "operationId": "AuthWorkspaces",
+      "summary": "List workspaces the caller can access."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/discover",
+      "operationId": "Discover",
+      "summary": "Search for data endpoints using natural language."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/inspect",
+      "operationId": "Inspect",
+      "summary": "Get full details for a specific data endpoint."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/run",
+      "operationId": "RunCreate",
+      "summary": "Execute a data endpoint."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/runs",
+      "operationId": "RunsList",
+      "summary": "List runs for the workspace."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/runs/{runId}",
+      "operationId": "RunsGet",
+      "summary": "Get the status and results of a specific run."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/runs/{runId}/stop",
+      "operationId": "RunsStop",
+      "summary": "Stop a queued or running run."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/wallet/activities",
+      "operationId": "WalletActivities",
+      "summary": "List wallet top-ups and credits."
+    },
+    {
+      "method": "GET",
+      "path": "/v1/wallet/balance",
+      "operationId": "WalletBalance",
+      "summary": "Get the current wallet balance."
+    }
+  ]
+}

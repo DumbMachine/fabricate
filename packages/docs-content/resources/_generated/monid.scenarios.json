@@ -1,0 +1,25 @@
+{
+  "integration": "monid",
+  "scenarios": [
+    {
+      "id": "monid.acme-workspace.v1",
+      "counts": {
+        "activities": 1,
+        "categories": 0,
+        "endpoints": 0,
+        "results": 0,
+        "runs": 0
+      }
+    },
+    {
+      "id": "monid.minimal.v1",
+      "counts": {
+        "activities": 0,
+        "categories": 0,
+        "endpoints": 0,
+        "results": 0,
+        "runs": 0
+      }
+    }
+  ]
+}
