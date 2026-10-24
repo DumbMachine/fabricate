@@ -1,0 +1,17 @@
+{
+  "integration": "search-console",
+  "scenarios": [
+    {
+      "id": "search-console.fitfoodie.v1",
+      "counts": {
+        "rows": 12
+      }
+    },
+    {
+      "id": "search-console.minimal.v1",
+      "counts": {
+        "rows": 0
+      }
+    }
+  ]
+}

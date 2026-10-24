@@ -1,0 +1,17 @@
+{
+  "integration": "serp",
+  "scenarios": [
+    {
+      "id": "serp.fitfoodie.v1",
+      "counts": {
+        "results": 6
+      }
+    },
+    {
+      "id": "serp.minimal.v1",
+      "counts": {
+        "results": 0
+      }
+    }
+  ]
+}

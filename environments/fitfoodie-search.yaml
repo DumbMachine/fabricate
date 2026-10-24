@@ -1,0 +1,15 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: fitfoodie-search
+services:
+  search-console:
+    resource: search-console
+    scenario: search-console.fitfoodie.v1
+  serp:
+    resource: serp
+    scenario: serp.fitfoodie.v1
+  wordpress:
+    resource: wordpress
+    scenario: wordpress.fitfoodie.v1
+proxy:

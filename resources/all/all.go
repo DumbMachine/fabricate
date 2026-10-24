@@ -19,12 +19,16 @@ import (
 	"github.com/dumbmachine/fabricate/resources/monid"
 	"github.com/dumbmachine/fabricate/resources/pipedrive"
 	"github.com/dumbmachine/fabricate/resources/resend"
+	"github.com/dumbmachine/fabricate/resources/searchmarketing"
 	"github.com/dumbmachine/fabricate/resources/sendgrid"
 )
 
 func Registry() *httpresource.Registry {
 	registry, err := httpresource.NewRegistry(
 		asana.NewResource(),
+		searchmarketing.New("search-console"),
+		searchmarketing.New("serp"),
+		searchmarketing.New("wordpress"),
 		attio.NewResource(),
 		close.NewResource(),
 		cloudflare.NewResource(),
