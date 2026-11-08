@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -274,7 +275,7 @@ func TestCompiledOpenAPIContractIsValid(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ids := scenario.IDs(docs); len(ids) != 2 || ids[0] != "slack.acme-workspace.v1" || ids[1] != "slack.minimal.v1" {
+	if ids := scenario.IDs(docs); len(ids) != 3 || ids[0] != "slack.acme-workspace.v1" || ids[1] != "slack.acme-workspace.v2" || ids[2] != "slack.minimal.v1" {
 		t.Fatalf("scenario ids = %v", ids)
 	}
 }
@@ -437,5 +438,70 @@ func TestTwoSlackInstancesAreIsolated(t *testing.T) {
 	untouched := request(t, second, http.MethodGet, "/api/conversations.history?channel=C-finance", "", testToken, "")
 	if untouched.Code != http.StatusOK || strings.Contains(untouched.Body.String(), "Only the first workspace") {
 		t.Fatalf("second instance leaked state = %d %s", untouched.Code, untouched.Body.String())
+	}
+}
+
+// v2 is v1 with Slack-shaped ids (T…, U…, C… in upper-case alphanumerics), so
+// clients that validate real Slack ids accept it. v1 stays as published.
+func TestAcmeV2UsesSlackShapedIDsAndMatchesV1(t *testing.T) {
+	v1, v2 := loadScenario(t, "acme-workspace.v1.json"), loadScenario(t, "acme-workspace.v2.json")
+	codec := scenarioCodec{}
+	for _, doc := range []scenario.Document{v1, v2} {
+		if err := codec.Validate(context.Background(), doc); err != nil {
+			t.Fatalf("%s: %v", doc.ID, err)
+		}
+	}
+	db := openTestDB(t, v2)
+	dumped, err := codec.Dump(context.Background(), db, v2.Metadata())
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, _ := scenario.CanonicalJSON(v2)
+	after, _ := scenario.CanonicalJSON(dumped)
+	if string(before) != string(after) {
+		t.Fatalf("load/dump changed the v2 baseline")
+	}
+	var a, b fixtureState
+	if err := json.Unmarshal(v1.State, &a); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(v2.State, &b); err != nil {
+		t.Fatal(err)
+	}
+	slackID := regexp.MustCompile(`^[TUWCG][A-Z0-9]{8,11}$`)
+	ids := []string{b.Team.ID, b.CurrentUserID}
+	for _, u := range b.Users {
+		ids = append(ids, u.ID)
+	}
+	for _, c := range b.Channels {
+		ids = append(ids, c.ID, c.Creator)
+		ids = append(ids, c.Members...)
+	}
+	for _, m := range b.Messages {
+		ids = append(ids, m.Channel, m.User)
+	}
+	for _, id := range ids {
+		if !slackID.MatchString(id) {
+			t.Fatalf("v2 id %q is not Slack-shaped", id)
+		}
+	}
+	if len(a.Users) != len(b.Users) || len(a.Channels) != len(b.Channels) || len(a.Messages) != len(b.Messages) {
+		t.Fatal("v2 must carry the same workspace as v1")
+	}
+	for i := range a.Messages {
+		if a.Messages[i].Text != b.Messages[i].Text || a.Messages[i].Ts != b.Messages[i].Ts {
+			t.Fatalf("message %d differs beyond ids", i)
+		}
+	}
+}
+
+func TestScenarioRejectsMalformedSlackIDs(t *testing.T) {
+	codec := scenarioCodec{}
+	for _, bad := range []string{"C0lowercase", "C-Upper", "X0SUPPORT1", "C0SHORT"} {
+		doc := loadScenario(t, "acme-workspace.v2.json")
+		doc.State = json.RawMessage(strings.Replace(string(doc.State), `"C0SUPPORT1"`, `"`+bad+`"`, 1))
+		if err := codec.Validate(context.Background(), doc); err == nil {
+			t.Errorf("channel id %q validated", bad)
+		}
 	}
 }
