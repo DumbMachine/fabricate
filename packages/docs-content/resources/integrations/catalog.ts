@@ -42,6 +42,7 @@ export const integrations: IntegrationEntry[] = [
   {id: "shopify", label: "Shopify"},
   {id: "slack", label: "Slack"},
   {id: "statuspage", label: "Statuspage"},
+  {id: "stripe", label: "Stripe"},
   {id: "vanta", label: "Vanta"},
   {id: "zohobooks", label: "Zoho Books"},
   {id: "zohoinventory", label: "Zoho Inventory"},

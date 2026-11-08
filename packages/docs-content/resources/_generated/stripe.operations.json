@@ -1,0 +1,72 @@
+{
+  "integration": "stripe",
+  "api": "Stripe 2026-09-30.endive",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/v1/customers",
+      "operationId": "GetCustomers",
+      "summary": "List customers"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/customers",
+      "operationId": "PostCustomers",
+      "summary": "Create a customer"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/customers/{customer}",
+      "operationId": "GetCustomersCustomer",
+      "summary": "Retrieve a customer"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/customers/{customer}",
+      "operationId": "PostCustomersCustomer",
+      "summary": "Update a customer"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v1/customers/{customer}",
+      "operationId": "DeleteCustomersCustomer",
+      "summary": "Delete a customer"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/events",
+      "operationId": "GetEvents",
+      "summary": "List events"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/events/{id}",
+      "operationId": "GetEventsId",
+      "summary": "Retrieve an event"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/products",
+      "operationId": "GetProducts",
+      "summary": "List products"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/products",
+      "operationId": "PostProducts",
+      "summary": "Create a product"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/products/{id}",
+      "operationId": "GetProductsId",
+      "summary": "Retrieve a product"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/products/{id}",
+      "operationId": "PostProductsId",
+      "summary": "Update a product"
+    }
+  ]
+}

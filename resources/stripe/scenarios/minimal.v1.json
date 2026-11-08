@@ -1,0 +1,13 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "stripe.minimal.v1",
+  "$resource": "stripe",
+  "$resourceVersion": "2026-09-30.endive",
+  "state": {
+    "customers": [],
+    "products": [],
+    "events": [],
+    "idempotency_keys": []
+  }
+}
