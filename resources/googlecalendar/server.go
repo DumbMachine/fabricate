@@ -210,7 +210,7 @@ func (s *server) CalendarEventsList(ctx context.Context, request generated.Calen
 	if err != nil {
 		return nil, err
 	}
-	filtered, err := query.apply(events, loc, calendar.ID, calendar.Summary)
+	filtered, err := query.apply(events, loc, calendar.ID, organizerDisplayName(calendar, user))
 	if err != nil {
 		return eventsErr(err)
 	}
