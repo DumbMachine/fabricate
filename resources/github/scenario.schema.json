@@ -110,8 +110,9 @@
           "pullRequest": {
             "type": ["object", "null"],
             "additionalProperties": false,
-            "required": ["draft", "mergedAt", "mergeCommitSha", "head", "base"],
+            "required": ["id", "draft", "mergedAt", "mergeCommitSha", "head", "base"],
             "properties": {
+              "id": {"type": "integer", "minimum": 1},
               "draft": {"type": "boolean"},
               "mergedAt": {"type": ["string", "null"]},
               "mergeCommitSha": {"type": ["string", "null"]},

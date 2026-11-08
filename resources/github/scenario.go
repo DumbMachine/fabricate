@@ -109,6 +109,7 @@ type fixtureLabel struct {
 }
 
 type fixturePull struct {
+	ID             int64   `json:"id"`
 	Draft          bool    `json:"draft"`
 	MergedAt       *string `json:"mergedAt"`
 	MergeCommitSHA *string `json:"mergeCommitSha"`
@@ -324,6 +325,9 @@ func validateState(state fixtureState) error {
 		}
 		if issue.PullRequest != nil {
 			pull := issue.PullRequest
+			if err := claim(pull.ID, fmt.Sprintf("pull request %s#%d", issue.Repository, issue.Number)); err != nil {
+				return err
+			}
 			if _, ok := branches[issue.Repository][pull.Head]; !ok {
 				return fmt.Errorf("github scenario: issues[%d] head %q is not a branch", i, pull.Head)
 			}
@@ -440,6 +444,9 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 			return fmt.Errorf("github scenario: insert issue %s#%d: %w", issue.Repository, issue.Number, err)
 		}
 		maxID = maxInt(maxID, issue.ID)
+		if issue.PullRequest != nil {
+			maxID = maxInt(maxID, issue.PullRequest.ID)
+		}
 	}
 	if _, err := tx.ExecContext(ctx, `INSERT INTO sequences(name, value) VALUES ('id', ?)`, maxID); err != nil {
 		return fmt.Errorf("github scenario: insert id sequence: %w", err)

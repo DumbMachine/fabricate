@@ -535,6 +535,13 @@ func (s *server) createIssue(ctx context.Context, repo fixtureRepo, title string
 	if err != nil {
 		return fixtureIssue{}, err
 	}
+	if pull != nil {
+		pullID, err := s.nextID(ctx, tx, "pull")
+		if err != nil {
+			return fixtureIssue{}, err
+		}
+		pull.ID = pullID
+	}
 	now := formatTime(requestNow(ctx, s.clock))
 	issue := fixtureIssue{
 		ID: id, Repository: repo.fullName(), Number: number, Title: title, Body: body,
