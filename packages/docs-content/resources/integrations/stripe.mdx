@@ -1,0 +1,104 @@
+---
+title: Stripe
+description: Customers, products, and events.
+sidebar:
+  icon: /integrations/stripe.svg
+---
+
+<ResourceCoverage resource="stripe" />
+
+Customers, products, and events. Local Stripe API `2026-09-30.endive` that
+keeps billing state across requests. Creates and updates append the matching
+event, and event lists are newest first.
+
+## Integration
+
+| | Details |
+| --- | --- |
+| API | Stripe `2026-09-30.endive` |
+| Auth | Synthetic bearer token. Direct calls also accept HTTP Basic with that key as the username. |
+| Hosts | `api.stripe.com` |
+| Direct URL | Yes |
+| Transparent proxy | Yes |
+
+### Start it with a direct URL
+
+Use `fab run` without `--proxy`. The command below downloads Fabricate's
+example manifest directly, so you do not need to clone this repository.
+Fabricate injects a URL and a short-lived token for the service name in that
+manifest. Direct calls must send that token.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-stripe.yaml | \
+  fab run /dev/stdin -- \
+    sh -c 'curl -sS -H "Authorization: Bearer $FAB_STRIPE_TOKEN" \
+      "$FAB_STRIPE_URL/v1/customers"'
+```
+
+The service is named `stripe` in the example manifest, so the variables are
+`FAB_STRIPE_URL` and `FAB_STRIPE_TOKEN`.
+
+The response is the Acme customer list, newest first:
+
+<CommandOutput id="stripe-list-customers" showCommand={false} />
+
+### Start it through the proxy
+
+Use this when your app uses the normal Stripe URL and follows standard proxy
+and CA environment variables. This one-paste check calls Stripe's production
+hostname; replace the final `curl` with your app. Omit `$FAB_STRIPE_TOKEN`
+here: the proxy replaces `Authorization` on routed hosts with the
+environment's ephemeral token.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-stripe.yaml | \
+  fab run /dev/stdin --proxy -- \
+    curl -sS https://api.stripe.com/v1/customers
+```
+
+Fabricate handles `api.stripe.com` locally. Other hosts are forwarded
+unchanged, so a larger application can keep unrelated network traffic
+working. Set `proxy.unknown_hosts: reject` for an isolated, fail-closed
+conformance test.
+
+Customer and product writes use `application/x-www-form-urlencoded`, including
+bracket names such as `metadata[source]=harness`. Each write appends an event
+that `GET /v1/events` returns for 30 days. A poller can ask for
+`created[gte]`, `type=customer.*`, and `starting_after`.
+
+The proxy will not help an application that pins certificates or ignores proxy
+settings. In that case, use the direct URL.
+
+## Scenarios
+
+<ResourceScenarios
+  resource="stripe"
+  descriptions={{
+    "stripe.minimal.v1": "No customers, products, or events.",
+    "stripe.acme-billing.v1": "Northwind, Fernworks, and Contoso customers, with Pro, Platform, and TinyShop plans.",
+  }}
+/>
+
+Peek at the committed Acme billing scenario. The table fetches the official
+scenario JSON and stops at 25 rows.
+
+### Seeded data
+
+<ScenarioPeek
+  resource="stripe"
+  scenario="acme-billing.v1"
+  collection="customers"
+/>
+
+## Compatibility verification
+
+Fabricate works through any client that can reach an API: `curl`, application
+code, or an official SDK. We continuously test integrations to ensure they
+behave as expected. The latest Stripe check ran against the Acme Stripe
+environment with the official Node SDK (`stripe`):
+
+<IntegrationCompatibility resource="stripe" />
+
+## Supported operations
+
+<SupportedOperations resource="stripe" />

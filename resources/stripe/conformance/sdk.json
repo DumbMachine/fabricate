@@ -1,0 +1,4 @@
+{
+  "package": "stripe@23.1.0",
+  "entry": "stripe.mjs"
+}

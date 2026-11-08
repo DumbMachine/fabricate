@@ -46,6 +46,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/shopify"
 	"github.com/dumbmachine/fabricate/resources/slack"
 	"github.com/dumbmachine/fabricate/resources/statuspage"
+	"github.com/dumbmachine/fabricate/resources/stripe"
 	"github.com/dumbmachine/fabricate/resources/vanta"
 	"github.com/dumbmachine/fabricate/resources/zohobooks"
 	"github.com/dumbmachine/fabricate/resources/zohoinventory"
@@ -95,6 +96,7 @@ func Registry() *httpresource.Registry {
 		shopify.NewResource(),
 		slack.NewResource(),
 		statuspage.NewResource(),
+		stripe.NewResource(),
 		vanta.NewResource(),
 		zohobooks.NewResource(),
 		zohoinventory.NewResource(),

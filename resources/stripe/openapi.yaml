@@ -1,0 +1,481 @@
+openapi: 3.0.3
+info:
+  title: Stripe API
+  version: 2026-09-30.endive
+  description: >-
+    Curated Stripe API surface for customers, products, and events. Paths,
+    list cursors, and error bodies follow the official OpenAPI document.
+    Request bodies are application/x-www-form-urlencoded. Nested keys use
+    Stripe bracket notation (metadata[key], created[gte], types[]).
+servers:
+  - url: https://api.stripe.com
+security:
+  - bearerAuth: []
+  - basicAuth: []
+tags:
+  - name: Events
+  - name: Customers
+  - name: Products
+paths:
+  /v1/events:
+    get:
+      operationId: GetEvents
+      summary: List events
+      tags: [Events]
+      parameters:
+        - $ref: '#/components/parameters/Created'
+        - $ref: '#/components/parameters/CreatedGt'
+        - $ref: '#/components/parameters/CreatedGte'
+        - $ref: '#/components/parameters/CreatedLt'
+        - $ref: '#/components/parameters/CreatedLte'
+        - $ref: '#/components/parameters/DeliverySuccess'
+        - $ref: '#/components/parameters/EndingBefore'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/StartingAfter'
+        - $ref: '#/components/parameters/EventType'
+        - $ref: '#/components/parameters/EventTypes'
+      responses:
+        '200':
+          description: Events, newest first.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/EventList'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/events/{id}:
+    get:
+      operationId: GetEventsId
+      summary: Retrieve an event
+      tags: [Events]
+      parameters:
+        - $ref: '#/components/parameters/EventId'
+      responses:
+        '200':
+          description: Event.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Event'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/customers:
+    get:
+      operationId: GetCustomers
+      summary: List customers
+      tags: [Customers]
+      parameters:
+        - $ref: '#/components/parameters/Created'
+        - $ref: '#/components/parameters/CreatedGt'
+        - $ref: '#/components/parameters/CreatedGte'
+        - $ref: '#/components/parameters/CreatedLt'
+        - $ref: '#/components/parameters/CreatedLte'
+        - $ref: '#/components/parameters/Email'
+        - $ref: '#/components/parameters/EndingBefore'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/StartingAfter'
+      responses:
+        '200':
+          description: Customers, newest first. Deleted customers are omitted.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CustomerList'}
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: PostCustomers
+      summary: Create a customer
+      tags: [Customers]
+      requestBody:
+        required: false
+        content:
+          application/x-www-form-urlencoded:
+            schema: {$ref: '#/components/schemas/CustomerWrite'}
+      responses:
+        '200':
+          description: Created customer.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Customer'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/customers/{customer}:
+    get:
+      operationId: GetCustomersCustomer
+      summary: Retrieve a customer
+      tags: [Customers]
+      parameters:
+        - $ref: '#/components/parameters/CustomerId'
+      responses:
+        '200':
+          description: Customer, or the deleted marker.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CustomerPayload'}
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: PostCustomersCustomer
+      summary: Update a customer
+      tags: [Customers]
+      parameters:
+        - $ref: '#/components/parameters/CustomerId'
+      requestBody:
+        required: false
+        content:
+          application/x-www-form-urlencoded:
+            schema: {$ref: '#/components/schemas/CustomerWrite'}
+      responses:
+        '200':
+          description: Updated customer.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Customer'}
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: DeleteCustomersCustomer
+      summary: Delete a customer
+      tags: [Customers]
+      parameters:
+        - $ref: '#/components/parameters/CustomerId'
+      responses:
+        '200':
+          description: Deleted customer.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DeletedCustomer'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/products:
+    get:
+      operationId: GetProducts
+      summary: List products
+      tags: [Products]
+      parameters:
+        - $ref: '#/components/parameters/Active'
+        - $ref: '#/components/parameters/Created'
+        - $ref: '#/components/parameters/CreatedGt'
+        - $ref: '#/components/parameters/CreatedGte'
+        - $ref: '#/components/parameters/CreatedLt'
+        - $ref: '#/components/parameters/CreatedLte'
+        - $ref: '#/components/parameters/EndingBefore'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/StartingAfter'
+      responses:
+        '200':
+          description: Products, newest first.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ProductList'}
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: PostProducts
+      summary: Create a product
+      tags: [Products]
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema: {$ref: '#/components/schemas/ProductWrite'}
+      responses:
+        '200':
+          description: Created product.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Product'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/products/{id}:
+    get:
+      operationId: GetProductsId
+      summary: Retrieve a product
+      tags: [Products]
+      parameters:
+        - $ref: '#/components/parameters/ProductId'
+      responses:
+        '200':
+          description: Product.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Product'}
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: PostProductsId
+      summary: Update a product
+      tags: [Products]
+      parameters:
+        - $ref: '#/components/parameters/ProductId'
+      requestBody:
+        required: false
+        content:
+          application/x-www-form-urlencoded:
+            schema: {$ref: '#/components/schemas/ProductWrite'}
+      responses:
+        '200':
+          description: Updated product.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Product'}
+        default:
+          $ref: '#/components/responses/Error'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Bearer API key. Fabricate's proxy sends Authorization Bearer with the synthetic token.
+    basicAuth:
+      type: http
+      scheme: basic
+      description: HTTP Basic with the API key as the username. The password is ignored, matching Stripe.
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      description: Page size. Default 10. Must be from 1 to 100.
+      schema: {type: integer, format: int64}
+    StartingAfter:
+      name: starting_after
+      in: query
+      description: Cursor. Returns objects after this id in list order (older).
+      schema: {type: string}
+    EndingBefore:
+      name: ending_before
+      in: query
+      description: Cursor. Returns objects before this id in list order (newer).
+      schema: {type: string}
+    Created:
+      name: created
+      in: query
+      description: Exact created unix timestamp. Mutually exclusive with created[gt|gte|lt|lte].
+      schema: {type: integer, format: int64}
+    CreatedGt:
+      name: created[gt]
+      in: query
+      schema: {type: integer, format: int64}
+    CreatedGte:
+      name: created[gte]
+      in: query
+      schema: {type: integer, format: int64}
+    CreatedLt:
+      name: created[lt]
+      in: query
+      schema: {type: integer, format: int64}
+    CreatedLte:
+      name: created[lte]
+      in: query
+      schema: {type: integer, format: int64}
+    Email:
+      name: email
+      in: query
+      description: Case-sensitive customer email filter.
+      schema: {type: string, maxLength: 512}
+    Active:
+      name: active
+      in: query
+      schema: {type: boolean}
+    DeliverySuccess:
+      name: delivery_success
+      in: query
+      description: When false, only events that are still pending or failed every delivery attempt.
+      schema: {type: boolean}
+    EventType:
+      name: type
+      in: query
+      description: Exact event name, or a trailing-star group such as customer.*.
+      schema: {type: string}
+    EventTypes:
+      name: types[]
+      in: query
+      description: Up to 20 exact event names. Do not combine with type.
+      style: form
+      explode: true
+      schema:
+        type: array
+        items: {type: string}
+    EventId:
+      name: id
+      in: path
+      required: true
+      schema: {type: string}
+    CustomerId:
+      name: customer
+      in: path
+      required: true
+      schema: {type: string}
+    ProductId:
+      name: id
+      in: path
+      required: true
+      schema: {type: string}
+  responses:
+    Error:
+      description: Stripe error envelope.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error: {$ref: '#/components/schemas/APIError'}
+    APIError:
+      type: object
+      additionalProperties: false
+      required: [message, type]
+      properties:
+        code: {type: string}
+        doc_url: {type: string}
+        message: {type: string}
+        param: {type: string}
+        type:
+          type: string
+          enum: [api_error, card_error, idempotency_error, invalid_request_error]
+    Metadata:
+      type: object
+      additionalProperties: {type: string}
+    Customer:
+      type: object
+      additionalProperties: false
+      required: [id, object, created, email, name, description, metadata, livemode, balance, currency, delinquent, invoice_prefix, preferred_locales, tax_exempt]
+      properties:
+        id: {type: string}
+        object: {type: string, enum: [customer]}
+        created: {type: integer, format: int64}
+        email: {type: string, nullable: true}
+        name: {type: string, nullable: true}
+        description: {type: string, nullable: true}
+        metadata: {$ref: '#/components/schemas/Metadata'}
+        livemode: {type: boolean}
+        balance: {type: integer, format: int64}
+        currency: {type: string, nullable: true}
+        delinquent: {type: boolean}
+        invoice_prefix: {type: string}
+        preferred_locales:
+          type: array
+          items: {type: string}
+        tax_exempt: {type: string, enum: [none, exempt, reverse]}
+    DeletedCustomer:
+      type: object
+      additionalProperties: false
+      required: [id, object, deleted]
+      properties:
+        id: {type: string}
+        object: {type: string, enum: [customer]}
+        deleted: {type: boolean, enum: [true]}
+    CustomerPayload:
+      description: Live customer or deleted marker. Encoded by the server so deleted responses stay the three-field object.
+      type: object
+      x-go-type: json.RawMessage
+    CustomerList:
+      type: object
+      additionalProperties: false
+      required: [object, url, has_more, data]
+      properties:
+        object: {type: string, enum: [list]}
+        url: {type: string}
+        has_more: {type: boolean}
+        data:
+          type: array
+          items: {$ref: '#/components/schemas/Customer'}
+    CustomerWrite:
+      type: object
+      additionalProperties: true
+      properties:
+        description: {type: string}
+        email: {type: string}
+        metadata: {$ref: '#/components/schemas/Metadata'}
+        name: {type: string}
+    Product:
+      type: object
+      additionalProperties: false
+      required: [id, object, active, created, updated, name, description, metadata, livemode, images, marketing_features, type, url]
+      properties:
+        id: {type: string}
+        object: {type: string, enum: [product]}
+        active: {type: boolean}
+        created: {type: integer, format: int64}
+        updated: {type: integer, format: int64}
+        name: {type: string}
+        description: {type: string, nullable: true}
+        metadata: {$ref: '#/components/schemas/Metadata'}
+        livemode: {type: boolean}
+        images:
+          type: array
+          items: {type: string}
+        marketing_features:
+          type: array
+          items: {type: string}
+        type: {type: string, enum: [service]}
+        url: {type: string, nullable: true}
+    ProductList:
+      type: object
+      additionalProperties: false
+      required: [object, url, has_more, data]
+      properties:
+        object: {type: string, enum: [list]}
+        url: {type: string}
+        has_more: {type: boolean}
+        data:
+          type: array
+          items: {$ref: '#/components/schemas/Product'}
+    ProductWrite:
+      type: object
+      additionalProperties: true
+      properties:
+        active: {type: string}
+        description: {type: string}
+        metadata: {$ref: '#/components/schemas/Metadata'}
+        name: {type: string}
+        url: {type: string}
+    EventRequest:
+      type: object
+      additionalProperties: false
+      required: [id, idempotency_key]
+      properties:
+        id: {type: string, nullable: true}
+        idempotency_key: {type: string, nullable: true}
+    EventData:
+      type: object
+      additionalProperties: false
+      required: [object]
+      properties:
+        object:
+          description: Snapshot of the resource after the change.
+          type: object
+          additionalProperties: true
+          x-go-type: json.RawMessage
+        previous_attributes:
+          description: Previous values of fields that changed. Present on *.updated events.
+          type: object
+          nullable: true
+          additionalProperties: true
+          x-go-type: json.RawMessage
+    Event:
+      type: object
+      additionalProperties: false
+      required: [id, object, api_version, created, data, livemode, pending_webhooks, request, type]
+      properties:
+        id: {type: string}
+        object: {type: string, enum: [event]}
+        api_version: {type: string}
+        created: {type: integer, format: int64}
+        data: {$ref: '#/components/schemas/EventData'}
+        livemode: {type: boolean}
+        pending_webhooks: {type: integer, format: int64}
+        request: {$ref: '#/components/schemas/EventRequest'}
+        type: {type: string}
+    EventList:
+      type: object
+      additionalProperties: false
+      required: [object, url, has_more, data]
+      properties:
+        object: {type: string, enum: [list]}
+        url: {type: string}
+        has_more: {type: boolean}
+        data:
+          type: array
+          items: {$ref: '#/components/schemas/Event'}

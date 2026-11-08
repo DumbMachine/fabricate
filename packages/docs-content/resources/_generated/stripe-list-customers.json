@@ -1,0 +1,113 @@
+{
+  "id": "stripe-list-customers",
+  "title": "List Acme customers",
+  "environment": {
+    "label": "Acme's Stripe",
+    "manifest": "environments/acme-stripe.yaml"
+  },
+  "command": "curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-stripe.yaml \\\n  | fab run /dev/stdin --proxy -- \\\n    curl -sS https://api.stripe.com/v1/customers",
+  "output": {
+    "data": [
+      {
+        "balance": 0,
+        "created": 1793617200,
+        "currency": null,
+        "delinquent": false,
+        "description": null,
+        "email": "mei.chen@contoso.example",
+        "id": "cus_Cs5pJ8vM2eK9qZ",
+        "invoice_prefix": "CONTOSO1",
+        "livemode": false,
+        "metadata": {
+          "source": "acme"
+        },
+        "name": "Mei Chen",
+        "object": "customer",
+        "preferred_locales": [],
+        "tax_exempt": "none"
+      },
+      {
+        "balance": 0,
+        "created": 1792315800,
+        "currency": null,
+        "delinquent": false,
+        "description": "Fernworks billing owner",
+        "email": "priya@fernworks.example",
+        "id": "cus_Fw3nH7cD1sT6yB",
+        "invoice_prefix": "FERNWORK",
+        "livemode": false,
+        "metadata": {
+          "source": "acme"
+        },
+        "name": "Priya Nair",
+        "object": "customer",
+        "preferred_locales": [],
+        "tax_exempt": "none"
+      },
+      {
+        "balance": 0,
+        "created": 1791817200,
+        "currency": null,
+        "delinquent": false,
+        "description": "Northwind checkout owner",
+        "email": "dana@northwind.example",
+        "id": "cus_Nw8kQ2mP9aL4xR",
+        "invoice_prefix": "NORTHWND",
+        "livemode": false,
+        "metadata": {
+          "account": "northwind",
+          "source": "acme"
+        },
+        "name": "Dana Whitfield",
+        "object": "customer",
+        "preferred_locales": [],
+        "tax_exempt": "none"
+      }
+    ],
+    "has_more": false,
+    "object": "list",
+    "url": "/v1/customers"
+  },
+  "provenance": {
+    "algorithm": "docs-examples-root-v1",
+    "digest": "sha256:4c658c751e8f140a0b89f369131c30b6e2ed82fc3210716e60220cf6a6d87445",
+    "roots": [
+      {
+        "path": "cli/run.go",
+        "digest": "sha256:22c95a70a95151d97ebeffcd277b6d6a600acef14c19b64896f704c0622d6601"
+      },
+      {
+        "path": "engine/http",
+        "digest": "sha256:dbb3769f848bb8b1089028c129dac3764e7691b381208e7aedc06e3a318a135f"
+      },
+      {
+        "path": "environment",
+        "digest": "sha256:1366213bcc23df6e39ce2231fe3cf8efa8cb4b208e6056c9b3828dbcf93ab70b"
+      },
+      {
+        "path": "environments/acme-stripe.yaml",
+        "digest": "sha256:550e85bf18f123cc9915128346716c2e9922f5e6c8d249a880d624aa210cea37"
+      },
+      {
+        "path": "httpresource",
+        "digest": "sha256:37ea8d7164c1a2e395feafd474fd79057bc4845d58fc5bd164def282804a859f"
+      },
+      {
+        "path": "packages/docs-content/resources/_examples/stripe-list-customers.json",
+        "digest": "sha256:57419906e3f87db51d6b13c7bcdffcbee26f453e989896ef4c9b94e63e7e9eb4"
+      },
+      {
+        "path": "requestlog",
+        "digest": "sha256:44d20ef1251dc1cf79b1682446b06bd9daecde9f7091396fe2d81313c52e08b9"
+      },
+      {
+        "path": "resources/stripe",
+        "digest": "sha256:120c2caf6b348517c263aea6d0ee9108a86c974e213c90f7390e647cdf2bef4e"
+      },
+      {
+        "path": "scenario",
+        "digest": "sha256:d7b598291cfad6a1cbd287a7b94ed37f2508e5264b48de7c1ec24dc421f86104"
+      }
+    ]
+  }
+}

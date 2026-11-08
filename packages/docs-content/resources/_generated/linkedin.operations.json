@@ -1,0 +1,21 @@
+{
+  "integration": "linkedin",
+  "api": "LinkedIn v1",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/rest/posts",
+      "operationId": "FindPosts"
+    },
+    {
+      "method": "POST",
+      "path": "/rest/posts",
+      "operationId": "CreatePost"
+    },
+    {
+      "method": "GET",
+      "path": "/rest/posts/{postId}",
+      "operationId": "GetPost"
+    }
+  ]
+}
