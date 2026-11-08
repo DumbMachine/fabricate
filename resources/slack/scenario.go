@@ -25,9 +25,10 @@ var scenarioSchema []byte
 var builtInScenarios embed.FS
 
 var (
-	userIDPattern      = regexp.MustCompile(`^U-[a-z0-9-]+$`)
-	channelIDPattern   = regexp.MustCompile(`^C-[a-z0-9-]+$`)
-	teamIDPattern      = regexp.MustCompile(`^T-[a-z0-9-]+$`)
+	// Ids are Slack-shaped (U0123ABCD) or the legacy v1 form (U-name).
+	userIDPattern      = regexp.MustCompile(`^(U-[a-z0-9-]+|[UW][A-Z0-9]{8,11})$`)
+	channelIDPattern   = regexp.MustCompile(`^(C-[a-z0-9-]+|[CG][A-Z0-9]{8,11})$`)
+	teamIDPattern      = regexp.MustCompile(`^(T-[a-z0-9-]+|T[A-Z0-9]{8,11})$`)
 	tsPattern          = regexp.MustCompile(`^[0-9]{10}\.[0-9]{6}$`)
 	channelNamePattern = regexp.MustCompile(`^[a-z0-9-]+$`)
 	userNamePattern    = regexp.MustCompile(`^[a-z0-9._-]+$`)

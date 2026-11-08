@@ -11,7 +11,7 @@
       "additionalProperties": false,
       "required": ["id", "name", "domain", "url"],
       "properties": {
-        "id": {"type": "string", "pattern": "^T-[a-z0-9-]+$"},
+        "id": {"type": "string", "pattern": "^(T-[a-z0-9-]+|T[A-Z0-9]{8,11})$"},
         "name": {"type": "string", "minLength": 1},
         "domain": {"type": "string", "minLength": 1},
         "url": {"type": "string", "minLength": 1}
@@ -25,7 +25,7 @@
         "additionalProperties": false,
         "required": ["id", "name", "realName", "email", "phone", "title", "isOwner", "isAdmin", "isBot", "deleted"],
         "properties": {
-          "id": {"type": "string", "pattern": "^U-[a-z0-9-]+$"},
+          "id": {"type": "string", "pattern": "^(U-[a-z0-9-]+|[UW][A-Z0-9]{8,11})$"},
           "name": {"type": "string", "pattern": "^[a-z0-9._-]+$"},
           "realName": {"type": "string", "minLength": 1},
           "email": {"type": "string", "format": "email"},
@@ -45,7 +45,7 @@
         "additionalProperties": false,
         "required": ["id", "name", "creator", "isPrivate", "isArchived", "topic", "purpose", "created", "members"],
         "properties": {
-          "id": {"type": "string", "pattern": "^C-[a-z0-9-]+$"},
+          "id": {"type": "string", "pattern": "^(C-[a-z0-9-]+|[CG][A-Z0-9]{8,11})$"},
           "name": {"type": "string", "pattern": "^[a-z0-9-]+$"},
           "creator": {"type": "string", "minLength": 1},
           "isPrivate": {"type": "boolean"},
