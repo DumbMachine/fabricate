@@ -1,54 +1,99 @@
 ---
-title: GitHub (planned)
-description: A deliberately bounded GitHub REST API resource for repository metadata and collaboration.
+title: GitHub
+description: Authenticated user, rate limit, repositories, branches, issues, and pull requests.
 sidebar:
   icon: /integrations/github.svg
 ---
 
-<ResourceCoverage planned />
+<ResourceCoverage resource="github" />
 
-> **Planned, not available yet.** This page defines the intended first GitHub
-> surface. It does not describe a runnable Fabricate resource or environment.
+Authenticated user, rate limit, repositories, branches, issues, and pull
+requests. Local GitHub REST API that keeps repository state across requests.
+Issues and pull requests share one number sequence, and an issue list includes
+pull requests.
 
-Fabricate's GitHub integration will focus on the information an agent needs to
-understand engineering work: repository metadata, issues, pull requests,
-reviews, comments, and check status. It will not try to emulate a Git server.
+## Integration
 
-## Intended first surface
+| | Details |
+| --- | --- |
+| API | GitHub 2022-11-28 |
+| Auth | Synthetic token as `Authorization: Bearer` or `Authorization: token`. Direct mode requires it; proxy mode injects `Bearer`. |
+| Hosts | `api.github.com` |
+| Direct URL | Yes |
+| Transparent proxy | Yes |
 
-- Organizations and repositories: identity, visibility, default branch,
-  topics, and repository settings that explain the work.
-- Collaboration: issues, labels, pull requests, requested reviewers, reviews,
-  review comments, and issue comments.
-- Delivery status: read-only commit metadata and check/status results attached
-  to a pull request or commit.
+### Start it with a direct URL
 
-This makes workflows such as “find the PR for this Jira ticket, explain why it
-is blocked, and tell the owning Slack channel” testable without inventing a
-repository filesystem or CI runtime.
+Use `fab run` without `--proxy`. The command below downloads Fabricate's
+example manifest directly, so you do not need to clone this repository.
+Fabricate injects a URL and a short-lived token for the service name in that
+manifest. Direct calls must send that token.
 
-## Deliberately outside the first surface
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-github.yaml | \
+  fab run /dev/stdin -- \
+    sh -c 'curl -sS -H "Authorization: Bearer $FAB_GITHUB_TOKEN" \
+      "$FAB_GITHUB_URL/repos/acme/web/issues/1"'
+```
 
-- Git smart HTTP, clone, fetch, push, SSH, or a working tree.
-- Creating branches, commits, trees, blobs, or files.
-- Pull-request merges, branch protection administration, forks, and template
-  repositories.
-- Actions execution, workflow jobs, artifacts, deployments, releases, package
-  publishing, webhooks, and upload endpoints.
-- GraphQL.
+The service is named `github` in the example manifest, so the variables are
+`FAB_GITHUB_URL` and `FAB_GITHUB_TOKEN`.
 
-Repository mutation is a separate future contract. A valid implementation must
-preserve the real Git relationship between refs, commits, trees, and blobs, and
-must reset that state atomically with the scenario. It will not be added as
-isolated file-write routes.
+The response is the open Acme web issue "Login redirect drops the session":
 
-## Contract and validation
+<CommandOutput id="github-get-issue" showCommand={false} />
 
-The resource will use a curated subset of GitHub's official REST OpenAPI
-description, pinned to a GitHub REST API version. The full description is an
-operation inventory—not Fabricate's supported surface. Direct and transparent
-proxy conformance will run through `@octokit/rest` for the selected operations.
+### Start it through the proxy
 
-The first engineering environment will combine this bounded GitHub resource
-with Jira and Slack. Its scenario will have a small, fixed set of linked work:
-a repository, a pull request, its ticket, reviews, comments, and check status.
+Use this when your app uses the normal GitHub URL and follows standard proxy
+and CA environment variables. This one-paste check calls GitHub's production
+hostname; replace the final `curl` with `gh` or your app. Omit
+`$FAB_GITHUB_TOKEN` here: the proxy replaces `Authorization` on routed hosts
+with the environment's ephemeral token.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-github.yaml | \
+  fab run /dev/stdin --proxy -- \
+    curl -sS https://api.github.com/repos/acme/web/issues/1
+```
+
+Fabricate handles `api.github.com` locally. Other hosts are forwarded
+unchanged; set `proxy.unknown_hosts: reject` for an isolated, fail-closed
+conformance test.
+
+The proxy will not help an application that pins certificates or ignores proxy
+settings. In that case, use the direct URL.
+
+## Scenarios
+
+<ResourceScenarios
+  resource="github"
+  descriptions={{
+    "github.minimal.v1": "Viewer acme-operator and an empty acme/app repository on main.",
+    "github.acme-engineering.v1": "Acme web, API, and infra repositories with issues, pull requests, and labels.",
+  }}
+/>
+
+Peek at the committed Acme engineering scenario. The table fetches the
+official scenario JSON and stops at 25 rows.
+
+### Seeded data
+
+<ScenarioPeek
+  resource="github"
+  scenario="acme-engineering.v1"
+  collection="issues"
+/>
+
+## Compatibility verification
+
+Fabricate works through any client that can reach an API: `curl`, application
+code, or the `gh` CLI. We continuously test integrations to ensure they
+behave as expected. The latest GitHub check ran against the Acme GitHub
+environment with curl:
+
+<IntegrationCompatibility resource="github" />
+
+## Supported operations
+
+<SupportedOperations resource="github" />

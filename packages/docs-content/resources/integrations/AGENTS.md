@@ -42,8 +42,9 @@ The Integrations sidebar starts with **All** (`index.mdx`), which renders
 icon, title, and scenario and API counts from the generated snapshots. Do not
 hand-build a service card list on that page.
 
-Planned pages (GitHub) are not runnable resources. Do not invent an
-entity list or integration table for them.
+A page for a resource that is not registered yet uses
+`<ResourceCoverage planned />` and is not a runnable environment. Do not
+invent an entity list or integration table for it.
 
 ## Generated page artifacts
 

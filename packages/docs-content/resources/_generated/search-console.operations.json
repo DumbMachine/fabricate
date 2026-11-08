@@ -1,0 +1,11 @@
+{
+  "integration": "search-console",
+  "api": "search-console v1",
+  "operations": [
+    {
+      "method": "POST",
+      "path": "/webmasters/v3/sites/{siteUrl}/searchAnalytics/query",
+      "operationId": "searchanalytics.query"
+    }
+  ]
+}

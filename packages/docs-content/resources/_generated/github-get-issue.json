@@ -1,0 +1,104 @@
+{
+  "id": "github-get-issue",
+  "title": "Read a seeded GitHub issue",
+  "environment": {
+    "label": "Acme GitHub",
+    "manifest": "environments/acme-github.yaml"
+  },
+  "command": "curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-github.yaml \\\n  | fab run /dev/stdin --proxy -- \\\n    curl -sS https://api.github.com/repos/acme/web/issues/1",
+  "output": {
+    "assignees": [],
+    "author_association": "MEMBER",
+    "body": "Customers lose their session after the SSO redirect.",
+    "closed_at": null,
+    "comments": 3,
+    "comments_url": "https://api.github.com/repos/acme/web/issues/1/comments",
+    "created_at": "2026-01-05T09:00:00Z",
+    "events_url": "https://api.github.com/repos/acme/web/issues/1/events",
+    "html_url": "https://github.com/acme/web/issues/1",
+    "id": 521,
+    "labels": [
+      {
+        "color": "d73a4a",
+        "default": true,
+        "description": "Something isn't working",
+        "id": 407,
+        "name": "bug",
+        "node_id": "LA_kwDOTGFiZWw6NDA3",
+        "url": "https://api.github.com/repos/acme/web/labels/bug"
+      }
+    ],
+    "labels_url": "https://api.github.com/repos/acme/web/issues/1/labels{/name}",
+    "locked": false,
+    "node_id": "I_kwDOSXNzdWU6NTIx",
+    "number": 1,
+    "repository_url": "https://api.github.com/repos/acme/web",
+    "state": "open",
+    "state_reason": null,
+    "title": "Login redirect drops the session",
+    "updated_at": "2026-01-08T11:30:00Z",
+    "url": "https://api.github.com/repos/acme/web/issues/1",
+    "user": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/102?v=4",
+      "events_url": "https://api.github.com/users/sam-dev/events{/privacy}",
+      "followers_url": "https://api.github.com/users/sam-dev/followers",
+      "following_url": "https://api.github.com/users/sam-dev/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sam-dev/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/sam-dev",
+      "id": 102,
+      "login": "sam-dev",
+      "node_id": "U_kgDOVXNlcjoxMDI",
+      "organizations_url": "https://api.github.com/users/sam-dev/orgs",
+      "received_events_url": "https://api.github.com/users/sam-dev/received_events",
+      "repos_url": "https://api.github.com/users/sam-dev/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/sam-dev/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sam-dev/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/sam-dev"
+    }
+  },
+  "provenance": {
+    "algorithm": "docs-examples-root-v1",
+    "digest": "sha256:510152bff5343e4bbaf9ea33efddf154bfa2d8f619da641c64065f812004a8ca",
+    "roots": [
+      {
+        "path": "cli/run.go",
+        "digest": "sha256:22c95a70a95151d97ebeffcd277b6d6a600acef14c19b64896f704c0622d6601"
+      },
+      {
+        "path": "engine/http",
+        "digest": "sha256:dbb3769f848bb8b1089028c129dac3764e7691b381208e7aedc06e3a318a135f"
+      },
+      {
+        "path": "environment",
+        "digest": "sha256:1366213bcc23df6e39ce2231fe3cf8efa8cb4b208e6056c9b3828dbcf93ab70b"
+      },
+      {
+        "path": "environments/acme-github.yaml",
+        "digest": "sha256:58653037ee14f8d4c4d0a188e507de242fbf4b79d61efb1e5f9264998b9cbe2d"
+      },
+      {
+        "path": "httpresource",
+        "digest": "sha256:37ea8d7164c1a2e395feafd474fd79057bc4845d58fc5bd164def282804a859f"
+      },
+      {
+        "path": "packages/docs-content/resources/_examples/github-get-issue.json",
+        "digest": "sha256:464b734031dd888d7e394901d8680f2a004558a30ad8f1d131259b195026b2c7"
+      },
+      {
+        "path": "requestlog",
+        "digest": "sha256:44d20ef1251dc1cf79b1682446b06bd9daecde9f7091396fe2d81313c52e08b9"
+      },
+      {
+        "path": "resources/github",
+        "digest": "sha256:a710c0d2041c168cbe22f226b432e0846a9bdcad214d04eb8b2fa5bbe6969734"
+      },
+      {
+        "path": "scenario",
+        "digest": "sha256:d7b598291cfad6a1cbd287a7b94ed37f2508e5264b48de7c1ec24dc421f86104"
+      }
+    ]
+  }
+}

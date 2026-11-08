@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fabricate.dev/schemas/resources/github/scenario-v1.json",
+  "title": "Fabricate GitHub scenario state v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["viewer", "users", "organizations", "repositories", "branches", "labels", "issues"],
+  "properties": {
+    "viewer": {"type": "string", "minLength": 1},
+    "users": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "login", "type", "siteAdmin", "name", "createdAt", "updatedAt"],
+        "properties": {
+          "id": {"type": "integer", "minimum": 1},
+          "login": {"type": "string", "minLength": 1},
+          "type": {"type": "string", "enum": ["User"]},
+          "siteAdmin": {"type": "boolean"},
+          "name": {"type": "string", "minLength": 1},
+          "createdAt": {"type": "string", "minLength": 1},
+          "updatedAt": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "organizations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "login"],
+        "properties": {
+          "id": {"type": "integer", "minimum": 1},
+          "login": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "owner", "name", "description", "private", "defaultBranch", "createdAt", "updatedAt", "pushedAt"],
+        "properties": {
+          "id": {"type": "integer", "minimum": 1},
+          "owner": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "description": {"type": "string"},
+          "private": {"type": "boolean"},
+          "defaultBranch": {"type": "string", "minLength": 1},
+          "createdAt": {"type": "string", "minLength": 1},
+          "updatedAt": {"type": "string", "minLength": 1},
+          "pushedAt": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "branches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["repository", "name", "sha", "protected"],
+        "properties": {
+          "repository": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "protected": {"type": "boolean"}
+        }
+      }
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "repository", "name", "color", "default", "description"],
+        "properties": {
+          "id": {"type": "integer", "minimum": 1},
+          "repository": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "color": {"type": "string", "pattern": "^[0-9a-fA-F]{6}$"},
+          "default": {"type": "boolean"},
+          "description": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "repository", "number", "title", "body", "state", "stateReason", "locked", "comments", "authorAssociation", "user", "labels", "createdAt", "updatedAt", "closedAt", "pullRequest"],
+        "properties": {
+          "id": {"type": "integer", "minimum": 1},
+          "repository": {"type": "string", "minLength": 1},
+          "number": {"type": "integer", "minimum": 1},
+          "title": {"type": "string", "minLength": 1},
+          "body": {"type": ["string", "null"]},
+          "state": {"type": "string", "enum": ["open", "closed"]},
+          "stateReason": {"type": ["string", "null"]},
+          "locked": {"type": "boolean"},
+          "comments": {"type": "integer", "minimum": 0},
+          "authorAssociation": {"type": "string", "minLength": 1},
+          "user": {"type": "string", "minLength": 1},
+          "labels": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "createdAt": {"type": "string", "minLength": 1},
+          "updatedAt": {"type": "string", "minLength": 1},
+          "closedAt": {"type": ["string", "null"]},
+          "pullRequest": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["draft", "mergedAt", "mergeCommitSha", "head", "base"],
+            "properties": {
+              "draft": {"type": "boolean"},
+              "mergedAt": {"type": ["string", "null"]},
+              "mergeCommitSha": {"type": ["string", "null"]},
+              "head": {"type": "string", "minLength": 1},
+              "base": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    }
+  }
+}

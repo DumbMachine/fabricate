@@ -23,6 +23,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/docusign"
 	"github.com/dumbmachine/fabricate/resources/ga4"
 	"github.com/dumbmachine/fabricate/resources/gainsight"
+	"github.com/dumbmachine/fabricate/resources/github"
 	"github.com/dumbmachine/fabricate/resources/gmail"
 	"github.com/dumbmachine/fabricate/resources/googledrive"
 	"github.com/dumbmachine/fabricate/resources/greenhouse"
@@ -70,6 +71,7 @@ func Registry() *httpresource.Registry {
 		docusign.NewResource(),
 		ga4.NewResource(),
 		gainsight.NewResource(),
+		github.NewResource(),
 		gmail.NewResource(),
 		googledrive.NewResource(),
 		greenhouse.NewResource(),

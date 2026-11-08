@@ -1,0 +1,47 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "github.minimal.v1",
+  "$resource": "github",
+  "$resourceVersion": "2022-11-28",
+  "state": {
+    "viewer": "acme-operator",
+    "users": [
+      {
+        "id": 1,
+        "login": "acme-operator",
+        "type": "User",
+        "siteAdmin": false,
+        "name": "Acme Operator",
+        "createdAt": "2024-03-01T15:04:05Z",
+        "updatedAt": "2024-03-01T15:04:05Z"
+      }
+    ],
+    "organizations": [
+      {"id": 2, "login": "acme"}
+    ],
+    "repositories": [
+      {
+        "id": 3,
+        "owner": "acme",
+        "name": "app",
+        "description": "Acme application.",
+        "private": false,
+        "defaultBranch": "main",
+        "createdAt": "2024-04-15T00:00:00Z",
+        "updatedAt": "2024-04-15T00:00:00Z",
+        "pushedAt": "2024-04-15T00:00:00Z"
+      }
+    ],
+    "branches": [
+      {
+        "repository": "acme/app",
+        "name": "main",
+        "sha": "d400000000000000000000000000000000000001",
+        "protected": true
+      }
+    ],
+    "labels": [],
+    "issues": []
+  }
+}

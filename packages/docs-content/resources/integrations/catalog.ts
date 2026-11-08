@@ -23,7 +23,7 @@ export const integrations: IntegrationEntry[] = [
   {id: "googledrive", label: "Google Drive"},
   {id: "greenhouse", label: "Greenhouse"},
   {id: "gupshup", label: "Gupshup"},
-  {id: "github", label: "GitHub", planned: true},
+  {id: "github", label: "GitHub"},
   {id: "hubspot", label: "HubSpot"},
   {id: "impact", label: "impact.com"},
   {id: "intercom", label: "Intercom"},

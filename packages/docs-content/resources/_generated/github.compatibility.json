@@ -1,0 +1,44 @@
+{
+  "api": "GitHub 2022-11-28",
+  "environment": {
+    "label": "Acme GitHub",
+    "manifest": "environments/acme-github.yaml",
+    "messages": 14
+  },
+  "integration": "github",
+  "modes": {
+    "direct": {
+      "messagesAfter": 16,
+      "messagesBefore": 14,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    },
+    "proxy": {
+      "messagesAfter": 16,
+      "messagesBefore": 14,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    }
+  },
+  "operationLabels": {
+    "read": "Read the viewer and rate limit",
+    "write": "Create an issue and a pull request",
+    "persistence": "List the new issue and pull request"
+  },
+  "verification": {
+    "kind": "curl",
+    "label": "HTTP client",
+    "client": "curl@8",
+    "title": "HTTP API verification"
+  },
+  "testedAt": "2026-11-08T11:54:01.206Z",
+  "testedCommit": "d3ddaa9b1384c978b5c38551f7f847c4ebe59952"
+}

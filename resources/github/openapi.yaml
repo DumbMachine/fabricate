@@ -1,0 +1,723 @@
+openapi: 3.0.3
+info:
+  title: GitHub REST API
+  version: "2022-11-28"
+  description: >-
+    Curated GitHub REST API contract supported by Fabricate. Paths are the
+    public paths on api.github.com. Field names and value rules follow the
+    pinned description in github/rest-api-description. Undeclared operations
+    are not advertised.
+servers:
+  - url: https://api.github.com
+security:
+  - bearerAuth: []
+  - tokenAuth: []
+tags:
+  - name: users
+  - name: rate-limit
+  - name: repos
+  - name: issues
+  - name: pulls
+paths:
+  /user:
+    get:
+      operationId: users.get-authenticated
+      summary: Get the authenticated user.
+      tags: [users]
+      responses:
+        "200":
+          description: Authenticated user.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/PrivateUser"}
+        default: {$ref: "#/components/responses/Error"}
+  /rate_limit:
+    get:
+      operationId: rate-limit.get
+      summary: Get rate limit status for the authenticated user.
+      tags: [rate-limit]
+      responses:
+        "200":
+          description: Rate limit overview.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/RateLimitOverview"}
+        default: {$ref: "#/components/responses/Error"}
+  /repos/{owner}/{repo}:
+    parameters:
+      - $ref: "#/components/parameters/owner"
+      - $ref: "#/components/parameters/repo"
+    get:
+      operationId: repos.get
+      summary: Get a repository.
+      tags: [repos]
+      responses:
+        "200":
+          description: Repository.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Repository"}
+        default: {$ref: "#/components/responses/Error"}
+  /repos/{owner}/{repo}/branches:
+    parameters:
+      - $ref: "#/components/parameters/owner"
+      - $ref: "#/components/parameters/repo"
+    get:
+      operationId: repos.list-branches
+      summary: List branches.
+      description: >-
+        Branches are ordered by name. per_page defaults to 30 and is clamped
+        to 100. page defaults to 1.
+      tags: [repos]
+      parameters:
+        - name: protected
+          in: query
+          description: >-
+            When true, only protected branches are returned. When false, only
+            unprotected branches are returned. Omitted returns every branch.
+          schema: {type: boolean}
+        - $ref: "#/components/parameters/per_page"
+        - $ref: "#/components/parameters/page"
+      responses:
+        "200":
+          description: Branch list.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/Branch"}
+        default: {$ref: "#/components/responses/Error"}
+  /repos/{owner}/{repo}/issues:
+    parameters:
+      - $ref: "#/components/parameters/owner"
+      - $ref: "#/components/parameters/repo"
+    get:
+      operationId: issues.list-for-repo
+      summary: List repository issues.
+      description: >-
+        Lists issues and pull requests. state defaults to open, sort to
+        created, and direction to desc. per_page defaults to 30 and is clamped
+        to 100. Ties on the sort key break by id in the same direction.
+      tags: [issues]
+      parameters:
+        - $ref: "#/components/parameters/state"
+        - $ref: "#/components/parameters/labels"
+        - name: sort
+          in: query
+          schema: {type: string}
+        - $ref: "#/components/parameters/direction"
+        - $ref: "#/components/parameters/since"
+        - name: creator
+          in: query
+          schema: {type: string}
+        - $ref: "#/components/parameters/per_page"
+        - $ref: "#/components/parameters/page"
+      responses:
+        "200":
+          description: Issue list, including pull requests.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/Issue"}
+        default: {$ref: "#/components/responses/Error"}
+    post:
+      operationId: issues.create
+      summary: Create an issue.
+      tags: [issues]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/IssueCreate"}
+      responses:
+        "201":
+          description: Created issue.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Issue"}
+        default: {$ref: "#/components/responses/Error"}
+  /repos/{owner}/{repo}/issues/{issue_number}:
+    parameters:
+      - $ref: "#/components/parameters/owner"
+      - $ref: "#/components/parameters/repo"
+      - $ref: "#/components/parameters/issue_number"
+    get:
+      operationId: issues.get
+      summary: Get an issue.
+      description: A pull request number resolves here and includes pull_request.
+      tags: [issues]
+      responses:
+        "200":
+          description: Issue.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Issue"}
+        default: {$ref: "#/components/responses/Error"}
+    patch:
+      operationId: issues.update
+      summary: Update an issue.
+      tags: [issues]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/IssueUpdate"}
+      responses:
+        "200":
+          description: Updated issue.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Issue"}
+        default: {$ref: "#/components/responses/Error"}
+  /repos/{owner}/{repo}/pulls:
+    parameters:
+      - $ref: "#/components/parameters/owner"
+      - $ref: "#/components/parameters/repo"
+    get:
+      operationId: pulls.list
+      summary: List pull requests.
+      description: >-
+        state defaults to open. sort defaults to created. direction defaults
+        to desc when sort is created or omitted, otherwise asc. per_page
+        defaults to 30 and is clamped to 100.
+      tags: [pulls]
+      parameters:
+        - $ref: "#/components/parameters/state"
+        - name: head
+          in: query
+          schema: {type: string}
+        - name: base
+          in: query
+          schema: {type: string}
+        - name: sort
+          in: query
+          schema: {type: string}
+        - $ref: "#/components/parameters/direction"
+        - $ref: "#/components/parameters/per_page"
+        - $ref: "#/components/parameters/page"
+      responses:
+        "200":
+          description: Pull request list.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/PullRequest"}
+        default: {$ref: "#/components/responses/Error"}
+    post:
+      operationId: pulls.create
+      summary: Create a pull request.
+      tags: [pulls]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/PullCreate"}
+      responses:
+        "201":
+          description: Created pull request.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/PullRequest"}
+        default: {$ref: "#/components/responses/Error"}
+  /repos/{owner}/{repo}/pulls/{pull_number}:
+    parameters:
+      - $ref: "#/components/parameters/owner"
+      - $ref: "#/components/parameters/repo"
+      - $ref: "#/components/parameters/pull_number"
+    get:
+      operationId: pulls.get
+      summary: Get a pull request.
+      description: A plain issue number is not a pull request.
+      tags: [pulls]
+      responses:
+        "200":
+          description: Pull request.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/PullRequest"}
+        default: {$ref: "#/components/responses/Error"}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: GitHub token scheme, Authorization token <token>.
+  parameters:
+    owner:
+      name: owner
+      in: path
+      required: true
+      schema: {type: string}
+    repo:
+      name: repo
+      in: path
+      required: true
+      schema: {type: string}
+    issue_number:
+      name: issue_number
+      in: path
+      required: true
+      schema: {type: integer, format: int64}
+    pull_number:
+      name: pull_number
+      in: path
+      required: true
+      schema: {type: integer, format: int64}
+    state:
+      name: state
+      in: query
+      schema: {type: string}
+    labels:
+      name: labels
+      in: query
+      schema: {type: string}
+    direction:
+      name: direction
+      in: query
+      schema: {type: string}
+    since:
+      name: since
+      in: query
+      schema: {type: string}
+    per_page:
+      name: per_page
+      in: query
+      schema: {type: integer}
+    page:
+      name: page
+      in: query
+      schema: {type: integer}
+  responses:
+    Error:
+      description: GitHub error.
+      content:
+        application/json:
+          schema: {$ref: "#/components/schemas/Error"}
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [message, documentation_url, status]
+      properties:
+        message: {type: string}
+        documentation_url: {type: string}
+        status: {type: string}
+        errors:
+          type: array
+          items: {$ref: "#/components/schemas/ErrorDetail"}
+    ErrorDetail:
+      type: object
+      additionalProperties: false
+      required: [resource, field, code]
+      properties:
+        resource: {type: string}
+        field: {type: string}
+        code: {type: string}
+    RateLimit:
+      type: object
+      additionalProperties: false
+      required: [limit, used, remaining, reset]
+      properties:
+        limit: {type: integer, format: int64}
+        used: {type: integer, format: int64}
+        remaining: {type: integer, format: int64}
+        reset: {type: integer, format: int64}
+    RateLimitResources:
+      type: object
+      additionalProperties: false
+      required:
+        - core
+        - search
+        - graphql
+        - integration_manifest
+        - source_import
+        - actions_runner_registration
+        - scim
+        - dependency_snapshots
+        - code_search
+        - code_scanning_autofix
+      properties:
+        core: {$ref: "#/components/schemas/RateLimit"}
+        search: {$ref: "#/components/schemas/RateLimit"}
+        graphql: {$ref: "#/components/schemas/RateLimit"}
+        integration_manifest: {$ref: "#/components/schemas/RateLimit"}
+        source_import: {$ref: "#/components/schemas/RateLimit"}
+        actions_runner_registration: {$ref: "#/components/schemas/RateLimit"}
+        scim: {$ref: "#/components/schemas/RateLimit"}
+        dependency_snapshots: {$ref: "#/components/schemas/RateLimit"}
+        code_search: {$ref: "#/components/schemas/RateLimit"}
+        code_scanning_autofix: {$ref: "#/components/schemas/RateLimit"}
+    RateLimitOverview:
+      type: object
+      additionalProperties: false
+      required: [resources, rate]
+      properties:
+        resources: {$ref: "#/components/schemas/RateLimitResources"}
+        rate: {$ref: "#/components/schemas/RateLimit"}
+    SimpleUser:
+      type: object
+      additionalProperties: false
+      required:
+        - login
+        - id
+        - node_id
+        - avatar_url
+        - gravatar_id
+        - url
+        - html_url
+        - followers_url
+        - following_url
+        - gists_url
+        - starred_url
+        - subscriptions_url
+        - organizations_url
+        - repos_url
+        - events_url
+        - received_events_url
+        - type
+        - site_admin
+      properties:
+        login: {type: string}
+        id: {type: integer, format: int64}
+        node_id: {type: string}
+        avatar_url: {type: string}
+        gravatar_id: {type: string}
+        url: {type: string}
+        html_url: {type: string}
+        followers_url: {type: string}
+        following_url: {type: string}
+        gists_url: {type: string}
+        starred_url: {type: string}
+        subscriptions_url: {type: string}
+        organizations_url: {type: string}
+        repos_url: {type: string}
+        events_url: {type: string}
+        received_events_url: {type: string}
+        type: {type: string}
+        site_admin: {type: boolean}
+    PrivateUser:
+      type: object
+      additionalProperties: false
+      required:
+        - login
+        - id
+        - node_id
+        - avatar_url
+        - gravatar_id
+        - url
+        - html_url
+        - followers_url
+        - following_url
+        - gists_url
+        - starred_url
+        - subscriptions_url
+        - organizations_url
+        - repos_url
+        - events_url
+        - received_events_url
+        - type
+        - site_admin
+        - name
+        - company
+        - blog
+        - location
+        - email
+        - hireable
+        - bio
+        - public_repos
+        - public_gists
+        - followers
+        - following
+        - created_at
+        - updated_at
+        - collaborators
+        - disk_usage
+        - owned_private_repos
+        - private_gists
+        - total_private_repos
+        - two_factor_authentication
+      properties:
+        login: {type: string}
+        id: {type: integer, format: int64}
+        node_id: {type: string}
+        avatar_url: {type: string}
+        gravatar_id: {type: string}
+        url: {type: string}
+        html_url: {type: string}
+        followers_url: {type: string}
+        following_url: {type: string}
+        gists_url: {type: string}
+        starred_url: {type: string}
+        subscriptions_url: {type: string}
+        organizations_url: {type: string}
+        repos_url: {type: string}
+        events_url: {type: string}
+        received_events_url: {type: string}
+        type: {type: string}
+        site_admin: {type: boolean}
+        name: {type: string, nullable: true}
+        company: {type: string, nullable: true}
+        blog: {type: string, nullable: true}
+        location: {type: string, nullable: true}
+        email: {type: string, nullable: true}
+        hireable: {type: boolean, nullable: true}
+        bio: {type: string, nullable: true}
+        public_repos: {type: integer}
+        public_gists: {type: integer}
+        followers: {type: integer}
+        following: {type: integer}
+        created_at: {type: string}
+        updated_at: {type: string}
+        collaborators: {type: integer}
+        disk_usage: {type: integer}
+        owned_private_repos: {type: integer}
+        private_gists: {type: integer}
+        total_private_repos: {type: integer}
+        two_factor_authentication: {type: boolean}
+    Repository:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - node_id
+        - name
+        - full_name
+        - private
+        - owner
+        - html_url
+        - description
+        - fork
+        - url
+        - created_at
+        - updated_at
+        - pushed_at
+        - default_branch
+        - visibility
+        - archived
+        - disabled
+        - open_issues_count
+        - open_issues
+      properties:
+        id: {type: integer, format: int64}
+        node_id: {type: string}
+        name: {type: string}
+        full_name: {type: string}
+        private: {type: boolean}
+        owner: {$ref: "#/components/schemas/SimpleUser"}
+        html_url: {type: string}
+        description: {type: string, nullable: true}
+        fork: {type: boolean}
+        url: {type: string}
+        created_at: {type: string}
+        updated_at: {type: string}
+        pushed_at: {type: string}
+        default_branch: {type: string}
+        visibility: {type: string}
+        archived: {type: boolean}
+        disabled: {type: boolean}
+        open_issues_count: {type: integer}
+        open_issues: {type: integer}
+    Branch:
+      type: object
+      additionalProperties: false
+      required: [name, commit, protected]
+      properties:
+        name: {type: string}
+        protected: {type: boolean}
+        commit:
+          type: object
+          additionalProperties: false
+          required: [sha, url]
+          properties:
+            sha: {type: string}
+            url: {type: string}
+    Label:
+      type: object
+      additionalProperties: false
+      required: [id, node_id, url, name, color, default, description]
+      properties:
+        id: {type: integer, format: int64}
+        node_id: {type: string}
+        url: {type: string}
+        name: {type: string}
+        color: {type: string}
+        default: {type: boolean}
+        description: {type: string, nullable: true}
+    IssuePullRequest:
+      type: object
+      additionalProperties: false
+      required: [url, html_url, diff_url, patch_url, merged_at]
+      properties:
+        url: {type: string}
+        html_url: {type: string}
+        diff_url: {type: string}
+        patch_url: {type: string}
+        merged_at: {type: string, nullable: true}
+    Issue:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - node_id
+        - url
+        - repository_url
+        - labels_url
+        - comments_url
+        - events_url
+        - html_url
+        - number
+        - state
+        - state_reason
+        - title
+        - body
+        - user
+        - labels
+        - assignees
+        - locked
+        - comments
+        - created_at
+        - updated_at
+        - closed_at
+        - author_association
+      properties:
+        id: {type: integer, format: int64}
+        node_id: {type: string}
+        url: {type: string}
+        repository_url: {type: string}
+        labels_url: {type: string}
+        comments_url: {type: string}
+        events_url: {type: string}
+        html_url: {type: string}
+        number: {type: integer}
+        state: {type: string}
+        state_reason: {type: string, nullable: true}
+        title: {type: string}
+        body: {type: string, nullable: true}
+        user: {$ref: "#/components/schemas/SimpleUser"}
+        labels:
+          type: array
+          items: {$ref: "#/components/schemas/Label"}
+        assignees:
+          type: array
+          items: {$ref: "#/components/schemas/SimpleUser"}
+        locked: {type: boolean}
+        comments: {type: integer}
+        pull_request: {$ref: "#/components/schemas/IssuePullRequest"}
+        created_at: {type: string}
+        updated_at: {type: string}
+        closed_at: {type: string, nullable: true}
+        author_association: {type: string}
+    PullRepository:
+      type: object
+      additionalProperties: false
+      required: [id, name, full_name, owner]
+      properties:
+        id: {type: integer, format: int64}
+        name: {type: string}
+        full_name: {type: string}
+        owner: {$ref: "#/components/schemas/SimpleUser"}
+    PullRef:
+      type: object
+      additionalProperties: false
+      required: [label, ref, sha, user, repo]
+      properties:
+        label: {type: string}
+        ref: {type: string}
+        sha: {type: string}
+        user: {$ref: "#/components/schemas/SimpleUser"}
+        repo: {$ref: "#/components/schemas/PullRepository"}
+    PullRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - url
+        - id
+        - node_id
+        - html_url
+        - diff_url
+        - patch_url
+        - issue_url
+        - number
+        - state
+        - locked
+        - title
+        - user
+        - body
+        - labels
+        - assignees
+        - requested_reviewers
+        - created_at
+        - updated_at
+        - closed_at
+        - merged_at
+        - merge_commit_sha
+        - head
+        - base
+        - author_association
+        - draft
+      properties:
+        url: {type: string}
+        id: {type: integer, format: int64}
+        node_id: {type: string}
+        html_url: {type: string}
+        diff_url: {type: string}
+        patch_url: {type: string}
+        issue_url: {type: string}
+        number: {type: integer}
+        state: {type: string}
+        locked: {type: boolean}
+        title: {type: string}
+        user: {$ref: "#/components/schemas/SimpleUser"}
+        body: {type: string, nullable: true}
+        labels:
+          type: array
+          items: {$ref: "#/components/schemas/Label"}
+        assignees:
+          type: array
+          items: {$ref: "#/components/schemas/SimpleUser"}
+        requested_reviewers:
+          type: array
+          items: {$ref: "#/components/schemas/SimpleUser"}
+        created_at: {type: string}
+        updated_at: {type: string}
+        closed_at: {type: string, nullable: true}
+        merged_at: {type: string, nullable: true}
+        merge_commit_sha: {type: string, nullable: true}
+        head: {$ref: "#/components/schemas/PullRef"}
+        base: {$ref: "#/components/schemas/PullRef"}
+        author_association: {type: string}
+        draft: {type: boolean}
+    IssueCreate:
+      type: object
+      properties:
+        title: {type: string, nullable: true}
+        body: {type: string, nullable: true}
+        labels:
+          type: array
+          nullable: true
+          items: {type: string}
+    IssueUpdate:
+      type: object
+      properties:
+        title: {type: string, nullable: true}
+        body: {type: string, nullable: true}
+        state: {type: string, nullable: true}
+        state_reason: {type: string, nullable: true}
+        labels:
+          type: array
+          nullable: true
+          items: {type: string}
+    PullCreate:
+      type: object
+      properties:
+        title: {type: string, nullable: true}
+        head: {type: string, nullable: true}
+        base: {type: string, nullable: true}
+        body: {type: string, nullable: true}
+        draft: {type: boolean, nullable: true}

@@ -1,0 +1,72 @@
+{
+  "integration": "github",
+  "api": "GitHub 2022-11-28",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/rate_limit",
+      "operationId": "RateLimitGet",
+      "summary": "Get rate limit status for the authenticated user."
+    },
+    {
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}",
+      "operationId": "ReposGet",
+      "summary": "Get a repository."
+    },
+    {
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/branches",
+      "operationId": "ReposListBranches",
+      "summary": "List branches."
+    },
+    {
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/issues",
+      "operationId": "IssuesListForRepo",
+      "summary": "List repository issues."
+    },
+    {
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/issues",
+      "operationId": "IssuesCreate",
+      "summary": "Create an issue."
+    },
+    {
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/issues/{issue_number}",
+      "operationId": "IssuesGet",
+      "summary": "Get an issue."
+    },
+    {
+      "method": "PATCH",
+      "path": "/repos/{owner}/{repo}/issues/{issue_number}",
+      "operationId": "IssuesUpdate",
+      "summary": "Update an issue."
+    },
+    {
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/pulls",
+      "operationId": "PullsList",
+      "summary": "List pull requests."
+    },
+    {
+      "method": "POST",
+      "path": "/repos/{owner}/{repo}/pulls",
+      "operationId": "PullsCreate",
+      "summary": "Create a pull request."
+    },
+    {
+      "method": "GET",
+      "path": "/repos/{owner}/{repo}/pulls/{pull_number}",
+      "operationId": "PullsGet",
+      "summary": "Get a pull request."
+    },
+    {
+      "method": "GET",
+      "path": "/user",
+      "operationId": "UsersGetAuthenticated",
+      "summary": "Get the authenticated user."
+    }
+  ]
+}

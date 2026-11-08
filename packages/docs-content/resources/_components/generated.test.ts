@@ -109,7 +109,7 @@ test("loadResourceCoverage reads scenario and endpoint counts", () => {
   assert.equal(coverage.scenarios, 2);
   assert.equal(coverage.endpoints, 10);
   assert.equal(formatCountLabel(coverage.endpoints, "endpoint", "endpoints"), "10 endpoints");
-  assert.equal(loadResourceCoverage("github"), null);
+  assert.equal(loadResourceCoverage("not-a-resource"), null);
 });
 
 test("integration sidebar puts All first", () => {

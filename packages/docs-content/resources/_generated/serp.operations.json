@@ -1,0 +1,11 @@
+{
+  "integration": "serp",
+  "api": "serp v1",
+  "operations": [
+    {
+      "method": "POST",
+      "path": "/v3/serp/google/organic/live/advanced",
+      "operationId": "serp.google.organic.live.advanced"
+    }
+  ]
+}

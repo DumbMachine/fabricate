@@ -1,0 +1,27 @@
+{
+  "integration": "github",
+  "scenarios": [
+    {
+      "id": "github.acme-engineering.v1",
+      "counts": {
+        "branches": 7,
+        "issues": 14,
+        "labels": 9,
+        "organizations": 1,
+        "repositories": 3,
+        "users": 3
+      }
+    },
+    {
+      "id": "github.minimal.v1",
+      "counts": {
+        "branches": 1,
+        "issues": 0,
+        "labels": 0,
+        "organizations": 1,
+        "repositories": 1,
+        "users": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "integration": "wordpress",
+  "api": "wordpress v1",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/wp-json/wp/v2/posts",
+      "operationId": "posts.list"
+    },
+    {
+      "method": "GET",
+      "path": "/wp-json/wp/v2/posts/{id}",
+      "operationId": "posts.get"
+    },
+    {
+      "method": "POST",
+      "path": "/wp-json/wp/v2/posts/{id}",
+      "operationId": "posts.update"
+    }
+  ]
+}
