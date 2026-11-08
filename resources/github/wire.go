@@ -129,13 +129,11 @@ func issueWire(repo fixtureRepo, issue fixtureIssue, author account, labels map[
 	api := repoAPI(repo.Owner, repo.Name)
 	web := repoWeb(repo.Owner, repo.Name)
 	html := web + "/issues/" + number
-	kind := "Issue"
 	if issue.PullRequest != nil {
 		html = web + "/pull/" + number
-		kind = "PullRequest"
 	}
 	wire := generated.Issue{
-		Id: issue.ID, NodeId: nodeID(kind, issue.ID), Url: api + "/issues/" + number,
+		Id: issue.ID, NodeId: nodeID("Issue", issue.ID), Url: api + "/issues/" + number,
 		RepositoryUrl: api, LabelsUrl: api + "/issues/" + number + "/labels{/name}",
 		CommentsUrl: api + "/issues/" + number + "/comments", EventsUrl: api + "/issues/" + number + "/events",
 		HtmlUrl: html, Number: issue.Number, State: issue.State, StateReason: issue.StateReason,
@@ -180,7 +178,7 @@ func pullWire(repo fixtureRepo, issue fixtureIssue, owner, author account, label
 		}
 	}
 	return generated.PullRequest{
-		Url: api + "/pulls/" + number, Id: issue.ID, NodeId: nodeID("PullRequest", issue.ID),
+		Url: api + "/pulls/" + number, Id: issue.PullRequest.ID, NodeId: nodeID("PullRequest", issue.PullRequest.ID),
 		HtmlUrl: web + "/pull/" + number, DiffUrl: web + "/pull/" + number + ".diff",
 		PatchUrl: web + "/pull/" + number + ".patch", IssueUrl: api + "/issues/" + number,
 		Number: issue.Number, State: issue.State, Locked: issue.Locked, Title: issue.Title,

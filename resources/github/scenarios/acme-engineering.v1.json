@@ -76,6 +76,12 @@
     "branches": [
       {
         "repository": "acme/api",
+        "name": "fix-login",
+        "sha": "a100000000000000000000000000000000000003",
+        "protected": false
+      },
+      {
+        "repository": "acme/api",
         "name": "main",
         "sha": "a100000000000000000000000000000000000001",
         "protected": true
@@ -164,6 +170,7 @@
         "updatedAt": "2026-01-22T09:30:00Z",
         "closedAt": null,
         "pullRequest": {
+          "id": 529,
           "draft": false,
           "mergedAt": null,
           "mergeCommitSha": null,
@@ -242,6 +249,7 @@
         "updatedAt": "2026-03-10T09:00:00Z",
         "closedAt": null,
         "pullRequest": {
+          "id": 530,
           "draft": true,
           "mergedAt": null,
           "mergeCommitSha": null,
@@ -284,6 +292,7 @@
         "updatedAt": "2026-03-01T16:00:00Z",
         "closedAt": null,
         "pullRequest": {
+          "id": 531,
           "draft": false,
           "mergedAt": null,
           "mergeCommitSha": null,
@@ -344,6 +353,7 @@
         "updatedAt": "2026-01-11T15:45:00Z",
         "closedAt": "2026-01-11T15:45:00Z",
         "pullRequest": {
+          "id": 532,
           "draft": false,
           "mergedAt": "2026-01-11T15:45:00Z",
           "mergeCommitSha": "c300000000000000000000000000000000000099",

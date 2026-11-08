@@ -437,6 +437,125 @@ func TestTwoGitHubInstancesAreIsolated(t *testing.T) {
 	}
 }
 
+func TestAPIFixLoginBranchAcceptsPulls(t *testing.T) {
+	handler := newTestHandler(t, openTestDB(t, loadScenario(t, "acme-engineering.v1.json")))
+	branches := mustJSON[[]generated.Branch](t, request(t, handler, http.MethodGet, "/repos/acme/api/branches", "", testToken))
+	var fixLogin *generated.Branch
+	for i := range branches {
+		if branches[i].Name == "fix-login" {
+			fixLogin = &branches[i]
+		}
+	}
+	if fixLogin == nil || fixLogin.Commit.Sha != "a100000000000000000000000000000000000003" || branches[0].Name != "fix-login" {
+		t.Fatalf("api branches = %+v", branches)
+	}
+	for _, body := range []string{
+		`{"title":"Fix login against main","head":"fix-login","base":"main"}`,
+		`{"title":"Fix login against the release","head":"fix-login","base":"release-2026-01"}`,
+	} {
+		created := request(t, handler, http.MethodPost, "/repos/acme/api/pulls", body, testToken)
+		if created.Code != http.StatusCreated {
+			t.Fatalf("create %s = %d %s", body, created.Code, created.Body.String())
+		}
+		pull := mustJSON[generated.PullRequest](t, created)
+		if pull.Head.Ref != "fix-login" || pull.Head.Sha != fixLogin.Commit.Sha {
+			t.Fatalf("pull = %+v", pull)
+		}
+	}
+}
+
+func TestPullRequestIDDiffersFromIssueID(t *testing.T) {
+	doc := loadScenario(t, "acme-engineering.v1.json")
+	db := openTestDB(t, doc)
+	handler := newTestHandler(t, db)
+
+	assertDistinctStablePull(t, handler, "/repos/acme/web", 2)
+
+	created := request(t, handler, http.MethodPost, "/repos/acme/api/pulls", `{"title":"Allocated pull id","head":"fix-login","base":"main"}`, testToken)
+	if created.Code != http.StatusCreated {
+		t.Fatal(created.Body.String())
+	}
+	createdPull := mustJSON[generated.PullRequest](t, created)
+	assertDistinctStablePull(t, handler, "/repos/acme/api", createdPull.Number)
+
+	codec := scenarioCodec{}
+	dumped, err := codec.Dump(context.Background(), db, doc.Metadata())
+	if err != nil {
+		t.Fatal(err)
+	}
+	reloaded := newTestHandler(t, openTestDB(t, dumped))
+	issue, pull := readIssueAndPull(t, reloaded, "/repos/acme/web", 2)
+	if issue.Id == pull.Id || issue.Id != 522 || pull.Id != 531 {
+		t.Fatalf("reloaded ids issue=%d pull=%d", issue.Id, pull.Id)
+	}
+	if issue.NodeId != nodeID("Issue", issue.Id) || pull.NodeId != nodeID("PullRequest", pull.Id) {
+		t.Fatalf("reloaded node ids %s %s", issue.NodeId, pull.NodeId)
+	}
+	reloadedIssue, reloadedPull := readIssueAndPull(t, reloaded, "/repos/acme/api", createdPull.Number)
+	if reloadedPull.Id != createdPull.Id || reloadedIssue.Id == reloadedPull.Id || reloadedIssue.NodeId != nodeID("Issue", reloadedIssue.Id) || reloadedPull.NodeId != nodeID("PullRequest", reloadedPull.Id) {
+		t.Fatalf("created ids drifted: issue %d pull %d created pull %d", reloadedIssue.Id, reloadedPull.Id, createdPull.Id)
+	}
+}
+
+func assertDistinctStablePull(t *testing.T, handler http.Handler, repo string, number int) {
+	t.Helper()
+	firstIssue, firstPull := readIssueAndPull(t, handler, repo, number)
+	secondIssue, secondPull := readIssueAndPull(t, handler, repo, number)
+	if firstIssue.Id == firstPull.Id {
+		t.Fatalf("%s#%d uses one id %d", repo, number, firstIssue.Id)
+	}
+	if firstIssue.Id != secondIssue.Id || firstPull.Id != secondPull.Id || firstIssue.NodeId != secondIssue.NodeId || firstPull.NodeId != secondPull.NodeId {
+		t.Fatalf("ids changed across reads: %d/%d then %d/%d", firstIssue.Id, firstPull.Id, secondIssue.Id, secondPull.Id)
+	}
+	if firstIssue.NodeId != nodeID("Issue", firstIssue.Id) || firstPull.NodeId != nodeID("PullRequest", firstPull.Id) {
+		t.Fatalf("node ids = %s %s", firstIssue.NodeId, firstPull.NodeId)
+	}
+	listedIssue, listedPull := listedIssueAndPull(t, handler, repo, number)
+	if listedIssue.Id != firstIssue.Id || listedPull.Id != firstPull.Id {
+		t.Fatalf("list ids issue %d/%d pull %d/%d", listedIssue.Id, firstIssue.Id, listedPull.Id, firstPull.Id)
+	}
+}
+
+func readIssueAndPull(t *testing.T, handler http.Handler, repo string, number int) (generated.Issue, generated.PullRequest) {
+	t.Helper()
+	path := fmt.Sprintf("%s/issues/%d", repo, number)
+	issueResp := request(t, handler, http.MethodGet, path, "", testToken)
+	if issueResp.Code != http.StatusOK {
+		t.Fatalf("issue %s = %d %s", path, issueResp.Code, issueResp.Body.String())
+	}
+	pullPath := fmt.Sprintf("%s/pulls/%d", repo, number)
+	pullResp := request(t, handler, http.MethodGet, pullPath, "", testToken)
+	if pullResp.Code != http.StatusOK {
+		t.Fatalf("pull %s = %d %s", pullPath, pullResp.Code, pullResp.Body.String())
+	}
+	return mustJSON[generated.Issue](t, issueResp), mustJSON[generated.PullRequest](t, pullResp)
+}
+
+func listedIssueAndPull(t *testing.T, handler http.Handler, repo string, number int) (generated.Issue, generated.PullRequest) {
+	t.Helper()
+	issues := mustJSON[[]generated.Issue](t, request(t, handler, http.MethodGet, repo+"/issues?state=all&per_page=100", "", testToken))
+	pulls := mustJSON[[]generated.PullRequest](t, request(t, handler, http.MethodGet, repo+"/pulls?state=all&per_page=100", "", testToken))
+	var issue generated.Issue
+	var pull generated.PullRequest
+	foundIssue, foundPull := false, false
+	for _, item := range issues {
+		if item.Number == number {
+			issue = item
+			foundIssue = true
+		}
+	}
+	for _, item := range pulls {
+		if item.Number == number {
+			pull = item
+			foundPull = true
+		}
+	}
+	if !foundIssue || !foundPull {
+		t.Fatalf("%s#%d missing from lists", repo, number)
+	}
+	return issue, pull
+}
+
 func numbers(issues []generated.Issue) []int {
 	out := make([]int, len(issues))
 	for i, issue := range issues {

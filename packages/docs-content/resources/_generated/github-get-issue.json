@@ -61,7 +61,7 @@
   },
   "provenance": {
     "algorithm": "docs-examples-root-v1",
-    "digest": "sha256:510152bff5343e4bbaf9ea33efddf154bfa2d8f619da641c64065f812004a8ca",
+    "digest": "sha256:bd7a6b4104d590727bc3b8c5405af3705c9a0acfb8cd0a8510af11636f894708",
     "roots": [
       {
         "path": "cli/run.go",
@@ -93,7 +93,7 @@
       },
       {
         "path": "resources/github",
-        "digest": "sha256:a710c0d2041c168cbe22f226b432e0846a9bdcad214d04eb8b2fa5bbe6969734"
+        "digest": "sha256:6018bd1dc69fe953584708eca680a341473458d7fbf114ab3f627f4cba17b4e5"
       },
       {
         "path": "scenario",
