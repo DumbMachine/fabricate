@@ -357,7 +357,7 @@ func TestAuthAndPrimaryCalendar(t *testing.T) {
 		t.Fatalf("lowercase bearer = %d %s", lowerRec.Code, lowerRec.Body.String())
 	}
 	got := request(t, handler, http.MethodGet, "/calendar/v3/calendars/primary", "", testToken)
-	if got.Code != http.StatusOK || !strings.Contains(got.Body.String(), `"summary":"Riley Chen"`) || strings.Contains(got.Body.String(), `"dataOwner"`) {
+	if got.Code != http.StatusOK || !strings.Contains(got.Body.String(), `"summary":"`+primaryID+`"`) || strings.Contains(got.Body.String(), `"dataOwner"`) {
 		t.Fatalf("primary = %d %s", got.Code, got.Body.String())
 	}
 	secondary := request(t, handler, http.MethodGet, "/calendar/v3/calendars/"+onCallID, "", testToken)
@@ -367,6 +367,36 @@ func TestAuthAndPrimaryCalendar(t *testing.T) {
 	unknown := request(t, handler, http.MethodGet, "/calendar/v3/calendars/missing@acme.example", "", testToken)
 	if unknown.Code != http.StatusNotFound || !strings.Contains(unknown.Body.String(), `"reason":"notFound"`) || strings.Contains(unknown.Body.String(), `"status"`) {
 		t.Fatalf("missing calendar = %d %s", unknown.Code, unknown.Body.String())
+	}
+}
+
+func TestPrimaryCalendarSummaryIsTheOwnerEmail(t *testing.T) {
+	for _, name := range []string{"acme-team.v1.json", "minimal.v1.json"} {
+		handler := newTestHandler(t, openTestDB(t, loadScenario(t, name)), &testIDs{})
+		got := decodeJSON[generated.Calendar](t, request(t, handler, http.MethodGet, "/calendar/v3/calendars/primary", "", testToken))
+		if got.Summary == nil || *got.Summary != primaryID || got.Id == nil || *got.Id != primaryID {
+			t.Fatalf("%s calendars.get summary = %+v", name, got.Summary)
+		}
+		listed := decodeJSON[generated.CalendarList](t, request(t, handler, http.MethodGet, "/calendar/v3/users/me/calendarList", "", testToken))
+		if listed.Items == nil || len(*listed.Items) == 0 || (*listed.Items)[0].Summary == nil || *(*listed.Items)[0].Summary != primaryID || (*listed.Items)[0].Primary == nil || !*(*listed.Items)[0].Primary {
+			t.Fatalf("%s calendarList primary = %s", name, request(t, handler, http.MethodGet, "/calendar/v3/users/me/calendarList", "", testToken).Body.String())
+		}
+		events := decodeJSON[generated.Events](t, request(t, handler, http.MethodGet, "/calendar/v3/calendars/primary/events", "", testToken))
+		if events.Summary == nil || *events.Summary != primaryID {
+			t.Fatalf("%s events.list summary = %+v", name, events.Summary)
+		}
+	}
+	handler := newTestHandler(t, openTestDB(t, loadScenario(t, "acme-team.v1.json")), &testIDs{})
+	event := decodeJSON[generated.Event](t, request(t, handler, http.MethodGet, "/calendar/v3/calendars/primary/events/"+sprintID, "", testToken))
+	if event.Organizer == nil || event.Organizer.DisplayName == nil || *event.Organizer.DisplayName != "Riley Chen" || event.Organizer.Email == nil || *event.Organizer.Email != primaryID {
+		t.Fatalf("organizer = %+v", event.Organizer)
+	}
+	if event.Creator == nil || event.Creator.DisplayName == nil || *event.Creator.DisplayName != "Riley Chen" {
+		t.Fatalf("creator = %+v", event.Creator)
+	}
+	secondary := decodeJSON[generated.Event](t, request(t, handler, http.MethodGet, "/calendar/v3/calendars/"+onCallID+"/events/"+onCallEvt, "", testToken))
+	if secondary.Organizer == nil || secondary.Organizer.DisplayName == nil || *secondary.Organizer.DisplayName != "Engineering on-call" {
+		t.Fatalf("secondary organizer = %+v", secondary.Organizer)
 	}
 }
 

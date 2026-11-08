@@ -152,6 +152,9 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 			if calendar.ID != state.User.Email {
 				return fmt.Errorf("googlecalendar scenario: primary calendar id must be %s", state.User.Email)
 			}
+			if calendar.Summary != state.User.Email {
+				return fmt.Errorf("googlecalendar scenario: primary calendar summary must be the owner's email")
+			}
 		}
 		if calendar.DefaultReminders == nil {
 			return fmt.Errorf("googlecalendar scenario: calendars[%d].defaultReminders is required", i)

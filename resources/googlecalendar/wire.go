@@ -48,7 +48,7 @@ func renderEvent(event fixtureEvent, calendar fixtureCalendar, viewer fixtureUse
 	organizerSelf := calendar.AccessRole == "owner"
 	organizer := generated.EventPerson{
 		Email:       strPtr(calendar.ID),
-		DisplayName: strPtr(calendar.Summary),
+		DisplayName: strPtr(organizerDisplayName(calendar, viewer)),
 		Self:        boolPtr(organizerSelf),
 	}
 	start := renderWhen(event.Start, display)
@@ -73,6 +73,13 @@ func renderEvent(event fixtureEvent, calendar fixtureCalendar, viewer fixtureUse
 		Reminders:   &generated.EventReminders{UseDefault: &useDefault},
 		EventType:   &eventType,
 	}
+}
+
+func organizerDisplayName(calendar fixtureCalendar, viewer fixtureUser) string {
+	if calendar.Primary {
+		return viewer.DisplayName
+	}
+	return calendar.Summary
 }
 
 func renderWhen(when fixtureWhen, display *time.Location) generated.EventDateTime {

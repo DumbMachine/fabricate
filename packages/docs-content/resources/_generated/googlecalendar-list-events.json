@@ -125,13 +125,13 @@
       }
     ],
     "kind": "calendar#events",
-    "summary": "Riley Chen",
+    "summary": "ops@acme.example",
     "timeZone": "America/Los_Angeles",
     "updated": "2026-02-21T16:30:00.000Z"
   },
   "provenance": {
     "algorithm": "docs-examples-root-v1",
-    "digest": "sha256:db190f7878fef644695d1b4df02003638adf57b3dd283236fc0d32ffee04a80b",
+    "digest": "sha256:4e2bd40596ddbad4475e64b6e996d45711557129c2114f666a632e719fcc88bc",
     "roots": [
       {
         "path": "cli/run.go",
@@ -163,7 +163,7 @@
       },
       {
         "path": "resources/googlecalendar",
-        "digest": "sha256:5d280ebbc25ee0ceb5b80d9e793a756cd0b6e4946a89b8f99dc596f47d4681f0"
+        "digest": "sha256:e68b12377a8e54201dd417ba30c37aa64ff182fc591a6fbcae6d95333370181a"
       },
       {
         "path": "scenario",
