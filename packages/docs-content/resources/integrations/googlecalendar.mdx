@@ -1,0 +1,128 @@
+---
+title: Google Calendar
+description: Calendars, calendar lists, and events.
+sidebar:
+  icon: /integrations/googlecalendar.svg
+---
+
+<ResourceCoverage resource="googlecalendar" />
+
+Calendars, calendar lists, and events. Local Google Calendar v3 that keeps
+event state across requests.
+
+## Integration
+
+| | Details |
+| --- | --- |
+| API | Google Calendar v3 |
+| Auth | Synthetic bearer token, or the same token as `access_token`. Direct mode requires it; proxy mode injects it. |
+| Hosts | Calendar paths on `www.googleapis.com` (`/calendar/`) |
+| Direct URL | Yes |
+| Transparent proxy | Yes |
+
+### Start it with a direct URL
+
+Use `fab run` without `--proxy`. The command below downloads Fabricate's
+example manifest directly, so you do not need to clone this repository.
+Fabricate injects a URL and a short-lived token for the service name in that
+manifest. Direct calls must send that token.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-googlecalendar.yaml | \
+  fab run /dev/stdin -- \
+    sh -c 'curl -sS -H "Authorization: Bearer $FAB_GOOGLECALENDAR_TOKEN" \
+      "$FAB_GOOGLECALENDAR_URL/calendar/v3/calendars/primary/events?updatedMin=2020-01-01T00:00:00Z&orderBy=updated&singleEvents=true&showDeleted=false&maxResults=250"'
+```
+
+The service is named `googlecalendar` in the example manifest, so the variables
+are `FAB_GOOGLECALENDAR_URL` and `FAB_GOOGLECALENDAR_TOKEN`.
+
+`primary` is the viewer's calendar. `orderBy=updated` is ascending. A
+`updatedMin` bound also returns events cancelled since that time:
+
+<CommandOutput id="googlecalendar-list-events" showCommand={false} />
+
+### Start it through the proxy
+
+Use this when your app uses the normal Google Calendar URLs and follows
+standard proxy and CA environment variables. This one-paste check calls
+Calendar's production hostname; replace the final `curl` with your app. Omit
+`$FAB_GOOGLECALENDAR_TOKEN` here: the proxy replaces `Authorization` on routed
+hosts with the environment's ephemeral token.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-googlecalendar.yaml | \
+  fab run /dev/stdin --proxy -- \
+    curl -sS "https://www.googleapis.com/calendar/v3/calendars/primary/events?updatedMin=2020-01-01T00:00:00Z&orderBy=updated&singleEvents=true&showDeleted=false&maxResults=250"
+```
+
+Fabricate handles Calendar paths on `www.googleapis.com`. Gmail keeps
+`/gmail/` and Drive keeps `/drive/` on that same host. Other hosts are
+forwarded unchanged; set `proxy.unknown_hosts: reject` for an isolated,
+fail-closed conformance test.
+
+The Calendar proxy also answers `POST https://oauth2.googleapis.com/token`
+when the body is `grant_type=refresh_token` with a non-empty `refresh_token`.
+Gmail claims that same token route. An environment that runs both selects one
+owner with `proxy.hosts`, for example
+`oauth2.googleapis.com/token: googlecalendar`. Each API path still uses its
+own service token.
+
+The proxy will not help an application that pins certificates or ignores proxy
+settings. In that case, use the direct URL.
+
+### Insert an event
+
+`events.insert` accepts a summary plus a start and an end. The new event is
+visible to a later `events.list` immediately, and sorts last when the list is
+ordered by `updated`.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-googlecalendar.yaml | \
+  fab run /dev/stdin -- sh -c '
+    auth="Authorization: Bearer $FAB_GOOGLECALENDAR_TOKEN"
+    events="$FAB_GOOGLECALENDAR_URL/calendar/v3/calendars/primary/events"
+    curl -sS -H "$auth" -H "Content-Type: application/json" -X POST "$events" \
+      -d "{\"summary\":\"Conformance page\",\"start\":{\"dateTime\":\"2026-11-08T18:00:00Z\"},\"end\":{\"dateTime\":\"2026-11-08T18:30:00Z\"}}"
+    echo
+    curl -sS -G -H "$auth" "$events" \
+      --data-urlencode "updatedMin=2020-01-01T00:00:00Z" \
+      --data-urlencode "orderBy=updated" \
+      --data-urlencode "singleEvents=true"
+    echo
+  '
+```
+
+## Scenarios
+
+<ResourceScenarios
+  resource="googlecalendar"
+  descriptions={{
+    "googlecalendar.minimal.v1": "The viewer's primary calendar with no events.",
+    "googlecalendar.acme-team.v1": "Riley Chen's primary calendar, Engineering on-call, Customer calls, a hidden focus calendar, and a shared holidays calendar.",
+  }}
+/>
+
+Peek at the committed Acme calendar. The table fetches the official scenario
+JSON and stops at 25 rows.
+
+### Seeded data
+
+<ScenarioPeek
+  resource="googlecalendar"
+  scenario="acme-team.v1"
+  collection="events"
+/>
+
+## Compatibility verification
+
+Fabricate works through any client that can reach an API: `curl`, application
+code, or an official SDK. We continuously test integrations to ensure they
+behave as expected. The latest Google Calendar check ran against the Acme
+Google Calendar environment with the official `googleapis` client:
+
+<IntegrationCompatibility resource="googlecalendar" />
+
+## Supported operations
+
+<SupportedOperations resource="googlecalendar" />

@@ -100,6 +100,106 @@ services:
 	}
 }
 
+func TestRuntimeServesAcmeGoogleCalendarThroughTransparentProxy(t *testing.T) {
+	t.Setenv("FAB_LOG_DIR", t.TempDir())
+	spec, err := Load(filepath.Join("..", "environments", "acme-googlecalendar.yaml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	runtime, err := Start(context.Background(), spec, all.Registry(), true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	stateDir := runtime.StateDir
+	t.Cleanup(func() { _ = runtime.Close(context.Background()) })
+	client := runtimeProxyClient(t, runtime)
+	service := runtime.Services["googlecalendar"]
+	if service == nil || service.Token == "" {
+		t.Fatal("googlecalendar service did not start")
+	}
+
+	tokenResponse, err := client.Post("https://oauth2.googleapis.com/token", "application/x-www-form-urlencoded",
+		strings.NewReader("grant_type=refresh_token&refresh_token=existing"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	tokenBody, _ := io.ReadAll(tokenResponse.Body)
+	tokenResponse.Body.Close()
+	if tokenResponse.StatusCode != http.StatusOK || !strings.Contains(string(tokenBody), service.Token) {
+		t.Fatalf("OAuth token = %d %s", tokenResponse.StatusCode, tokenBody)
+	}
+
+	primary := authorizedGET(t, client, "https://www.googleapis.com/calendar/v3/calendars/primary", "anything")
+	assertContains(t, primary, "primary calendar", `"id":"ops@acme.example"`)
+	events := authorizedGET(t, client, "https://www.googleapis.com/calendar/v3/calendars/primary/events?orderBy=updated&singleEvents=true", "anything")
+	assertContains(t, events, "primary events", "Sprint planning", "Acme offsite")
+
+	logPath := runtime.Requests.Path()
+	if err := runtime.Close(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(stateDir); !os.IsNotExist(err) {
+		t.Fatalf("state directory still exists: %v", err)
+	}
+	logBody, err := os.ReadFile(logPath)
+	if err != nil {
+		t.Fatalf("request log was not retained: %v", err)
+	}
+	if !strings.Contains(string(logBody), "Sprint planning") || strings.Contains(string(logBody), service.Token) {
+		t.Fatalf("request log missing payload or leaked token: %s", logBody)
+	}
+}
+
+func TestGmailAndGoogleCalendarShareTheTokenRoute(t *testing.T) {
+	t.Setenv("FAB_LOG_DIR", t.TempDir())
+	const manifest = `apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata: {name: acme-google}
+services:
+  support-mail: {resource: gmail, scenario: gmail.acme-corp.v1}
+  googlecalendar: {resource: googlecalendar, scenario: googlecalendar.acme-team.v1}
+`
+	conflict, err := Parse([]byte(manifest))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Start(context.Background(), conflict, all.Registry(), true); err == nil || !strings.Contains(err.Error(), "oauth2.googleapis.com/token") || !strings.Contains(err.Error(), "proxy.hosts") {
+		t.Fatalf("combined environment without proxy.hosts = %v", err)
+	}
+
+	selected, err := Parse([]byte(manifest + "proxy: {hosts: {oauth2.googleapis.com/token: googlecalendar}}\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	runtime, err := Start(context.Background(), selected, all.Registry(), true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = runtime.Close(context.Background()) })
+	client := runtimeProxyClient(t, runtime)
+	calendarToken := runtime.Services["googlecalendar"].Token
+	gmailToken := runtime.Services["support-mail"].Token
+
+	tokenResponse, err := client.Post("https://oauth2.googleapis.com/token", "application/x-www-form-urlencoded",
+		strings.NewReader("grant_type=refresh_token&refresh_token=existing"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	tokenBody, _ := io.ReadAll(tokenResponse.Body)
+	tokenResponse.Body.Close()
+	if !strings.Contains(string(tokenBody), calendarToken) || strings.Contains(string(tokenBody), gmailToken) {
+		t.Fatalf("token owner = %s", tokenBody)
+	}
+	primary := authorizedGET(t, client, "https://www.googleapis.com/calendar/v3/calendars/primary", "anything")
+	assertContains(t, primary, "calendar primary", "ops@acme.example")
+	events := authorizedGET(t, client, "https://www.googleapis.com/calendar/v3/calendars/primary/events", "anything")
+	assertContains(t, events, "calendar events", "Sprint planning")
+	profile := authorizedGET(t, client, "https://www.googleapis.com/gmail/v1/users/me/profile", "anything")
+	assertContains(t, profile, "gmail profile", `"messagesTotal":28`)
+	legacy := authorizedGET(t, client, "https://gmail.googleapis.com/gmail/v1/users/me/profile", "anything")
+	assertContains(t, legacy, "gmail legacy host", `"messagesTotal":28`)
+}
+
 func TestCheckedInEnvironmentsStart(t *testing.T) {
 	matches, err := filepath.Glob(filepath.Join("..", "environments", "*.yaml"))
 	if err != nil {

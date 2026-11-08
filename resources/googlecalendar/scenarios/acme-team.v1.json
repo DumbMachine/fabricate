@@ -1,0 +1,325 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "googlecalendar.acme-team.v1",
+  "$resource": "googlecalendar",
+  "$resourceVersion": "v3",
+  "state": {
+    "user": {
+      "email": "ops@acme.example",
+      "displayName": "Riley Chen"
+    },
+    "calendars": [
+      {
+        "id": "c_0a1b2c3d4e5f6789@group.calendar.google.com",
+        "summary": "Ops focus",
+        "description": "Private focus blocks.",
+        "location": "",
+        "timeZone": "America/Los_Angeles",
+        "accessRole": "owner",
+        "primary": false,
+        "hidden": true,
+        "selected": false,
+        "backgroundColor": "#b99aff",
+        "foregroundColor": "#000000",
+        "colorId": "18",
+        "defaultReminders": [
+          {
+            "method": "popup",
+            "minutes": 5
+          }
+        ],
+        "updated": "2026-03-04T08:12:00.000Z",
+        "etag": 5
+      },
+      {
+        "id": "c_4e8b2a91d0c64f17@group.calendar.google.com",
+        "summary": "Engineering on-call",
+        "description": "Weekly engineering on-call rotation.",
+        "location": "",
+        "timeZone": "America/Los_Angeles",
+        "accessRole": "owner",
+        "primary": false,
+        "hidden": false,
+        "selected": true,
+        "backgroundColor": "#fa573c",
+        "foregroundColor": "#000000",
+        "colorId": "4",
+        "defaultReminders": [
+          {
+            "method": "email",
+            "minutes": 30
+          },
+          {
+            "method": "popup",
+            "minutes": 10
+          }
+        ],
+        "updated": "2026-03-08T19:40:00.000Z",
+        "etag": 4
+      },
+      {
+        "id": "c_91ab33e0c5d8472f@group.calendar.google.com",
+        "summary": "Customer calls",
+        "description": "Customer and prospect calls.",
+        "location": "",
+        "timeZone": "America/Los_Angeles",
+        "accessRole": "owner",
+        "primary": false,
+        "hidden": false,
+        "selected": true,
+        "backgroundColor": "#4986e7",
+        "foregroundColor": "#000000",
+        "colorId": "16",
+        "defaultReminders": [
+          {
+            "method": "popup",
+            "minutes": 10
+          }
+        ],
+        "updated": "2026-03-12T09:05:00.000Z",
+        "etag": 3
+      },
+      {
+        "id": "c_b70d6e15a2f948c3@group.calendar.google.com",
+        "summary": "Company holidays",
+        "description": "Company holidays shared by People Ops.",
+        "location": "",
+        "timeZone": "America/Los_Angeles",
+        "accessRole": "reader",
+        "primary": false,
+        "hidden": false,
+        "selected": true,
+        "backgroundColor": "#16a765",
+        "foregroundColor": "#000000",
+        "colorId": "8",
+        "defaultReminders": [
+          {
+            "method": "email",
+            "minutes": 1440
+          }
+        ],
+        "updated": "2025-11-01T00:00:00.000Z",
+        "etag": 2
+      },
+      {
+        "id": "ops@acme.example",
+        "summary": "Riley Chen",
+        "description": "",
+        "location": "San Francisco",
+        "timeZone": "America/Los_Angeles",
+        "accessRole": "owner",
+        "primary": true,
+        "hidden": false,
+        "selected": true,
+        "backgroundColor": "#9fe1e7",
+        "foregroundColor": "#000000",
+        "colorId": "14",
+        "defaultReminders": [
+          {
+            "method": "popup",
+            "minutes": 10
+          }
+        ],
+        "updated": "2026-02-21T16:30:00.000Z",
+        "etag": 1
+      }
+    ],
+    "events": [
+      {
+        "id": "evt00000000000000000000009",
+        "calendarId": "c_0a1b2c3d4e5f6789@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Deep work",
+        "description": "No meetings.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-03-05T16:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "end": {
+          "dateTime": "2026-03-05T19:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "created": "2026-03-04T08:00:00.000Z",
+        "updated": "2026-03-04T08:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "evt00000000000000000000009@google.com",
+        "etag": 50,
+        "creatorEmail": "ops@acme.example"
+      },
+      {
+        "id": "evt00000000000000000000004",
+        "calendarId": "c_4e8b2a91d0c64f17@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Primary on-call: Jordan Hale",
+        "description": "Jordan Hale covers production pages.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-03-09T15:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "end": {
+          "dateTime": "2026-03-09T23:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "created": "2026-03-01T08:00:00.000Z",
+        "updated": "2026-03-01T08:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "evt00000000000000000000004@google.com",
+        "etag": 20,
+        "creatorEmail": "ops@acme.example"
+      },
+      {
+        "id": "evt00000000000000000000005",
+        "calendarId": "c_4e8b2a91d0c64f17@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Incident review",
+        "description": "Review the checkout latency incident from Friday.",
+        "location": "Meet",
+        "start": {
+          "dateTime": "2026-03-10T18:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "end": {
+          "dateTime": "2026-03-10T18:45:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "created": "2026-03-06T11:15:00.000Z",
+        "updated": "2026-03-08T19:40:00.000Z",
+        "sequence": 0,
+        "iCalUID": "evt00000000000000000000005@google.com",
+        "etag": 21,
+        "creatorEmail": "ops@acme.example"
+      },
+      {
+        "id": "evt00000000000000000000006",
+        "calendarId": "c_91ab33e0c5d8472f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Northwind renewal call",
+        "description": "Discuss INV-4812 and the renewal with Dana at Northwind.",
+        "location": "Zoom",
+        "start": {
+          "dateTime": "2026-03-04T16:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "end": {
+          "dateTime": "2026-03-04T16:30:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "created": "2026-02-18T10:00:00.000Z",
+        "updated": "2026-03-03T14:22:00.000Z",
+        "sequence": 0,
+        "iCalUID": "evt00000000000000000000006@google.com",
+        "etag": 30,
+        "creatorEmail": "ops@acme.example"
+      },
+      {
+        "id": "evt00000000000000000000007",
+        "calendarId": "c_91ab33e0c5d8472f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Contoso intro",
+        "description": "First call with Mei Chen at Contoso.",
+        "location": "Google Meet",
+        "start": {
+          "dateTime": "2026-03-18T17:30:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "end": {
+          "dateTime": "2026-03-18T18:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "created": "2026-03-12T09:05:00.000Z",
+        "updated": "2026-03-12T09:05:00.000Z",
+        "sequence": 0,
+        "iCalUID": "evt00000000000000000000007@google.com",
+        "etag": 31,
+        "creatorEmail": "ops@acme.example"
+      },
+      {
+        "id": "evt00000000000000000000008",
+        "calendarId": "c_b70d6e15a2f948c3@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "New Year's Day",
+        "description": "Acme is closed.",
+        "location": "",
+        "start": {
+          "date": "2026-01-01"
+        },
+        "end": {
+          "date": "2026-01-02"
+        },
+        "created": "2025-11-01T00:00:00.000Z",
+        "updated": "2025-11-01T00:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "evt00000000000000000000008@google.com",
+        "etag": 40,
+        "creatorEmail": "people@acme.example"
+      },
+      {
+        "id": "evt00000000000000000000001",
+        "calendarId": "ops@acme.example",
+        "status": "confirmed",
+        "summary": "Sprint planning",
+        "description": "Plan the March sprint with engineering.",
+        "location": "Acme HQ - War Room",
+        "start": {
+          "dateTime": "2026-03-02T17:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "end": {
+          "dateTime": "2026-03-02T18:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "created": "2026-02-20T15:04:00.000Z",
+        "updated": "2026-02-21T16:30:00.000Z",
+        "sequence": 0,
+        "iCalUID": "evt00000000000000000000001@google.com",
+        "etag": 10,
+        "creatorEmail": "ops@acme.example"
+      },
+      {
+        "id": "evt00000000000000000000002",
+        "calendarId": "ops@acme.example",
+        "status": "confirmed",
+        "summary": "Acme offsite",
+        "description": "Two-day offsite at Cavallo Point.",
+        "location": "Cavallo Point",
+        "start": {
+          "date": "2026-04-16"
+        },
+        "end": {
+          "date": "2026-04-18"
+        },
+        "created": "2026-01-10T09:00:00.000Z",
+        "updated": "2026-01-12T18:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "evt00000000000000000000002@google.com",
+        "etag": 11,
+        "creatorEmail": "ops@acme.example"
+      },
+      {
+        "id": "evt00000000000000000000003",
+        "calendarId": "ops@acme.example",
+        "status": "cancelled",
+        "summary": "Vendor demo",
+        "description": "Cancelled after the vendor slipped the build.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-02-12T19:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "end": {
+          "dateTime": "2026-02-12T19:30:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "created": "2026-02-01T12:00:00.000Z",
+        "updated": "2026-02-11T12:00:00.000Z",
+        "sequence": 1,
+        "iCalUID": "evt00000000000000000000003@google.com",
+        "etag": 12,
+        "creatorEmail": "ops@acme.example"
+      }
+    ]
+  }
+}

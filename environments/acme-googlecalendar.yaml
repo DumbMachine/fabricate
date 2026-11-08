@@ -1,0 +1,9 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: acme-googlecalendar
+
+services:
+  googlecalendar:
+    resource: googlecalendar
+    scenario: googlecalendar.acme-team.v1

@@ -20,6 +20,7 @@ export const integrations: IntegrationEntry[] = [
   {id: "ga4", label: "Google Analytics 4"},
   {id: "gainsight", label: "Gainsight"},
   {id: "gmail", label: "Gmail"},
+  {id: "googlecalendar", label: "Google Calendar"},
   {id: "googledrive", label: "Google Drive"},
   {id: "greenhouse", label: "Greenhouse"},
   {id: "gupshup", label: "Gupshup"},

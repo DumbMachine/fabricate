@@ -1,0 +1,453 @@
+openapi: 3.0.3
+info:
+  title: Google Calendar API
+  version: v3
+  description: >-
+    Curated Google Calendar API v3 contract supported by Fabricate. Paths are
+    the public paths on www.googleapis.com. Field names are taken from the
+    Calendar v3 Discovery document, revision 20261102. Undeclared Calendar
+    operations are not advertised.
+servers:
+  - url: https://www.googleapis.com
+security:
+  - bearerAuth: []
+  - accessToken: []
+tags:
+  - name: calendarList
+  - name: calendars
+  - name: events
+paths:
+  /calendar/v3/users/me/calendarList:
+    get:
+      operationId: calendar.calendarList.list
+      summary: Returns the calendars on the user's calendar list.
+      description: >-
+        minAccessRole filters by the user's access role. Hidden entries are
+        omitted unless showHidden is true. maxResults defaults to 100 and is
+        clamped to 250.
+      tags: [calendarList]
+      parameters:
+        - $ref: '#/components/parameters/MinAccessRole'
+        - $ref: '#/components/parameters/ShowHidden'
+        - $ref: '#/components/parameters/CalendarListMaxResults'
+        - $ref: '#/components/parameters/PageToken'
+      responses:
+        '200':
+          description: Calendar list.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CalendarList'}
+        default: {$ref: '#/components/responses/Error'}
+  /calendar/v3/calendars/{calendarId}:
+    get:
+      operationId: calendar.calendars.get
+      summary: Returns metadata for a calendar.
+      tags: [calendars]
+      parameters:
+        - $ref: '#/components/parameters/CalendarId'
+      responses:
+        '200':
+          description: Calendar.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Calendar'}
+        default: {$ref: '#/components/responses/Error'}
+  /calendar/v3/calendars/{calendarId}/events:
+    get:
+      operationId: calendar.events.list
+      summary: Returns events on the specified calendar.
+      description: >-
+        timeMin is exclusive on an event's end and timeMax is exclusive on its
+        start. updatedMin includes events deleted since that time even when
+        showDeleted is false. orderBy=startTime requires singleEvents=true.
+        orderBy=updated is ascending. maxResults defaults to 250 and is clamped
+        to 2500. With no orderBy, the order is unspecified and stable.
+      tags: [events]
+      parameters:
+        - $ref: '#/components/parameters/CalendarId'
+        - $ref: '#/components/parameters/EventMaxResults'
+        - $ref: '#/components/parameters/OrderBy'
+        - $ref: '#/components/parameters/PageToken'
+        - $ref: '#/components/parameters/Query'
+        - $ref: '#/components/parameters/ShowDeleted'
+        - $ref: '#/components/parameters/SingleEvents'
+        - $ref: '#/components/parameters/TimeMin'
+        - $ref: '#/components/parameters/TimeMax'
+        - $ref: '#/components/parameters/UpdatedMin'
+        - $ref: '#/components/parameters/ICalUID'
+        - $ref: '#/components/parameters/TimeZone'
+      responses:
+        '200':
+          description: Events collection.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Events'}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: calendar.events.insert
+      summary: Creates an event.
+      tags: [events]
+      parameters:
+        - $ref: '#/components/parameters/CalendarId'
+        - $ref: '#/components/parameters/SendUpdates'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Event'}
+      responses:
+        '200':
+          description: Created event.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Event'}
+        default: {$ref: '#/components/responses/Error'}
+  /calendar/v3/calendars/{calendarId}/events/{eventId}:
+    parameters:
+      - $ref: '#/components/parameters/CalendarId'
+      - $ref: '#/components/parameters/EventId'
+    get:
+      operationId: calendar.events.get
+      summary: Returns an event.
+      tags: [events]
+      parameters:
+        - $ref: '#/components/parameters/TimeZone'
+      responses:
+        '200':
+          description: Event.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Event'}
+        default: {$ref: '#/components/responses/Error'}
+    patch:
+      operationId: calendar.events.patch
+      summary: Updates an event.
+      description: >-
+        Patch semantics merge supplied fields. updated and etag change on every
+        modification. sequence changes when the start or end time changes.
+      tags: [events]
+      parameters:
+        - $ref: '#/components/parameters/SendUpdates'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Event'}
+      responses:
+        '200':
+          description: Updated event.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Event'}
+        default: {$ref: '#/components/responses/Error'}
+    delete:
+      operationId: calendar.events.delete
+      summary: Deletes an event.
+      description: >-
+        Returns 204 and marks the event cancelled. A later get returns the
+        cancelled event. Deleting an already cancelled event returns 410.
+      tags: [events]
+      parameters:
+        - $ref: '#/components/parameters/SendUpdates'
+      responses:
+        '204':
+          description: The event was deleted.
+        default: {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: OAuth 2.0 access token sent as Authorization Bearer.
+    accessToken:
+      type: apiKey
+      in: query
+      name: access_token
+      description: >-
+        The same OAuth 2.0 access token accepted as the access_token query
+        parameter.
+  parameters:
+    CalendarId:
+      name: calendarId
+      in: path
+      required: true
+      description: >-
+        Calendar identifier. Use the primary keyword for the authenticated
+        user's primary calendar.
+      schema: {type: string, minLength: 1}
+    EventId:
+      name: eventId
+      in: path
+      required: true
+      description: Event identifier.
+      schema: {type: string, minLength: 1}
+    MinAccessRole:
+      name: minAccessRole
+      in: query
+      description: >-
+        The minimum access role for the user in the returned entries. Optional.
+        The default is no restriction.
+      schema:
+        type: string
+        enum: [freeBusyReader, reader, writerWithoutPrivateAccess, writer, owner]
+    ShowHidden:
+      name: showHidden
+      in: query
+      description: Whether to show hidden entries. Optional. The default is false.
+      schema: {type: boolean}
+    CalendarListMaxResults:
+      name: maxResults
+      in: query
+      description: >-
+        Maximum number of entries returned on one result page. By default the
+        value is 100 entries. The page size can never be larger than 250
+        entries. Values above 250 are clamped. Values below 1 are rejected.
+      schema: {type: integer}
+    EventMaxResults:
+      name: maxResults
+      in: query
+      description: >-
+        Maximum number of events returned on one result page. By default the
+        value is 250 events. The page size can never be larger than 2500
+        events. Values above 2500 are clamped. Values below 1 are rejected.
+      schema: {type: integer}
+    PageToken:
+      name: pageToken
+      in: query
+      description: Token specifying which result page to return. Optional.
+      schema: {type: string}
+    OrderBy:
+      name: orderBy
+      in: query
+      description: >-
+        The order of the events returned in the result. Optional. The default
+        is an unspecified, stable order. startTime orders by start ascending
+        and requires singleEvents=true. updated orders by last modification
+        time ascending.
+      schema: {type: string}
+    Query:
+      name: q
+      in: query
+      description: >-
+        Free text search terms matched against summary, description, location,
+        and the organizer's display name and email. Separate terms must all
+        match. Quoted text is a phrase.
+      schema: {type: string}
+    ShowDeleted:
+      name: showDeleted
+      in: query
+      description: >-
+        Whether to include deleted events (status cancelled). Optional. The
+        default is false. When updatedMin is set, events deleted since that
+        time are included regardless of showDeleted.
+      schema: {type: boolean}
+    SingleEvents:
+      name: singleEvents
+      in: query
+      description: >-
+        Whether to expand recurring events into instances. Optional. The
+        default is false. orderBy=startTime requires this to be true.
+      schema: {type: boolean}
+    TimeMin:
+      name: timeMin
+      in: query
+      description: >-
+        Lower bound (exclusive) for an event's end time to filter by. Optional.
+        Must be an RFC3339 timestamp with a mandatory time zone offset.
+        Milliseconds may be provided but are ignored.
+      schema: {type: string}
+    TimeMax:
+      name: timeMax
+      in: query
+      description: >-
+        Upper bound (exclusive) for an event's start time to filter by.
+        Optional. Must be an RFC3339 timestamp with a mandatory time zone
+        offset. Milliseconds may be provided but are ignored.
+      schema: {type: string}
+    UpdatedMin:
+      name: updatedMin
+      in: query
+      description: >-
+        Lower bound for an event's last modification time (RFC3339) to filter
+        by. Events with updated greater than or equal to this value are
+        returned. Deleted events modified since this time are included even
+        when showDeleted is false.
+      schema: {type: string}
+    ICalUID:
+      name: iCalUID
+      in: query
+      description: >-
+        Event identifier in the iCalendar format. Optional. Matches iCalUID
+        exactly.
+      schema: {type: string}
+    TimeZone:
+      name: timeZone
+      in: query
+      description: >-
+        Time zone used in the response. Optional. The default is the time zone
+        of the calendar.
+      schema: {type: string}
+    SendUpdates:
+      name: sendUpdates
+      in: query
+      description: >-
+        Guests who should receive notifications. Accepted and ignored; this
+        resource does not send mail.
+      schema:
+        type: string
+        enum: [all, externalOnly, none]
+  responses:
+    Error:
+      description: Google Calendar error.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorEnvelope'}
+  schemas:
+    Calendar:
+      type: object
+      description: Calendar metadata returned by calendars.get.
+      properties:
+        kind: {type: string, description: 'Type of the resource ("calendar#calendar").'}
+        etag: {type: string, description: ETag of the resource.}
+        id: {type: string, description: Identifier of the calendar.}
+        summary: {type: string, description: Title of the calendar.}
+        description: {type: string, description: Description of the calendar.}
+        location: {type: string, description: Geographic location of the calendar as free-form text.}
+        timeZone:
+          type: string
+          description: IANA time zone name, for example America/Los_Angeles.
+        dataOwner:
+          type: string
+          description: Email of the owner. Set only for secondary calendars the viewer owns.
+    CalendarList:
+      type: object
+      description: Collection of calendar list entries.
+      properties:
+        kind: {type: string, description: 'Type of the collection ("calendar#calendarList").'}
+        etag: {type: string, description: ETag of the collection.}
+        nextPageToken: {type: string, description: Token for the next page. Omitted on the last page.}
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/CalendarListEntry'}
+    CalendarListEntry:
+      type: object
+      description: One calendar on the user's calendar list.
+      properties:
+        kind: {type: string, description: 'Type of the resource ("calendar#calendarListEntry").'}
+        etag: {type: string}
+        id: {type: string}
+        summary: {type: string}
+        description: {type: string}
+        location: {type: string}
+        timeZone: {type: string}
+        summaryOverride: {type: string}
+        colorId: {type: string}
+        backgroundColor: {type: string}
+        foregroundColor: {type: string}
+        hidden: {type: boolean, description: Returned only when the calendar is hidden.}
+        selected: {type: boolean}
+        accessRole:
+          type: string
+          description: Effective access role of the authenticated user.
+          enum: [freeBusyReader, reader, writerWithoutPrivateAccess, writer, owner]
+        primary: {type: boolean, description: True for the authenticated user's primary calendar.}
+        defaultReminders:
+          type: array
+          items: {$ref: '#/components/schemas/EventReminder'}
+    Events:
+      type: object
+      description: Collection of events on one calendar.
+      properties:
+        kind: {type: string, description: 'Type of the collection ("calendar#events").'}
+        etag: {type: string, description: ETag of the collection.}
+        summary: {type: string, description: Title of the calendar.}
+        description: {type: string, description: Description of the calendar.}
+        updated: {type: string, description: Last modification time of the calendar (RFC3339).}
+        timeZone: {type: string, description: Time zone of the calendar.}
+        accessRole:
+          type: string
+          enum: [freeBusyReader, reader, writerWithoutPrivateAccess, writer, owner]
+        defaultReminders:
+          type: array
+          items: {$ref: '#/components/schemas/EventReminder'}
+        nextPageToken: {type: string}
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/Event'}
+    Event:
+      type: object
+      description: An event on a calendar.
+      properties:
+        kind: {type: string, description: 'Type of the resource ("calendar#event").'}
+        etag:
+          type: string
+          description: Quoted decimal etag. Changes on every update.
+        id:
+          type: string
+          description: >-
+            Opaque identifier. Supplied ids must be base32hex (a-v and 0-9),
+            length 5 to 1024. Generated ids are 26 characters.
+        status:
+          type: string
+          description: confirmed, tentative, or cancelled.
+          enum: [confirmed, tentative, cancelled]
+        htmlLink: {type: string, description: Absolute link to the event in Calendar Web UI.}
+        created: {type: string, description: 'Creation time. RFC3339 UTC with milliseconds.'}
+        updated: {type: string, description: 'Last modification time. RFC3339 UTC with milliseconds.'}
+        summary: {type: string}
+        description: {type: string}
+        location: {type: string}
+        creator: {$ref: '#/components/schemas/EventPerson'}
+        organizer: {$ref: '#/components/schemas/EventPerson'}
+        start: {$ref: '#/components/schemas/EventDateTime'}
+        end: {$ref: '#/components/schemas/EventDateTime'}
+        iCalUID:
+          type: string
+          description: iCalendar UID. Defaults to the event id at google.com.
+        sequence: {type: integer, description: Sequence number as per iCalendar.}
+        reminders: {$ref: '#/components/schemas/EventReminders'}
+        eventType:
+          type: string
+          description: Specific type of the event. Created events are default.
+    EventPerson:
+      type: object
+      properties:
+        email: {type: string}
+        displayName: {type: string}
+        self: {type: boolean}
+    EventDateTime:
+      type: object
+      description: A timed instant or an all-day date. Exactly one of date or dateTime is set.
+      properties:
+        date: {type: string, description: yyyy-mm-dd for an all-day event.}
+        dateTime: {type: string, description: RFC3339 timestamp.}
+        timeZone: {type: string, description: IANA time zone name.}
+    EventReminder:
+      type: object
+      properties:
+        method: {type: string, enum: [email, popup]}
+        minutes: {type: integer, minimum: 0, maximum: 40320}
+    EventReminders:
+      type: object
+      properties:
+        useDefault: {type: boolean}
+    ErrorDetail:
+      type: object
+      required: [message, domain, reason]
+      properties:
+        message: {type: string}
+        domain: {type: string}
+        reason: {type: string}
+    ErrorBody:
+      type: object
+      required: [code, message, errors]
+      properties:
+        code: {type: integer}
+        message: {type: string}
+        status: {type: string, description: Google RPC status. Set on authentication errors.}
+        errors: {type: array, items: {$ref: '#/components/schemas/ErrorDetail'}}
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error: {$ref: '#/components/schemas/ErrorBody'}
