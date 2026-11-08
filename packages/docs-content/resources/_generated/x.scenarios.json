@@ -1,0 +1,11 @@
+{
+  "integration": "x",
+  "scenarios": [
+    {
+      "id": "x.acme-social.v1",
+      "counts": {
+        "objects": 0
+      }
+    }
+  ]
+}

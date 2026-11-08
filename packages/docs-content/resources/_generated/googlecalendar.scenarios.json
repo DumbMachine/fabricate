@@ -1,0 +1,19 @@
+{
+  "integration": "googlecalendar",
+  "scenarios": [
+    {
+      "id": "googlecalendar.acme-team.v1",
+      "counts": {
+        "calendars": 5,
+        "events": 9
+      }
+    },
+    {
+      "id": "googlecalendar.minimal.v1",
+      "counts": {
+        "calendars": 1,
+        "events": 0
+      }
+    }
+  ]
+}

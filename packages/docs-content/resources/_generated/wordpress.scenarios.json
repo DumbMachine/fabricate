@@ -1,0 +1,17 @@
+{
+  "integration": "wordpress",
+  "scenarios": [
+    {
+      "id": "wordpress.fitfoodie.v1",
+      "counts": {
+        "posts": 6
+      }
+    },
+    {
+      "id": "wordpress.minimal.v1",
+      "counts": {
+        "posts": 0
+      }
+    }
+  ]
+}

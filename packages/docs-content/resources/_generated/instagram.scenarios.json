@@ -1,0 +1,11 @@
+{
+  "integration": "instagram",
+  "scenarios": [
+    {
+      "id": "instagram.acme-social.v1",
+      "counts": {
+        "objects": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fabricate.dev/schemas/resources/googlecalendar/scenario-v1.json",
+  "title": "Fabricate Google Calendar scenario state v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["user", "calendars", "events"],
+  "properties": {
+    "user": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["email", "displayName"],
+      "properties": {
+        "email": {"type": "string", "format": "email"},
+        "displayName": {"type": "string", "minLength": 1}
+      }
+    },
+    "calendars": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/calendar"}
+    },
+    "events": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/event"}
+    }
+  },
+  "$defs": {
+    "calendar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "summary", "description", "location", "timeZone", "accessRole",
+        "primary", "hidden", "selected", "backgroundColor", "foregroundColor",
+        "colorId", "defaultReminders", "updated", "etag"
+      ],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "summary": {"type": "string", "minLength": 1},
+        "description": {"type": "string"},
+        "location": {"type": "string"},
+        "timeZone": {"type": "string", "minLength": 1},
+        "accessRole": {
+          "type": "string",
+          "enum": ["freeBusyReader", "reader", "writerWithoutPrivateAccess", "writer", "owner"]
+        },
+        "primary": {"type": "boolean"},
+        "hidden": {"type": "boolean"},
+        "selected": {"type": "boolean"},
+        "backgroundColor": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "foregroundColor": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "colorId": {"type": "string", "minLength": 1},
+        "defaultReminders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["method", "minutes"],
+            "properties": {
+              "method": {"type": "string", "enum": ["email", "popup"]},
+              "minutes": {"type": "integer", "minimum": 0, "maximum": 40320}
+            }
+          }
+        },
+        "updated": {"type": "string", "minLength": 1},
+        "etag": {"type": "integer", "minimum": 1}
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "calendarId", "status", "summary", "description", "location",
+        "start", "end", "created", "updated", "sequence", "iCalUID", "etag", "creatorEmail"
+      ],
+      "properties": {
+        "id": {"type": "string", "minLength": 5, "maxLength": 1024, "pattern": "^[a-v0-9]+$"},
+        "calendarId": {"type": "string", "minLength": 1},
+        "status": {"type": "string", "enum": ["confirmed", "tentative", "cancelled"]},
+        "summary": {"type": "string"},
+        "description": {"type": "string"},
+        "location": {"type": "string"},
+        "start": {"$ref": "#/$defs/when"},
+        "end": {"$ref": "#/$defs/when"},
+        "created": {"type": "string", "minLength": 1},
+        "updated": {"type": "string", "minLength": 1},
+        "sequence": {"type": "integer", "minimum": 0},
+        "iCalUID": {"type": "string", "minLength": 1},
+        "etag": {"type": "integer", "minimum": 1},
+        "creatorEmail": {"type": "string", "format": "email"}
+      }
+    },
+    "when": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "dateTime": {"type": "string", "minLength": 1},
+        "timeZone": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

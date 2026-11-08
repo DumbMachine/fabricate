@@ -1,0 +1,26 @@
+{
+  "integration": "instagram",
+  "api": "Instagram v1",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/v25.0/me",
+      "operationId": "GetUser"
+    },
+    {
+      "method": "GET",
+      "path": "/v25.0/{mediaId}",
+      "operationId": "GetMedia"
+    },
+    {
+      "method": "POST",
+      "path": "/v25.0/{userId}/media",
+      "operationId": "CreateContainer"
+    },
+    {
+      "method": "POST",
+      "path": "/v25.0/{userId}/media_publish",
+      "operationId": "PublishContainer"
+    }
+  ]
+}

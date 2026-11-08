@@ -1,0 +1,48 @@
+{
+  "integration": "googlecalendar",
+  "api": "Google Calendar v3",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/calendar/v3/calendars/{calendarId}",
+      "operationId": "CalendarCalendarsGet",
+      "summary": "Returns metadata for a calendar."
+    },
+    {
+      "method": "GET",
+      "path": "/calendar/v3/calendars/{calendarId}/events",
+      "operationId": "CalendarEventsList",
+      "summary": "Returns events on the specified calendar."
+    },
+    {
+      "method": "POST",
+      "path": "/calendar/v3/calendars/{calendarId}/events",
+      "operationId": "CalendarEventsInsert",
+      "summary": "Creates an event."
+    },
+    {
+      "method": "GET",
+      "path": "/calendar/v3/calendars/{calendarId}/events/{eventId}",
+      "operationId": "CalendarEventsGet",
+      "summary": "Returns an event."
+    },
+    {
+      "method": "PATCH",
+      "path": "/calendar/v3/calendars/{calendarId}/events/{eventId}",
+      "operationId": "CalendarEventsPatch",
+      "summary": "Updates an event."
+    },
+    {
+      "method": "DELETE",
+      "path": "/calendar/v3/calendars/{calendarId}/events/{eventId}",
+      "operationId": "CalendarEventsDelete",
+      "summary": "Deletes an event."
+    },
+    {
+      "method": "GET",
+      "path": "/calendar/v3/users/me/calendarList",
+      "operationId": "CalendarCalendarListList",
+      "summary": "Returns the calendars on the user's calendar list."
+    }
+  ]
+}

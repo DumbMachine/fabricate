@@ -1,0 +1,174 @@
+{
+  "id": "googlecalendar-list-events",
+  "title": "List primary calendar events",
+  "environment": {
+    "label": "Acme's Google Calendar",
+    "manifest": "environments/acme-googlecalendar.yaml"
+  },
+  "command": "curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-googlecalendar.yaml \\\n  | fab run /dev/stdin --proxy -- \\\n    curl -sS \"https://www.googleapis.com/calendar/v3/calendars/primary/events?updatedMin=2020-01-01T00:00:00Z\u0026orderBy=updated\u0026singleEvents=true\u0026showDeleted=false\u0026maxResults=250\"",
+  "output": {
+    "accessRole": "owner",
+    "defaultReminders": [
+      {
+        "method": "popup",
+        "minutes": 10
+      }
+    ],
+    "description": "",
+    "etag": "\"1\"",
+    "items": [
+      {
+        "created": "2026-01-10T09:00:00.000Z",
+        "creator": {
+          "displayName": "Riley Chen",
+          "email": "ops@acme.example",
+          "self": true
+        },
+        "description": "Two-day offsite at Cavallo Point.",
+        "end": {
+          "date": "2026-04-18"
+        },
+        "etag": "\"11\"",
+        "eventType": "default",
+        "htmlLink": "https://www.google.com/calendar/event?eid=ZXZ0MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDIgb3BzQGFjbWUuZXhhbXBsZQ",
+        "iCalUID": "evt00000000000000000000002@google.com",
+        "id": "evt00000000000000000000002",
+        "kind": "calendar#event",
+        "location": "Cavallo Point",
+        "organizer": {
+          "displayName": "Riley Chen",
+          "email": "ops@acme.example",
+          "self": true
+        },
+        "reminders": {
+          "useDefault": true
+        },
+        "sequence": 0,
+        "start": {
+          "date": "2026-04-16"
+        },
+        "status": "confirmed",
+        "summary": "Acme offsite",
+        "updated": "2026-01-12T18:00:00.000Z"
+      },
+      {
+        "created": "2026-02-01T12:00:00.000Z",
+        "creator": {
+          "displayName": "Riley Chen",
+          "email": "ops@acme.example",
+          "self": true
+        },
+        "description": "Cancelled after the vendor slipped the build.",
+        "end": {
+          "dateTime": "2026-02-12T19:30:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "etag": "\"12\"",
+        "eventType": "default",
+        "htmlLink": "https://www.google.com/calendar/event?eid=ZXZ0MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDMgb3BzQGFjbWUuZXhhbXBsZQ",
+        "iCalUID": "evt00000000000000000000003@google.com",
+        "id": "evt00000000000000000000003",
+        "kind": "calendar#event",
+        "location": "",
+        "organizer": {
+          "displayName": "Riley Chen",
+          "email": "ops@acme.example",
+          "self": true
+        },
+        "reminders": {
+          "useDefault": true
+        },
+        "sequence": 1,
+        "start": {
+          "dateTime": "2026-02-12T19:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "status": "cancelled",
+        "summary": "Vendor demo",
+        "updated": "2026-02-11T12:00:00.000Z"
+      },
+      {
+        "created": "2026-02-20T15:04:00.000Z",
+        "creator": {
+          "displayName": "Riley Chen",
+          "email": "ops@acme.example",
+          "self": true
+        },
+        "description": "Plan the March sprint with engineering.",
+        "end": {
+          "dateTime": "2026-03-02T18:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "etag": "\"10\"",
+        "eventType": "default",
+        "htmlLink": "https://www.google.com/calendar/event?eid=ZXZ0MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDEgb3BzQGFjbWUuZXhhbXBsZQ",
+        "iCalUID": "evt00000000000000000000001@google.com",
+        "id": "evt00000000000000000000001",
+        "kind": "calendar#event",
+        "location": "Acme HQ - War Room",
+        "organizer": {
+          "displayName": "Riley Chen",
+          "email": "ops@acme.example",
+          "self": true
+        },
+        "reminders": {
+          "useDefault": true
+        },
+        "sequence": 0,
+        "start": {
+          "dateTime": "2026-03-02T17:00:00Z",
+          "timeZone": "America/Los_Angeles"
+        },
+        "status": "confirmed",
+        "summary": "Sprint planning",
+        "updated": "2026-02-21T16:30:00.000Z"
+      }
+    ],
+    "kind": "calendar#events",
+    "summary": "Riley Chen",
+    "timeZone": "America/Los_Angeles",
+    "updated": "2026-02-21T16:30:00.000Z"
+  },
+  "provenance": {
+    "algorithm": "docs-examples-root-v1",
+    "digest": "sha256:db190f7878fef644695d1b4df02003638adf57b3dd283236fc0d32ffee04a80b",
+    "roots": [
+      {
+        "path": "cli/run.go",
+        "digest": "sha256:22c95a70a95151d97ebeffcd277b6d6a600acef14c19b64896f704c0622d6601"
+      },
+      {
+        "path": "engine/http",
+        "digest": "sha256:dbb3769f848bb8b1089028c129dac3764e7691b381208e7aedc06e3a318a135f"
+      },
+      {
+        "path": "environment",
+        "digest": "sha256:1366213bcc23df6e39ce2231fe3cf8efa8cb4b208e6056c9b3828dbcf93ab70b"
+      },
+      {
+        "path": "environments/acme-googlecalendar.yaml",
+        "digest": "sha256:e32d2cb747960d2d16c5abb1c4c370b43f68edad0f87f34e8f2c7f172ba4891d"
+      },
+      {
+        "path": "httpresource",
+        "digest": "sha256:37ea8d7164c1a2e395feafd474fd79057bc4845d58fc5bd164def282804a859f"
+      },
+      {
+        "path": "packages/docs-content/resources/_examples/googlecalendar-list-events.json",
+        "digest": "sha256:703390fc4f40f10fee880c21dd744a72527770a42b712a33bddf3f2063186c2e"
+      },
+      {
+        "path": "requestlog",
+        "digest": "sha256:44d20ef1251dc1cf79b1682446b06bd9daecde9f7091396fe2d81313c52e08b9"
+      },
+      {
+        "path": "resources/googlecalendar",
+        "digest": "sha256:5d280ebbc25ee0ceb5b80d9e793a756cd0b6e4946a89b8f99dc596f47d4681f0"
+      },
+      {
+        "path": "scenario",
+        "digest": "sha256:d7b598291cfad6a1cbd287a7b94ed37f2508e5264b48de7c1ec24dc421f86104"
+      }
+    ]
+  }
+}

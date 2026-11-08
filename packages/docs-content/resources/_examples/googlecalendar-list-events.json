@@ -1,0 +1,14 @@
+{
+  "id": "googlecalendar-list-events",
+  "title": "List primary calendar events",
+  "environment": "environments/acme-googlecalendar.yaml",
+  "environmentLabel": "Acme's Google Calendar",
+  "proxy": true,
+  "outputPath": "packages/docs-content/resources/_generated/googlecalendar-list-events.json",
+  "publishedCommand": "curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-googlecalendar.yaml \\\n  | fab run /dev/stdin --proxy -- \\\n    curl -sS \"https://www.googleapis.com/calendar/v3/calendars/primary/events?updatedMin=2020-01-01T00:00:00Z&orderBy=updated&singleEvents=true&showDeleted=false&maxResults=250\"",
+  "argv": [
+    "curl",
+    "-sS",
+    "https://www.googleapis.com/calendar/v3/calendars/primary/events?updatedMin=2020-01-01T00:00:00Z&orderBy=updated&singleEvents=true&showDeleted=false&maxResults=250"
+  ]
+}

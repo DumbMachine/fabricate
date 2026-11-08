@@ -1,0 +1,38 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "googlecalendar.minimal.v1",
+  "$resource": "googlecalendar",
+  "$resourceVersion": "v3",
+  "state": {
+    "user": {
+      "email": "ops@acme.example",
+      "displayName": "Riley Chen"
+    },
+    "calendars": [
+      {
+        "id": "ops@acme.example",
+        "summary": "Riley Chen",
+        "description": "",
+        "location": "",
+        "timeZone": "America/Los_Angeles",
+        "accessRole": "owner",
+        "primary": true,
+        "hidden": false,
+        "selected": true,
+        "backgroundColor": "#9fe1e7",
+        "foregroundColor": "#000000",
+        "colorId": "14",
+        "defaultReminders": [
+          {
+            "method": "popup",
+            "minutes": 10
+          }
+        ],
+        "updated": "2026-01-01T00:00:00.000Z",
+        "etag": 1
+      }
+    ],
+    "events": []
+  }
+}

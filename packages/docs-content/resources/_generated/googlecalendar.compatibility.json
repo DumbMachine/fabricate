@@ -1,0 +1,44 @@
+{
+  "api": "Google Calendar API v3",
+  "environment": {
+    "label": "Acme Google Calendar",
+    "manifest": "environments/acme-googlecalendar.yaml",
+    "messages": 9
+  },
+  "integration": "googlecalendar",
+  "modes": {
+    "direct": {
+      "messagesAfter": 10,
+      "messagesBefore": 9,
+      "operations": {
+        "read": "passed",
+        "insert": "passed",
+        "list": "passed"
+      },
+      "status": "passed"
+    },
+    "proxy": {
+      "messagesAfter": 10,
+      "messagesBefore": 9,
+      "operations": {
+        "read": "passed",
+        "insert": "passed",
+        "list": "passed"
+      },
+      "status": "passed"
+    }
+  },
+  "operationLabels": {
+    "insert": "Insert event",
+    "list": "List events by updated",
+    "read": "Resolve primary calendar"
+  },
+  "testedAt": "2026-11-08T11:45:44.338Z",
+  "testedCommit": "d3ddaa9b1384c978b5c38551f7f847c4ebe59952",
+  "verification": {
+    "client": "googleapis@144.0.0",
+    "kind": "official-sdk",
+    "label": "Official SDK",
+    "title": "Official SDK verification"
+  }
+}

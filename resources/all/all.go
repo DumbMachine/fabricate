@@ -24,6 +24,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/ga4"
 	"github.com/dumbmachine/fabricate/resources/gainsight"
 	"github.com/dumbmachine/fabricate/resources/gmail"
+	"github.com/dumbmachine/fabricate/resources/googlecalendar"
 	"github.com/dumbmachine/fabricate/resources/googledrive"
 	"github.com/dumbmachine/fabricate/resources/greenhouse"
 	"github.com/dumbmachine/fabricate/resources/gupshup"
@@ -71,6 +72,7 @@ func Registry() *httpresource.Registry {
 		ga4.NewResource(),
 		gainsight.NewResource(),
 		gmail.NewResource(),
+		googlecalendar.NewResource(),
 		googledrive.NewResource(),
 		greenhouse.NewResource(),
 		gupshup.NewResource(),

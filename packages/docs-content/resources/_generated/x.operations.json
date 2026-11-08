@@ -1,0 +1,21 @@
+{
+  "integration": "x",
+  "api": "X v1",
+  "operations": [
+    {
+      "method": "POST",
+      "path": "/2/tweets",
+      "operationId": "CreatePost"
+    },
+    {
+      "method": "GET",
+      "path": "/2/tweets/{id}",
+      "operationId": "GetPost"
+    },
+    {
+      "method": "GET",
+      "path": "/2/users/me",
+      "operationId": "GetMe"
+    }
+  ]
+}
