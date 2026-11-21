@@ -1,0 +1,148 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "search-console.acme-site.v1",
+  "$resource": "search-console",
+  "$resourceVersion": "v1",
+  "state": {
+    "sites": [
+      {
+        "siteUrl": "sc-domain:acme-goods.com",
+        "permissionLevel": "siteOwner"
+      },
+      {
+        "siteUrl": "https://shop.acme-goods.com/",
+        "permissionLevel": "siteRestrictedUser"
+      },
+      {
+        "siteUrl": "https://unverified.example.com/",
+        "permissionLevel": "siteUnverifiedUser"
+      }
+    ],
+    "sitemaps": [
+      {
+        "siteUrl": "sc-domain:acme-goods.com",
+        "path": "https://acme-goods.com/sitemap-index.xml",
+        "lastSubmitted": "2026-11-02T08:00:00.000Z",
+        "lastDownloaded": "2026-11-14T03:12:00.000Z",
+        "isPending": false,
+        "isSitemapsIndex": true,
+        "type": "sitemap",
+        "warnings": "0",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "5",
+            "indexed": "0"
+          }
+        ]
+      },
+      {
+        "siteUrl": "sc-domain:acme-goods.com",
+        "path": "https://docs.acme-goods.com/sitemap.xml",
+        "lastSubmitted": "2026-11-02T08:00:00.000Z",
+        "lastDownloaded": "2026-11-13T21:40:00.000Z",
+        "isPending": false,
+        "isSitemapsIndex": false,
+        "type": "sitemap",
+        "warnings": "1",
+        "errors": "0",
+        "contents": [
+          {
+            "type": "web",
+            "submitted": "3",
+            "indexed": "0"
+          }
+        ]
+      }
+    ],
+    "inspections": [
+      {
+        "url": "https://acme-goods.com/",
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-12T06:21:00Z",
+        "googleCanonical": "https://acme-goods.com/",
+        "userCanonical": "https://acme-goods.com/",
+        "sitemap": [
+          "https://acme-goods.com/sitemap-0.xml"
+        ],
+        "crawledAs": "MOBILE"
+      },
+      {
+        "url": "https://acme-goods.com/blog/winter-launch/",
+        "verdict": "NEUTRAL",
+        "coverageState": "Crawled - currently not indexed",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-10T11:02:00Z",
+        "userCanonical": "https://acme-goods.com/blog/winter-launch/",
+        "sitemap": [
+          "https://acme-goods.com/sitemap-0.xml"
+        ],
+        "crawledAs": "MOBILE"
+      },
+      {
+        "url": "https://acme-goods.com/pricing/",
+        "verdict": "NEUTRAL",
+        "coverageState": "Duplicate, Google chose different canonical than user",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-09T19:45:00Z",
+        "googleCanonical": "https://www.acme-goods.com/pricing/",
+        "userCanonical": "https://acme-goods.com/pricing/",
+        "crawledAs": "MOBILE"
+      },
+      {
+        "url": "https://docs.acme-goods.com/setup",
+        "verdict": "NEUTRAL",
+        "coverageState": "Page with redirect",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "pageFetchState": "SUCCESSFUL",
+        "lastCrawlTime": "2026-11-08T04:10:00Z",
+        "crawledAs": "MOBILE"
+      }
+    ],
+    "rows": [
+      {
+        "date": "2026-11-10",
+        "page": "https://acme-goods.com/",
+        "query": "acme goods",
+        "clicks": 42,
+        "impressions": 310,
+        "position": 1.4
+      },
+      {
+        "date": "2026-11-10",
+        "page": "https://docs.acme-goods.com/setup",
+        "query": "acme goods setup",
+        "clicks": 7,
+        "impressions": 95,
+        "position": 3.2
+      },
+      {
+        "date": "2026-11-11",
+        "page": "https://acme-goods.com/blog/winter-launch/",
+        "query": "winter launch checklist",
+        "clicks": 0,
+        "impressions": 120,
+        "position": 38.5
+      },
+      {
+        "date": "2026-11-11",
+        "page": "https://shop.acme-goods.com/cart",
+        "query": "acme goods cart",
+        "clicks": 3,
+        "impressions": 20,
+        "position": 2.0
+      }
+    ]
+  }
+}

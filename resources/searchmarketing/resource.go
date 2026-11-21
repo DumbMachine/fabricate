@@ -35,7 +35,10 @@ func New(id string) *Resource {
 	return &Resource{id: id}
 }
 func (r *Resource) Descriptor() httpresource.Descriptor {
-	hosts := map[string][]string{"search-console": {"www.googleapis.com"}, "serp": {"api.dataforseo.com"}, "wordpress": {"wordpress.example.test"}}
+	// Google serves the same Search Console API on both hosts; its Discovery
+	// document names searchconsole.googleapis.com, older clients use
+	// www.googleapis.com/webmasters/.
+	hosts := map[string][]string{"search-console": {"www.googleapis.com", "searchconsole.googleapis.com"}, "serp": {"api.dataforseo.com"}, "wordpress": {"wordpress.example.test"}}
 	// Claim only the Search Console path so Drive and Gmail can share www.googleapis.com.
 	prefixes := map[string]map[string]string{"search-console": {"www.googleapis.com": "/webmasters/"}}
 	spec, _ := files.ReadFile(r.id + "/openapi.json")
@@ -50,7 +53,11 @@ func (r *Resource) Contract() httpresource.Contract {
 func (r *Resource) Scenarios() httpresource.ScenarioCodec { return codec{r.id} }
 func (r *Resource) ScenarioDocuments() ([]scenario.Document, error) {
 	docs := []scenario.Document{}
-	for _, n := range []string{"minimal.v1", "fitfoodie.v1"} {
+	names := []string{"minimal.v1", "fitfoodie.v1"}
+	if r.id == "search-console" {
+		names = append(names, "acme-site.v1")
+	}
+	for _, n := range names {
 		b, e := files.ReadFile(r.id + "/" + n + ".json")
 		if e != nil {
 			return nil, e
@@ -91,8 +98,11 @@ func (c codec) Validate(_ context.Context, d scenario.Document) error {
 	if e := json.Unmarshal(d.State, &state); e != nil {
 		return e
 	}
-	if len(state) != 1 {
-		return fmt.Errorf("unsupported state fields")
+	for key := range state {
+		optional := c.id == "search-console" && (key == "sites" || key == "sitemaps" || key == "inspections")
+		if key != c.key() && !optional {
+			return fmt.Errorf("unsupported state field %q", key)
+		}
 	}
 	raw, ok := state[c.key()]
 	if !ok {
@@ -104,6 +114,15 @@ func (c codec) Validate(_ context.Context, d scenario.Document) error {
 	}
 	if e := json.Unmarshal(raw, &items); e != nil {
 		return e
+	}
+	if c.id == "search-console" {
+		var all map[string][]map[string]any
+		if e := json.Unmarshal(d.State, &all); e != nil {
+			return e
+		}
+		if e := validateSearchConsole(all); e != nil {
+			return e
+		}
 	}
 	for _, item := range items {
 		switch c.id {
@@ -163,6 +182,10 @@ func (r *Resource) NewServer(ctx context.Context, d httpresource.ServerDependenc
 	switch r.id {
 	case "search-console":
 		mux.HandleFunc("POST /webmasters/v3/sites/{siteUrl}/searchAnalytics/query", s.query)
+		mux.HandleFunc("GET /webmasters/v3/sites", s.sites)
+		mux.HandleFunc("GET /webmasters/v3/sites/{siteUrl}/sitemaps", s.sitemaps)
+		mux.HandleFunc("PUT /webmasters/v3/sites/{siteUrl}/sitemaps/{feedpath}", s.submitSitemap)
+		mux.HandleFunc("POST /v1/urlInspection/index:inspect", s.inspect)
 	case "serp":
 		mux.HandleFunc("POST /v3/serp/google/organic/live/advanced", s.serp)
 	case "wordpress":
@@ -234,6 +257,18 @@ func (s *server) query(w http.ResponseWriter, r *http.Request) {
 	if !decode(w, r, &in) {
 		return
 	}
+	// Google's Discovery document lists these enums in uppercase (PAGE,
+	// EQUALS) while its guides use lowercase; the API accepts either.
+	for i := range in.Dimensions {
+		in.Dimensions[i] = strings.ToLower(in.Dimensions[i])
+	}
+	for gi := range in.Groups {
+		in.Groups[gi].GroupType = strings.ToLower(in.Groups[gi].GroupType)
+		for fi := range in.Groups[gi].Filters {
+			f := &in.Groups[gi].Filters[fi]
+			f.Dimension, f.Operator = strings.ToLower(f.Dimension), strings.ToLower(f.Operator)
+		}
+	}
 	for _, d := range []string{in.Start, in.End} {
 		if _, e := time.Parse("2006-01-02", d); e != nil {
 			write(w, 400, map[string]any{"error": "valid startDate and endDate required"})
@@ -275,14 +310,20 @@ func (s *server) query(w http.ResponseWriter, r *http.Request) {
 	}
 	groups := map[string]*agg{}
 	site := r.PathValue("siteUrl")
-	if !strings.HasPrefix(site, "https://") {
-		write(w, 400, map[string]any{"error": "sandbox supports URL-prefix properties"})
+	if !strings.HasPrefix(site, "https://") && !strings.HasPrefix(site, "http://") && !strings.HasPrefix(site, "sc-domain:") {
+		write(w, 400, map[string]any{"error": "siteUrl must be a URL-prefix or sc-domain: property"})
 		return
+	}
+	if len(state["sites"]) > 0 {
+		if _, ok := gscSite(state, site); !ok {
+			gscDenied(w, site)
+			return
+		}
 	}
 	for _, row := range state["rows"] {
 		date, _ := row["date"].(string)
 		page, _ := row["page"].(string)
-		if date < in.Start || date > in.End || !strings.HasPrefix(page, site) {
+		if date < in.Start || date > in.End || !inProperty(site, page) {
 			continue
 		}
 		matched := true

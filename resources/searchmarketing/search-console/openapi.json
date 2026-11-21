@@ -6,6 +6,9 @@
   },
   "servers": [
     {
+      "url": "https://searchconsole.googleapis.com"
+    },
+    {
       "url": "https://www.googleapis.com"
     }
   ],
@@ -77,6 +80,117 @@
             }
           }
         ],
+        "x-access-readonly": true
+      }
+    },
+    "/webmasters/v3/sites": {
+      "get": {
+        "operationId": "sites.list",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "x-access-readonly": true
+      }
+    },
+    "/webmasters/v3/sites/{siteUrl}/sitemaps": {
+      "get": {
+        "operationId": "sitemaps.list",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "siteUrl",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "x-access-readonly": true
+      }
+    },
+    "/webmasters/v3/sites/{siteUrl}/sitemaps/{feedpath}": {
+      "put": {
+        "operationId": "sitemaps.submit",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "siteUrl",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "feedpath",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Submitted"
+          }
+        }
+      }
+    },
+    "/v1/urlInspection/index:inspect": {
+      "post": {
+        "operationId": "urlInspection.index.inspect",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "inspectionUrl",
+                  "siteUrl"
+                ],
+                "properties": {
+                  "inspectionUrl": {
+                    "type": "string"
+                  },
+                  "siteUrl": {
+                    "type": "string"
+                  },
+                  "languageCode": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
         "x-access-readonly": true
       }
     }
