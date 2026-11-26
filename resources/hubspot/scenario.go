@@ -46,6 +46,36 @@ type fixtureState struct {
 	Companies []fixtureObject `json:"companies"`
 	Deals     []fixtureObject `json:"deals"`
 	Tickets   []fixtureObject `json:"tickets"`
+	Notes     []fixtureObject `json:"notes,omitempty"`
+	Tasks     []fixtureObject `json:"tasks,omitempty"`
+	Meetings  []fixtureObject `json:"meetings,omitempty"`
+	Calls     []fixtureObject `json:"calls,omitempty"`
+	Emails    []fixtureObject `json:"emails,omitempty"`
+	// Associations link two objects; reads are symmetric.
+	Associations []fixtureAssociation `json:"associations,omitempty"`
+}
+
+type fixtureAssociation struct {
+	FromType string `json:"fromType"`
+	FromID   string `json:"fromId"`
+	ToType   string `json:"toType"`
+	ToID     string `json:"toId"`
+}
+
+// objectGroups lists every object collection in a fixed order.
+func (state fixtureState) objectGroups() []struct {
+	kind    string
+	objects []fixtureObject
+} {
+	return []struct {
+		kind    string
+		objects []fixtureObject
+	}{
+		{"contacts", state.Contacts}, {"companies", state.Companies},
+		{"deals", state.Deals}, {"tickets", state.Tickets},
+		{"notes", state.Notes}, {"tasks", state.Tasks}, {"meetings", state.Meetings},
+		{"calls", state.Calls}, {"emails", state.Emails},
+	}
 }
 
 type fixtureObject struct {
@@ -75,15 +105,7 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 		return err
 	}
 	seen := map[string]struct{}{}
-	for _, item := range []struct {
-		kind    string
-		objects []fixtureObject
-	}{
-		{"contacts", state.Contacts},
-		{"companies", state.Companies},
-		{"deals", state.Deals},
-		{"tickets", state.Tickets},
-	} {
+	for _, item := range state.objectGroups() {
 		for i, object := range item.objects {
 			if object.ID == "" || object.Properties == nil {
 				return fmt.Errorf("hubspot scenario: %s[%d] requires id and properties", item.kind, i)
@@ -93,6 +115,13 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 				return fmt.Errorf("hubspot scenario: duplicate %s id %q", item.kind, object.ID)
 			}
 			seen[key] = struct{}{}
+		}
+	}
+	for i, a := range state.Associations {
+		for _, end := range []struct{ t, id string }{{a.FromType, a.FromID}, {a.ToType, a.ToID}} {
+			if _, ok := seen[end.t+"/"+end.id]; !ok {
+				return fmt.Errorf("hubspot scenario: associations[%d] references unknown %s %q", i, end.t, end.id)
+			}
 		}
 	}
 	return nil
@@ -118,15 +147,7 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 	if _, err := tx.ExecContext(ctx, "DELETE FROM objects"); err != nil {
 		return fmt.Errorf("hubspot scenario: clear objects: %w", err)
 	}
-	for _, item := range []struct {
-		kind    string
-		objects []fixtureObject
-	}{
-		{"contacts", state.Contacts},
-		{"companies", state.Companies},
-		{"deals", state.Deals},
-		{"tickets", state.Tickets},
-	} {
+	for _, item := range state.objectGroups() {
 		for _, object := range item.objects {
 			raw, err := json.Marshal(object.Properties)
 			if err != nil {
@@ -143,6 +164,15 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 			}
 		}
 	}
+	if _, err := tx.ExecContext(ctx, "DELETE FROM associations"); err != nil {
+		return fmt.Errorf("hubspot scenario: clear associations: %w", err)
+	}
+	for _, a := range state.Associations {
+		if _, err := tx.ExecContext(ctx, `INSERT OR IGNORE INTO associations(from_type, from_id, to_type, to_id) VALUES(?,?,?,?)`,
+			a.FromType, a.FromID, a.ToType, a.ToID); err != nil {
+			return fmt.Errorf("hubspot scenario: insert association: %w", err)
+		}
+	}
 	if err := tx.Commit(); err != nil {
 		return fmt.Errorf("hubspot scenario: commit load: %w", err)
 	}
@@ -155,7 +185,7 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 		Deals: []fixtureObject{}, Tickets: []fixtureObject{},
 	}
 	rows, err := db.QueryContext(ctx, `SELECT object_type, id, properties, archived, created_at, updated_at
-		FROM objects ORDER BY object_type, id`)
+		FROM objects ORDER BY object_type, CAST(id AS INTEGER), id`)
 	if err != nil {
 		return scenario.Document{}, fmt.Errorf("hubspot scenario: dump objects: %w", err)
 	}
@@ -182,11 +212,36 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 			state.Deals = append(state.Deals, object)
 		case "tickets":
 			state.Tickets = append(state.Tickets, object)
+		case "notes":
+			state.Notes = append(state.Notes, object)
+		case "tasks":
+			state.Tasks = append(state.Tasks, object)
+		case "meetings":
+			state.Meetings = append(state.Meetings, object)
+		case "calls":
+			state.Calls = append(state.Calls, object)
+		case "emails":
+			state.Emails = append(state.Emails, object)
 		default:
 			return scenario.Document{}, fmt.Errorf("hubspot scenario: unknown object type %q", objectType)
 		}
 	}
 	if err := rows.Err(); err != nil {
+		return scenario.Document{}, err
+	}
+	assocRows, err := db.QueryContext(ctx, `SELECT from_type, from_id, to_type, to_id FROM associations ORDER BY from_type, CAST(from_id AS INTEGER), from_id, to_type, CAST(to_id AS INTEGER), to_id`)
+	if err != nil {
+		return scenario.Document{}, fmt.Errorf("hubspot scenario: dump associations: %w", err)
+	}
+	defer assocRows.Close()
+	for assocRows.Next() {
+		var a fixtureAssociation
+		if err := assocRows.Scan(&a.FromType, &a.FromID, &a.ToType, &a.ToID); err != nil {
+			return scenario.Document{}, err
+		}
+		state.Associations = append(state.Associations, a)
+	}
+	if err := assocRows.Err(); err != nil {
 		return scenario.Document{}, err
 	}
 	raw, err := json.Marshal(state)
