@@ -1,0 +1,1963 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "googlecalendar.nextdim-sales.v1",
+  "$resource": "googlecalendar",
+  "$resourceVersion": "v3",
+  "state": {
+    "user": {
+      "email": "maya@nextdim.io",
+      "displayName": "Maya Rao"
+    },
+    "calendars": [
+      {
+        "id": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "summary": "Pilots and customers",
+        "description": "Pilot check-ins, readouts and customer QBRs.",
+        "location": "",
+        "timeZone": "America/New_York",
+        "accessRole": "owner",
+        "primary": false,
+        "hidden": false,
+        "selected": true,
+        "backgroundColor": "#4986e7",
+        "foregroundColor": "#000000",
+        "colorId": "16",
+        "defaultReminders": [
+          {
+            "method": "popup",
+            "minutes": 10
+          }
+        ],
+        "updated": "2026-02-02T15:00:00.000Z",
+        "etag": 3
+      },
+      {
+        "id": "c_e21f6a08d9b74c35@group.calendar.google.com",
+        "summary": "NextDimension holidays",
+        "description": "Company holidays.",
+        "location": "",
+        "timeZone": "America/New_York",
+        "accessRole": "reader",
+        "primary": false,
+        "hidden": false,
+        "selected": true,
+        "backgroundColor": "#16a765",
+        "foregroundColor": "#000000",
+        "colorId": "8",
+        "defaultReminders": [
+          {
+            "method": "email",
+            "minutes": 1440
+          }
+        ],
+        "updated": "2026-01-05T09:00:00.000Z",
+        "etag": 2
+      },
+      {
+        "id": "maya@nextdim.io",
+        "summary": "maya@nextdim.io",
+        "description": "",
+        "location": "New York",
+        "timeZone": "America/New_York",
+        "accessRole": "owner",
+        "primary": true,
+        "hidden": false,
+        "selected": true,
+        "backgroundColor": "#9fe1e7",
+        "foregroundColor": "#000000",
+        "colorId": "14",
+        "defaultReminders": [
+          {
+            "method": "popup",
+            "minutes": 10
+          }
+        ],
+        "updated": "2026-01-12T15:00:00.000Z",
+        "etag": 1
+      }
+    ],
+    "events": [
+      {
+        "id": "ndevt00000040",
+        "calendarId": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Pilot check-in: Oakmont GI Center x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Tessa Lindqvist <tessa.lindqvist@oakmontgi.example>; Marcus Whitfield <marcus.whitfield@oakmontgi.example>\nHubSpot deal: Oakmont GI Center - AI Receptionist + Recall & Reactivation (id 5100005)\nAgenda: pilot metrics, escalations, open items",
+        "location": "https://meet.nextdim.example/120-6992",
+        "start": {
+          "dateTime": "2026-11-11T17:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-11T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-07T17:00:00.000Z",
+        "updated": "2026-11-07T17:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000040@google.com",
+        "etag": 31,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000042",
+        "calendarId": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Pilot check-in: Bluff Point Digestive x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Greg Alvarado <greg.alvarado@bluffpointdigestive.example>; Dana Pruitt <dana.pruitt@bluffpointdigestive.example>\nHubSpot deal: Bluff Point Digestive - AI Receptionist (id 5100006)\nAgenda: pilot metrics, escalations, open items",
+        "location": "https://meet.nextdim.example/292-7146",
+        "start": {
+          "dateTime": "2026-11-13T17:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-13T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-09T17:00:00.000Z",
+        "updated": "2026-11-09T17:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000042@google.com",
+        "etag": 1,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000047",
+        "calendarId": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Pilot check-in: Oakmont GI Center x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Tessa Lindqvist <tessa.lindqvist@oakmontgi.example>; Marcus Whitfield <marcus.whitfield@oakmontgi.example>\nHubSpot deal: Oakmont GI Center - AI Receptionist + Recall & Reactivation (id 5100005)\nAgenda: pilot metrics, escalations, open items",
+        "location": "https://meet.nextdim.example/300-5009",
+        "start": {
+          "dateTime": "2026-11-18T17:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-18T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-14T17:00:00.000Z",
+        "updated": "2026-11-14T17:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000047@google.com",
+        "etag": 16,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000050",
+        "calendarId": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Pilot check-in: Bluff Point Digestive x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Greg Alvarado <greg.alvarado@bluffpointdigestive.example>; Dana Pruitt <dana.pruitt@bluffpointdigestive.example>\nHubSpot deal: Bluff Point Digestive - AI Receptionist (id 5100006)\nAgenda: pilot metrics, escalations, open items",
+        "location": "https://meet.nextdim.example/203-2077",
+        "start": {
+          "dateTime": "2026-11-20T17:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-20T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-11T17:00:00.000Z",
+        "updated": "2026-11-11T17:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000050@google.com",
+        "etag": 35,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000053",
+        "calendarId": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Pilot check-in: Maple Grove Gastroenterology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Kira Lindgren <kira.lindgren@maplegrovegi.example>; Fiona Keane <fiona.keane@maplegrovegi.example>\nHubSpot deal: Maple Grove Gastroenterology - Referral Management (id 5100023)\nAgenda: pilot metrics, escalations, open items",
+        "location": "https://meet.nextdim.example/306-3441",
+        "start": {
+          "dateTime": "2026-11-24T17:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-24T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-21T17:00:00.000Z",
+        "updated": "2026-11-21T17:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000053@google.com",
+        "etag": 35,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000065",
+        "calendarId": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Customer QBR: Pinecrest Gastroenterology",
+        "description": "Quarterly business review. Attendees: Maya Rao; Tomas Reyes (forward-deployed engineer); Pinecrest Gastroenterology leadership.\nTopics: AI resolution trend, bookings uplift, expansion options.",
+        "location": "https://meet.nextdim.example/994-9080",
+        "start": {
+          "dateTime": "2026-11-30T17:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-30T18:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-22T17:00:00.000Z",
+        "updated": "2026-11-22T17:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000065@google.com",
+        "etag": 32,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000068",
+        "calendarId": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Pilot readout: Oakmont GI Center x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Tessa Lindqvist <tessa.lindqvist@oakmontgi.example>; Marcus Whitfield <marcus.whitfield@oakmontgi.example>\nHubSpot deal: Oakmont GI Center - AI Receptionist + Recall & Reactivation (id 5100005)\nAgenda: pilot results vs. scorecard, rollout plan, contract",
+        "location": "https://meet.nextdim.example/989-2901",
+        "start": {
+          "dateTime": "2026-12-01T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-01T16:45:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000068@google.com",
+        "etag": 38,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000071",
+        "calendarId": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Customer QBR: Riverbend GI Partners",
+        "description": "Quarterly business review. Attendees: Maya Rao; Tomas Reyes (forward-deployed engineer); Riverbend GI Partners leadership.\nTopics: AI resolution trend, bookings uplift, expansion options.",
+        "location": "https://meet.nextdim.example/479-8868",
+        "start": {
+          "dateTime": "2026-12-02T17:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-02T18:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-23T17:00:00.000Z",
+        "updated": "2026-11-23T17:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000071@google.com",
+        "etag": 5,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000074",
+        "calendarId": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Pilot readout: Bluff Point Digestive x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Greg Alvarado <greg.alvarado@bluffpointdigestive.example>; Dana Pruitt <dana.pruitt@bluffpointdigestive.example>\nHubSpot deal: Bluff Point Digestive - AI Receptionist (id 5100006)\nAgenda: pilot results vs. scorecard, rollout plan, contract",
+        "location": "https://meet.nextdim.example/710-3007",
+        "start": {
+          "dateTime": "2026-12-03T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-03T16:45:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000074@google.com",
+        "etag": 12,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000076",
+        "calendarId": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Pilot check-in: Maple Grove Gastroenterology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Kira Lindgren <kira.lindgren@maplegrovegi.example>; Fiona Keane <fiona.keane@maplegrovegi.example>\nHubSpot deal: Maple Grove Gastroenterology - Referral Management (id 5100023)\nAgenda: pilot metrics, escalations, open items",
+        "location": "https://meet.nextdim.example/387-7893",
+        "start": {
+          "dateTime": "2026-12-04T17:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-04T17:45:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000076@google.com",
+        "etag": 10,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000078",
+        "calendarId": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Customer QBR: Bayview Digestive Institute",
+        "description": "Quarterly business review. Attendees: Maya Rao; Tomas Reyes (forward-deployed engineer); Bayview Digestive Institute leadership.\nTopics: AI resolution trend, bookings uplift, expansion options.",
+        "location": "https://meet.nextdim.example/833-5791",
+        "start": {
+          "dateTime": "2026-12-07T17:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-07T18:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000078@google.com",
+        "etag": 39,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000079",
+        "calendarId": "c_7d3a91e2b4c8450f@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Pilot check-in: Coastal Specialists IPA x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Keiko Yamada <keiko.yamada@coastalspecialists.example>; Zoe Jovanovic <zoe.jovanovic@coastalspecialists.example>\nHubSpot deal: Coastal Specialists IPA - AI + Human Managed Service (id 5100019)\nAgenda: pilot metrics, escalations, open items",
+        "location": "https://meet.nextdim.example/107-1032",
+        "start": {
+          "dateTime": "2026-12-08T17:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-08T17:45:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000079@google.com",
+        "etag": 5,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000054",
+        "calendarId": "c_e21f6a08d9b74c35@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Thanksgiving Day",
+        "description": "NextDimension holiday.",
+        "location": "",
+        "start": {
+          "date": "2026-11-26"
+        },
+        "end": {
+          "date": "2026-11-27"
+        },
+        "created": "2026-01-05T09:00:00.000Z",
+        "updated": "2026-01-05T09:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000054@google.com",
+        "etag": 3,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000055",
+        "calendarId": "c_e21f6a08d9b74c35@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Day after Thanksgiving (company holiday)",
+        "description": "NextDimension holiday.",
+        "location": "",
+        "start": {
+          "date": "2026-11-27"
+        },
+        "end": {
+          "date": "2026-11-28"
+        },
+        "created": "2026-01-05T09:00:00.000Z",
+        "updated": "2026-01-05T09:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000055@google.com",
+        "etag": 3,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000083",
+        "calendarId": "c_e21f6a08d9b74c35@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Christmas Eve (half day)",
+        "description": "NextDimension holiday.",
+        "location": "",
+        "start": {
+          "date": "2026-12-24"
+        },
+        "end": {
+          "date": "2026-12-25"
+        },
+        "created": "2026-01-05T09:00:00.000Z",
+        "updated": "2026-01-05T09:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000083@google.com",
+        "etag": 3,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000084",
+        "calendarId": "c_e21f6a08d9b74c35@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "Christmas Day",
+        "description": "NextDimension holiday.",
+        "location": "",
+        "start": {
+          "date": "2026-12-25"
+        },
+        "end": {
+          "date": "2026-12-26"
+        },
+        "created": "2026-01-05T09:00:00.000Z",
+        "updated": "2026-01-05T09:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000084@google.com",
+        "etag": 3,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000085",
+        "calendarId": "c_e21f6a08d9b74c35@group.calendar.google.com",
+        "status": "confirmed",
+        "summary": "New Year's Day",
+        "description": "NextDimension holiday.",
+        "location": "",
+        "start": {
+          "date": "2027-01-01"
+        },
+        "end": {
+          "date": "2027-01-02"
+        },
+        "created": "2026-01-05T09:00:00.000Z",
+        "updated": "2026-01-05T09:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000085@google.com",
+        "etag": 3,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000001",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Meridian GI Associates x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Ian Dhillon <ian.dhillon@meridiangi.example>; Alma Sandoval <alma.sandoval@meridiangi.example>\nHubSpot deal: Meridian GI Associates - AI + Human Managed Service (id 5100007)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/193-4011",
+        "start": {
+          "dateTime": "2026-09-09T16:12:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-09T16:42:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-03T16:12:00.000Z",
+        "updated": "2026-09-03T16:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000001@google.com",
+        "etag": 13,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000002",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Harbor GI x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Elena Marsh <elena.marsh@harborgi.example>; Raymond Tull <raymond.tull@harborgi.example>\nHubSpot deal: Harbor GI - AI + Human Managed Service (id 5100001)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/885-4295",
+        "start": {
+          "dateTime": "2026-09-09T18:12:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-09T18:42:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-04T18:12:00.000Z",
+        "updated": "2026-09-04T18:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000002@google.com",
+        "etag": 32,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000003",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Cedar Valley Digestive Care x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Leah Okafor <leah.okafor@cedarvalleydigestive.example>; Victor Hale <victor.hale@cedarvalleydigestive.example>\nHubSpot deal: Cedar Valley Digestive Care - AI Receptionist + Recall & Reactivation (id 5100003)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/340-3964",
+        "start": {
+          "dateTime": "2026-09-11T17:05:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-11T17:35:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-06T17:05:00.000Z",
+        "updated": "2026-09-06T17:05:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000003@google.com",
+        "etag": 13,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000004",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Pinecrest Gastroenterology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Claire Donnelly <claire.donnelly@pinecrestgi.example>; Hari Venkat <hari.venkat@pinecrestgi.example>\nHubSpot deal: Pinecrest Gastroenterology - Prior Authorization (id 5100021)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/339-3100",
+        "start": {
+          "dateTime": "2026-09-11T19:50:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-11T20:20:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-05T19:50:00.000Z",
+        "updated": "2026-09-05T19:50:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000004@google.com",
+        "etag": 3,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000005",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Summit GI Associates x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Owen Pritchard <owen.pritchard@summitgi.example>; Anika Desai <anika.desai@summitgi.example>\nHubSpot deal: Summit GI Associates - RCM Managed Service + Prior Authorization (id 5100002)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/145-2072",
+        "start": {
+          "dateTime": "2026-09-14T16:34:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-14T17:04:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-05T16:34:00.000Z",
+        "updated": "2026-09-05T16:34:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000005@google.com",
+        "etag": 7,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000006",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Riverbend GI Partners x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Devon Elwood <devon.elwood@riverbendgi.example>; Viktor Keane <viktor.keane@riverbendgi.example>\nHubSpot deal: Riverbend GI Partners - Insurance Verification + RCM Managed Service (id 5100022)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/631-2529",
+        "start": {
+          "dateTime": "2026-09-15T18:20:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-15T18:50:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-07T18:20:00.000Z",
+        "updated": "2026-09-07T18:20:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000006@google.com",
+        "etag": 4,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000007",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Harbor GI x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Elena Marsh <elena.marsh@harborgi.example>; Raymond Tull <raymond.tull@harborgi.example>\nHubSpot deal: Harbor GI - AI + Human Managed Service (id 5100001)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/187-4451",
+        "start": {
+          "dateTime": "2026-09-18T18:12:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-18T18:42:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-11T18:12:00.000Z",
+        "updated": "2026-09-11T18:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000007@google.com",
+        "etag": 4,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000008",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Coastal Specialists IPA x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Keiko Yamada <keiko.yamada@coastalspecialists.example>; Zoe Jovanovic <zoe.jovanovic@coastalspecialists.example>\nHubSpot deal: Coastal Specialists IPA - AI + Human Managed Service (id 5100019)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/552-3967",
+        "start": {
+          "dateTime": "2026-09-23T17:12:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-23T17:42:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-14T17:12:00.000Z",
+        "updated": "2026-09-14T17:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000008@google.com",
+        "etag": 25,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000009",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Maple Grove Gastroenterology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Kira Lindgren <kira.lindgren@maplegrovegi.example>; Fiona Keane <fiona.keane@maplegrovegi.example>\nHubSpot deal: Maple Grove Gastroenterology - Referral Management (id 5100023)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/369-6727",
+        "start": {
+          "dateTime": "2026-09-24T18:12:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-24T18:42:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-17T18:12:00.000Z",
+        "updated": "2026-09-17T18:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000009@google.com",
+        "etag": 25,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000010",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Meridian GI Associates x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Ian Dhillon <ian.dhillon@meridiangi.example>; Alma Sandoval <alma.sandoval@meridiangi.example>\nHubSpot deal: Meridian GI Associates - AI + Human Managed Service (id 5100007)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/146-8409",
+        "start": {
+          "dateTime": "2026-09-25T16:12:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-25T16:42:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-17T16:12:00.000Z",
+        "updated": "2026-09-17T16:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000010@google.com",
+        "etag": 18,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000011",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Summit GI Associates x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Owen Pritchard <owen.pritchard@summitgi.example>; Anika Desai <anika.desai@summitgi.example>\nHubSpot deal: Summit GI Associates - RCM Managed Service + Prior Authorization (id 5100002)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/966-6860",
+        "start": {
+          "dateTime": "2026-09-25T16:34:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-25T17:04:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-16T16:34:00.000Z",
+        "updated": "2026-09-16T16:34:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000011@google.com",
+        "etag": 14,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000012",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Riverbend GI Partners x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Devon Elwood <devon.elwood@riverbendgi.example>; Viktor Keane <viktor.keane@riverbendgi.example>\nHubSpot deal: Riverbend GI Partners - Insurance Verification + RCM Managed Service (id 5100022)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/316-3671",
+        "start": {
+          "dateTime": "2026-09-29T18:20:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-29T18:50:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-21T18:20:00.000Z",
+        "updated": "2026-09-21T18:20:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000012@google.com",
+        "etag": 34,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000013",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Cedar Valley Digestive Care x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Leah Okafor <leah.okafor@cedarvalleydigestive.example>; Victor Hale <victor.hale@cedarvalleydigestive.example>\nHubSpot deal: Cedar Valley Digestive Care - AI Receptionist + Recall & Reactivation (id 5100003)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/282-7392",
+        "start": {
+          "dateTime": "2026-09-30T17:05:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-09-30T17:35:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-21T17:05:00.000Z",
+        "updated": "2026-09-21T17:05:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000013@google.com",
+        "etag": 6,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000014",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Oakmont GI Center x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Tessa Lindqvist <tessa.lindqvist@oakmontgi.example>; Marcus Whitfield <marcus.whitfield@oakmontgi.example>\nHubSpot deal: Oakmont GI Center - AI Receptionist + Recall & Reactivation (id 5100005)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/394-9733",
+        "start": {
+          "dateTime": "2026-10-02T14:50:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-02T15:20:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-25T14:50:00.000Z",
+        "updated": "2026-09-25T14:50:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000014@google.com",
+        "etag": 31,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000015",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Bluff Point Digestive x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Greg Alvarado <greg.alvarado@bluffpointdigestive.example>; Dana Pruitt <dana.pruitt@bluffpointdigestive.example>\nHubSpot deal: Bluff Point Digestive - AI Receptionist (id 5100006)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/781-2795",
+        "start": {
+          "dateTime": "2026-10-02T19:12:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-02T19:42:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-29T19:12:00.000Z",
+        "updated": "2026-09-29T19:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000015@google.com",
+        "etag": 28,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000016",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Pinecrest Gastroenterology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Claire Donnelly <claire.donnelly@pinecrestgi.example>; Hari Venkat <hari.venkat@pinecrestgi.example>\nHubSpot deal: Pinecrest Gastroenterology - Prior Authorization (id 5100021)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/254-3820",
+        "start": {
+          "dateTime": "2026-10-02T19:50:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-02T20:20:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-26T19:50:00.000Z",
+        "updated": "2026-09-26T19:50:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000016@google.com",
+        "etag": 24,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000017",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Coastal Specialists IPA x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Keiko Yamada <keiko.yamada@coastalspecialists.example>; Zoe Jovanovic <zoe.jovanovic@coastalspecialists.example>\nHubSpot deal: Coastal Specialists IPA - AI + Human Managed Service (id 5100019)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/440-8282",
+        "start": {
+          "dateTime": "2026-10-07T17:12:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-07T17:42:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-09-30T17:12:00.000Z",
+        "updated": "2026-09-30T17:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000017@google.com",
+        "etag": 14,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000018",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Oakmont GI Center x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Tessa Lindqvist <tessa.lindqvist@oakmontgi.example>; Marcus Whitfield <marcus.whitfield@oakmontgi.example>\nHubSpot deal: Oakmont GI Center - AI Receptionist + Recall & Reactivation (id 5100005)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/770-8915",
+        "start": {
+          "dateTime": "2026-10-09T14:50:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-09T15:20:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-01T14:50:00.000Z",
+        "updated": "2026-10-01T14:50:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000018@google.com",
+        "etag": 15,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000019",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Bluff Point Digestive x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Greg Alvarado <greg.alvarado@bluffpointdigestive.example>; Dana Pruitt <dana.pruitt@bluffpointdigestive.example>\nHubSpot deal: Bluff Point Digestive - AI Receptionist (id 5100006)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/324-2515",
+        "start": {
+          "dateTime": "2026-10-09T19:12:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-09T19:42:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-05T19:12:00.000Z",
+        "updated": "2026-10-05T19:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000019@google.com",
+        "etag": 40,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000020",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Maple Grove Gastroenterology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Kira Lindgren <kira.lindgren@maplegrovegi.example>; Fiona Keane <fiona.keane@maplegrovegi.example>\nHubSpot deal: Maple Grove Gastroenterology - Referral Management (id 5100023)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/412-9185",
+        "start": {
+          "dateTime": "2026-10-12T18:12:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-12T18:42:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-05T18:12:00.000Z",
+        "updated": "2026-10-05T18:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000020@google.com",
+        "etag": 19,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000021",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Highland Digestive Partners x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Elise Maddox <elise.maddox@highlanddigestive.example>; Elise Zamora <elise.zamora@highlanddigestive.example>\nHubSpot deal: Highland Digestive Partners - AI + Human Managed Service (id 5100012)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/943-2638",
+        "start": {
+          "dateTime": "2026-10-19T19:20:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-19T19:50:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-13T19:20:00.000Z",
+        "updated": "2026-10-13T19:20:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000021@google.com",
+        "etag": 9,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000022",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Sagebrush Dermatology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Jules Underhill <jules.underhill@sagebrushderm.example>; Talia Halvorsen <talia.halvorsen@sagebrushderm.example>\nHubSpot deal: Sagebrush Dermatology - AI Receptionist + Insurance Verification (id 5100016)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/142-4447",
+        "start": {
+          "dateTime": "2026-10-20T18:50:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-20T19:20:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-12T18:50:00.000Z",
+        "updated": "2026-10-12T18:50:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000022@google.com",
+        "etag": 38,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000023",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Weekly pipeline review (Daniel + Maya)",
+        "description": "Weekly pipeline and forecast review. Attendees: Daniel Whitaker; Maya Rao.\nAgenda: commit vs. best case, slipped deals, pilots converting.",
+        "location": "https://meet.nextdim.example/pipeline",
+        "start": {
+          "dateTime": "2026-10-26T14:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-26T15:15:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-22T14:30:00.000Z",
+        "updated": "2026-10-22T14:30:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000023@google.com",
+        "etag": 34,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000024",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Redwood Gastroenterology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Emeka Svensson <emeka.svensson@redwoodgi.example>; Farid Vasquez <farid.vasquez@redwoodgi.example>\nHubSpot deal: Redwood Gastroenterology - Prior Authorization (id 5100026)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/899-1639",
+        "start": {
+          "dateTime": "2026-10-29T14:20:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-29T14:50:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-26T14:20:00.000Z",
+        "updated": "2026-10-26T14:20:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000024@google.com",
+        "etag": 13,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000025",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "GTM engineering hours",
+        "description": "Block for HubSpot workflows, enrichment and reporting.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-10-29T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-29T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-23T16:00:00.000Z",
+        "updated": "2026-10-23T16:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000025@google.com",
+        "etag": 11,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000026",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Crescent Bay Gastroenterology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Nolan Abara <nolan.abara@crescentbaygi.example>; Boris Ostrander <boris.ostrander@crescentbaygi.example>\nHubSpot deal: Crescent Bay Gastroenterology - Prior Authorization + Insurance Verification (id 5100011)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/999-7129",
+        "start": {
+          "dateTime": "2026-10-30T18:12:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-30T18:42:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-25T18:12:00.000Z",
+        "updated": "2026-10-25T18:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000026@google.com",
+        "etag": 6,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000027",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Granite State GI x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Ulrich Nakamura <ulrich.nakamura@granitestategi.example>; Greta Calloway <greta.calloway@granitestategi.example>\nHubSpot deal: Granite State GI - AI Receptionist (id 5100025)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/691-8476",
+        "start": {
+          "dateTime": "2026-10-30T19:05:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-30T19:35:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-21T19:05:00.000Z",
+        "updated": "2026-10-21T19:05:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000027@google.com",
+        "etag": 15,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000028",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Highland Digestive Partners x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Elise Maddox <elise.maddox@highlanddigestive.example>; Elise Zamora <elise.zamora@highlanddigestive.example>\nHubSpot deal: Highland Digestive Partners - AI + Human Managed Service (id 5100012)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing\nOutcome: no-show. Prospect did not join; Maya waited 15 minutes.",
+        "location": "https://meet.nextdim.example/672-3239",
+        "start": {
+          "dateTime": "2026-10-30T19:20:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-10-30T19:50:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-26T19:20:00.000Z",
+        "updated": "2026-10-26T19:20:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000028@google.com",
+        "etag": 31,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000029",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Weekly pipeline review (Daniel + Maya)",
+        "description": "Weekly pipeline and forecast review. Attendees: Daniel Whitaker; Maya Rao.\nAgenda: commit vs. best case, slipped deals, pilots converting.",
+        "location": "https://meet.nextdim.example/pipeline",
+        "start": {
+          "dateTime": "2026-11-02T14:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-02T15:15:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-26T14:30:00.000Z",
+        "updated": "2026-10-26T14:30:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000029@google.com",
+        "etag": 38,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000030",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Alder Park Gastroenterology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Vera Jaramillo <vera.jaramillo@alderparkgi.example>; Farid Sandoval <farid.sandoval@alderparkgi.example>\nHubSpot deal: Alder Park Gastroenterology - Recall & Reactivation + Referral Management (id 5100008)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/155-3972",
+        "start": {
+          "dateTime": "2026-11-03T14:05:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-03T14:35:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-26T14:05:00.000Z",
+        "updated": "2026-10-26T14:05:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000030@google.com",
+        "etag": 30,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000031",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "GTM engineering hours",
+        "description": "Block for HubSpot workflows, enrichment and reporting.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-11-05T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-05T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-01T16:00:00.000Z",
+        "updated": "2026-11-01T16:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000031@google.com",
+        "etag": 34,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000032",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Alder Park Gastroenterology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Vera Jaramillo <vera.jaramillo@alderparkgi.example>; Farid Sandoval <farid.sandoval@alderparkgi.example>\nHubSpot deal: Alder Park Gastroenterology - Recall & Reactivation + Referral Management (id 5100008)\nAgenda: current phone volume, recall gaps, EHR setup, who decides\nOutcome: no-show. Prospect did not join; Maya waited 15 minutes.",
+        "location": "https://meet.nextdim.example/707-3826",
+        "start": {
+          "dateTime": "2026-11-06T14:05:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-06T14:35:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-31T14:05:00.000Z",
+        "updated": "2026-10-31T14:05:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000032@google.com",
+        "etag": 37,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000033",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Willow Creek Digestive x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Jonah Rasmussen <jonah.rasmussen@willowcreekdigestive.example>; Vera Novak <vera.novak@willowcreekdigestive.example>\nHubSpot deal: Willow Creek Digestive - Recall & Reactivation (id 5100024)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/493-8908",
+        "start": {
+          "dateTime": "2026-11-06T14:41:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-06T15:11:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-03T14:41:00.000Z",
+        "updated": "2026-11-03T14:41:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000033@google.com",
+        "etag": 4,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000034",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Stonebridge Digestive Care x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Esme Yamada <esme.yamada@stonebridgedigestive.example>; Alma Eriksen <alma.eriksen@stonebridgedigestive.example>\nHubSpot deal: Stonebridge Digestive Care - AI Receptionist + Prior Authorization (id 5100009)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/316-8394",
+        "start": {
+          "dateTime": "2026-11-06T17:41:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-06T18:11:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-01T17:41:00.000Z",
+        "updated": "2026-11-01T17:41:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000034@google.com",
+        "etag": 16,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000035",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Pelican Ear Nose & Throat x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Aisha Abara <aisha.abara@pelicanent.example>; Iris Valdez <iris.valdez@pelicanent.example>\nHubSpot deal: Pelican Ear Nose & Throat - AI Receptionist + Prior Authorization (id 5100017)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/689-2254",
+        "start": {
+          "dateTime": "2026-11-06T19:20:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-06T19:50:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-10-29T19:20:00.000Z",
+        "updated": "2026-10-29T19:20:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000035@google.com",
+        "etag": 12,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000036",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Weekly pipeline review (Daniel + Maya)",
+        "description": "Weekly pipeline and forecast review. Attendees: Daniel Whitaker; Maya Rao.\nAgenda: commit vs. best case, slipped deals, pilots converting.",
+        "location": "https://meet.nextdim.example/pipeline",
+        "start": {
+          "dateTime": "2026-11-09T14:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-09T15:15:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-02T14:30:00.000Z",
+        "updated": "2026-11-02T14:30:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000036@google.com",
+        "etag": 25,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000037",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Lakeshore Digestive Health x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Priya Nair <priya.nair@lakeshoredigestive.example>; Samuel Ortiz <samuel.ortiz@lakeshoredigestive.example>\nHubSpot deal: Lakeshore Digestive Health - AI Receptionist + Insurance Verification (id 5100004)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/360-9809",
+        "start": {
+          "dateTime": "2026-11-09T15:41:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-09T16:11:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-01T15:41:00.000Z",
+        "updated": "2026-11-01T15:41:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000037@google.com",
+        "etag": 23,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000038",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Granite State GI x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Ulrich Nakamura <ulrich.nakamura@granitestategi.example>; Greta Calloway <greta.calloway@granitestategi.example>\nHubSpot deal: Granite State GI - AI Receptionist (id 5100025)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/924-5758",
+        "start": {
+          "dateTime": "2026-11-09T19:05:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-09T19:35:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-01T19:05:00.000Z",
+        "updated": "2026-11-01T19:05:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000038@google.com",
+        "etag": 37,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000039",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Lonestar Specialty Partners IPA x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Opal Keane <opal.keane@lonestarspecialty.example>; Bianca Ueda <bianca.ueda@lonestarspecialty.example>\nHubSpot deal: Lonestar Specialty Partners IPA - RCM Managed Service + Prior Authorization (id 5100020)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/120-4549",
+        "start": {
+          "dateTime": "2026-11-10T16:41:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-10T17:11:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-01T16:41:00.000Z",
+        "updated": "2026-11-01T16:41:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000039@google.com",
+        "etag": 20,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000041",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "GTM engineering hours",
+        "description": "Block for HubSpot workflows, enrichment and reporting.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-11-12T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-12T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-06T16:00:00.000Z",
+        "updated": "2026-11-06T16:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000041@google.com",
+        "etag": 27,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000043",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Clearwater Dermatology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Lars Tran <lars.tran@clearwaterderm.example>; Yosef Halvorsen <yosef.halvorsen@clearwaterderm.example>\nHubSpot deal: Clearwater Dermatology - Insurance Verification (id 5100028)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/972-6897",
+        "start": {
+          "dateTime": "2026-11-13T17:41:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-13T18:11:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-04T17:41:00.000Z",
+        "updated": "2026-11-04T17:41:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000043@google.com",
+        "etag": 22,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000044",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Weekly pipeline review (Daniel + Maya)",
+        "description": "Weekly pipeline and forecast review. Attendees: Daniel Whitaker; Maya Rao.\nAgenda: commit vs. best case, slipped deals, pilots converting.",
+        "location": "https://meet.nextdim.example/pipeline",
+        "start": {
+          "dateTime": "2026-11-16T14:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-16T15:15:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-11T14:30:00.000Z",
+        "updated": "2026-11-11T14:30:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000044@google.com",
+        "etag": 38,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000045",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Delta Ridge Digestive x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Terrence Boudreaux <terrence.boudreaux@deltaridgedigestive.example>; Lila Fontenot <lila.fontenot@deltaridgedigestive.example>\nHubSpot deal: Delta Ridge Digestive - Referral Management + Recall & Reactivation (id 5100014)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/144-6800",
+        "start": {
+          "dateTime": "2026-11-16T16:12:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-16T16:42:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-11T16:12:00.000Z",
+        "updated": "2026-11-11T16:12:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000045@google.com",
+        "etag": 26,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000046",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Sunbelt GI Consultants x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Vera Ashworth <vera.ashworth@sunbeltgi.example>; Felix Tran <felix.tran@sunbeltgi.example>\nHubSpot deal: Sunbelt GI Consultants - RCM Managed Service (id 5100027)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/116-2824",
+        "start": {
+          "dateTime": "2026-11-17T16:50:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-17T17:20:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-09T16:50:00.000Z",
+        "updated": "2026-11-09T16:50:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000046@google.com",
+        "etag": 13,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000048",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Lakeshore Digestive Health x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Priya Nair <priya.nair@lakeshoredigestive.example>; Samuel Ortiz <samuel.ortiz@lakeshoredigestive.example>\nHubSpot deal: Lakeshore Digestive Health - AI Receptionist + Insurance Verification (id 5100004)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/612-8419",
+        "start": {
+          "dateTime": "2026-11-19T15:41:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-19T16:11:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-11T15:41:00.000Z",
+        "updated": "2026-11-11T15:41:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000048@google.com",
+        "etag": 32,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000049",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "GTM engineering hours",
+        "description": "Block for HubSpot workflows, enrichment and reporting.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-11-19T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-19T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-15T16:00:00.000Z",
+        "updated": "2026-11-15T16:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000049@google.com",
+        "etag": 20,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000051",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Product sync (Priya)",
+        "description": "Feedback loop from prospects to roadmap. Attendees: Priya Raman; Maya Rao.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-11-20T18:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-20T18:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-16T18:00:00.000Z",
+        "updated": "2026-11-16T18:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000051@google.com",
+        "etag": 1,
+        "creatorEmail": "priya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000052",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Weekly pipeline review (Daniel + Maya)",
+        "description": "Weekly pipeline and forecast review. Attendees: Daniel Whitaker; Maya Rao.\nAgenda: commit vs. best case, slipped deals, pilots converting.",
+        "location": "https://meet.nextdim.example/pipeline",
+        "start": {
+          "dateTime": "2026-11-23T14:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-23T15:15:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-15T14:30:00.000Z",
+        "updated": "2026-11-15T14:30:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000052@google.com",
+        "etag": 12,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000056",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Forecast call with Daniel",
+        "description": "Board prep. Bring commit, best case and pilots converting by Dec 31.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-11-27T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-27T16:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-18T16:00:00.000Z",
+        "updated": "2026-11-18T16:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000056@google.com",
+        "etag": 32,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000057",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Weekly pipeline review (Daniel + Maya)",
+        "description": "Weekly pipeline and forecast review. Attendees: Daniel Whitaker; Maya Rao.\nAgenda: commit vs. best case, slipped deals, pilots converting.",
+        "location": "https://meet.nextdim.example/pipeline",
+        "start": {
+          "dateTime": "2026-11-30T14:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-30T15:15:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-24T14:30:00.000Z",
+        "updated": "2026-11-24T14:30:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000057@google.com",
+        "etag": 17,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000058",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Heron Lake GI x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Marcus Bell <marcus.bell@heronlakegi.example>; Ingrid Solberg <ingrid.solberg@heronlakegi.example>\nHubSpot deal: Heron Lake GI - AI Receptionist (id 5100010)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/913-6694",
+        "start": {
+          "dateTime": "2026-11-30T15:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-30T15:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000058@google.com",
+        "etag": 20,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000059",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Wren Hollow GI x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Hana Quill <hana.quill@wrenhollowgi.example>; Delia Moreau <delia.moreau@wrenhollowgi.example>\nHubSpot deal: Wren Hollow GI - AI Receptionist (id 5100013)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/537-6676",
+        "start": {
+          "dateTime": "2026-11-30T15:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-30T15:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-26T15:00:00.000Z",
+        "updated": "2026-11-26T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000059@google.com",
+        "etag": 14,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000060",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Tamarack ENT x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Hana Moreau <hana.moreau@tamarackent.example>; Fiona Rosenthal <fiona.rosenthal@tamarackent.example>\nHubSpot deal: Tamarack ENT - AI Receptionist (id 5100018)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/342-8482",
+        "start": {
+          "dateTime": "2026-11-30T15:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-30T15:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-23T15:00:00.000Z",
+        "updated": "2026-11-23T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000060@google.com",
+        "etag": 29,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000061",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Prairie Digestive Specialists x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Brandon Elwood <brandon.elwood@prairiedigestive.example>; Bianca Valdez <bianca.valdez@prairiedigestive.example>\nHubSpot deal: Prairie Digestive Specialists - Recall & Reactivation (id 5100030)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/158-4469",
+        "start": {
+          "dateTime": "2026-11-30T15:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-30T15:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000061@google.com",
+        "etag": 20,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000062",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Willow Creek Digestive x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Jonah Rasmussen <jonah.rasmussen@willowcreekdigestive.example>; Vera Novak <vera.novak@willowcreekdigestive.example>\nHubSpot deal: Willow Creek Digestive - Recall & Reactivation (id 5100024)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/796-1365",
+        "start": {
+          "dateTime": "2026-11-30T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-30T16:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000062@google.com",
+        "etag": 19,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000063",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Redwood Gastroenterology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Emeka Svensson <emeka.svensson@redwoodgi.example>; Farid Vasquez <farid.vasquez@redwoodgi.example>\nHubSpot deal: Redwood Gastroenterology - Prior Authorization (id 5100026)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/940-1013",
+        "start": {
+          "dateTime": "2026-11-30T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-30T16:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-24T16:00:00.000Z",
+        "updated": "2026-11-24T16:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000063@google.com",
+        "etag": 14,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000064",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Contract review: Pinecrest Gastroenterology x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Claire Donnelly <claire.donnelly@pinecrestgi.example>; Hari Venkat <hari.venkat@pinecrestgi.example>\nHubSpot deal: Pinecrest Gastroenterology - Prior Authorization (id 5100021)\nAgenda: order form and BAA redlines",
+        "location": "https://meet.nextdim.example/916-5629",
+        "start": {
+          "dateTime": "2026-11-30T17:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-30T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-23T17:00:00.000Z",
+        "updated": "2026-11-23T17:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000064@google.com",
+        "etag": 22,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000066",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Product sync (Priya)",
+        "description": "Feedback loop from prospects to roadmap. Attendees: Priya Raman; Maya Rao.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-11-30T18:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-11-30T18:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T18:00:00.000Z",
+        "updated": "2026-11-25T18:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000066@google.com",
+        "etag": 22,
+        "creatorEmail": "priya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000067",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Stonebridge Digestive Care x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Esme Yamada <esme.yamada@stonebridgedigestive.example>; Alma Eriksen <alma.eriksen@stonebridgedigestive.example>\nHubSpot deal: Stonebridge Digestive Care - AI Receptionist + Prior Authorization (id 5100009)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/616-3798",
+        "start": {
+          "dateTime": "2026-12-01T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-01T16:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T16:00:00.000Z",
+        "updated": "2026-11-25T16:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000067@google.com",
+        "etag": 30,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000069",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Contract review: Meridian GI Associates x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Ian Dhillon <ian.dhillon@meridiangi.example>; Alma Sandoval <alma.sandoval@meridiangi.example>\nHubSpot deal: Meridian GI Associates - AI + Human Managed Service (id 5100007)\nAgenda: order form and BAA redlines",
+        "location": "https://meet.nextdim.example/694-6639",
+        "start": {
+          "dateTime": "2026-12-01T17:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-01T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000069@google.com",
+        "etag": 40,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000070",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Birchwood Skin Center x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Felix Nakamura <felix.nakamura@birchwoodskin.example>; Ian Zielinski <ian.zielinski@birchwoodskin.example>\nHubSpot deal: Birchwood Skin Center - AI Receptionist (id 5100015)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/546-4564",
+        "start": {
+          "dateTime": "2026-12-02T15:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-02T15:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000070@google.com",
+        "etag": 22,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000072",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Discovery call: Foxhall Gastro Group x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Yusuf Maddox <yusuf.maddox@foxhallgastro.example>; Zara Garrity <zara.garrity@foxhallgastro.example>\nHubSpot deal: Foxhall Gastro Group - AI Receptionist + Recall & Reactivation (id 5100029)\nAgenda: current phone volume, recall gaps, EHR setup, who decides",
+        "location": "https://meet.nextdim.example/390-6548",
+        "start": {
+          "dateTime": "2026-12-03T15:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-03T15:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000072@google.com",
+        "etag": 34,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000073",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Walkthrough: Pelican Ear Nose & Throat x NextDimension",
+        "description": "Attendees: Maya Rao <maya@nextdim.io>; Aisha Abara <aisha.abara@pelicanent.example>; Iris Valdez <iris.valdez@pelicanent.example>\nHubSpot deal: Pelican Ear Nose & Throat - AI Receptionist + Prior Authorization (id 5100017)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing",
+        "location": "https://meet.nextdim.example/986-6381",
+        "start": {
+          "dateTime": "2026-12-03T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-03T16:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000073@google.com",
+        "etag": 6,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000075",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "GTM engineering hours",
+        "description": "Block for HubSpot workflows, enrichment and reporting.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-12-03T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-03T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000075@google.com",
+        "etag": 33,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000077",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Weekly pipeline review (Daniel + Maya)",
+        "description": "Weekly pipeline and forecast review. Attendees: Daniel Whitaker; Maya Rao.\nAgenda: commit vs. best case, slipped deals, pilots converting.",
+        "location": "https://meet.nextdim.example/pipeline",
+        "start": {
+          "dateTime": "2026-12-07T14:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-07T15:15:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000077@google.com",
+        "etag": 28,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000080",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "GTM engineering hours",
+        "description": "Block for HubSpot workflows, enrichment and reporting.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-12-10T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-10T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000080@google.com",
+        "etag": 8,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000081",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "Weekly pipeline review (Daniel + Maya)",
+        "description": "Weekly pipeline and forecast review. Attendees: Daniel Whitaker; Maya Rao.\nAgenda: commit vs. best case, slipped deals, pilots converting.",
+        "location": "https://meet.nextdim.example/pipeline",
+        "start": {
+          "dateTime": "2026-12-14T14:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-14T15:15:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000081@google.com",
+        "etag": 37,
+        "creatorEmail": "daniel@nextdim.io"
+      },
+      {
+        "id": "ndevt00000082",
+        "calendarId": "maya@nextdim.io",
+        "status": "confirmed",
+        "summary": "GTM engineering hours",
+        "description": "Block for HubSpot workflows, enrichment and reporting.",
+        "location": "",
+        "start": {
+          "dateTime": "2026-12-17T16:00:00Z",
+          "timeZone": "America/New_York"
+        },
+        "end": {
+          "dateTime": "2026-12-17T17:30:00Z",
+          "timeZone": "America/New_York"
+        },
+        "created": "2026-11-25T15:00:00.000Z",
+        "updated": "2026-11-25T15:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000082@google.com",
+        "etag": 23,
+        "creatorEmail": "maya@nextdim.io"
+      },
+      {
+        "id": "ndevt00000086",
+        "calendarId": "maya@nextdim.io",
+        "status": "tentative",
+        "summary": "DDW 2027 (booth planning hold)",
+        "description": "Hold while Daniel confirms budget for a booth.",
+        "location": "Chicago, IL",
+        "start": {
+          "date": "2027-05-08"
+        },
+        "end": {
+          "date": "2027-05-12"
+        },
+        "created": "2026-11-10T14:00:00.000Z",
+        "updated": "2026-11-10T14:00:00.000Z",
+        "sequence": 0,
+        "iCalUID": "ndevt00000086@google.com",
+        "etag": 2,
+        "creatorEmail": "maya@nextdim.io"
+      }
+    ]
+  }
+}

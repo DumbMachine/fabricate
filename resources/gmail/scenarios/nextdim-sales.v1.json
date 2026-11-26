@@ -1,0 +1,1169 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "gmail.nextdim-sales.v1",
+  "$resource": "gmail",
+  "$resourceVersion": "v1",
+  "state": {
+    "emailAddress": "maya@nextdim.io",
+    "labels": [
+      {
+        "id": "Label_contracts",
+        "name": "Contracts",
+        "type": "user"
+      },
+      {
+        "id": "Label_customers",
+        "name": "Customers",
+        "type": "user"
+      },
+      {
+        "id": "Label_inbound-leads",
+        "name": "Inbound leads",
+        "type": "user"
+      },
+      {
+        "id": "Label_internal",
+        "name": "Internal",
+        "type": "user"
+      },
+      {
+        "id": "Label_pilots",
+        "name": "Pilots",
+        "type": "user"
+      },
+      {
+        "id": "Label_prospects",
+        "name": "Prospects",
+        "type": "user"
+      },
+      {
+        "id": "Label_security",
+        "name": "Security",
+        "type": "user"
+      }
+    ],
+    "messages": [
+      {
+        "id": "msg-0001",
+        "threadId": "thr-referral-intro-delta-ridge",
+        "from": "Claire Donnelly <claire.donnelly@pinecrestgi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Intro: Maya (NextDimension) <> Terrence (Delta Ridge)",
+        "body": "Terrence,\n\nI wanted to introduce you to Maya Rao at NextDimension. They run the AI phone and recall service we rolled out at Pinecrest earlier this year. Our AI resolution is in the low 70s and our new bookings are up about a quarter. Worth a conversation for Delta Ridge.\n\nMaya, Terrence is the administrator at Delta Ridge Digestive in Jackson.\n\nClaire Donnelly\nPinecrest Gastroenterology",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1791300000000
+      },
+      {
+        "id": "msg-0002",
+        "threadId": "thr-referral-intro-delta-ridge",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Claire Donnelly <claire.donnelly@pinecrestgi.example>",
+        "subject": "Re: Intro: Maya (NextDimension) <> Terrence (Delta Ridge)",
+        "body": "Thanks for the intro, Claire! Terrence, I'll send a couple of times for a discovery call this week.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1791382200000
+      },
+      {
+        "id": "msg-0003",
+        "threadId": "thr-referral-intro-delta-ridge",
+        "from": "Terrence Boudreaux <terrence.boudreaux@deltaridgedigestive.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Intro: Maya (NextDimension) <> Terrence (Delta Ridge)",
+        "body": "Thanks Claire. Maya, please do. Tuesday afternoon works.\n\nTerrence",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1791477900000
+      },
+      {
+        "id": "msg-0004",
+        "threadId": "thr-sagebrush-dermatology",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Jules Underhill <jules.underhill@sagebrushderm.example>",
+        "subject": "Following up: Sagebrush Dermatology discovery call",
+        "body": "Hi Jules,\n\nThanks for the time today. Recap of what I heard: roughly 190 inbound calls a day, a lot hitting voicemail, and a recall list that hasn't been worked since spring. Next step on my side is a proposal outline for ai receptionist + insurance verification, plus a 30-minute walkthrough with your partners.\n\nCan you send me your call volume by hour if you have it?\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1792348680000
+      },
+      {
+        "id": "msg-0005",
+        "threadId": "thr-sagebrush-dermatology",
+        "from": "Jules Underhill <jules.underhill@sagebrushderm.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Following up: Sagebrush Dermatology discovery call",
+        "body": "Maya,\n\nGood call. Attaching nothing yet, but I'll pull the phone report this week. Partners are free the week after next for the walkthrough. Will the AI handle prep instructions for colonoscopy scheduling?\n\nJules",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1792601220000
+      },
+      {
+        "id": "msg-0006",
+        "threadId": "thr-cedar-valley-pilot",
+        "from": "Leah Okafor <leah.okafor@cedarvalleydigestive.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Cedar Valley pilot kickoff - checklist and dates",
+        "body": "Hi Maya,\n\nWe're ready to start the pilot. Dr. Hale signed off on the scope (scheduling + recall, two lines). What do you need from us to kick off?\n\nLeah",
+        "labelIds": [
+          "INBOX",
+          "Label_pilots"
+        ],
+        "internalDate": 1792683060000
+      },
+      {
+        "id": "msg-0007",
+        "threadId": "thr-highland-walkthrough",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Elise Maddox <elise.maddox@highlanddigestive.example>",
+        "subject": "Highland Digestive walkthrough - Fri Oct 30",
+        "body": "Hi Elise,\n\nConfirming our walkthrough for Friday Oct 30 at 2pm ET. I'll bring the managed-service pricing for 12 providers.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1792768500000
+      },
+      {
+        "id": "msg-0008",
+        "threadId": "thr-sagebrush-dermatology",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Jules Underhill <jules.underhill@sagebrushderm.example>",
+        "subject": "Re: Following up: Sagebrush Dermatology discovery call",
+        "body": "Yes. It follows your prep protocols and routes anything clinical to your nurse line, with a human in the loop on exceptions. I'll send a few times for the walkthrough.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1792781400000
+      },
+      {
+        "id": "msg-0009",
+        "threadId": "thr-summit-gi-proposal",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Owen Pritchard <owen.pritchard@summitgi.example>",
+        "subject": "Summit GI x NextDimension: RCM + prior auth proposal",
+        "body": "Hi Owen, Anika,\n\nProposal attached for RCM managed service and prior authorization for nine providers. Anika mentioned that you'd want to review security before the board in December, so I've included our SOC 2 summary and BAA template.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_security"
+        ],
+        "internalDate": 1793113800000
+      },
+      {
+        "id": "msg-0010",
+        "threadId": "thr-harbor-gi-order-form",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Elena Marsh <elena.marsh@harborgi.example>",
+        "subject": "Harbor GI - NextDimension order form and BAA",
+        "body": "Hi Elena,\n\nOrder form for the AI + Human managed service (14 providers, three sites) and our BAA are attached. Pricing is as discussed on the walkthrough; Harbor GI would be our largest GI group on the managed service.\n\nIf legal has questions I'm happy to join a call.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_contracts"
+        ],
+        "internalDate": 1793203500000
+      },
+      {
+        "id": "msg-0011",
+        "threadId": "thr-alder-park-discovery",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Vera Jaramillo <vera.jaramillo@alderparkgi.example>",
+        "subject": "Alder Park Gastroenterology - discovery call",
+        "body": "Hi Vera,\n\nLooking forward to talking Friday Nov 6 about recall and referrals for your four providers.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1793207100000
+      },
+      {
+        "id": "msg-0012",
+        "threadId": "thr-cedar-valley-pilot",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Leah Okafor <leah.okafor@cedarvalleydigestive.example>",
+        "subject": "Re: Cedar Valley pilot kickoff - checklist and dates",
+        "body": "Leah,\n\nGreat. Kickoff checklist attached: line forwarding, EHR scheduling access for Tomas, and a recall list export. Target go-live Nov 9.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_pilots"
+        ],
+        "internalDate": 1793283000000
+      },
+      {
+        "id": "msg-0013",
+        "threadId": "thr-highland-walkthrough",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Elise Maddox <elise.maddox@highlanddigestive.example>",
+        "subject": "Re: Highland Digestive walkthrough - Fri Oct 30",
+        "body": "Hi Elise,\n\nSorry we missed you today. Happy to reschedule whenever works - here's my calendar: nextdim.io/demo.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1793390100000
+      },
+      {
+        "id": "msg-0014",
+        "threadId": "thr-cedar-valley-pilot",
+        "from": "Leah Okafor <leah.okafor@cedarvalleydigestive.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Cedar Valley pilot kickoff - checklist and dates",
+        "body": "Maya,\n\nChecklist received, our IT is working on the scheduling access. I'll confirm the line forwarding this week.\n\nLeah",
+        "labelIds": [
+          "INBOX",
+          "Label_pilots"
+        ],
+        "internalDate": 1793479320000
+      },
+      {
+        "id": "msg-0015",
+        "threadId": "thr-crescent-bay-gastroenterology",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Nolan Abara <nolan.abara@crescentbaygi.example>",
+        "subject": "Following up: Crescent Bay Gastroenterology discovery call",
+        "body": "Hi Nolan,\n\nThanks for the time today. Recap of what I heard: roughly 140 inbound calls a day, a lot hitting voicemail, and a recall list that hasn't been worked since spring. Next step on my side is a proposal outline for prior authorization + insurance verification, plus a 30-minute walkthrough with your partners.\n\nCan you send me your call volume by hour if you have it?\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1793545380000
+      },
+      {
+        "id": "msg-0016",
+        "threadId": "thr-summit-gi-proposal",
+        "from": "Anika Desai <anika.desai@summitgi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Summit GI x NextDimension: RCM + prior auth proposal",
+        "body": "Maya,\n\nThanks. The team likes the RCM scope. Owen will lead the security review.\n\nAnika Desai, MD",
+        "labelIds": [
+          "INBOX",
+          "Label_security"
+        ],
+        "internalDate": 1793627520000
+      },
+      {
+        "id": "msg-0017",
+        "threadId": "thr-crescent-bay-gastroenterology",
+        "from": "Nolan Abara <nolan.abara@crescentbaygi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Following up: Crescent Bay Gastroenterology discovery call",
+        "body": "Maya,\n\nGood call. Attaching nothing yet, but I'll pull the phone report this week. Partners are free the week after next for the walkthrough. Will the AI handle prep instructions for colonoscopy scheduling?\n\nNolan",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1793644680000
+      },
+      {
+        "id": "msg-0018",
+        "threadId": "thr-harbor-gi-order-form",
+        "from": "Elena Marsh <elena.marsh@harborgi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Harbor GI - NextDimension order form and BAA",
+        "body": "Maya,\n\nOur counsel has redlines: (1) mutual liability cap, they want 24 months of fees not 12, (2) a data processing addendum covering your LLM sub-processors, (3) 45-day payment terms. Rest looks fine. Dr. Tull wants to sign before Thanksgiving if we can close these.\n\nElena",
+        "labelIds": [
+          "INBOX",
+          "Label_contracts"
+        ],
+        "internalDate": 1793716800000
+      },
+      {
+        "id": "msg-0019",
+        "threadId": "thr-crescent-bay-gastroenterology",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Nolan Abara <nolan.abara@crescentbaygi.example>",
+        "subject": "Re: Following up: Crescent Bay Gastroenterology discovery call",
+        "body": "Yes. It follows your prep protocols and routes anything clinical to your nurse line, with a human in the loop on exceptions. I'll send a few times for the walkthrough.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1793729520000
+      },
+      {
+        "id": "msg-0020",
+        "threadId": "thr-cedar-valley-pilot",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Leah Okafor <leah.okafor@cedarvalleydigestive.example>",
+        "subject": "Re: Cedar Valley pilot kickoff - checklist and dates",
+        "body": "Hi Leah,\n\nJust checking on line forwarding and the scheduling access so Tomas can start configuring. If it helps I can join a call with your IT contact.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_pilots"
+        ],
+        "internalDate": 1793895720000
+      },
+      {
+        "id": "msg-0021",
+        "threadId": "thr-cedar-valley-pilot",
+        "from": "Mail Delivery Subsystem <mailer-daemon@googlemail.com>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Delivery Status Notification (Failure)",
+        "body": "Address not found\n\nYour message wasn't delivered to leah.okafor@cedarvalleydigestive.example because the address couldn't be found, or is unable to receive mail.\n\nThe response was:\n550 5.1.1 The email account that you tried to reach does not exist. Please try double-checking the recipient's email address for typos or unnecessary spaces.\n\nFinal-Recipient: rfc822; leah.okafor@cedarvalleydigestive.example\nAction: failed\nStatus: 5.1.1\nOriginal subject: Re: Cedar Valley pilot kickoff - checklist and dates",
+        "labelIds": [
+          "INBOX",
+          "UNREAD"
+        ],
+        "internalDate": 1793895780000
+      },
+      {
+        "id": "msg-0022",
+        "threadId": "thr-harbor-gi-order-form",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Elena Marsh <elena.marsh@harborgi.example>",
+        "subject": "Re: Harbor GI - NextDimension order form and BAA",
+        "body": "Elena,\n\nThanks, and understood. I'm taking the cap and sub-processor questions to Daniel today. 45 days is fine. I'll come back early next week with our position.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_contracts"
+        ],
+        "internalDate": 1793898720000
+      },
+      {
+        "id": "msg-0023",
+        "threadId": "thr-granite-state-gi",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Ulrich Nakamura <ulrich.nakamura@granitestategi.example>",
+        "subject": "Granite State GI: adding AI Receptionist",
+        "body": "Hi Ulrich,\n\nFollowing up on adding ai receptionist at Granite State GI. Since Granite State GI is already live with us, rollout can reuse your current setup and integration. Want me to put together a scope for 9 providers?\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_customers"
+        ],
+        "internalDate": 1794063780000
+      },
+      {
+        "id": "msg-0024",
+        "threadId": "thr-alder-park-discovery",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Vera Jaramillo <vera.jaramillo@alderparkgi.example>",
+        "subject": "Re: Alder Park Gastroenterology - discovery call",
+        "body": "Hi Vera,\n\nWe missed you on the call today. Want me to find another time?\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1794082440000
+      },
+      {
+        "id": "msg-0025",
+        "threadId": "thr-redwood-gastroenterology",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Emeka Svensson <emeka.svensson@redwoodgi.example>",
+        "subject": "Redwood Gastroenterology: adding Prior Authorization",
+        "body": "Hi Emeka,\n\nFollowing up on adding prior authorization at Redwood Gastroenterology. Since Redwood Gastroenterology is already live with us, rollout can reuse your current setup and integration. Want me to put together a scope for 7 providers?\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_customers"
+        ],
+        "internalDate": 1794149220000
+      },
+      {
+        "id": "msg-0026",
+        "threadId": "thr-granite-state-gi",
+        "from": "Ulrich Nakamura <ulrich.nakamura@granitestategi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Granite State GI: adding AI Receptionist",
+        "body": "Maya, thank you. Dr. on our side liked the recall piece most. We're also getting a quote from our EHR vendor's add-on, so please send pricing when you can. What changes inside EHR E for staff?\n\nUlrich",
+        "labelIds": [
+          "INBOX",
+          "Label_customers"
+        ],
+        "internalDate": 1794245880000
+      },
+      {
+        "id": "msg-0027",
+        "threadId": "thr-summit-gi-proposal",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Owen Pritchard <owen.pritchard@summitgi.example>",
+        "subject": "Re: Summit GI x NextDimension: RCM + prior auth proposal",
+        "body": "Owen,\n\nHappy to start the security review whenever works for you. I can bring our forward-deployed engineer to a call to answer anything technical. Just send questions over and we'll turn them around quickly.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_security"
+        ],
+        "internalDate": 1794252300000
+      },
+      {
+        "id": "msg-0028",
+        "threadId": "thr-harbor-gi-order-form",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Elena Marsh <elena.marsh@harborgi.example>",
+        "subject": "Re: Harbor GI - NextDimension order form and BAA",
+        "body": "Hi Elena,\n\nGood news: Daniel is fine with a mutual cap at 12 months of fees plus a carve-out for data breach, and we'll attach our sub-processor list to the DPA. Could we get this signed in time for a Dec 1 start? Happy to get on a call with your counsel this week.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_contracts"
+        ],
+        "internalDate": 1794324000000
+      },
+      {
+        "id": "msg-0029",
+        "threadId": "thr-granite-state-gi",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Ulrich Nakamura <ulrich.nakamura@granitestategi.example>",
+        "subject": "Re: Granite State GI: adding AI Receptionist",
+        "body": "Nothing changes for your staff day to day; we write appointments back through your scheduling interface and flag edge cases. Pricing attached in the next message. Happy to get your partners 20 minutes on a reference call with a similar-sized GI group.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_customers"
+        ],
+        "internalDate": 1794337500000
+      },
+      {
+        "id": "msg-0030",
+        "threadId": "thr-redwood-gastroenterology",
+        "from": "Emeka Svensson <emeka.svensson@redwoodgi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Redwood Gastroenterology: adding Prior Authorization",
+        "body": "Maya, thank you. Dr. on our side liked the recall piece most. We're also getting a quote from our EHR vendor's add-on, so please send pricing when you can. What changes inside EHR C for staff?\n\nEmeka",
+        "labelIds": [
+          "INBOX",
+          "Label_customers"
+        ],
+        "internalDate": 1794407880000
+      },
+      {
+        "id": "msg-0031",
+        "threadId": "thr-noise-saas",
+        "from": "Sequenzia Billing <billing@sequenzia.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Receipt for November: $249.00",
+        "body": "Thanks for your payment. Your workspace subscription renews on Dec 12.",
+        "labelIds": [
+          "INBOX"
+        ],
+        "internalDate": 1794474000000
+      },
+      {
+        "id": "msg-0032",
+        "threadId": "thr-heron-lake-demo-request",
+        "from": "Marc Bell <marc@heronlakegi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Interested in a walkthrough - Heron Lake GI",
+        "body": "Hi,\n\nI'm the office manager at Heron Lake GI (3 providers). We lose a lot of calls to voicemail and I saw your results with GI practices. Could we get a 30 minute walkthrough?\n\nMarc Bell",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1794501000000
+      },
+      {
+        "id": "msg-0033",
+        "threadId": "thr-heron-lake-demo-request",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Marcus Bell <marcus.bell@heronlakegi.example>",
+        "subject": "Re: Interested in a walkthrough - Heron Lake GI",
+        "body": "Hi Marcus,\n\nThanks for reaching out. I'd be glad to. Does Monday Nov 30 at 10am ET work for a discovery call? I'll send an invite.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1794579120000
+      },
+      {
+        "id": "msg-0034",
+        "threadId": "thr-redwood-gastroenterology",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Emeka Svensson <emeka.svensson@redwoodgi.example>",
+        "subject": "Re: Redwood Gastroenterology: adding Prior Authorization",
+        "body": "Nothing changes for your staff day to day; we write appointments back through your scheduling interface and flag edge cases. Pricing attached in the next message. Happy to get your partners 20 minutes on a reference call with a similar-sized GI group.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_customers"
+        ],
+        "internalDate": 1794579600000
+      },
+      {
+        "id": "msg-0035",
+        "threadId": "thr-noise-ddw",
+        "from": "DDW Exhibitor Services <exhibits@ddw-events.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "DDW 2027: early-bird booth pricing ends Dec 11",
+        "body": "Hello,\n\nEarly-bird pricing for exhibitor booths at DDW 2027 ends December 11. Reserve now to save 15%.\n\nExhibitor Services",
+        "labelIds": [
+          "INBOX"
+        ],
+        "internalDate": 1794664800000
+      },
+      {
+        "id": "msg-0036",
+        "threadId": "thr-delta-ridge-digestive",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Terrence Boudreaux <terrence.boudreaux@deltaridgedigestive.example>",
+        "subject": "Following up: Delta Ridge Digestive discovery call",
+        "body": "Hi Terrence,\n\nThanks for the time today. Recap of what I heard: roughly 190 inbound calls a day, a lot hitting voicemail, and a recall list that hasn't been worked since spring. Next step on my side is a proposal outline for referral management + recall & reactivation, plus a 30-minute walkthrough with your partners.\n\nCan you send me your call volume by hour if you have it?\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1794678420000
+      },
+      {
+        "id": "msg-0037",
+        "threadId": "thr-wren-hollow-gi",
+        "from": "Hana Quill <hana.quill@wrenhollowgi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: NextDimension walkthrough - Wren Hollow GI",
+        "body": "Hi Maya,\n\nThanks for reaching out. We'd like to see how this works for a 4-provider GI group. Our phones are the pain: after 4pm everything goes to voicemail and we lose new patients. Could we do a call early next week?\n\nHana",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1794841380000
+      },
+      {
+        "id": "msg-0038",
+        "threadId": "thr-lakeshore-recap",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Priya Nair <priya.nair@lakeshoredigestive.example>",
+        "subject": "Lakeshore Digestive + NextDimension: recap and pricing",
+        "body": "Hi Priya,\n\nThanks for the walkthrough with your partners. Recap: AI receptionist plus insurance verification for six providers. Pricing and a pilot outline are attached; practices on our AI + Human service are reporting 66-78% AI resolution on inbound calls, 25-31% more new bookings, and 5-6X ROI.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1794842040000
+      },
+      {
+        "id": "msg-0039",
+        "threadId": "thr-bluff-point-pilot-update",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Greg Alvarado <greg.alvarado@bluffpointdigestive.example>",
+        "subject": "Bluff Point pilot - update",
+        "body": "Hi Greg,\n\nHere's the week-three pilot update: AI resolution is at 69% on scheduling calls. Tomas fixed the lunch-hour routing issue. Pilot ends Dec 4; we'll want a readout the day before.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_pilots"
+        ],
+        "internalDate": 1794842700000
+      },
+      {
+        "id": "msg-0040",
+        "threadId": "thr-maple-grove-gastroenterology",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Kira Lindgren <kira.lindgren@maplegrovegi.example>",
+        "subject": "Maple Grove Gastroenterology: adding Referral Management",
+        "body": "Hi Kira,\n\nFollowing up on adding referral management at Maple Grove Gastroenterology. Since Maple Grove Gastroenterology is already live with us, rollout can reuse your current setup and integration. Want me to put together a scope for 7 providers?\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_pilots",
+          "Label_customers"
+        ],
+        "internalDate": 1794848580000
+      },
+      {
+        "id": "msg-0041",
+        "threadId": "thr-pelican-ear-nose-throat",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Aisha Abara <aisha.abara@pelicanent.example>",
+        "subject": "Pelican Ear Nose & Throat + NextDimension: recap and next steps",
+        "body": "Hi Aisha,\n\nThanks for including your partners in the walkthrough. As promised, a short recap: AI receptionist on all inbound lines, recall outreach, and a human team behind it for exceptions. Practices on our AI + Human service are reporting 66-78% AI resolution on inbound calls, 25-31% more new bookings, and 5-6X ROI.\n\nPricing for 5 providers and a pilot scope are coming tomorrow.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1794857160000
+      },
+      {
+        "id": "msg-0042",
+        "threadId": "thr-meridian-gi-associates",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Ian Dhillon <ian.dhillon@meridiangi.example>",
+        "subject": "Meridian GI Associates - NextDimension order form",
+        "body": "Hi Ian,\n\nOrder form for ai + human managed service (11 providers) is in your DocuSign-style link above. Let me know if procurement needs anything else; I can join a call with legal to walk through the BAA.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_contracts"
+        ],
+        "internalDate": 1794926280000
+      },
+      {
+        "id": "msg-0043",
+        "threadId": "thr-wren-hollow-gi",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Hana Quill <hana.quill@wrenhollowgi.example>",
+        "subject": "Re: NextDimension walkthrough - Wren Hollow GI",
+        "body": "Hi Hana,\n\nHappy to. I've put 30 minutes on the calendar and you should have an invite. I'll keep it to your current call flow, where recall breaks down, and how your EHR (EHR C) is set up.\n\nOne data point ahead of time: practices on our AI + Human service are reporting 66-78% AI resolution on inbound calls, 25-31% more new bookings, and 5-6X ROI.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1794930060000
+      },
+      {
+        "id": "msg-0044",
+        "threadId": "thr-pelican-ear-nose-throat",
+        "from": "Aisha Abara <aisha.abara@pelicanent.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Pelican Ear Nose & Throat + NextDimension: recap and next steps",
+        "body": "Maya, thank you. Dr. on our side liked the recall piece most. We're also getting a quote from our EHR vendor's add-on, so please send pricing when you can. What changes inside EHR C for staff?\n\nAisha",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1794937620000
+      },
+      {
+        "id": "msg-0045",
+        "threadId": "thr-delta-ridge-digestive",
+        "from": "Terrence Boudreaux <terrence.boudreaux@deltaridgedigestive.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Following up: Delta Ridge Digestive discovery call",
+        "body": "Maya,\n\nGood call. Attaching nothing yet, but I'll pull the phone report this week. Partners are free the week after next for the walkthrough. Will the AI handle prep instructions for colonoscopy scheduling?\n\nTerrence",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1794940680000
+      },
+      {
+        "id": "msg-0046",
+        "threadId": "thr-summit-gi-proposal",
+        "from": "Owen Pritchard <owen.pritchard@summitgi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Summit GI x NextDimension: RCM + prior auth proposal",
+        "body": "Hi Maya,\n\nBefore I can recommend moving forward I need written answers to the following:\n\n1. SOC 2 Type II: do you have a current report (not just the summary)? What is the audit period?\n2. BAA: breach notification window, and who are the subprocessors that will touch PHI (including any LLM providers)?\n3. Is PHI used for model training or retained by any model provider? We require zero retention.\n4. Data residency: is all PHI stored and processed in the US?\n5. Human-in-the-loop console: SSO/SAML and audit logging for reviewers?\n6. Most recent third-party pentest summary.\n\nOur board meets December 10 and I need this by December 3.\n\nOwen Pritchard\nDirector of IT & Compliance, Summit GI Associates",
+        "labelIds": [
+          "INBOX",
+          "Label_security",
+          "UNREAD"
+        ],
+        "internalDate": 1794949920000
+      },
+      {
+        "id": "msg-0047",
+        "threadId": "thr-maple-grove-gastroenterology",
+        "from": "Kira Lindgren <kira.lindgren@maplegrovegi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Maple Grove Gastroenterology: adding Referral Management",
+        "body": "Maya,\n\nStaff like it. A couple of patients asked if they were talking to a person, which is fine. Our partners meet next week to review. Can you send the scorecard?\n\nKira",
+        "labelIds": [
+          "INBOX",
+          "Label_pilots",
+          "Label_customers"
+        ],
+        "internalDate": 1795014660000
+      },
+      {
+        "id": "msg-0048",
+        "threadId": "thr-riverbend-gi-partners",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Devon Elwood <devon.elwood@riverbendgi.example>",
+        "subject": "Riverbend GI Partners: adding Insurance Verification",
+        "body": "Hi Devon,\n\nFollowing up on adding insurance verification + rcm managed service at Riverbend GI Partners. Since Riverbend GI Partners is already live with us, rollout can reuse your current setup and integration. Want me to put together a scope for 10 providers?\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_contracts",
+          "Label_customers"
+        ],
+        "internalDate": 1795015560000
+      },
+      {
+        "id": "msg-0049",
+        "threadId": "thr-pipeline-hygiene",
+        "from": "Daniel Whitaker <daniel@nextdim.io>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Pipeline hygiene before Q4 close",
+        "body": "Maya,\n\nBefore board prep can you clean up HubSpot? I keep seeing deals with close dates in the past and deals nobody has touched in weeks. I'd rather have a smaller honest pipeline.\n\nDaniel",
+        "labelIds": [
+          "INBOX",
+          "Label_internal"
+        ],
+        "internalDate": 1795015800000
+      },
+      {
+        "id": "msg-0050",
+        "threadId": "thr-pipeline-hygiene",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Daniel Whitaker <daniel@nextdim.io>",
+        "subject": "Re: Pipeline hygiene before Q4 close",
+        "body": "Agreed. I'll go through stale deals this week and push or close what's not real.\n\nMaya",
+        "labelIds": [
+          "SENT",
+          "Label_internal"
+        ],
+        "internalDate": 1795017720000
+      },
+      {
+        "id": "msg-0051",
+        "threadId": "thr-oakmont-pilot-update",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Tessa Lindqvist <tessa.lindqvist@oakmontgi.example>",
+        "subject": "Oakmont GI pilot - results and next steps",
+        "body": "Hi Tessa,\n\nPilot update: AI resolution is at 74% on scheduling and recall calls, no-show rate on AI-booked slots is down, and escalations are mostly insurance questions. Pilot ends Dec 2 as scoped. Let's plan a readout with your partners.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_pilots"
+        ],
+        "internalDate": 1795017900000
+      },
+      {
+        "id": "msg-0052",
+        "threadId": "thr-delta-ridge-digestive",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Terrence Boudreaux <terrence.boudreaux@deltaridgedigestive.example>",
+        "subject": "Re: Following up: Delta Ridge Digestive discovery call",
+        "body": "Yes. It follows your prep protocols and routes anything clinical to your nurse line, with a human in the loop on exceptions. I'll send a few times for the walkthrough.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1795018320000
+      },
+      {
+        "id": "msg-0053",
+        "threadId": "thr-stonebridge-digestive-care",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Esme Yamada <esme.yamada@stonebridgedigestive.example>",
+        "subject": "Stonebridge Digestive Care + NextDimension: recap and next steps",
+        "body": "Hi Esme,\n\nThanks for including your partners in the walkthrough. As promised, a short recap: AI receptionist on all inbound lines, recall outreach, and a human team behind it for exceptions. Practices on our AI + Human service are reporting 66-78% AI resolution on inbound calls, 25-31% more new bookings, and 5-6X ROI.\n\nPricing for 8 providers and a pilot scope are coming tomorrow.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1795027620000
+      },
+      {
+        "id": "msg-0054",
+        "threadId": "thr-heron-lake-demo-request",
+        "from": "Marc Bell <marc@heronlakegi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Interested in a walkthrough - Heron Lake GI",
+        "body": "Hi Maya,\n\nNot sure my other address received your note. Monday works for me.\n\nMarc",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects",
+          "UNREAD"
+        ],
+        "internalDate": 1795100760000
+      },
+      {
+        "id": "msg-0055",
+        "threadId": "thr-coastal-specialists-ipa",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Keiko Yamada <keiko.yamada@coastalspecialists.example>",
+        "subject": "Coastal Specialists IPA pilot - weekly update",
+        "body": "Hi Keiko,\n\nWeekly pilot update: AI resolution is at 72% on scheduling calls, with most escalations being insurance questions we're now handling with a verification workflow. Tomas will tune prompts for your two busiest lines this week.\n\nAnything your front desk is flagging?\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_pilots"
+        ],
+        "internalDate": 1795102680000
+      },
+      {
+        "id": "msg-0056",
+        "threadId": "thr-foxhall-gastro-group",
+        "from": "Yusuf Maddox <yusuf.maddox@foxhallgastro.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: NextDimension walkthrough - Foxhall Gastro Group",
+        "body": "Hi Maya,\n\nThanks for reaching out. We'd like to see how this works for a 6-provider GI group. Our phones are the pain: after 4pm everything goes to voicemail and we lose new patients. Could we do a call early next week?\n\nYusuf",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1795107780000
+      },
+      {
+        "id": "msg-0057",
+        "threadId": "thr-lakeshore-recap",
+        "from": "Priya Nair <pnair@lakeshoredigestive.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Lakeshore Digestive + NextDimension: recap and pricing",
+        "body": "Maya,\n\nThank you. A couple of questions on pricing for the verification piece and whether we can start with two lines. (Replying from my other address since my main inbox is behind.)\n\nPriya",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1795111380000
+      },
+      {
+        "id": "msg-0058",
+        "threadId": "thr-meridian-gi-associates",
+        "from": "Ian Dhillon <ian.dhillon@meridiangi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Meridian GI Associates - NextDimension order form",
+        "body": "Maya,\n\nThanks. Our counsel has a few edits to the liability section and wants net-45. Can you confirm those are workable?\n\nIan",
+        "labelIds": [
+          "INBOX",
+          "UNREAD",
+          "Label_contracts"
+        ],
+        "internalDate": 1795191120000
+      },
+      {
+        "id": "msg-0059",
+        "threadId": "thr-lakeshore-recap",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Priya Nair <priya.nair@lakeshoredigestive.example>",
+        "subject": "Re: Lakeshore Digestive + NextDimension: recap and pricing",
+        "body": "Priya, yes, we can start with two lines and add the rest after 30 days. I'll update the pilot outline and send it tomorrow.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1795192800000
+      },
+      {
+        "id": "msg-0060",
+        "threadId": "thr-coastal-specialists-ipa",
+        "from": "Keiko Yamada <keiko.yamada@coastalspecialists.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Coastal Specialists IPA pilot - weekly update",
+        "body": "Maya,\n\nStaff like it. A couple of patients asked if they were talking to a person, which is fine. Our partners meet next week to review. Can you send the scorecard?\n\nKeiko",
+        "labelIds": [
+          "INBOX",
+          "UNREAD",
+          "Label_pilots"
+        ],
+        "internalDate": 1795194720000
+      },
+      {
+        "id": "msg-0061",
+        "threadId": "thr-stonebridge-digestive-care",
+        "from": "Esme Yamada <esme.yamada@stonebridgedigestive.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Stonebridge Digestive Care + NextDimension: recap and next steps",
+        "body": "Maya, thank you. Dr. on our side liked the recall piece most. We're also getting a quote from our EHR vendor's add-on, so please send pricing when you can. What changes inside EHR A for staff?\n\nEsme",
+        "labelIds": [
+          "INBOX",
+          "UNREAD",
+          "Label_prospects"
+        ],
+        "internalDate": 1795196460000
+      },
+      {
+        "id": "msg-0062",
+        "threadId": "thr-foxhall-gastro-group",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Yusuf Maddox <yusuf.maddox@foxhallgastro.example>",
+        "subject": "Re: NextDimension walkthrough - Foxhall Gastro Group",
+        "body": "Hi Yusuf,\n\nHappy to. I've put 30 minutes on the calendar and you should have an invite. I'll keep it to your current call flow, where recall breaks down, and how your EHR (EHR E) is set up.\n\nOne data point ahead of time: practices on our AI + Human service are reporting 66-78% AI resolution on inbound calls, 25-31% more new bookings, and 5-6X ROI.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1795197900000
+      },
+      {
+        "id": "msg-0063",
+        "threadId": "thr-maple-grove-gastroenterology",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Kira Lindgren <kira.lindgren@maplegrovegi.example>",
+        "subject": "Re: Maple Grove Gastroenterology: adding Referral Management",
+        "body": "Scorecard going over today. I'll bring the numbers vs. baseline to the partner meeting if helpful.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_pilots",
+          "Label_customers"
+        ],
+        "internalDate": 1795198320000
+      },
+      {
+        "id": "msg-0064",
+        "threadId": "thr-riverbend-gi-partners",
+        "from": "Devon Elwood <devon.elwood@riverbendgi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Riverbend GI Partners: adding Insurance Verification",
+        "body": "Maya,\n\nThanks. Our counsel has a few edits to the liability section and wants net-45. Can you confirm those are workable?\n\nDevon",
+        "labelIds": [
+          "INBOX",
+          "UNREAD",
+          "Label_contracts",
+          "Label_customers"
+        ],
+        "internalDate": 1795198800000
+      },
+      {
+        "id": "msg-0065",
+        "threadId": "thr-pelican-ear-nose-throat",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Aisha Abara <aisha.abara@pelicanent.example>",
+        "subject": "Re: Pelican Ear Nose & Throat + NextDimension: recap and next steps",
+        "body": "Nothing changes for your staff day to day; we write appointments back through your scheduling interface and flag edge cases. Pricing attached in the next message. Happy to get your partners 20 minutes on a reference call with a similar-sized GI group.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_prospects"
+        ],
+        "internalDate": 1795202400000
+      },
+      {
+        "id": "msg-0066",
+        "threadId": "thr-noise-news",
+        "from": "GI Practice Weekly <editor@gipracticeweekly.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Front-desk automation: what practices got wrong in 2026",
+        "body": "This week: prior authorization turnaround times, AI phone agents, and recall rates.",
+        "labelIds": [
+          "INBOX"
+        ],
+        "internalDate": 1795258800000
+      },
+      {
+        "id": "msg-0067",
+        "threadId": "thr-pinecrest-gastroenterology",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Claire Donnelly <claire.donnelly@pinecrestgi.example>",
+        "subject": "Pinecrest Gastroenterology: adding Prior Authorization",
+        "body": "Hi Claire,\n\nFollowing up on adding prior authorization at Pinecrest Gastroenterology. Since Pinecrest Gastroenterology is already live with us, rollout can reuse your current setup and integration. Want me to put together a scope for 8 providers?\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_contracts",
+          "Label_customers"
+        ],
+        "internalDate": 1795282680000
+      },
+      {
+        "id": "msg-0068",
+        "threadId": "thr-pinecrest-gastroenterology",
+        "from": "Claire Donnelly <claire.donnelly@pinecrestgi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Pinecrest Gastroenterology: adding Prior Authorization",
+        "body": "Maya,\n\nThanks. Our counsel has a few edits to the liability section and wants net-45. Can you confirm those are workable?\n\nClaire",
+        "labelIds": [
+          "INBOX",
+          "Label_contracts",
+          "Label_customers"
+        ],
+        "internalDate": 1795375560000
+      },
+      {
+        "id": "msg-0069",
+        "threadId": "thr-noise-crm",
+        "from": "CRM Weekly Digest <digest@crm-notify.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Your week in pipeline: 30 open deals, 9 need attention",
+        "body": "Weekly digest for NextDimension\n\nOpen deals: 30\nDeals with no activity in 14+ days: 8\nDeals past close date: 3\n\nView in CRM.",
+        "labelIds": [
+          "INBOX"
+        ],
+        "internalDate": 1795435200000
+      },
+      {
+        "id": "msg-0070",
+        "threadId": "thr-cal-ndevt00000032",
+        "from": "Google Calendar <calendar-notification@google.com>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Invitation: Discovery call: Tamarack ENT x NextDimension @ mon nov 30, 2026 10:00am (ET) (maya@nextdim.io)",
+        "body": "Discovery call: Tamarack ENT x NextDimension\n\nWhen: Monday Nov 30, 2026 10:00am - 10:30am (Eastern Time)\nWhere: https://meet.nextdim.example/342-8482\n\nAttendees: Maya Rao <maya@nextdim.io>; Hana Moreau <hana.moreau@tamarackent.example>; Fiona Rosenthal <fiona.rosenthal@tamarackent.example>\nHubSpot deal: Tamarack ENT - AI Receptionist (id 5100018)\nAgenda: current phone volume, recall gaps, EHR setup, who decides\n\nInvitation from Google Calendar",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1795446000000
+      },
+      {
+        "id": "msg-0071",
+        "threadId": "thr-bluff-point-pilot-update",
+        "from": "Greg Alvarado <greg.alvarado@bluffpointdigestive.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Bluff Point pilot - update",
+        "body": "Maya,\n\nWe like what we see. Dana wants to review more recall data before signing. Is a two-week extension possible past Dec 4?\n\nGreg",
+        "labelIds": [
+          "INBOX",
+          "Label_pilots",
+          "UNREAD"
+        ],
+        "internalDate": 1795448640000
+      },
+      {
+        "id": "msg-0072",
+        "threadId": "thr-pinecrest-gastroenterology",
+        "from": "Maya Rao <maya@nextdim.io>",
+        "to": "Claire Donnelly <claire.donnelly@pinecrestgi.example>",
+        "subject": "Re: Pinecrest Gastroenterology: adding Prior Authorization",
+        "body": "Net-45 is fine. I'm checking the liability language with Daniel and will come back by Friday.\n\nMaya Rao\nNextDimension AI | nextdim.io\nBook time: https://nextdim.io/demo",
+        "labelIds": [
+          "SENT",
+          "Label_contracts",
+          "Label_customers"
+        ],
+        "internalDate": 1795463400000
+      },
+      {
+        "id": "msg-0073",
+        "threadId": "thr-pilot-telemetry",
+        "from": "Tomas Reyes <tomas@nextdim.io>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Pilot telemetry: Oakmont and Bluff Point",
+        "body": "Maya,\n\nWeek-4 numbers. Oakmont: 74% AI resolution, 412 calls, 31 escalations (mostly insurance). Bluff Point: 69% AI resolution, 298 calls, fixed lunch routing on Nov 12. Cedar Valley still not live: we never got line forwarding or scheduling access. Can you nudge Leah?\n\nTomas",
+        "labelIds": [
+          "INBOX",
+          "Label_internal",
+          "Label_pilots"
+        ],
+        "internalDate": 1795464300000
+      },
+      {
+        "id": "msg-0074",
+        "threadId": "thr-cal-ndevt00000049",
+        "from": "Google Calendar <calendar-notification@google.com>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Invitation: Walkthrough: Redwood Gastroenterology x NextDimension @ mon nov 30, 2026 11:00am (ET) (maya@nextdim.io)",
+        "body": "Walkthrough: Redwood Gastroenterology x NextDimension\n\nWhen: Monday Nov 30, 2026 11:00am - 11:30am (Eastern Time)\nWhere: https://meet.nextdim.example/940-1013\n\nAttendees: Maya Rao <maya@nextdim.io>; Emeka Svensson <emeka.svensson@redwoodgi.example>; Farid Vasquez <farid.vasquez@redwoodgi.example>\nHubSpot deal: Redwood Gastroenterology - Prior Authorization (id 5100026)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing\n\nInvitation from Google Calendar",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1795536000000
+      },
+      {
+        "id": "msg-0075",
+        "threadId": "thr-oakmont-pilot-update",
+        "from": "Tessa Lindqvist <tessa.lindqvist@oakmontgi.example>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Re: Oakmont GI pilot - results and next steps",
+        "body": "Hi Maya,\n\nThe numbers look good to us and the partners are leaning toward converting. The pilot ends Dec 2, though, and we don't want a gap in coverage. Can we do the readout Tuesday Dec 1 and can you hold pilot pricing for the full eight providers through year end?\n\nTessa",
+        "labelIds": [
+          "INBOX",
+          "Label_pilots",
+          "UNREAD"
+        ],
+        "internalDate": 1795540200000
+      },
+      {
+        "id": "msg-0076",
+        "threadId": "thr-cal-ndevt00000023",
+        "from": "Google Calendar <calendar-notification@google.com>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Invitation: Discovery call: Heron Lake GI x NextDimension @ mon nov 30, 2026 10:00am (ET) (maya@nextdim.io)",
+        "body": "Discovery call: Heron Lake GI x NextDimension\n\nWhen: Monday Nov 30, 2026 10:00am - 10:30am (Eastern Time)\nWhere: https://meet.nextdim.example/913-6694\n\nAttendees: Maya Rao <maya@nextdim.io>; Marcus Bell <marcus.bell@heronlakegi.example>; Ingrid Solberg <ingrid.solberg@heronlakegi.example>\nHubSpot deal: Heron Lake GI - AI Receptionist (id 5100010)\nAgenda: current phone volume, recall gaps, EHR setup, who decides\n\nInvitation from Google Calendar",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1795618800000
+      },
+      {
+        "id": "msg-0077",
+        "threadId": "thr-cal-ndevt00000028",
+        "from": "Google Calendar <calendar-notification@google.com>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Invitation: Discovery call: Birchwood Skin Center x NextDimension @ wed dec 2, 2026 10:00am (ET) (maya@nextdim.io)",
+        "body": "Discovery call: Birchwood Skin Center x NextDimension\n\nWhen: Wednesday Dec 2, 2026 10:00am - 10:30am (Eastern Time)\nWhere: https://meet.nextdim.example/546-4564\n\nAttendees: Maya Rao <maya@nextdim.io>; Felix Nakamura <felix.nakamura@birchwoodskin.example>; Ian Zielinski <ian.zielinski@birchwoodskin.example>\nHubSpot deal: Birchwood Skin Center - AI Receptionist (id 5100015)\nAgenda: current phone volume, recall gaps, EHR setup, who decides\n\nInvitation from Google Calendar",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1795618800000
+      },
+      {
+        "id": "msg-0078",
+        "threadId": "thr-cal-ndevt00000031",
+        "from": "Google Calendar <calendar-notification@google.com>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Invitation: Walkthrough: Pelican Ear Nose & Throat x NextDimension @ thu dec 3, 2026 11:00am (ET) (maya@nextdim.io)",
+        "body": "Walkthrough: Pelican Ear Nose & Throat x NextDimension\n\nWhen: Thursday Dec 3, 2026 11:00am - 11:30am (Eastern Time)\nWhere: https://meet.nextdim.example/986-6381\n\nAttendees: Maya Rao <maya@nextdim.io>; Aisha Abara <aisha.abara@pelicanent.example>; Iris Valdez <iris.valdez@pelicanent.example>\nHubSpot deal: Pelican Ear Nose & Throat - AI Receptionist + Prior Authorization (id 5100017)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing\n\nInvitation from Google Calendar",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1795618800000
+      },
+      {
+        "id": "msg-0079",
+        "threadId": "thr-cal-ndevt00000045",
+        "from": "Google Calendar <calendar-notification@google.com>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Invitation: Walkthrough: Willow Creek Digestive x NextDimension @ mon nov 30, 2026 11:00am (ET) (maya@nextdim.io)",
+        "body": "Walkthrough: Willow Creek Digestive x NextDimension\n\nWhen: Monday Nov 30, 2026 11:00am - 11:30am (Eastern Time)\nWhere: https://meet.nextdim.example/796-1365\n\nAttendees: Maya Rao <maya@nextdim.io>; Jonah Rasmussen <jonah.rasmussen@willowcreekdigestive.example>; Vera Novak <vera.novak@willowcreekdigestive.example>\nHubSpot deal: Willow Creek Digestive - Recall & Reactivation (id 5100024)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing\n\nInvitation from Google Calendar",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1795618800000
+      },
+      {
+        "id": "msg-0080",
+        "threadId": "thr-cal-ndevt00000052",
+        "from": "Google Calendar <calendar-notification@google.com>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Invitation: Discovery call: Foxhall Gastro Group x NextDimension @ thu dec 3, 2026 10:00am (ET) (maya@nextdim.io)",
+        "body": "Discovery call: Foxhall Gastro Group x NextDimension\n\nWhen: Thursday Dec 3, 2026 10:00am - 10:30am (Eastern Time)\nWhere: https://meet.nextdim.example/390-6548\n\nAttendees: Maya Rao <maya@nextdim.io>; Yusuf Maddox <yusuf.maddox@foxhallgastro.example>; Zara Garrity <zara.garrity@foxhallgastro.example>\nHubSpot deal: Foxhall Gastro Group - AI Receptionist + Recall & Reactivation (id 5100029)\nAgenda: current phone volume, recall gaps, EHR setup, who decides\n\nInvitation from Google Calendar",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1795618800000
+      },
+      {
+        "id": "msg-0081",
+        "threadId": "thr-cal-ndevt00000053",
+        "from": "Google Calendar <calendar-notification@google.com>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Invitation: Discovery call: Prairie Digestive Specialists x NextDimension @ mon nov 30, 2026 10:00am (ET) (maya@nextdim.io)",
+        "body": "Discovery call: Prairie Digestive Specialists x NextDimension\n\nWhen: Monday Nov 30, 2026 10:00am - 10:30am (Eastern Time)\nWhere: https://meet.nextdim.example/158-4469\n\nAttendees: Maya Rao <maya@nextdim.io>; Brandon Elwood <brandon.elwood@prairiedigestive.example>; Bianca Valdez <bianca.valdez@prairiedigestive.example>\nHubSpot deal: Prairie Digestive Specialists - Recall & Reactivation (id 5100030)\nAgenda: current phone volume, recall gaps, EHR setup, who decides\n\nInvitation from Google Calendar",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1795618800000
+      },
+      {
+        "id": "msg-0082",
+        "threadId": "thr-cal-ndevt00000022",
+        "from": "Google Calendar <calendar-notification@google.com>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Invitation: Walkthrough: Stonebridge Digestive Care x NextDimension @ tue dec 1, 2026 11:00am (ET) (maya@nextdim.io)",
+        "body": "Walkthrough: Stonebridge Digestive Care x NextDimension\n\nWhen: Tuesday Dec 1, 2026 11:00am - 11:30am (Eastern Time)\nWhere: https://meet.nextdim.example/616-3798\n\nAttendees: Maya Rao <maya@nextdim.io>; Esme Yamada <esme.yamada@stonebridgedigestive.example>; Alma Eriksen <alma.eriksen@stonebridgedigestive.example>\nHubSpot deal: Stonebridge Digestive Care - AI Receptionist + Prior Authorization (id 5100009)\nAgenda: 30-minute walkthrough of AI receptionist, recall and prior auth workflows, pricing\n\nInvitation from Google Calendar",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1795622400000
+      },
+      {
+        "id": "msg-0083",
+        "threadId": "thr-ridgeline-demo-request",
+        "from": "NextDimension Website <forms@nextdim.io>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "New demo request: Ridgeline Digestive Partners",
+        "body": "New submission from nextdim.io/demo (Book a 30-minute walkthrough)\n\nName: Naveen Kapoor\nTitle: Practice Administrator\nEmail: naveen.kapoor@ridgelinedigestive.example\nPractice: Ridgeline Digestive Partners\nSpecialty: Gastroenterology\nProviders: 9\nEHR: EHR B\nInterested in: Prior authorization, Recall & reactivation\nMessage: We saw your results with GI practices. Prior auth is eating two FTEs for us and recall is stale. Would like a 30-minute walkthrough before year end.\n\nSubmitted: 2026-11-25 14:42 ET",
+        "labelIds": [
+          "INBOX",
+          "UNREAD",
+          "Label_inbound-leads"
+        ],
+        "internalDate": 1795635720000
+      },
+      {
+        "id": "msg-0084",
+        "threadId": "thr-forecast-board",
+        "from": "Daniel Whitaker <daniel@nextdim.io>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Forecast for board prep",
+        "body": "Maya,\n\nBoard deck is Monday. I need by end of day Sunday: commit vs. best case for Q4 and Q1, the two pilots that end next week and whether they convert, and anything slipping. Where are we with Harbor GI? Last I heard it was in legal.\n\nAlso, what's the plan for Summit GI? Their IT person wrote to Priya's team about security answers too.\n\nDaniel",
+        "labelIds": [
+          "INBOX",
+          "UNREAD",
+          "Label_internal"
+        ],
+        "internalDate": 1795644600000
+      },
+      {
+        "id": "msg-0085",
+        "threadId": "thr-cal-ndevt00000026",
+        "from": "Google Calendar <calendar-notification@google.com>",
+        "to": "Maya Rao <maya@nextdim.io>",
+        "subject": "Invitation: Discovery call: Wren Hollow GI x NextDimension @ mon nov 30, 2026 10:00am (ET) (maya@nextdim.io)",
+        "body": "Discovery call: Wren Hollow GI x NextDimension\n\nWhen: Monday Nov 30, 2026 10:00am - 10:30am (Eastern Time)\nWhere: https://meet.nextdim.example/537-6676\n\nAttendees: Maya Rao <maya@nextdim.io>; Hana Quill <hana.quill@wrenhollowgi.example>; Delia Moreau <delia.moreau@wrenhollowgi.example>\nHubSpot deal: Wren Hollow GI - AI Receptionist (id 5100013)\nAgenda: current phone volume, recall gaps, EHR setup, who decides\n\nInvitation from Google Calendar",
+        "labelIds": [
+          "INBOX",
+          "Label_prospects"
+        ],
+        "internalDate": 1795705200000
+      }
+    ]
+  }
+}

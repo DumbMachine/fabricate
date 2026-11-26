@@ -18,6 +18,21 @@
         "deals": 0,
         "tickets": 0
       }
+    },
+    {
+      "id": "hubspot.nextdim-pipeline.v1",
+      "counts": {
+        "associations": 729,
+        "calls": 9,
+        "companies": 45,
+        "contacts": 92,
+        "deals": 55,
+        "emails": 18,
+        "meetings": 59,
+        "notes": 91,
+        "tasks": 58,
+        "tickets": 0
+      }
     }
   ]
 }

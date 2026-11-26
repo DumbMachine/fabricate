@@ -328,7 +328,7 @@ func TestCompiledOpenAPIContractIsValid(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := scenario.IDs(docs); len(got) != 2 || got[0] != "googlecalendar.acme-team.v1" || got[1] != "googlecalendar.minimal.v1" {
+	if got := scenario.IDs(docs); len(got) != 3 || got[0] != "googlecalendar.acme-team.v1" || got[1] != "googlecalendar.minimal.v1" || got[2] != "googlecalendar.nextdim-sales.v1" {
 		t.Fatalf("scenario ids = %v", got)
 	}
 }

@@ -24,6 +24,14 @@
         "messages": 0,
         "users": 1
       }
+    },
+    {
+      "id": "slack.nextdim-workspace.v1",
+      "counts": {
+        "channels": 4,
+        "messages": 35,
+        "users": 5
+      }
     }
   ]
 }

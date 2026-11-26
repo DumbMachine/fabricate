@@ -46,14 +46,14 @@ func TestResourceAndScenarioViews(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := strings.Join(resource.Scenarios, ","); got != "gmail.acme-corp.v1,gmail.minimal.v1" {
+	if got := strings.Join(resource.Scenarios, ","); got != "gmail.acme-corp.v1,gmail.minimal.v1,gmail.nextdim-sales.v1" {
 		t.Fatalf("scenarios = %q", got)
 	}
 	views, err := scenarioViews(registry, "gmail")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(views) != 2 || views[0].Resource != "gmail" {
+	if len(views) != 3 || views[0].Resource != "gmail" {
 		t.Fatalf("views = %#v", views)
 	}
 }

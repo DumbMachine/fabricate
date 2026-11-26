@@ -275,7 +275,7 @@ func TestCompiledOpenAPIContractIsValid(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ids := scenario.IDs(docs); len(ids) != 3 || ids[0] != "slack.acme-workspace.v1" || ids[1] != "slack.acme-workspace.v2" || ids[2] != "slack.minimal.v1" {
+	if ids := scenario.IDs(docs); len(ids) != 4 || ids[0] != "slack.acme-workspace.v1" || ids[1] != "slack.acme-workspace.v2" || ids[2] != "slack.minimal.v1" || ids[3] != "slack.nextdim-workspace.v1" {
 		t.Fatalf("scenario ids = %v", ids)
 	}
 }

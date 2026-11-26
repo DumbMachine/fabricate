@@ -219,3 +219,71 @@ func TestExtScenarioRoundTripsAndRejectsDanglingAssociation(t *testing.T) {
 		t.Fatal("dangling association accepted")
 	}
 }
+
+func TestNextDimPipelineScenario(t *testing.T) {
+	doc := loadScenario(t, "nextdim-pipeline.v1.json")
+	codec := scenarioCodec{}
+	if err := codec.Validate(t.Context(), doc); err != nil {
+		t.Fatal(err)
+	}
+	db := openTestDB(t, doc)
+	dumped, err := codec.Dump(t.Context(), db, doc.Metadata())
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, _ := scenario.CanonicalJSON(doc)
+	after, _ := scenario.CanonicalJSON(dumped)
+	if string(before) != string(after) {
+		t.Fatal("load/dump changed the baseline")
+	}
+	h := newTestHandler(t, db, &testIDs{})
+	search := func(objectType, body string) map[string]any {
+		res := request(t, h, http.MethodPost, "/crm/v3/objects/"+objectType+"/search", body, testToken)
+		if res.Code != 200 {
+			t.Fatalf("%s search = %d %s", objectType, res.Code, res.Body.String())
+		}
+		return decode(t, res.Body.String())
+	}
+	total := func(m map[string]any) int { return int(m["total"].(float64)) }
+	if n := total(search("companies", `{"limit":1}`)); n != 45 {
+		t.Fatalf("companies = %d", n)
+	}
+	if n := total(search("deals", `{"limit":1}`)); n != 55 {
+		t.Fatalf("deals = %d", n)
+	}
+	if n := total(search("deals", `{"filterGroups":[{"filters":[{"propertyName":"dealstage","operator":"EQ","value":"closedwon"}]}]}`)); n != 12 {
+		t.Fatalf("closed won = %d", n)
+	}
+	if n := total(search("deals", `{"filterGroups":[{"filters":[{"propertyName":"dealstage","operator":"EQ","value":"closedlost"},{"propertyName":"closed_lost_reason","operator":"HAS_PROPERTY"}]}]}`)); n != 13 {
+		t.Fatalf("closed lost with reason = %d", n)
+	}
+	open := `{"propertyName":"hs_is_closed","operator":"EQ","value":"false"}`
+	// planted problems (world date 2026-11-26)
+	if n := total(search("deals", `{"filterGroups":[{"filters":[`+open+`,{"propertyName":"notes_last_contacted","operator":"LT","value":"2026-11-12T00:00:00Z"}]}]}`)); n != 8 {
+		t.Fatalf("stale deals = %d, want 8", n)
+	}
+	if n := total(search("deals", `{"filterGroups":[{"filters":[`+open+`,{"propertyName":"closedate","operator":"LT","value":"2026-11-26T00:00:00Z"}]}]}`)); n != 3 {
+		t.Fatalf("past-due deals = %d, want 3", n)
+	}
+	if n := total(search("deals", `{"filterGroups":[{"filters":[`+open+`,{"propertyName":"hs_next_step","operator":"NOT_HAS_PROPERTY"}]}]}`)); n != 2 {
+		t.Fatalf("deals without next step = %d, want 2", n)
+	}
+	if n := total(search("deals", `{"filterGroups":[{"filters":[`+open+`,{"propertyName":"pilot_end_date","operator":"BETWEEN","value":"2026-11-30T00:00:00Z","highValue":"2026-12-05T00:00:00Z"}]}]}`)); n != 2 {
+		t.Fatalf("pilots ending next week = %d, want 2", n)
+	}
+	// every deal is associated with a company and a contact.
+	res := request(t, h, http.MethodGet, "/crm/v3/objects/deals?limit=100&associations=companies,contacts", "", testToken)
+	for _, raw := range decode(t, res.Body.String())["results"].([]any) {
+		deal := raw.(map[string]any)
+		assoc, _ := deal["associations"].(map[string]any)
+		if assoc["companies"] == nil || assoc["contacts"] == nil {
+			t.Fatalf("deal %v lacks company or contact association", deal["id"])
+		}
+	}
+	// notes and meetings exist and hang off deals.
+	for _, kind := range []string{"notes", "tasks", "meetings", "calls", "emails"} {
+		if n := total(search(kind, `{"limit":1}`)); n == 0 {
+			t.Fatalf("no %s in scenario", kind)
+		}
+	}
+}
