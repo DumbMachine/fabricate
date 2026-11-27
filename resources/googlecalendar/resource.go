@@ -28,6 +28,7 @@ func (*Resource) Descriptor() httpresource.Descriptor {
 		ID: "googlecalendar", DisplayName: "Google Calendar", Version: "v3", OpenAPIVersion: "3.0.3",
 		OpenAPIDigest: scenario.Digest(raw), ScenarioVersion: 1,
 		ProviderHosts: []string{"www.googleapis.com"},
+		Unimplemented: &httpresource.UnimplementedGoogle,
 		HostPrefixes:  map[string]string{"www.googleapis.com": "/calendar/"},
 		ProxyRoutes: []httpresource.ProxyRoute{{
 			Host: "oauth2.googleapis.com", PathPrefix: "/token", OAuthToken: true,

@@ -72,7 +72,10 @@ func newServer(ctx context.Context, dependencies httpresource.ServerDependencies
 			}
 			return input.NewError(errors.New("invalid_auth"))
 		}},
-		ErrorHandlerWithOpts: func(_ context.Context, err error, w http.ResponseWriter, _ *http.Request, opts nethttpmiddleware.ErrorHandlerOpts) {
+		ErrorHandlerWithOpts: func(_ context.Context, err error, w http.ResponseWriter, r *http.Request, opts nethttpmiddleware.ErrorHandlerOpts) {
+			if httpresource.HandleRouteMiss(err, w, r) {
+				return
+			}
 			status := opts.StatusCode
 			if status == 0 {
 				status = http.StatusBadRequest

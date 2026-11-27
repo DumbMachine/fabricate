@@ -29,6 +29,10 @@ type Descriptor struct {
 	// ProxyRoutes are claims outside ProviderHosts, such as an OAuth token host.
 	ProxyRoutes []ProxyRoute  `json:"proxy_routes,omitempty"`
 	SDK         SDKDescriptor `json:"sdk"`
+	// Unimplemented is the upstream's answer for a method or path the
+	// resource does not serve. Nil uses DefaultUnimplemented. See
+	// UnimplementedResponse.
+	Unimplemented *UnimplementedResponse `json:"-"`
 }
 
 type ProxyRoute struct {

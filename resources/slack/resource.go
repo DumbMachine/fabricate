@@ -28,6 +28,7 @@ func (*Resource) Descriptor() httpresource.Descriptor {
 		ID: "slack", DisplayName: "Slack", Version: "v2", OpenAPIVersion: "3.0.3",
 		OpenAPIDigest: scenario.Digest(raw), ScenarioVersion: 1,
 		ProviderHosts: []string{"slack.com"},
+		Unimplemented: &httpresource.UnimplementedSlack,
 		HostPrefixes:  map[string]string{"slack.com": "/api/"},
 		SDK:           httpresource.SDKDescriptor{Package: "curl", Language: "http", DirectTest: true, ProxyTest: true},
 	}
