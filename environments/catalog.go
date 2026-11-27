@@ -10,10 +10,32 @@ import (
 	"strings"
 
 	"github.com/dumbmachine/fabricate/environment"
+	"github.com/dumbmachine/fabricate/timeline"
 )
 
 //go:embed *.yaml
 var catalog embed.FS
+
+// TimelineSuffix marks a catalog file that is an environment's timeline, not
+// an environment.
+const TimelineSuffix = ".timeline.yaml"
+
+// LoadTimeline returns the timeline an environment declares, or nil when it
+// declares none. A manifest path reads the file beside it; an official name
+// reads the embedded catalog.
+func LoadTimeline(spec environment.Spec) (*timeline.Timeline, error) {
+	if spec.Timeline == "" {
+		return nil, nil
+	}
+	if filepath.IsAbs(spec.Timeline) {
+		return timeline.Load(spec.Timeline)
+	}
+	raw, err := catalog.ReadFile(filepath.ToSlash(filepath.Clean(spec.Timeline)))
+	if err != nil {
+		return nil, fmt.Errorf("environment %q: timeline %q: %w", spec.Metadata.Name, spec.Timeline, err)
+	}
+	return timeline.Parse(raw)
+}
 
 // Names returns the official environment names in stable order.
 func Names() ([]string, error) {
@@ -23,7 +45,7 @@ func Names() ([]string, error) {
 	}
 	names := make([]string, 0, len(entries))
 	for _, entry := range entries {
-		if entry.IsDir() || filepath.Ext(entry.Name()) != ".yaml" {
+		if entry.IsDir() || filepath.Ext(entry.Name()) != ".yaml" || strings.HasSuffix(entry.Name(), TimelineSuffix) {
 			continue
 		}
 		names = append(names, strings.TrimSuffix(entry.Name(), ".yaml"))

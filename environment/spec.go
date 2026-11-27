@@ -20,6 +20,9 @@ type Spec struct {
 	Metadata   Metadata               `yaml:"metadata" json:"metadata"`
 	Services   map[string]ServiceSpec `yaml:"services" json:"services"`
 	Proxy      ProxySpec              `yaml:"proxy,omitempty" json:"proxy,omitempty"`
+	// Timeline names a timeline file (dated provider API calls that move the
+	// world forward), relative to the manifest. See package timeline.
+	Timeline string `yaml:"timeline,omitempty" json:"timeline,omitempty"`
 }
 
 type Metadata struct {
@@ -54,6 +57,13 @@ func Load(path string) (Spec, error) {
 			service.ScenarioFile = filepath.Join(filepath.Dir(path), service.ScenarioFile)
 			spec.Services[name] = service
 		}
+	}
+	if spec.Timeline != "" && !filepath.IsAbs(spec.Timeline) {
+		abs, err := filepath.Abs(filepath.Join(filepath.Dir(path), spec.Timeline))
+		if err != nil {
+			return Spec{}, fmt.Errorf("environment: timeline path: %w", err)
+		}
+		spec.Timeline = abs
 	}
 	return spec, nil
 }
@@ -97,6 +107,11 @@ func (s Spec) Validate() error {
 		}
 		if strings.TrimSpace(service.Resource) == "" || strings.TrimSpace(service.Scenario) == "" {
 			return fmt.Errorf("environment: service %q requires resource and scenario", name)
+		}
+	}
+	if s.Timeline != "" {
+		if strings.TrimSpace(s.Timeline) != s.Timeline || (!strings.HasSuffix(s.Timeline, ".yaml") && !strings.HasSuffix(s.Timeline, ".yml")) {
+			return fmt.Errorf("environment: timeline %q must be a .yaml or .yml file path", s.Timeline)
 		}
 	}
 	for route, service := range s.Proxy.Hosts {

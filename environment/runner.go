@@ -148,6 +148,9 @@ func startWithStorage(ctx context.Context, spec Spec, registry *httpresource.Reg
 			return nil, err
 		}
 	}
+	if err := runtime.registerRun(); err != nil {
+		return nil, err
+	}
 	committed = true
 	return runtime, nil
 }
@@ -169,6 +172,7 @@ func (r *Runtime) Environment() map[string]string {
 
 func (r *Runtime) Close(ctx context.Context) error {
 	var first error
+	r.unregisterRun()
 	if r.Proxy != nil {
 		if err := r.Proxy.Close(ctx); err != nil {
 			first = err
