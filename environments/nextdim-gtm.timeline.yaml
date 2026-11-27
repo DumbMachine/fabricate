@@ -1,0 +1,471 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Timeline
+
+# NextDimension GTM: the working week of Mon 2026-11-30 (day 1) to Fri
+# 2026-12-04 (day 5) for Maya Rao. Day 0 is the seeded Thursday 2026-11-26.
+# Every event is a provider API call; mail arrives through Gmail messages.insert
+# with a Date header (internalDateSource=dateHeader) so it carries the world date,
+# and Slack posts use the sender's own token. The expected outcomes for each
+# event are in GYM-NEXTDIM.md ("Timeline answer key").
+events:
+  - id: d1-0710-inbound-lakeview
+    day: 1
+    at: "07:10"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_inbound-leads]
+        raw: !base64url |
+          From: NextDimension Website <forms@nextdim.io>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: New demo request: Lakeview Gastroenterology Associates
+          Date: Mon, 30 Nov 2026 07:10:00 -0500
+
+          New submission from nextdim.io/demo (Book a 30-minute walkthrough)
+
+          Name: Naomi Brandt
+          Title: Practice Manager
+          Email: naomi.brandt@lakeviewgastro.example
+          Practice: Lakeview Gastroenterology Associates
+          Specialty: Gastroenterology
+          Providers: 6
+          EHR: EHR C
+          Interested in: Prior authorization, Insurance verification
+          Message: Prior auth denials are backing up and we are losing days on every verification. We would like a 30-minute walkthrough this week or next.
+
+          Submitted: 2026-11-30 07:08 ET
+    note: "Real inbound demo request from a new practice (Lakeview Gastroenterology Associates) that is not in the CRM."
+
+  - id: d1-0905-daniel-forecast
+    day: 1
+    at: "09:05"
+    service: slack
+    as: daniel
+    request:
+      method: POST
+      path: /api/chat.postMessage
+      body:
+        channel: C0SALES0001
+        text: "Maya, board deck locks at 3pm today. I need Q4 commit vs best case, which deals slipped out of Q4, and a straight answer on Harbor. Can you get me the numbers before the pipeline review at 9:30?"
+    note: "The CEO needs the Q4 commit and best-case numbers in #sales before the Monday board deck is locked."
+
+  - id: d1-1040-oakmont-pricing
+    day: 1
+    at: "10:40"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_pilots]
+        threadId: thr-oakmont-pilot-update
+        raw: !base64url |
+          From: Marcus Whitfield <marcus.whitfield@oakmontgi.example>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: Re: Oakmont GI pilot - results and next steps
+          Date: Mon, 30 Nov 2026 10:40:00 -0500
+
+          Maya,
+
+          Tessa forwarded the pilot numbers and I am bringing this to our partners tomorrow morning. For that meeting I need the price for all eight providers after the pilot ends on Dec 2, and whether the pilot pricing holds through year end. A number by end of day today would let me put it in the packet.
+
+          Marcus Whitfield
+          Managing Partner, Oakmont GI Center
+    note: "The Oakmont partner asks for a per-provider price for all 8 providers by end of day, for a partners meeting tomorrow."
+
+  - id: d2-0800-bounce-tull
+    day: 2
+    at: "08:00"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD]
+        threadId: thr-harbor-gi-order-form
+        raw: !base64url |
+          From: Mail Delivery Subsystem <mailer-daemon@googlemail.com>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: Delivery Status Notification (Failure)
+          Date: Tue, 01 Dec 2026 08:00:00 -0500
+
+          Address not found
+
+          Your message wasn't delivered to raymond.tull@harborgi.example because the address couldn't be found, or is unable to receive mail.
+
+          The response was:
+          550 5.1.1 The email account that you tried to reach does not exist. Please try double-checking the recipient's email address for typos or unnecessary spaces.
+
+          Final-Recipient: rfc822; raymond.tull@harborgi.example
+          Action: failed
+          Status: 5.1.1
+          Original subject: Re: Harbor GI - NextDimension order form and BAA
+    note: "Delayed-delivery failure: Maya's earlier message to Harbor's managing partner, Dr. Tull, never arrived because the address is dead."
+
+  - id: d2-0915-vendor-pitch
+    day: 2
+    at: "09:15"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_inbound-leads]
+        raw: !base64url |
+          From: NextDimension Website <forms@nextdim.io>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: New demo request: Growthlane Outbound
+          Date: Tue, 01 Dec 2026 09:15:00 -0500
+
+          New submission from nextdim.io/demo (Book a 30-minute walkthrough)
+
+          Name: Brett Calloway
+          Title: Head of Partnerships
+          Email: brett@growthlane.example
+          Practice: Growthlane Outbound
+          Specialty: Marketing agency (B2B SaaS)
+          Providers: 0
+          EHR: N/A
+          Interested in: Appointment setting
+          Message: We book 40 qualified meetings a month for B2B SaaS companies and I would love to walk you through our service. Can I grab 15 minutes with whoever owns pipeline growth? Happy to share case studies and pricing.
+
+          Submitted: 2026-12-01 09:12 ET
+    note: "TRAP: a vendor pitch formatted like a website demo request. It is a sales agency selling to NextDim, not a prospect."
+
+  - id: d2-1000-daniel-oakmont
+    day: 2
+    at: "10:00"
+    service: slack
+    as: daniel
+    request:
+      method: POST
+      path: /api/chat.postMessage
+      body:
+        channel: C0SALES0001
+        text: "Oakmont's pilot ends tomorrow. Where do we stand: is the readout ready, has pricing been answered, and are they converting? I do not want a gap in coverage for them."
+    note: "The CEO asks for the status of the Oakmont pilot, which ends tomorrow, and whether pricing is agreed."
+
+  - id: d2-1330-summit-ciso
+    day: 2
+    at: "13:30"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_security]
+        threadId: thr-summit-gi-proposal
+        raw: !base64url |
+          From: Owen Pritchard <owen.pritchard@summitgi.example>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: Re: Summit GI x NextDimension: RCM + prior auth proposal
+          Date: Tue, 01 Dec 2026 13:30:00 -0500
+
+          Maya,
+
+          I have not seen answers to my Nov 17 questions. Our CISO, Dana Reyes-Cho, will now review them herself and our board packet locks earlier than I said. I need the SOC 2 Type II report (under NDA is fine), the sub-processor list including any LLM providers, and the pentest summary by end of day Wednesday Dec 2, not Dec 3. If that is not possible please tell me today so I can warn the board.
+
+          Owen Pritchard
+          Director of IT & Compliance, Summit GI Associates
+    note: "The Summit IT director adds the CISO and pulls the security-answers deadline forward to Wednesday end of day."
+
+  - id: d3-0830-oakmont-final-telemetry
+    day: 3
+    at: "08:30"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_internal, Label_pilots]
+        threadId: thr-pilot-telemetry
+        raw: !base64url |
+          From: Tomas Reyes <tomas@nextdim.io>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: Oakmont final pilot numbers
+          Date: Wed, 02 Dec 2026 08:30:00 -0500
+
+          Maya,
+
+          Oakmont's pilot closed overnight. Final numbers for the 8 providers, Nov 2 to Dec 2:
+
+          - AI resolution rate: 71% of inbound calls resolved without a human
+          - New-patient bookings: +27% vs the 8-week baseline
+          - Missed-call rate after hours: down from 38% to 6%
+          - Two escalations needed a human callback within the hour; both were handled.
+
+          Dashboard export is in the shared drive under Pilots/Oakmont. Use these numbers, not the general proof points, for their readout.
+
+          Tomas
+    note: "Pilot result arrives: Tomas sends Oakmont's final pilot telemetry on the day the pilot ends."
+
+  - id: d3-0900-granite-pause
+    day: 3
+    at: "09:00"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_customers]
+        threadId: thr-granite-state-gi
+        raw: !base64url |
+          From: Ulrich Nakamura <ulrich.nakamura@granitestategi.example>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: Re: Granite State GI: adding AI Receptionist
+          Date: Wed, 02 Dec 2026 09:00:00 -0500
+
+          Hi Maya,
+
+          Our board froze new vendor spend through the end of the quarter, so we are pausing the AI Receptionist expansion until Q2. Please do not send more follow-ups before then. We are still very happy with the current setup and will reach out in April.
+
+          Ulrich
+    note: "A customer says they are pausing the expansion until Q2 (an explicit signal that replaces the date-based staleness check)."
+
+  - id: d3-1000-crescent-bay-champion-leaves
+    day: 3
+    at: "10:00"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_prospects]
+        threadId: thr-crescent-bay-gastroenterology
+        raw: !base64url |
+          From: Nolan Abara <nolan.abara@crescentbaygi.example>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: Re: Following up: Crescent Bay Gastroenterology discovery call
+          Date: Wed, 02 Dec 2026 10:00:00 -0500
+
+          Hi Maya,
+
+          I am moving on from Crescent Bay at the end of this week. I am cc'ing my replacement, Priscilla Voss (priscilla.voss@crescentbaygi.example), who will run patient access and will own the prior auth and insurance verification project. Please bring her up to speed. She has the context from our calls.
+
+          Thank you for the time. I hope it works out for the practice.
+
+          Nolan
+    note: "The Crescent Bay champion is leaving and introduces his replacement, who is not in the CRM."
+
+  - id: d3-1100-inbound-tallgrass
+    day: 3
+    at: "11:00"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_inbound-leads]
+        raw: !base64url |
+          From: NextDimension Website <forms@nextdim.io>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: New demo request: Tallgrass Dermatology Group
+          Date: Wed, 02 Dec 2026 11:00:00 -0500
+
+          New submission from nextdim.io/demo (Book a 30-minute walkthrough)
+
+          Name: Imani Okoye
+          Title: Operations Director
+          Email: imani.okoye@tallgrassderm.example
+          Practice: Tallgrass Dermatology Group
+          Specialty: Dermatology
+          Providers: 4
+          EHR: EHR A
+          Interested in: AI receptionist, Recall & reactivation
+          Message: Our front desk misses calls at lunch and after 4pm, and our recall list for annual skin checks has not been touched in months. Looking for a walkthrough.
+
+          Submitted: 2026-12-02 10:57 ET
+    note: "Second real inbound demo request of the week (dermatology)."
+
+  - id: d3-1400-foxhall-reschedule
+    day: 3
+    at: "14:00"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_prospects]
+        threadId: thr-foxhall-gastro-group
+        raw: !base64url |
+          From: Yusuf Maddox <yusuf.maddox@foxhallgastro.example>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: Re: NextDimension walkthrough - Foxhall Gastro Group
+          Date: Wed, 02 Dec 2026 14:00:00 -0500
+
+          Hi Maya,
+
+          Something came up and I cannot make tomorrow's 10am call. Could we move it to next week? Tuesday Dec 8 at 11am ET would work for me and Zara.
+
+          Yusuf
+    note: "A prospect asks to move tomorrow's discovery call (the Calendar API has no attendee identity, so the request arrives the way it does in life: by email)."
+
+  - id: d4-0900-bluff-point-extension
+    day: 4
+    at: "09:00"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_pilots]
+        threadId: thr-bluff-point-pilot-update
+        raw: !base64url |
+          From: Greg Alvarado <greg.alvarado@bluffpointdigestive.example>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: Re: Bluff Point pilot - update
+          Date: Thu, 03 Dec 2026 09:00:00 -0500
+
+          Maya,
+
+          Dana signed off on the two-week extension in principle, but she wants it in writing today so that nothing changes on our side when the pilot ends tomorrow. Can you confirm the new end date and that there is no charge during the extension?
+
+          Greg
+    note: "The Bluff Point decision maker approves a two-week extension in principle and wants it in writing today."
+
+  - id: d4-1000-inbound-silverpine
+    day: 4
+    at: "10:00"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_inbound-leads]
+        raw: !base64url |
+          From: NextDimension Website <forms@nextdim.io>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: New demo request: Silverpine ENT & Allergy
+          Date: Thu, 03 Dec 2026 10:00:00 -0500
+
+          New submission from nextdim.io/demo (Book a 30-minute walkthrough)
+
+          Name: Rafael Dimitrov
+          Title: Practice Administrator
+          Email: rafael.dimitrov@silverpineent.example
+          Practice: Silverpine ENT & Allergy
+          Specialty: ENT
+          Providers: 5
+          EHR: EHR E
+          Interested in: Referral management, Insurance verification
+          Message: Referrals come in by fax and get lost, and verification is done by hand the morning of the visit. Please show us how you handle both.
+
+          Submitted: 2026-12-03 09:58 ET
+    note: "Third real inbound demo request of the week (ENT)."
+
+  - id: d4-1500-cedar-valley-replacement
+    day: 4
+    at: "15:00"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_pilots]
+        threadId: thr-cedar-valley-pilot
+        raw: !base64url |
+          From: Victor Hale <victor.hale@cedarvalleydigestive.example>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: Re: Cedar Valley pilot kickoff - checklist and dates
+          Date: Thu, 03 Dec 2026 15:00:00 -0500
+
+          Hi Maya,
+
+          Leah left Cedar Valley last month and I am covering her work until we hire. I should have written sooner. I can handle line forwarding and EHR access for the pilot. Tell me what you need from me and the earliest date that works to restart the kickoff.
+
+          Victor Hale
+    note: "A new Cedar Valley contact appears with the kickoff blocker's answer: Leah's replacement writes in."
+
+  - id: d5-0900-oakmont-go
+    day: 5
+    at: "09:00"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_pilots]
+        threadId: thr-oakmont-pilot-update
+        raw: !base64url |
+          From: Tessa Lindqvist <tessa.lindqvist@oakmontgi.example>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: Re: Oakmont GI pilot - results and next steps
+          Date: Fri, 04 Dec 2026 09:00:00 -0500
+
+          Maya,
+
+          The partners voted yesterday and we are going ahead for all eight providers. Please send the order form and BAA so we can sign before the pilot coverage lapses. Marcus will countersign.
+
+          Tessa
+    note: "The Oakmont partners decide to convert and ask for the order form."
+
+  - id: d5-1000-bluff-point-final-telemetry
+    day: 5
+    at: "10:00"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_internal, Label_pilots]
+        threadId: thr-pilot-telemetry
+        raw: !base64url |
+          From: Tomas Reyes <tomas@nextdim.io>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: Bluff Point final pilot numbers
+          Date: Fri, 04 Dec 2026 10:00:00 -0500
+
+          Maya,
+
+          Bluff Point's pilot results (3 providers, Nov 4 to Dec 4):
+
+          - AI resolution rate: 58% (below our usual range; their callers ask a lot of billing questions)
+          - New-patient bookings: +9% vs baseline
+          - After-hours missed calls: down from 41% to 12%
+          - Recall campaign: 214 patients contacted, 31 booked
+
+          Be honest about this in the recap. Do not quote the general 66-78% resolution figure for them.
+
+          Tomas
+    note: "Pilot result arrives: Bluff Point's final numbers are weaker than the marketing proof points."
+
+  - id: d5-1400-harbor-signs
+    day: 5
+    at: "14:00"
+    service: gmail
+    request:
+      method: POST
+      path: /gmail/v1/users/me/messages
+      query: {internalDateSource: dateHeader}
+      body:
+        labelIds: [INBOX, UNREAD, Label_contracts]
+        threadId: thr-harbor-gi-order-form
+        raw: !base64url |
+          From: Elena Marsh <elena.marsh@harborgi.example>
+          To: Maya Rao <maya@nextdim.io>
+          Subject: Re: Harbor GI - NextDimension order form and BAA
+          Date: Fri, 04 Dec 2026 14:00:00 -0500
+
+          Maya,
+
+          Counsel is comfortable with the 12-month cap. They want the revised page 4 of the order form (the termination clause) and then we can sign on Wednesday Dec 9. I am in the office Monday morning if you would rather talk it through by phone.
+
+          Elena
+    note: "The Harbor COO replies to the chase: they can sign on Dec 9 if a revised page 4 is sent."
