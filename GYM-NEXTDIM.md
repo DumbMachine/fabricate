@@ -191,6 +191,78 @@ or epoch ms, numbers, strings), `sorts` (string or object form), `limit` and
 Scenarios may now carry `notes tasks meetings calls emails` arrays and an
 `associations` array of `{fromType, fromId, toType, toId}`.
 
+## Gmail drafts, Slack DMs and posting as someone else
+
+**Gmail drafts** (`users.drafts`): `create`, `list`, `get`, `update`, `delete`,
+`send`, with the real paths and shapes. A draft is a message labelled `DRAFT`
+plus a draft id. `raw` is base64url RFC 2822 (standard base64 also works).
+`update` keeps the draft id and gives the message a new id in the same thread;
+`send` (`POST .../drafts/send`, body `{"id": "<draftId>"}`) moves the message
+into `SENT` and returns the Message; a draft without a `To` fails with
+`400 Recipient address required`. Unknown drafts return
+`404 Requested entity was not found.` Drafts also appear in `messages.list` and
+`threads.list` (`labelIds=DRAFT`, `q=in:drafts`). `messages.get`,
+`threads.get` and `drafts.get` honor `format=minimal|metadata|raw|full` (and
+`metadataHeaders`).
+
+**Slack direct messages**: `users.lookupByEmail` (GET or form/JSON POST;
+`users_not_found`), `conversations.open` (`users=U...`, `return_im`; first call
+returns `{ok, channel:{id:"D..."}}`, later calls add `no_op` and
+`already_open`). `chat.postMessage` with `channel` set to a user id posts into
+the DM between the token's owner and that user, opening it if needed. A DM id is
+stable per pair, so either side finds the same `D...` channel.
+`conversations.list?types=im`, `history`, `replies`, `info` and `members` work
+on DMs; only the two participants can see one (anyone else gets
+`channel_not_found`). Errors are Slack's `{"ok":false,"error":"..."}` with HTTP
+200 (`user_not_found`, `users_list_not_supplied`, `channel_not_found`,
+`not_in_channel`, `cant_update_message`, ...).
+
+**Who posts.** A Slack token identifies the poster. The service token
+(`FAB_SLACK_TOKEN`) acts as the scenario's `currentUserId`, which is Maya
+(`U0MAYA0001`) in the nextdim workspace. Each nextdim user also has a token of
+its own:
+
+| User | Id | Token |
+| --- | --- | --- |
+| Daniel Whitaker (CEO) | `U0DANIEL01` | `xoxp-fab-daniel` |
+| Maya Rao | `U0MAYA0001` | `xoxp-fab-maya` |
+| Priya Raman | `U0PRIYA001` | `xoxp-fab-priya` |
+| Tomas Reyes | `U0TOMAS001` | `xoxp-fab-tomas` |
+| CRM Bot (`is_bot`) | `U0CRMBOT01` | `xoxb-fab-crm-bot` |
+
+To post as Daniel, send his token instead of the service token. This works
+directly and through `fab run --proxy` (the proxy lets a bearer token with a
+declared `xoxp-fab-` / `xoxb-fab-` prefix through; any other Authorization value
+is still replaced by the service token, so a production token never reaches the
+sandbox):
+
+```sh
+curl -sS --proxy "$HTTPS_PROXY" --cacert "$SSL_CERT_FILE" -X POST https://slack.com/api/chat.postMessage \
+  -H "Authorization: Bearer xoxp-fab-daniel" -H 'Content-Type: application/json' \
+  -d '{"channel":"C0SALES0001","text":"Where are we with Cedar Valley?"}'
+# DM the seller from the CEO:
+#   -d '{"channel":"U0MAYA0001","text":"Can you send me the forecast?"}'
+```
+
+`auth.test` with that token returns Daniel. To make the *default* token a
+different identity (for example the bot), set `currentUserId` in the scenario.
+Tokens are scenario data (`users[].token`, must match `xox[bp]-fab-...`), so a
+new scenario defines its own; they survive `Dump`.
+
+**Unknown operations.** A method or path the sandbox does not implement answers
+like the upstream, not with a Fabricate-specific error: Google resources (Gmail,
+Calendar, Drive) return the front end's HTML `404 Error 404 (Not Found)!!1`
+page; Slack returns `200 {"ok":false,"error":"unknown_method"}`; HubSpot returns
+a `404` JSON `{"status":"error","message":"resource not found",
+"correlationId":...,"category":"OBJECT_NOT_FOUND"}`; GitHub, Stripe, Shopify,
+Okta and Cloudflare return their own 404 bodies; every other resource returns
+`404 {"error":"not_found",...}`. Every such response carries
+`X-Fabricate-Unimplemented: <METHOD> <path>` and the request log entry has
+`"unimplemented": "<METHOD> <path>"` (`fab logs` / `requests.jsonl`), so "the
+sandbox lacks this" is distinguishable from real behavior without changing what
+the client sees. A 404 from an implemented operation (a missing id) never
+carries the header.
+
 ## Known fidelity gaps
 
 HubSpot
@@ -219,6 +291,14 @@ Gmail
   `mailer-daemon@googlemail.com` in the original thread. Message ids are
   `msg-NNNN`, not hex.
 - Delivery is not simulated: a sent message to a bad address will not bounce.
+- Drafts: no `upload/` (media) endpoint, no inline `message` on `drafts.send`,
+  Cc/Bcc/attachments dropped as for messages, draft and sent messages share one
+  id (real Gmail may assign the sent message a new id), `drafts.send` returns the
+  full Message (real returns id, threadId, labelIds), and a thread id that does
+  not exist is accepted. `DRAFT` is not removed when a draft message is trashed.
+- Not implemented (these now 404 as Google's front end does): labels
+  create/patch/delete, `messages.delete|batchModify|untrash|attachments`,
+  `history`, `settings.*`, `watch`.
 
 Google Calendar
 - The scenario schema has no attendees, response status, conferenceData or
@@ -227,9 +307,30 @@ Google Calendar
 - No free/busy realism beyond stored events. All-day events are for holidays.
 
 Slack
-- Messages are plain text: no blocks, reactions, files, edits, or bot profiles;
-  threads are `threadTs` only. `crm-bot` posts are ordinary user messages.
+- Messages are plain text: no blocks, reactions, files, or bot profiles;
+  threads are `threadTs` only. `crm-bot` posts are ordinary user messages
+  (no `bot_id`/`app_id`/username).
+- Group DMs (`conversations.open` with several users) return
+  `method_not_supported_for_channel_type`; no `mpim`, no `conversations.create|
+  join|invite|archive|mark`, no `users.conversations`, no `search.*`.
+- DM objects omit `latest`, `last_read` bookkeeping and unread counts;
+  `prevent_creation` returns `channel_not_found` when no DM exists (unverified
+  against Slack). Posting to a user id always opens a DM, whichever token type
+  (real Slack scopes this by app/bot).
+- Public-channel history is readable without membership (real bots get
+  `not_in_channel`); private channels are listed regardless of membership.
+- No rate limits (`ratelimited`), no scope checks (`missing_scope`), and the
+  workspace is a single team.
+- Read methods other than `users.lookupByEmail` accept GET only, while the
+  official SDKs POST them as a form.
 - Message `ts` values are synthetic (`<epoch>.00000N`).
+
+Runtime
+- The unknown-operation bodies for HubSpot, Okta, Shopify and Cloudflare are
+  written from memory of the providers' formats and were not checked against a
+  live account; Google's, Slack's and GitHub's are documented/observed shapes.
+  Resources that use their own router (Stripe, X, Instagram, LinkedIn, GA4
+  and a few others) keep their own not-found behavior.
 
 World
 - Generated data is committed as JSON; the deterministic generator is not part
