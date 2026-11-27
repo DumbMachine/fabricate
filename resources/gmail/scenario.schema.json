@@ -20,6 +20,18 @@
         }
       }
     },
+    "drafts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "messageId"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "messageId": {"type": "string", "minLength": 1}
+        }
+      }
+    },
     "messages": {
       "type": "array",
       "items": {

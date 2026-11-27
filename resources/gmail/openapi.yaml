@@ -15,6 +15,7 @@ tags:
   - name: Labels
   - name: Messages
   - name: Threads
+  - name: Drafts
 paths:
   /gmail/v1/users/{userId}/profile:
     get:
@@ -180,6 +181,110 @@ paths:
           application/json:
             schema: {$ref: '#/components/schemas/SendMessageRequest'}
             example: {threadId: thr-billing, raw: VG86IGRlbW9AZXhhbXBsZS5jb20NCg0KSGVsbG8}
+      responses:
+        '200':
+          description: Sent message.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Message'}
+        default: {$ref: '#/components/responses/Error'}
+  /gmail/v1/users/{userId}/drafts:
+    get:
+      operationId: gmail.users.drafts.list
+      summary: Lists the drafts in the user's mailbox.
+      tags: [Drafts]
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+        - $ref: '#/components/parameters/IncludeSpamTrash'
+        - $ref: '#/components/parameters/MaxResults'
+        - $ref: '#/components/parameters/PageToken'
+        - $ref: '#/components/parameters/Query'
+      responses:
+        '200':
+          description: Drafts.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ListDraftsResponse'}
+              example: {drafts: [{id: r-1, message: {id: msg-1, threadId: thr-1}}], resultSizeEstimate: 1}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: gmail.users.drafts.create
+      summary: Creates a draft from a base64url RFC 2822 message.
+      tags: [Drafts]
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DraftInput'}
+            example: {message: {raw: VG86IGRlbW9AZXhhbXBsZS5jb20NClN1YmplY3Q6IEhpDQoNCkhlbGxv}}
+      responses:
+        '200':
+          description: Created draft.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Draft'}
+        default: {$ref: '#/components/responses/Error'}
+  /gmail/v1/users/{userId}/drafts/{id}:
+    get:
+      operationId: gmail.users.drafts.get
+      summary: Gets a draft.
+      tags: [Drafts]
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+        - $ref: '#/components/parameters/Id'
+        - $ref: '#/components/parameters/Format'
+      responses:
+        '200':
+          description: Draft.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Draft'}
+        default: {$ref: '#/components/responses/Error'}
+    put:
+      operationId: gmail.users.drafts.update
+      summary: Replaces a draft's content. The draft keeps its id; its message gets a new id.
+      tags: [Drafts]
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DraftInput'}
+      responses:
+        '200':
+          description: Updated draft.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Draft'}
+        default: {$ref: '#/components/responses/Error'}
+    delete:
+      operationId: gmail.users.drafts.delete
+      summary: Immediately and permanently deletes the specified draft.
+      tags: [Drafts]
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '204':
+          description: Deleted.
+        default: {$ref: '#/components/responses/Error'}
+  /gmail/v1/users/{userId}/drafts/send:
+    post:
+      operationId: gmail.users.drafts.send
+      summary: Sends the draft named by `id`, moving its message into SENT.
+      tags: [Drafts]
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DraftInput'}
+            example: {id: r-1}
       responses:
         '200':
           description: Sent message.
@@ -375,6 +480,38 @@ components:
       properties:
         raw: {type: string, minLength: 1, description: Base64url-encoded RFC 2822 message.}
         threadId: {type: string}
+    DraftMessageInput:
+      type: object
+      description: Message part of a draft request. Only raw and threadId are used.
+      properties:
+        id: {type: string}
+        raw: {type: string, description: Base64url-encoded RFC 2822 message.}
+        threadId: {type: string}
+        labelIds: {type: array, items: {type: string}}
+    DraftInput:
+      type: object
+      properties:
+        id: {type: string, description: Draft id. Required by drafts.send.}
+        message: {$ref: '#/components/schemas/DraftMessageInput'}
+    Draft:
+      type: object
+      required: [id, message]
+      properties:
+        id: {type: string}
+        message: {$ref: '#/components/schemas/Message'}
+    DraftRef:
+      type: object
+      required: [id, message]
+      properties:
+        id: {type: string}
+        message: {$ref: '#/components/schemas/MessageRef'}
+    ListDraftsResponse:
+      type: object
+      required: [resultSizeEstimate]
+      properties:
+        drafts: {type: array, items: {$ref: '#/components/schemas/DraftRef'}}
+        nextPageToken: {type: string}
+        resultSizeEstimate: {type: integer, minimum: 0}
     Thread:
       type: object
       required: [id, historyId, snippet, messages]

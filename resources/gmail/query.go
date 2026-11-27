@@ -107,6 +107,9 @@ func (n termNode) matches(message mailMessage, now time.Time) bool {
 		if value == "anywhere" {
 			return true
 		}
+		if value == "drafts" {
+			return message.hasLabel("DRAFT")
+		}
 		return hasLabelFold(message, n.value)
 	case "from":
 		return strings.Contains(strings.ToLower(message.From), value)
