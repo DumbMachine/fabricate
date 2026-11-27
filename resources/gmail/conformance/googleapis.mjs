@@ -83,6 +83,39 @@ const afterProfile = await gmail.users.getProfile({userId: "me"});
 assert.equal(afterProfile.data.messagesTotal, 30, "sent and inserted messages should persist");
 operations.persistence = "passed";
 
+// Drafts: create, read in each format, list, update, send, delete.
+const draftRaw = (subject, body) =>
+  Buffer.from(["From: qa@acme.test", "To: support@acme.test", `Subject: ${subject}`, "", body].join("\r\n")).toString("base64url");
+const draft = await gmail.users.drafts.create({userId: "me", requestBody: {message: {raw: draftRaw("SDK draft", "First version.")}}});
+assert.ok(draft.data.id && draft.data.message?.id, "drafts.create should return a draft id and message");
+assert.ok(draft.data.message.labelIds.includes("DRAFT"), "a draft's message carries the DRAFT label");
+const draftRaw2 = await gmail.users.drafts.get({userId: "me", id: draft.data.id, format: "raw"});
+assert.match(Buffer.from(draftRaw2.data.message.raw, "base64url").toString(), /Subject: SDK draft/);
+const draftListed = await gmail.users.drafts.list({userId: "me"});
+assert.deepEqual(draftListed.data.drafts?.map((entry) => entry.id), [draft.data.id]);
+const draftInMessages = await gmail.users.messages.list({userId: "me", q: "in:drafts"});
+assert.deepEqual(draftInMessages.data.messages?.map((message) => message.id), [draft.data.message.id]);
+const updatedDraft = await gmail.users.drafts.update({
+  userId: "me", id: draft.data.id, requestBody: {message: {raw: draftRaw("SDK draft v2", "Second version.")}},
+});
+assert.equal(updatedDraft.data.id, draft.data.id, "update keeps the draft id");
+const sentDraft = await gmail.users.drafts.send({userId: "me", requestBody: {id: draft.data.id}});
+assert.ok(sentDraft.data.labelIds.includes("SENT") && !sentDraft.data.labelIds.includes("DRAFT"), "send moves the draft into SENT");
+await assert.rejects(gmail.users.drafts.get({userId: "me", id: draft.data.id}), (error) => error.code === 404);
+const doomed = await gmail.users.drafts.create({userId: "me", requestBody: {message: {raw: draftRaw("SDK doomed", "Delete me.")}}});
+await gmail.users.drafts.delete({userId: "me", id: doomed.data.id});
+await assert.rejects(gmail.users.drafts.get({userId: "me", id: doomed.data.id}), (error) => error.code === 404);
+operations.drafts = "passed";
+
+// An operation the sandbox lacks answers like Google's front end (a 404
+// page), not with a Fabricate-specific error.
+await assert.rejects(gmail.users.settings.filters.list({userId: "me"}), (error) => {
+  assert.equal(Number(error.status ?? error.response?.status ?? error.code), 404);
+  assert.doesNotMatch(String(error.message) + JSON.stringify(error.response?.data ?? ""), /INVALID_ARGUMENT|no matching operation/);
+  return true;
+});
+operations.unimplemented = "passed";
+
 const modeReport = {
   messagesAfter: afterProfile.data.messagesTotal,
   messagesBefore: beforeProfile.data.messagesTotal,
@@ -97,10 +130,12 @@ if (reportPath) {
     integration: "gmail",
     modes: {},
     operationLabels: {
+      drafts: "Create, update, send and delete drafts",
       insert: "Deliver and search new mail",
       persistence: "Confirm persistence",
       read: "Read mailbox",
       send: "Send message",
+      unimplemented: "Unknown operation answers like Google",
     },
     testedAt: new Date().toISOString(),
     testedCommit: process.env.FAB_COMPATIBILITY_COMMIT ?? "unknown",
