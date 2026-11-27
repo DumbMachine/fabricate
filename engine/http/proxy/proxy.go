@@ -38,6 +38,9 @@ type Route struct {
 	Token      string
 	OAuthToken bool
 	Service    string
+	// IdentityPrefixes lets a client's own bearer token through when it starts
+	// with one of these sandbox prefixes (see httpresource.Descriptor).
+	IdentityPrefixes []string
 }
 
 type compiledRoute struct {
@@ -347,8 +350,25 @@ func (p *Proxy) roundTrip(request *http.Request, route *compiledRoute) (*http.Re
 	stripForwardingHeaders(out.Header)
 	// Never forward a production credential into a local provider API. The
 	// resource only receives the per-environment synthetic token.
-	out.Header.Set("Authorization", "Bearer "+route.Token)
+	if !route.presentsIdentity(request.Header.Get("Authorization")) {
+		out.Header.Set("Authorization", "Bearer "+route.Token)
+	}
 	return p.transport.RoundTrip(out)
+}
+
+// presentsIdentity reports whether the client sent a sandbox identity token
+// the route declares (a bearer token with a declared prefix).
+func (r *compiledRoute) presentsIdentity(authorization string) bool {
+	token, ok := strings.CutPrefix(authorization, "Bearer ")
+	if !ok {
+		return false
+	}
+	for _, prefix := range r.IdentityPrefixes {
+		if prefix != "" && strings.HasPrefix(token, prefix) {
+			return true
+		}
+	}
+	return false
 }
 
 const bodyLimitForLog = 1 << 20

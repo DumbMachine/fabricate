@@ -171,3 +171,39 @@ func proxyClient(t *testing.T, p *Proxy) *http.Client {
 		Proxy: http.ProxyURL(proxyURL), TLSClientConfig: &tls.Config{RootCAs: roots, MinVersion: tls.VersionTLS12},
 	}}
 }
+
+func TestProxyForwardsDeclaredIdentityTokensOnly(t *testing.T) {
+	seen := make(chan string, 4)
+	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, request *http.Request) {
+		seen <- request.Header.Get("Authorization")
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	defer backend.Close()
+	p, err := Start(t.TempDir(), []Route{{
+		Host: "slack.com", Target: backend.URL, Token: "synthetic", IdentityPrefixes: []string{"xoxp-fab-"},
+	}}, nil, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = p.Close(context.Background()) })
+	client := proxyClient(t, p)
+	for sent, want := range map[string]string{
+		"Bearer xoxp-fab-daniel":      "Bearer xoxp-fab-daniel", // sandbox identity passes through
+		"Bearer xoxp-production-real": "Bearer synthetic",       // a production token never reaches the resource
+		"Bearer synthetic":            "Bearer synthetic",
+		"":                            "Bearer synthetic",
+	} {
+		request, _ := http.NewRequest(http.MethodPost, "https://slack.com/api/auth.test", nil)
+		if sent != "" {
+			request.Header.Set("Authorization", sent)
+		}
+		response, err := client.Do(request)
+		if err != nil {
+			t.Fatal(err)
+		}
+		response.Body.Close()
+		if got := <-seen; got != want {
+			t.Fatalf("sent %q, resource saw %q, want %q", sent, got, want)
+		}
+	}
+}

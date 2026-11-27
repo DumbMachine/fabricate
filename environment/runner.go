@@ -236,6 +236,7 @@ func (r *Runtime) proxyRoutes() ([]proxyengine.Route, error) {
 			route := proxyengine.Route{
 				Host: claim.Host, PathPrefix: claim.PathPrefix, Token: service.Token,
 				OAuthToken: claim.OAuthToken, Service: name,
+				IdentityPrefixes: service.Resource.Descriptor().IdentityTokenPrefixes,
 			}
 			if !claim.OAuthToken {
 				route.Target = service.URL

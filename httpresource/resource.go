@@ -33,6 +33,13 @@ type Descriptor struct {
 	// resource does not serve. Nil uses DefaultUnimplemented. See
 	// UnimplementedResponse.
 	Unimplemented *UnimplementedResponse `json:"-"`
+	// IdentityTokenPrefixes name sandbox credentials a client may present
+	// itself, such as per-user tokens a scenario defines. Through the proxy,
+	// a bearer token with one of these prefixes reaches the resource as sent,
+	// so a test can act as that identity. Any other Authorization value is
+	// still replaced with the service token. Choose prefixes no production
+	// credential carries (for example "xoxp-fab-").
+	IdentityTokenPrefixes []string `json:"-"`
 }
 
 type ProxyRoute struct {
