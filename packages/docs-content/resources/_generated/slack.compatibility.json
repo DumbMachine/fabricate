@@ -13,7 +13,10 @@
       "operations": {
         "read": "passed",
         "write": "passed",
-        "persistence": "passed"
+        "persistence": "passed",
+        "directMessages": "passed",
+        "userTokens": "passed",
+        "unknownMethod": "passed"
       },
       "status": "passed"
     },
@@ -23,7 +26,10 @@
       "operations": {
         "read": "passed",
         "write": "passed",
-        "persistence": "passed"
+        "persistence": "passed",
+        "directMessages": "passed",
+        "userTokens": "passed",
+        "unknownMethod": "passed"
       },
       "status": "passed"
     }
@@ -31,7 +37,10 @@
   "operationLabels": {
     "read": "Read fulfillment history",
     "write": "Post a channel message",
-    "persistence": "Confirm history contains it"
+    "persistence": "Confirm history contains it",
+    "directMessages": "Open a direct message and list it",
+    "userTokens": "Post as another user with their own token",
+    "unknownMethod": "Unknown method answers like Slack"
   },
   "verification": {
     "kind": "curl",
@@ -39,6 +48,6 @@
     "client": "curl@8",
     "title": "HTTP API verification"
   },
-  "testedAt": "2026-10-03T05:39:02.003Z",
-  "testedCommit": "b19647c886dca0ed9e7d4e729fd9d690e3c14df0"
+  "testedAt": "2026-11-27T09:09:50.453Z",
+  "testedCommit": "82f0c9fda890e72b019093e90d173b0118dd3b17"
 }

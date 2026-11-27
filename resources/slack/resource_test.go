@@ -250,7 +250,7 @@ func TestCompiledOpenAPIContractIsValid(t *testing.T) {
 		"conversations.replies": "GET /api/conversations.replies",
 		"chat.postMessage":      "POST /api/chat.postMessage",
 		"chat.update":           "POST /api/chat.update",
-		"chat.delete":           "POST /api/chat.delete",
+		"chat.delete":           "POST /api/chat.delete", "conversations.open": "POST /api/conversations.open", "users.lookupByEmail": "GET /api/users.lookupByEmail", "users.lookupByEmailPost": "POST /api/users.lookupByEmail",
 	}
 	if len(seen) != len(want) {
 		t.Fatalf("compiled operation count = %d, want %d (%v)", len(seen), len(want), seen)

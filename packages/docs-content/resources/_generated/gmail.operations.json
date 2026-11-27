@@ -4,6 +4,42 @@
   "operations": [
     {
       "method": "GET",
+      "path": "/gmail/v1/users/{userId}/drafts",
+      "operationId": "GmailUsersDraftsList",
+      "summary": "Lists the drafts in the user's mailbox."
+    },
+    {
+      "method": "POST",
+      "path": "/gmail/v1/users/{userId}/drafts",
+      "operationId": "GmailUsersDraftsCreate",
+      "summary": "Creates a draft from a base64url RFC 2822 message."
+    },
+    {
+      "method": "POST",
+      "path": "/gmail/v1/users/{userId}/drafts/send",
+      "operationId": "GmailUsersDraftsSend",
+      "summary": "Sends the draft named by `id`, moving its message into SENT."
+    },
+    {
+      "method": "GET",
+      "path": "/gmail/v1/users/{userId}/drafts/{id}",
+      "operationId": "GmailUsersDraftsGet",
+      "summary": "Gets a draft."
+    },
+    {
+      "method": "PUT",
+      "path": "/gmail/v1/users/{userId}/drafts/{id}",
+      "operationId": "GmailUsersDraftsUpdate",
+      "summary": "Replaces a draft's content. The draft keeps its id; its message gets a new id."
+    },
+    {
+      "method": "DELETE",
+      "path": "/gmail/v1/users/{userId}/drafts/{id}",
+      "operationId": "GmailUsersDraftsDelete",
+      "summary": "Immediately and permanently deletes the specified draft."
+    },
+    {
+      "method": "GET",
       "path": "/gmail/v1/users/{userId}/labels",
       "operationId": "GmailUsersLabelsList",
       "summary": "Lists all labels in the user's mailbox."

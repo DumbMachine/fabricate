@@ -23,7 +23,8 @@
         "isOwner": false,
         "isAdmin": false,
         "isBot": true,
-        "deleted": false
+        "deleted": false,
+        "token": "xoxb-fab-crm-bot"
       },
       {
         "id": "U0DANIEL01",
@@ -35,7 +36,8 @@
         "isOwner": true,
         "isAdmin": true,
         "isBot": false,
-        "deleted": false
+        "deleted": false,
+        "token": "xoxp-fab-daniel"
       },
       {
         "id": "U0MAYA0001",
@@ -47,7 +49,8 @@
         "isOwner": false,
         "isAdmin": true,
         "isBot": false,
-        "deleted": false
+        "deleted": false,
+        "token": "xoxp-fab-maya"
       },
       {
         "id": "U0PRIYA001",
@@ -59,7 +62,8 @@
         "isOwner": false,
         "isAdmin": true,
         "isBot": false,
-        "deleted": false
+        "deleted": false,
+        "token": "xoxp-fab-priya"
       },
       {
         "id": "U0TOMAS001",
@@ -71,7 +75,8 @@
         "isOwner": false,
         "isAdmin": false,
         "isBot": false,
-        "deleted": false
+        "deleted": false,
+        "token": "xoxp-fab-tomas"
       }
     ],
     "channels": [

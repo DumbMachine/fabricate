@@ -23,7 +23,8 @@
         "isOwner": false,
         "isAdmin": false,
         "isBot": false,
-        "deleted": false
+        "deleted": false,
+        "token": "xoxp-fab-aisha"
       },
       {
         "id": "U-iris",

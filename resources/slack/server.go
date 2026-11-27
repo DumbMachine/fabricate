@@ -2,7 +2,9 @@ package slack
 
 import (
 	"context"
+	"crypto/sha256"
 	"database/sql"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -25,6 +27,8 @@ type server struct {
 	clock   httpresource.Clock
 	handler http.Handler
 }
+
+type callerKey struct{}
 
 type statusError struct{ code string }
 
@@ -56,19 +60,18 @@ func newServer(ctx context.Context, dependencies httpresource.ServerDependencies
 		DoNotValidateServers: true,
 		Options: openapi3filter.Options{AuthenticationFunc: func(_ context.Context, input *openapi3filter.AuthenticationInput) error {
 			request := input.RequestValidationInput.Request
-			header := request.Header.Get("Authorization")
-			if header != "" {
-				if header == "Bearer "+token {
-					return nil
-				}
-				return input.NewError(errors.New("invalid_auth"))
-			}
-			presented := presentedToken(request)
-			if presented == token {
-				return nil
+			presented := bearerToken(request)
+			if presented == "" {
+				presented = presentedToken(request)
 			}
 			if presented == "" {
 				return input.NewError(errors.New("not_authed"))
+			}
+			if presented == token {
+				return nil
+			}
+			if _, ok := impl.userForToken(request.Context(), presented); ok {
+				return nil
 			}
 			return input.NewError(errors.New("invalid_auth"))
 		}},
@@ -90,8 +93,46 @@ func newServer(ctx context.Context, dependencies httpresource.ServerDependencies
 			writeSlackError(w, status, code)
 		},
 	})
-	impl.handler = validator(generatedHandler)
+	inner := validator(generatedHandler)
+	// Identify the caller before validation: the service token acts as the
+	// scenario's currentUserId; a user's own token acts as that user, so
+	// a test can post as someone else.
+	impl.handler = http.HandlerFunc(func(w http.ResponseWriter, request *http.Request) {
+		presented := bearerToken(request)
+		if presented == "" {
+			presented = presentedToken(request)
+		}
+		if presented != "" && presented != token {
+			if id, ok := impl.userForToken(request.Context(), presented); ok {
+				request = request.WithContext(context.WithValue(request.Context(), callerKey{}, id))
+			}
+		}
+		inner.ServeHTTP(w, request)
+	})
 	return impl, nil
+}
+
+func bearerToken(request *http.Request) string {
+	header := request.Header.Get("Authorization")
+	if header == "" {
+		return ""
+	}
+	if rest, ok := strings.CutPrefix(header, "Bearer "); ok {
+		return strings.TrimSpace(rest)
+	}
+	return header
+}
+
+// userForToken resolves a per-user sandbox token to its user id.
+func (s *server) userForToken(ctx context.Context, token string) (string, bool) {
+	if token == "" {
+		return "", false
+	}
+	var id string
+	if err := s.db.QueryRowContext(ctx, `SELECT id FROM users WHERE token=? AND token<>''`, token).Scan(&id); err != nil {
+		return "", false
+	}
+	return id, true
 }
 
 func (s *server) Handler() http.Handler       { return s.handler }
@@ -151,6 +192,134 @@ func (s *server) UsersInfo(ctx context.Context, request generated.UsersInfoReque
 	return generated.UsersInfo200JSONResponse{Ok: true, User: user.api(team.ID, int(s.clock.Now().UTC().Unix()))}, nil
 }
 
+func (s *server) UsersLookupByEmail(ctx context.Context, request generated.UsersLookupByEmailRequestObject) (generated.UsersLookupByEmailResponseObject, error) {
+	user, err := s.userByEmail(ctx, request.Params.Email)
+	if errors.Is(err, sql.ErrNoRows) {
+		return generated.UsersLookupByEmaildefaultJSONResponse{Body: slackBody("users_not_found"), StatusCode: http.StatusOK}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	team, err := s.loadTeam(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return generated.UsersLookupByEmail200JSONResponse{Ok: true, User: user.api(team.ID, int(s.clock.Now().UTC().Unix()))}, nil
+}
+
+func (s *server) UsersLookupByEmailPost(ctx context.Context, request generated.UsersLookupByEmailPostRequestObject) (generated.UsersLookupByEmailPostResponseObject, error) {
+	email := ""
+	switch {
+	case request.JSONBody != nil:
+		email = request.JSONBody.Email
+	case request.FormdataBody != nil:
+		email = request.FormdataBody.Email
+	default:
+		return generated.UsersLookupByEmailPostdefaultJSONResponse{Body: slackBody("invalid_arguments"), StatusCode: http.StatusBadRequest}, nil
+	}
+	user, err := s.userByEmail(ctx, email)
+	if errors.Is(err, sql.ErrNoRows) {
+		return generated.UsersLookupByEmailPostdefaultJSONResponse{Body: slackBody("users_not_found"), StatusCode: http.StatusOK}, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	team, err := s.loadTeam(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return generated.UsersLookupByEmailPost200JSONResponse{Ok: true, User: user.api(team.ID, int(s.clock.Now().UTC().Unix()))}, nil
+}
+
+func (s *server) userByEmail(ctx context.Context, email string) (userRow, error) {
+	return scanUser(s.db.QueryRowContext(ctx, `SELECT id, name, real_name, email, phone, title, is_owner, is_admin, is_bot, deleted
+		FROM users WHERE lower(email)=lower(?)`, strings.TrimSpace(email)))
+}
+
+// ConversationsOpen opens or finds the direct message between the caller and
+// one user. Group direct messages (several users) are not modelled.
+func (s *server) ConversationsOpen(ctx context.Context, request generated.ConversationsOpenRequestObject) (generated.ConversationsOpenResponseObject, error) {
+	body := request.JSONBody
+	if body == nil && request.FormdataBody != nil {
+		form := generated.OpenConversationRequest(*request.FormdataBody)
+		body = &form
+	}
+	if body == nil {
+		body = &generated.OpenConversationRequest{}
+	}
+	reply := func(code string) (generated.ConversationsOpenResponseObject, error) {
+		return generated.ConversationsOpendefaultJSONResponse{Body: slackBody(code), StatusCode: http.StatusOK}, nil
+	}
+	caller, err := s.currentUserID(ctx)
+	if err != nil {
+		return nil, err
+	}
+	var channel channelRow
+	created := false
+	switch {
+	case stringValue(body.Channel) != "":
+		channel, err = s.loadReadableChannel(ctx, *body.Channel)
+		if errors.Is(err, sql.ErrNoRows) || err == nil && channel.Kind != "im" {
+			return reply("channel_not_found")
+		}
+		if err != nil {
+			return nil, err
+		}
+	case strings.TrimSpace(stringValue(body.Users)) == "":
+		return reply("users_list_not_supplied")
+	default:
+		ids := []string{}
+		for _, id := range strings.Split(*body.Users, ",") {
+			if id = strings.TrimSpace(id); id != "" {
+				ids = append(ids, id)
+			}
+		}
+		if len(ids) == 0 {
+			return reply("users_list_not_supplied")
+		}
+		if len(ids) > 8 {
+			return reply("too_many_users")
+		}
+		for _, id := range ids {
+			user, err := s.loadUser(ctx, id)
+			if errors.Is(err, sql.ErrNoRows) {
+				return reply("user_not_found")
+			}
+			if err != nil {
+				return nil, err
+			}
+			if user.Deleted {
+				return reply("user_disabled")
+			}
+		}
+		if len(ids) > 1 {
+			// Group direct messages (mpim) are not modelled.
+			return reply("method_not_supported_for_channel_type")
+		}
+		if boolValue(body.PreventCreation) {
+			if _, err := s.loadChannel(ctx, imChannelID(caller, ids[0])); errors.Is(err, sql.ErrNoRows) {
+				return reply("channel_not_found")
+			} else if err != nil {
+				return nil, err
+			}
+		}
+		channel, created, err = s.openIM(ctx, caller, ids[0])
+		if err != nil {
+			return nil, err
+		}
+	}
+	response := generated.OpenConversationResponse{Ok: true, Channel: generated.Conversation{Id: channel.ID}}
+	if boolValue(body.ReturnIm) {
+		if response.Channel, err = s.conversation(ctx, channel, caller); err != nil {
+			return nil, err
+		}
+	}
+	if !created {
+		response.NoOp, response.AlreadyOpen = ptr(true), ptr(true)
+	}
+	return generated.ConversationsOpen200JSONResponse(response), nil
+}
+
 func (s *server) ConversationsList(ctx context.Context, request generated.ConversationsListRequestObject) (generated.ConversationsListResponseObject, error) {
 	rows, err := s.loadChannels(ctx)
 	if err != nil {
@@ -165,8 +334,18 @@ func (s *server) ConversationsList(ctx context.Context, request generated.Conver
 		if request.Params.ExcludeArchived != nil && *request.Params.ExcludeArchived && channel.IsArchived {
 			continue
 		}
-		if !allowsChannel(request.Params.Types, channel.IsPrivate) {
+		if !allowsChannel(request.Params.Types, channel) {
 			continue
+		}
+		if channel.Kind == "im" {
+			// A direct message is listed only for its participants.
+			member, err := s.isMember(ctx, channel.ID, current)
+			if err != nil {
+				return nil, err
+			}
+			if !member {
+				continue
+			}
 		}
 		filtered = append(filtered, channel)
 	}
@@ -190,7 +369,7 @@ func (s *server) ConversationsList(ctx context.Context, request generated.Conver
 }
 
 func (s *server) ConversationsInfo(ctx context.Context, request generated.ConversationsInfoRequestObject) (generated.ConversationsInfoResponseObject, error) {
-	channel, err := s.loadChannel(ctx, request.Params.Channel)
+	channel, err := s.loadReadableChannel(ctx, request.Params.Channel)
 	if errors.Is(err, sql.ErrNoRows) {
 		return generated.ConversationsInfodefaultJSONResponse{Body: slackBody("channel_not_found"), StatusCode: http.StatusOK}, nil
 	}
@@ -209,7 +388,7 @@ func (s *server) ConversationsInfo(ctx context.Context, request generated.Conver
 }
 
 func (s *server) ConversationsMembers(ctx context.Context, request generated.ConversationsMembersRequestObject) (generated.ConversationsMembersResponseObject, error) {
-	if _, err := s.loadChannel(ctx, request.Params.Channel); errors.Is(err, sql.ErrNoRows) {
+	if _, err := s.loadReadableChannel(ctx, request.Params.Channel); errors.Is(err, sql.ErrNoRows) {
 		return generated.ConversationsMembersdefaultJSONResponse{Body: slackBody("channel_not_found"), StatusCode: http.StatusOK}, nil
 	} else if err != nil {
 		return nil, err
@@ -233,7 +412,7 @@ func (s *server) ConversationsHistory(ctx context.Context, request generated.Con
 	if err := checkBounds(request.Params.Oldest, request.Params.Latest); err != nil {
 		return historyError(err)
 	}
-	if _, err := s.loadChannel(ctx, request.Params.Channel); errors.Is(err, sql.ErrNoRows) {
+	if _, err := s.loadReadableChannel(ctx, request.Params.Channel); errors.Is(err, sql.ErrNoRows) {
 		return generated.ConversationsHistorydefaultJSONResponse{Body: slackBody("channel_not_found"), StatusCode: http.StatusOK}, nil
 	} else if err != nil {
 		return nil, err
@@ -270,7 +449,7 @@ func (s *server) ConversationsReplies(ctx context.Context, request generated.Con
 	if err := checkBounds(request.Params.Oldest, request.Params.Latest); err != nil {
 		return repliesError(err)
 	}
-	if _, err := s.loadChannel(ctx, request.Params.Channel); errors.Is(err, sql.ErrNoRows) {
+	if _, err := s.loadReadableChannel(ctx, request.Params.Channel); errors.Is(err, sql.ErrNoRows) {
 		return generated.ConversationsRepliesdefaultJSONResponse{Body: slackBody("channel_not_found"), StatusCode: http.StatusOK}, nil
 	} else if err != nil {
 		return nil, err
@@ -402,7 +581,7 @@ func (s *server) ChatDelete(ctx context.Context, request generated.ChatDeleteReq
 	if body == nil {
 		return generated.ChatDeletedefaultJSONResponse{Body: slackBody("invalid_arguments"), StatusCode: http.StatusBadRequest}, nil
 	}
-	if _, err := s.loadChannel(ctx, body.Channel); errors.Is(err, sql.ErrNoRows) {
+	if _, err := s.loadReadableChannel(ctx, body.Channel); errors.Is(err, sql.ErrNoRows) {
 		return generated.ChatDeletedefaultJSONResponse{Body: slackBody("channel_not_found"), StatusCode: http.StatusOK}, nil
 	} else if err != nil {
 		return nil, err
@@ -417,9 +596,43 @@ func (s *server) ChatDelete(ctx context.Context, request generated.ChatDeleteReq
 	return generated.ChatDelete200JSONResponse{Ok: true, Channel: body.Channel, Ts: message.Ts}, nil
 }
 
+// loadReadableChannel is loadChannel, except a direct message is invisible
+// (sql.ErrNoRows) to anyone who is not in it.
+func (s *server) loadReadableChannel(ctx context.Context, id string) (channelRow, error) {
+	channel, err := s.loadChannel(ctx, id)
+	if err != nil || channel.Kind != "im" {
+		return channel, err
+	}
+	caller, err := s.currentUserID(ctx)
+	if err != nil {
+		return channelRow{}, err
+	}
+	member, err := s.isMember(ctx, channel.ID, caller)
+	if err != nil {
+		return channelRow{}, err
+	}
+	if !member {
+		return channelRow{}, sql.ErrNoRows
+	}
+	return channel, nil
+}
+
 func (s *server) writableChannel(ctx context.Context, id string) (channelRow, error) {
 	channel, err := s.loadChannel(ctx, id)
 	if errors.Is(err, sql.ErrNoRows) {
+		// Posting to a user id posts into the direct message between the
+		// caller and that user, opening it if needed, as Slack does.
+		if user, userErr := s.loadUser(ctx, id); userErr == nil && !user.Deleted {
+			caller, err := s.currentUserID(ctx)
+			if err != nil {
+				return channelRow{}, err
+			}
+			channel, _, err = s.openIM(ctx, caller, user.ID)
+			if err != nil {
+				return channelRow{}, err
+			}
+			return channel, nil
+		}
 		return channelRow{}, fail("channel_not_found")
 	}
 	if err != nil {
@@ -437,6 +650,9 @@ func (s *server) writableChannel(ctx context.Context, id string) (channelRow, er
 		return channelRow{}, err
 	}
 	if !member {
+		if channel.Kind == "im" {
+			return channelRow{}, fail("channel_not_found")
+		}
 		return channelRow{}, fail("not_in_channel")
 	}
 	return channel, nil
@@ -515,9 +731,9 @@ type userRow struct {
 }
 
 type channelRow struct {
-	ID, Name, Creator, Topic, Purpose string
-	IsPrivate, IsArchived             bool
-	Created                           int
+	ID, Name, Creator, Topic, Purpose, Kind string
+	IsPrivate, IsArchived                   bool
+	Created                                 int
 }
 
 type messageRow struct {
@@ -531,6 +747,9 @@ func (s *server) loadTeam(ctx context.Context) (teamRow, error) {
 }
 
 func (s *server) currentUserID(ctx context.Context) (string, error) {
+	if id, ok := ctx.Value(callerKey{}).(string); ok && id != "" {
+		return id, nil
+	}
 	var id string
 	err := s.db.QueryRowContext(ctx, `SELECT value FROM metadata WHERE key='currentUserId'`).Scan(&id)
 	return id, err
@@ -594,7 +813,7 @@ func (u userRow) api(teamID string, updated int) generated.User {
 }
 
 func (s *server) loadChannels(ctx context.Context) ([]channelRow, error) {
-	rows, err := s.db.QueryContext(ctx, `SELECT id, name, creator, is_private, is_archived, topic, purpose, created
+	rows, err := s.db.QueryContext(ctx, `SELECT id, name, creator, is_private, is_archived, topic, purpose, created, kind
 		FROM channels ORDER BY id`)
 	if err != nil {
 		return nil, err
@@ -612,14 +831,14 @@ func (s *server) loadChannels(ctx context.Context) ([]channelRow, error) {
 }
 
 func (s *server) loadChannel(ctx context.Context, id string) (channelRow, error) {
-	return scanChannel(s.db.QueryRowContext(ctx, `SELECT id, name, creator, is_private, is_archived, topic, purpose, created
+	return scanChannel(s.db.QueryRowContext(ctx, `SELECT id, name, creator, is_private, is_archived, topic, purpose, created, kind
 		FROM channels WHERE id=?`, id))
 }
 
 func scanChannel(row interface{ Scan(...any) error }) (channelRow, error) {
 	var channel channelRow
 	var private, archived int
-	err := row.Scan(&channel.ID, &channel.Name, &channel.Creator, &private, &archived, &channel.Topic, &channel.Purpose, &channel.Created)
+	err := row.Scan(&channel.ID, &channel.Name, &channel.Creator, &private, &archived, &channel.Topic, &channel.Purpose, &channel.Created, &channel.Kind)
 	if err != nil {
 		return channelRow{}, err
 	}
@@ -655,6 +874,9 @@ func (s *server) conversation(ctx context.Context, channel channelRow, currentUs
 	if err != nil {
 		return generated.Conversation{}, err
 	}
+	if channel.Kind == "im" {
+		return s.imConversation(ctx, channel, members, currentUser)
+	}
 	member := false
 	for _, id := range members {
 		if id == currentUser {
@@ -663,12 +885,87 @@ func (s *server) conversation(ctx context.Context, channel channelRow, currentUs
 		}
 	}
 	topic := generated.TopicPurpose{Value: channel.Topic, Creator: channel.Creator, LastSet: channel.Created}
+	purpose := generated.TopicPurpose{Value: channel.Purpose, Creator: channel.Creator, LastSet: channel.Created}
+	name, normalized := channel.Name, strings.ToLower(channel.Name)
 	return generated.Conversation{
-		Id: channel.ID, Name: channel.Name, NameNormalized: strings.ToLower(channel.Name),
-		Created: channel.Created, Creator: channel.Creator, IsChannel: true, IsPrivate: channel.IsPrivate,
-		IsArchived: channel.IsArchived, IsMpim: false, IsIm: false, IsMember: member, IsGeneral: false,
-		IsShared: false, IsOrgShared: false, NumMembers: len(members), Topic: topic, Purpose: generated.TopicPurpose{Value: channel.Purpose, Creator: channel.Creator, LastSet: channel.Created},
+		Id: channel.ID, Name: &name, NameNormalized: &normalized,
+		Created: &channel.Created, Creator: &channel.Creator, IsChannel: ptr(true), IsPrivate: ptr(channel.IsPrivate),
+		IsArchived: ptr(channel.IsArchived), IsMpim: ptr(false), IsIm: ptr(false), IsMember: ptr(member), IsGeneral: ptr(false),
+		IsShared: ptr(false), IsOrgShared: ptr(false), NumMembers: ptr(len(members)), Topic: &topic, Purpose: &purpose,
 	}, nil
+}
+
+func ptr[T any](value T) *T { return &value }
+
+// imConversation renders a direct message the way Slack does: no name, the
+// other participant in `user`.
+func (s *server) imConversation(ctx context.Context, channel channelRow, members []string, currentUser string) (generated.Conversation, error) {
+	other := currentUser
+	for _, id := range members {
+		if id != currentUser {
+			other = id
+		}
+	}
+	deleted := false
+	if user, err := s.loadUser(ctx, other); err == nil {
+		deleted = user.Deleted
+	}
+	team, err := s.loadTeam(ctx)
+	if err != nil {
+		return generated.Conversation{}, err
+	}
+	return generated.Conversation{
+		Id: channel.ID, Created: &channel.Created, IsIm: ptr(true), IsOrgShared: ptr(false), IsArchived: ptr(false),
+		IsOpen: ptr(true), User: &other, IsUserDeleted: &deleted, Priority: ptr(float32(0)), ContextTeamId: &team.ID,
+	}, nil
+}
+
+// imChannelID is the stable D... id of the direct message between two users,
+// so the same pair always maps to the same conversation.
+func imChannelID(a, b string) string {
+	if b < a {
+		a, b = b, a
+	}
+	sum := sha256.Sum256([]byte("fabricate-slack-im|" + a + "|" + b))
+	return "D" + strings.ToUpper(hex.EncodeToString(sum[:]))[:10]
+}
+
+// openIM returns the direct message between two users, creating it when
+// missing. created reports whether it did.
+func (s *server) openIM(ctx context.Context, a, b string) (channelRow, bool, error) {
+	id := imChannelID(a, b)
+	existing, err := s.loadChannel(ctx, id)
+	if err == nil {
+		return existing, false, nil
+	}
+	if !errors.Is(err, sql.ErrNoRows) {
+		return channelRow{}, false, err
+	}
+	created := int(s.clock.Now().UTC().Unix())
+	if _, err := s.db.ExecContext(ctx, `INSERT INTO channels
+		(id, name, creator, is_private, is_archived, topic, purpose, created, kind)
+		VALUES(?, ?, ?, 1, 0, '', '', ?, 'im')`, id, id, a, created); err != nil {
+		return channelRow{}, false, err
+	}
+	for _, member := range uniqueStrings(a, b) {
+		if _, err := s.db.ExecContext(ctx, `INSERT INTO channel_members(channel_id, user_id) VALUES(?, ?)`, id, member); err != nil {
+			return channelRow{}, false, err
+		}
+	}
+	channel, err := s.loadChannel(ctx, id)
+	return channel, true, err
+}
+
+func uniqueStrings(values ...string) []string {
+	seen := map[string]bool{}
+	out := []string{}
+	for _, value := range values {
+		if !seen[value] {
+			seen[value] = true
+			out = append(out, value)
+		}
+	}
+	return out
 }
 
 func (s *server) loadMessage(ctx context.Context, channel, ts string) (messageRow, error) {
@@ -714,7 +1011,9 @@ func apiMessage(row messageRow, replyCount int) generated.Message {
 	return message
 }
 
-func allowsChannel(types *string, private bool) bool {
+// allowsChannel applies conversations.list's types filter. The default is
+// public_channel only, as in Slack.
+func allowsChannel(types *string, channel channelRow) bool {
 	raw := "public_channel"
 	if types != nil && strings.TrimSpace(*types) != "" {
 		raw = *types
@@ -722,11 +1021,15 @@ func allowsChannel(types *string, private bool) bool {
 	for _, part := range strings.Split(raw, ",") {
 		switch strings.TrimSpace(part) {
 		case "public_channel":
-			if !private {
+			if channel.Kind == "channel" && !channel.IsPrivate {
 				return true
 			}
 		case "private_channel":
-			if private {
+			if channel.Kind == "channel" && channel.IsPrivate {
+				return true
+			}
+		case "im":
+			if channel.Kind == "im" {
 				return true
 			}
 		}

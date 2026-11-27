@@ -20,8 +20,12 @@ CREATE TABLE users (
   is_owner INTEGER NOT NULL CHECK (is_owner IN (0, 1)),
   is_admin INTEGER NOT NULL CHECK (is_admin IN (0, 1)),
   is_bot INTEGER NOT NULL CHECK (is_bot IN (0, 1)),
-  deleted INTEGER NOT NULL CHECK (deleted IN (0, 1))
+  deleted INTEGER NOT NULL CHECK (deleted IN (0, 1)),
+  -- Optional sandbox credential: a token that acts as this user.
+  token TEXT NOT NULL DEFAULT ''
 );
+
+CREATE UNIQUE INDEX users_token ON users(token) WHERE token <> '';
 
 CREATE TABLE channels (
   id TEXT PRIMARY KEY,
@@ -32,6 +36,8 @@ CREATE TABLE channels (
   topic TEXT NOT NULL,
   purpose TEXT NOT NULL,
   created INTEGER NOT NULL,
+  -- 'im' rows are direct messages: name holds the D... id, members are the two users.
+  kind TEXT NOT NULL DEFAULT 'channel' CHECK (kind IN ('channel', 'im')),
   FOREIGN KEY (creator) REFERENCES users(id)
 );
 
