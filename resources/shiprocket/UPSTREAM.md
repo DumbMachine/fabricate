@@ -29,3 +29,12 @@ Pincodes and phone numbers are strings so Acme world values such as
 `+91-98450-11223` round-trip. Shiprocket's published examples often type
 those fields as integers. State and country use the Acme world codes
 (`KA`, `MH`, `IN`).
+
+## Shipment statuses
+
+A stored order's status is one of `NEW` (status code 1), `ready_to_ship` (3),
+`cancelled` (5), `delivered` (7), `rto_initiated` (9), `rto_delivered` (10),
+`in_transit` (18), or `ndr` (21). The codes follow Shiprocket's published
+status code list. `rto_initiated` and `rto_delivered` are for a shipment that
+comes back to the warehouse undelivered; both need an AWB and a courier, and
+neither appears in the NDR list.

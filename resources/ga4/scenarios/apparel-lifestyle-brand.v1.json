@@ -1,0 +1,15 @@
+{"$contract": "fabricate.scenario", "$contractVersion": 1, "$id": "ga4.apparel-lifestyle-brand.v1", "$resource": "ga4", "$resourceVersion": "v1beta", "state": {
+  "properties": [
+    {"propertyId":"409820500","displayName":"Apparel Lifestyle Brand – Web","currencyCode":"INR","timeZone":"Asia/Kolkata"}
+  ],
+  "events": [
+    {"propertyId":"409820500","date":"2026-08-10","eventName":"purchase","transactionId":"20310","sessionSource":"google","sessionMedium":"organic","sessionCampaignName":"","eventCount":1,"transactions":1,"purchaseRevenue":2880,"itemRefundAmount":0},
+    {"propertyId":"409820500","date":"2026-08-13","eventName":"refund","transactionId":"20310","sessionSource":"","sessionMedium":"","sessionCampaignName":"","eventCount":1,"transactions":0,"purchaseRevenue":0,"itemRefundAmount":1290},
+    {"propertyId":"409820500","date":"2026-08-14","eventName":"purchase","transactionId":"20350","sessionSource":"google","sessionMedium":"organic","sessionCampaignName":"","eventCount":1,"transactions":1,"purchaseRevenue":4490,"itemRefundAmount":0},
+    {"propertyId":"409820500","date":"2026-08-18","eventName":"purchase","transactionId":"20395","sessionSource":"facebook","sessionMedium":"paid_social","sessionCampaignName":"summer-linen-prospecting","eventCount":1,"transactions":1,"purchaseRevenue":4480,"itemRefundAmount":0},
+    {"propertyId":"409820500","date":"2026-08-19","eventName":"purchase","transactionId":"20410","sessionSource":"instagram","sessionMedium":"paid_social","sessionCampaignName":"mens-linen-reels","eventCount":1,"transactions":1,"purchaseRevenue":2890,"itemRefundAmount":0},
+    {"propertyId":"409820500","date":"2026-08-24","eventName":"purchase","transactionId":"20475","sessionSource":"whatsapp","sessionMedium":"gupshup","sessionCampaignName":"rakhi-gifting","eventCount":1,"transactions":1,"purchaseRevenue":2480,"itemRefundAmount":0},
+    {"propertyId":"409820500","date":"2026-08-26","eventName":"purchase","transactionId":"20492","sessionSource":"facebook","sessionMedium":"paid_social","sessionCampaignName":"summer-linen-retargeting","eventCount":1,"transactions":1,"purchaseRevenue":5180,"itemRefundAmount":0}
+  ],
+  "audienceExports": []
+}}

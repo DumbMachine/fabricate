@@ -3,7 +3,7 @@
   "info": {
     "title": "Meta Marketing API curated sandbox",
     "version": "v23.0",
-    "description": "Account, campaign, ad-set and dated ad-set insights reads; absolute daily-budget updates. No ad delivery, targeting, billing, OAuth, attribution calculation or unsupported edges."
+    "description": "Account, campaign, ad-set and dated ad-set insights reads; absolute daily-budget and status updates. No ad delivery, targeting, billing, OAuth, attribution calculation or unsupported edges."
   },
   "servers": [
     {
@@ -109,12 +109,12 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Budget"
+                "$ref": "#/components/schemas/AdSetUpdate"
               }
             },
             "application/x-www-form-urlencoded": {
               "schema": {
-                "$ref": "#/components/schemas/Budget"
+                "$ref": "#/components/schemas/AdSetUpdate"
               }
             }
           }
@@ -565,19 +565,26 @@
           "frequency"
         ]
       },
-      "Budget": {
+      "AdSetUpdate": {
         "type": "object",
         "additionalProperties": false,
+        "minProperties": 1,
+        "description": "Set an absolute daily budget in account minor units, a status, or both.",
         "properties": {
           "daily_budget": {
             "type": "integer",
             "minimum": 100,
             "maximum": 100000000
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "PAUSED",
+              "ARCHIVED"
+            ]
           }
-        },
-        "required": [
-          "daily_budget"
-        ]
+        }
       },
       "Error": {
         "type": "object",

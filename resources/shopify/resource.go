@@ -31,6 +31,7 @@ func (*Resource) Descriptor() httpresource.Descriptor {
 			"northwind-market.myshopify.com",
 			"tinyshop.myshopify.com",
 			"fernworks-studio.myshopify.com",
+			"apparel-lifestyle-brand.myshopify.com",
 		},
 		SDK: httpresource.SDKDescriptor{Package: "curl", Language: "http", DirectTest: true, ProxyTest: true},
 	}

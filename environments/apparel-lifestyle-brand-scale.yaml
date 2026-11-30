@@ -1,0 +1,25 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: apparel-lifestyle-brand-scale
+# The same brand as apparel-lifestyle-brand, with six months of history. Facts:
+# docs/apparel-lifestyle-brand-world.md. Order 20395 is the join key.
+services:
+  shopify:
+    resource: shopify
+    scenario: shopify.apparel-lifestyle-brand-scale.v1
+  razorpay:
+    resource: razorpay
+    scenario: razorpay.apparel-lifestyle-brand-scale.v1
+  shiprocket:
+    resource: shiprocket
+    scenario: shiprocket.apparel-lifestyle-brand-scale.v1
+  gupshup:
+    resource: gupshup
+    scenario: gupshup.apparel-lifestyle-brand-scale.v1
+  ga4:
+    resource: ga4
+    scenario: ga4.apparel-lifestyle-brand-scale.v1
+  meta-ads:
+    resource: meta-ads
+    scenario: meta-ads.apparel-lifestyle-brand-scale.v1

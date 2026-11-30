@@ -189,6 +189,7 @@
         },
         "email": "anita.desai@consumer.example",
         "financial_status": "paid",
+        "fulfillment_status": null,
         "id": 10491,
         "line_items": [
           {
@@ -283,19 +284,19 @@
   ],
   "provenance": {
     "algorithm": "docs-examples-root-v1",
-    "digest": "sha256:2b5d441c4be2e1de217dcf6c6e93f04af25c7cb82cad92eeb035b96acc2a5751",
+    "digest": "sha256:99937a3f3139781399eec16b3c2c62d2ec2f58aea0f2880fb8e872b780dac266",
     "roots": [
       {
         "path": "cli/run.go",
-        "digest": "sha256:952ee0374bd0bc40caac1e8808c2fb82eb385ead47dd40f9023d4910a0187623"
+        "digest": "sha256:22c95a70a95151d97ebeffcd277b6d6a600acef14c19b64896f704c0622d6601"
       },
       {
         "path": "engine/http",
-        "digest": "sha256:634fdb247cc440ab8378d0a9333b8aa7d89bb3f00c8b3b8cc9f6041eb3869b5c"
+        "digest": "sha256:dbb3769f848bb8b1089028c129dac3764e7691b381208e7aedc06e3a318a135f"
       },
       {
         "path": "environment",
-        "digest": "sha256:19f5fa8429b3e9bb474fd6017504dc66cc7f1d1039ffb418d701935ae2e08ff9"
+        "digest": "sha256:1366213bcc23df6e39ce2231fe3cf8efa8cb4b208e6056c9b3828dbcf93ab70b"
       },
       {
         "path": "environments/acme-commerce-agency.yaml",
@@ -303,7 +304,7 @@
       },
       {
         "path": "httpresource",
-        "digest": "sha256:37a2ba36c22aceb4f79ac60060b9820004e3e63e90bd26c674f8be54d8333919"
+        "digest": "sha256:37ea8d7164c1a2e395feafd474fd79057bc4845d58fc5bd164def282804a859f"
       },
       {
         "path": "packages/docs-content/resources/_examples/acme-commerce-agency-shops.json",
@@ -311,35 +312,35 @@
       },
       {
         "path": "requestlog",
-        "digest": "sha256:fd3ddc6bbc63fc619cf24e179134455e2ae5787d60a627ae823525943d6be905"
+        "digest": "sha256:44d20ef1251dc1cf79b1682446b06bd9daecde9f7091396fe2d81313c52e08b9"
       },
       {
         "path": "resources/gupshup",
-        "digest": "sha256:f55c7dbc182a9c5af6e6d158d2fa9b95a9c8432edbafb57303f308d87b589378"
+        "digest": "sha256:fd3d7e75199505c7e550bd99af9c3bf364f4393b92a9c8895fd1296d0211a051"
       },
       {
         "path": "resources/impact",
-        "digest": "sha256:dba356f6793a91a8c37ccbdcc1ffe0b17564f936a7214aa2fe4dac858a1462fb"
+        "digest": "sha256:4421a00832613cde1da5d2ee15d7b7a53cad64d6d3d208347c09be4a48fb2830"
       },
       {
         "path": "resources/razorpay",
-        "digest": "sha256:d3a23beabd5a57ca4b741483c44a6f6bd0a118cd0394a622c237ddf3be63ab8f"
+        "digest": "sha256:edc6740c64fca39eccd902bdefaa6f4ebe6fd7a3aa57d538a60a772346679fac"
       },
       {
         "path": "resources/shiprocket",
-        "digest": "sha256:cd4b9cabb92bd411d54fe6c988eed6c7a7877bb36d4b796a7eea4190bf78d1da"
+        "digest": "sha256:de4f4e260c93a6b1bd4a43ea9f08886e31e1c9289472ac246553fe8f6e366fc8"
       },
       {
         "path": "resources/shopify",
-        "digest": "sha256:507cd385dd83184029fdb4629afe3a7ee5c60a63e3ae692020e95da2f91d1546"
+        "digest": "sha256:fbddff0821fde2e770fa79d581dfd05ef2334635d04095789856888009992266"
       },
       {
         "path": "resources/slack",
-        "digest": "sha256:20e5b02786e16f19373e27e133a07091d57817b68c0f9d7dea571c520768437f"
+        "digest": "sha256:5485df92c7d632399968386007076a8a907f30bd35afc9622292e8335d9fe343"
       },
       {
         "path": "resources/zohobooks",
-        "digest": "sha256:0348f4b92ddd544e7bc7a2dca5f34803ee811f1d915b27462e7bb3adff2aba13"
+        "digest": "sha256:e570afe10421ab6390d727435fbcc07d8ecdf5d08c57c9d05c3f9ad75f6a6cc5"
       },
       {
         "path": "scenario",
