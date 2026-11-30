@@ -10,6 +10,22 @@
       }
     },
     {
+      "id": "ga4.apparel-lifestyle-brand-scale.v1",
+      "counts": {
+        "audienceExports": 0,
+        "events": 6166,
+        "properties": 1
+      }
+    },
+    {
+      "id": "ga4.apparel-lifestyle-brand.v1",
+      "counts": {
+        "audienceExports": 0,
+        "events": 7,
+        "properties": 1
+      }
+    },
+    {
       "id": "ga4.food-publisher-scale.v1",
       "counts": {
         "audienceExports": 0,

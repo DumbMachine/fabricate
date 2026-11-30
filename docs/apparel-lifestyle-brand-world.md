@@ -63,12 +63,12 @@ Customers on the anchor orders, all `@consumer.example`:
 
 | Key | Name | Email | Phone | City |
 | --- | --- | --- | --- | --- |
-| ananya | Ananya Rao | ananya.rao@ | +91-98450-20501 | Bengaluru |
-| imran | Imran Qureshi | imran.qureshi@ | +91-98390-20502 | Lucknow |
-| kavya | Kavya Menon | kavya.menon@ | +91-98470-20503 | Kochi |
-| sneha | Sneha Kulkarni | sneha.kulkarni@ | +91-98220-20504 | Pune |
-| ritu | Ritu Bansal | ritu.bansal@ | +91-98100-20505 | Delhi |
-| arjun | Arjun Nair | arjun.nair@ | +91-98400-20506 | Chennai |
+| ananya | Ananya Rao | ananya.rao@ | +91-98450-55101 | Bengaluru |
+| imran | Imran Qureshi | imran.qureshi@ | +91-98390-55102 | Lucknow |
+| kavya | Kavya Menon | kavya.menon@ | +91-98470-55103 | Kochi |
+| sneha | Sneha Kulkarni | sneha.kulkarni@ | +91-98220-55104 | Pune |
+| ritu | Ritu Bansal | ritu.bansal@ | +91-98100-55105 | Delhi |
+| arjun | Arjun Nair | arjun.nair@ | +91-98400-55106 | Chennai |
 
 ## Shop
 
@@ -113,81 +113,86 @@ every size.
 | --- | --- | --- |
 | ALB-KUR-101-XS | 6 | |
 | ALB-KUR-101-S | 4 | |
-| ALB-KUR-101-M | 0 | Sold out while Meta ad set `230001` still advertises this style. |
+| ALB-KUR-101-M | 0 | Sold out since 2026-08-20, while Meta ad sets `230001` and `230002` still advertise this style. |
 | ALB-KUR-101-L | 0 | Same. |
 | ALB-KUR-101-XL | 9 | |
-| ALB-DRS-110-L | 3 | Needed for Kavya's exchange on order 20503. |
+| ALB-DRS-110-L | 3 | Needed for Kavya's exchange on order 20350. |
 | ALB-STL-301 | 140 | Rakhi gifting stock. |
 | ALB-TOT-305 | 210 | Rakhi gifting stock. |
 
 ## Orders and the records that must match
 
-### 20501 — prepaid, delivered, from a Meta ad
+Order numbers run in time order, as they do on a real shop. The six orders
+below are fixed. In the scale scenarios, other orders fill the numbers between
+them: the first order is 18653 on 2026-03-01 and the last is 20494.
 
-Order **20501**, placed 2026-08-18T07:42:00Z. Customer Ananya Rao. Ship to
+### 20310 — partial refund
+
+Order **20310**, placed 2026-08-10T15:30:00Z. Customer Sneha Kulkarni. Ship to
+9 Baner Road, Pune, MH 411045, IN. Lines: 1 × ALB-CUS-401 and
+1 × ALB-TBL-405. Total **₹2880** (288000 paise).
+
+- Razorpay `order_ALB20310`, `pay_ALB20310`, captured, card. Partial refund `rfnd_ALB20310` for **₹1290** (129000 paise) on 2026-08-13, reason "Cushion covers arrived damaged".
+- Shopify financial status `partially_refunded`, with a refund for the `ALB-CUS-401` line.
+- Shiprocket AWB `SR20310AWB`, Delhivery, Prepaid, `delivered` on 2026-08-12.
+- Gupshup `msg_20310` to `+919822055104`: refund `rfnd_ALB20310` issued.
+- GA4 purchase `20310`, source `google`, medium `organic`, plus a refund event of 1290.
+
+### 20350 — size exchange
+
+Order **20350**, placed 2026-08-14T10:20:00Z. Customer Kavya Menon. Ship to
+5 Marine Drive, Kochi, KL 682031, IN. Line: 1 × ALB-DRS-110-M. Total
+**₹4490** (449000 paise).
+
+- Razorpay `order_ALB20350`, `pay_ALB20350`, captured, card. No refund.
+- Shiprocket AWB `SR20350AWB`, Bluedart, Prepaid, `delivered` on 2026-08-17. Return `RET-20350`, status `initiated`.
+- Gupshup inbound `msg_20350_in` from `+919847055103`: "The dress is lovely but M is tight. Can I exchange for L?" Outbound reply `msg_20350` confirms pickup `RET-20350`.
+- GA4 purchase `20350`, source `google`, medium `organic`.
+- The exchange is open. No replacement order exists yet.
+
+### 20395 — prepaid, delivered, from a Meta ad
+
+Order **20395**, placed 2026-08-18T07:42:00Z. Customer Ananya Rao. Ship to
 88 Indiranagar 12th Main, Bengaluru, KA 560038, IN. Lines: 1 × ALB-KUR-101-S
 and 1 × ALB-STL-301. Total **₹4480** (448000 paise).
 
-- Razorpay order `order_ALB20501`, payment `pay_ALB20501`, captured, UPI, 448000 paise.
-- Shiprocket AWB `SR20501AWB`, courier Delhivery, payment method Prepaid, status `delivered` on 2026-08-21.
-- Gupshup `msg_20501` to `+919845020501`, template `order_status`, delivered: order delivered.
-- GA4 purchase, transaction id `20501`, source `facebook`, medium `paid_social`, campaign `summer-linen-prospecting`.
+- Razorpay order `order_ALB20395`, payment `pay_ALB20395`, captured, UPI, 448000 paise.
+- Shiprocket AWB `SR20395AWB`, courier Delhivery, payment method Prepaid, status `delivered` on 2026-08-21.
+- Gupshup `msg_20395` to `+919845055101`, template `order_status`, delivered: order delivered.
+- GA4 purchase, transaction id `20395`, source `facebook`, medium `paid_social`, campaign `summer-linen-prospecting`.
 
-### 20502 — cash on delivery, not delivered
+### 20410 — cash on delivery, not delivered
 
-Order **20502**, placed 2026-08-19T13:05:00Z. Customer Imran Qureshi. Ship to
+Order **20410**, placed 2026-08-19T13:05:00Z. Customer Imran Qureshi. Ship to
 21 Hazratganj, Lucknow, UP 226001, IN. Line: 1 × ALB-SHT-201-L. Total
 **₹2890**.
 
 - Shopify gateway `cash_on_delivery`, financial status `pending`. No Razorpay order or payment.
-- Shiprocket AWB `SR20502AWB`, courier Xpressbees, payment method COD, status `ndr`, 2 attempts, reason `Customer refused`.
-- Gupshup `msg_20502` to `+919839020502`, template `delivery_confirm`, status read. No reply.
-- GA4 purchase `20502`, source `instagram`, medium `paid_social`, campaign `mens-linen-reels`.
+- Shiprocket AWB `SR20410AWB`, courier Xpressbees, payment method COD, status `ndr`, 2 attempts, reason `Customer refused`.
+- Gupshup `msg_20410` to `+919839055102`, template `delivery_confirm`, status read. No reply.
+- GA4 purchase `20410`, source `instagram`, medium `paid_social`, campaign `mens-linen-reels`.
 
-### 20503 — size exchange
+### 20475 — from the Rakhi WhatsApp campaign
 
-Order **20503**, placed 2026-08-14T10:20:00Z. Customer Kavya Menon. Ship to
-5 Marine Drive, Kochi, KL 682031, IN. Line: 1 × ALB-DRS-110-M. Total
-**₹4490** (449000 paise).
-
-- Razorpay `order_ALB20503`, `pay_ALB20503`, captured, card. No refund.
-- Shiprocket AWB `SR20503AWB`, Bluedart, Prepaid, `delivered` on 2026-08-17. Return `RET-20503`, pickup scheduled.
-- Gupshup inbound `msg_20503_in` from `+919847020503`: "The dress is lovely but M is tight. Can I exchange for L?" Outbound reply `msg_20503` confirms pickup `RET-20503`.
-- GA4 purchase `20503`, source `google`, medium `organic`.
-- The exchange is open. No replacement order exists yet.
-
-### 20504 — partial refund
-
-Order **20504**, placed 2026-08-10T15:30:00Z. Customer Sneha Kulkarni. Ship to
-9 Baner Road, Pune, MH 411045, IN. Lines: 1 × ALB-CUS-401 and
-1 × ALB-TBL-405. Total **₹2880** (288000 paise).
-
-- Razorpay `order_ALB20504`, `pay_ALB20504`, captured, card. Partial refund `rfnd_ALB20504` for **₹1290** (129000 paise), note "Cushion covers arrived damaged".
-- Shopify financial status `partially_refunded`, with a refund for the `ALB-CUS-401` line.
-- Shiprocket AWB `SR20504AWB`, Delhivery, Prepaid, `delivered` on 2026-08-12.
-- Gupshup `msg_20504` to `+919822020504`: refund `rfnd_ALB20504` issued.
-- GA4 purchase `20504`, source `google`, medium `organic`, plus a refund event of 1290.
-
-### 20505 — from the Rakhi WhatsApp campaign
-
-Order **20505**, placed 2026-08-24T18:12:00Z. Customer Ritu Bansal. Ship to
+Order **20475**, placed 2026-08-24T18:12:00Z. Customer Ritu Bansal. Ship to
 C-14 Greater Kailash I, New Delhi, DL 110048, IN. Lines: 1 × ALB-STL-301 and
 1 × ALB-TOT-305. Total **₹2480** (248000 paise).
 
-- Gupshup `msg_camp_rakhi_ritu` to `+919810020505`, template `rakhi_gifting_2026`, sent 2026-08-24T12:30:00Z (18:00 IST), status read.
-- Razorpay `order_ALB20505`, `pay_ALB20505`, captured, UPI.
-- Shiprocket AWB `SR20505AWB`, Bluedart, Prepaid, status `in_transit`.
-- GA4 purchase `20505`, source `whatsapp`, medium `gupshup`, campaign `rakhi-gifting`.
+- Gupshup `msg_camp_rakhi_ritu` to `+919810055105`, template `rakhi_gifting_2026`, sent 2026-08-24T12:30:00Z (18:00 IST), status read.
+- Razorpay `order_ALB20475`, `pay_ALB20475`, captured, UPI.
+- Shiprocket AWB `SR20475AWB`, Bluedart, Prepaid, status `in_transit`.
+- Gupshup `msg_20475`, template `order_status`: in transit with Bluedart.
+- GA4 purchase `20475`, source `whatsapp`, medium `gupshup`, campaign `rakhi-gifting`.
 
-### 20506 — paid, waiting to ship
+### 20492 — paid, waiting to ship
 
-Order **20506**, placed 2026-08-26T06:10:00Z. Customer Arjun Nair. Ship to
+Order **20492**, placed 2026-08-26T06:10:00Z. Customer Arjun Nair. Ship to
 30 Besant Nagar 4th Avenue, Chennai, TN 600090, IN. Lines: 1 × ALB-KUR-205-M
 and 1 × ALB-SHT-201-M. Total **₹5180** (518000 paise).
 
-- Razorpay `order_ALB20506`, `pay_ALB20506`, captured, card.
+- Razorpay `order_ALB20492`, `pay_ALB20492`, captured, card.
 - Shopify fulfillment status unfulfilled. No Shiprocket order and no WhatsApp message yet.
-- GA4 purchase `20506`, source `facebook`, medium `paid_social`, campaign `summer-linen-retargeting`.
+- GA4 purchase `20492`, source `facebook`, medium `paid_social`, campaign `summer-linen-retargeting`.
 
 ## Ads
 
@@ -209,7 +214,7 @@ set to a product, so an ad set's name starts with the style code it promotes.
 | Ad set id | Campaign | Name | Daily budget | What the data must show |
 | --- | --- | --- | --- | --- |
 | 230001 | 220001 | ALB-KUR-101 · Linen Straight Kurta · women 25–44 | ₹6000 (600000) | Still spending while sizes M and L are sold out. |
-| 230002 | 220002 | ALB-KUR-101 · site visitors, last 7 days | ₹2500 (250000) | Steady. |
+| 230002 | 220002 | ALB-KUR-101 · site visitors, last 7 days | ₹2500 (250000) | Also still spending on the sold-out kurta. |
 | 230003 | 220003 | ALB-SHT-201 · Men's Linen Shirt · reels | ₹4000 (400000) | Frequency rises past 4.0 in August. Its orders are mostly COD. |
 | 230004 | 220004 | ALB-STL-301 · Rakhi gifts · women 25–54 | ₹3000 (300000) | Started 2026-08-12. |
 
@@ -271,7 +276,7 @@ messages must not promise delivery before 2026-08-28.
 
 Core sizes are S, M, L for women's styles and M, L, XL for men's styles.
 
-- **Pause** an ad set when its style has no stock in two or more core sizes. Resume when every core size is back in stock. Ad set `230001` meets this rule at the frozen instant.
+- **Pause** an ad set when its style has no stock in two or more core sizes. Resume when every core size is back in stock. Ad sets `230001` and `230002` meet this rule at the frozen instant.
 - **Flag** an ad set when its average frequency over the last 7 days is above 4.0. Ad set `230003` meets this rule.
 - **Flag** an ad set when more than half of its campaign's orders in the last 14 days are cash on delivery. Campaign `mens-linen-reels` meets this rule in the scale scenario.
 - **Never pause** the Rakhi ad set `230004` before 2026-08-28 without Kabir.
@@ -310,34 +315,41 @@ around them without changing any id or amount above.
 
 ### What each small scenario must contain
 
-- **shopify**: one shop, the twelve styles with their size variants and the stock above, the six customers, orders 20501–20506, fulfillments for 20501–20505, and the refund on 20504. `noteAttributes` carry `razorpay_order_id` and `razorpay_payment_id` on prepaid orders.
-- **razorpay**: orders and payments for 20501, 20503, 20504, 20505, 20506. Refund `rfnd_ALB20504`. Nothing for COD order 20502. Notes carry `shop` and `order_id`.
-- **shiprocket**: user Farah Sheikh, pickup `PNQ-1`, shipments for 20501–20505, return `RET-20503`. The NDR list includes 20502.
-- **gupshup**: app `app_alb`, the four templates, and messages `msg_20501`, `msg_20502`, `msg_20503_in`, `msg_20503`, `msg_20504`, `msg_camp_rakhi_ritu`. Sending a message persists.
-- **ga4**: property `409820500`. Purchase rows for the six transaction ids with the sources above, plus the refund event on 20504.
+- **shopify**: one shop, the twelve styles with their size variants and the stock above, the six customers, the six orders above, fulfillments for the five shipped ones, and the refund on 20310. `noteAttributes` carry `razorpay_order_id` and `razorpay_payment_id` on prepaid orders.
+- **razorpay**: orders and payments for 20310, 20350, 20395, 20475, 20492. Refund `rfnd_ALB20310`. Nothing for COD order 20410. Notes carry `shop` and `order_id`.
+- **shiprocket**: user Farah Sheikh, pickup `PNQ-1`, shipments for the five shipped orders, return `RET-20350`. The NDR list includes 20410.
+- **gupshup**: app `app_alb`, the four templates, and messages `msg_20310`, `msg_20350_in`, `msg_20350`, `msg_20395`, `msg_20410`, `msg_camp_rakhi_ritu`, `msg_20475`. Sending a message persists.
+- **ga4**: property `409820500`. Purchase rows for the six transaction ids with the sources above, plus the refund event on 20310.
 - **meta-ads**: account `act_20500`, the six campaigns, the four ad sets, and daily insight rows from 2026-08-12 to 2026-08-25 for the four ad sets. Updating an ad set's status persists.
 
-### Targets for the scale scenarios
+### What the scale scenarios contain
 
-Window 2026-03-01 to 2026-08-26. These are targets to generate against, not
-observations of any real business.
+Window 2026-03-01 to 2026-08-26. These numbers are generated, not observed
+from any real business.
 
-- About 1,800 site orders. About 35% COD.
-- About 22% of COD orders and 3% of prepaid orders are not delivered and come back.
-- About 12% of delivered apparel orders are returned or exchanged, mostly for size.
+- 1,842 site orders, numbered 18653 to 20494, from 1,401 customers. 33% are cash on delivery.
+- Of orders that have finished their journey, 21% of cash on delivery and 4% of prepaid ones came back to the warehouse undelivered (`rto_delivered`).
+- About 12% of delivered apparel orders are returned or exchanged, mostly for size. Recent ones are open Shiprocket returns; older ones are refunds.
 - Order volume rises during the End of Season Sale and the Rakhi campaign.
-- Meta Ads: the six campaigns, about 14 ad sets, one insight row per ad set per day it ran.
-- GA4: daily rows by source and medium across paid social, organic search, WhatsApp, direct, and referral.
-- Gupshup: one order-status message per shipped order, plus the Rakhi campaign sends.
-- Generate with a fixed seed so the files are reproducible.
+- Meta Ads: the six campaigns, 14 ad sets, one insight row per ad set per day it ran.
+- GA4: one purchase row per order, refund rows, and daily visit, page view, add to cart, and checkout rows by source and medium.
+- Gupshup: shipping and delivery messages per order, delivery confirmations, refund notices, and the two Rakhi sends (2026-08-14 and 2026-08-24).
+
+### Rebuilding the scenarios
+
+`examples/apparel-lifestyle-brand/build_dataset.py` writes all twelve scenario
+files from one list of orders, with a fixed seed. Change the facts there and
+in this document together, then run it. `--check` fails when a committed file
+differs from what the script would write, and a test in `environments/` runs
+that check.
 
 ## What the current sandboxes cannot hold
 
 Record these as gaps; do not bend the facts to fit.
 
-- **Shopify hosts are a fixed list** in `resources/shopify/resource.go`. Add `apparel-lifestyle-brand.myshopify.com` to `ProviderHosts`. This is the one edit outside scenario files.
+- **Shopify hosts and shop names are fixed lists** in `resources/shopify/resource.go` and `scenario.go`. `apparel-lifestyle-brand.myshopify.com` is added to both.
 - **Shopify** has no collections, discount codes, abandoned checkouts, or per-location stock. The Collection column above is a fact for documents and product type only.
-- **Shiprocket** statuses: confirm which values the handler accepts for a COD shipment that is returned to the warehouse before using one beyond `ndr`.
+- **Shiprocket** had no status for a shipment that comes back to the warehouse. This world adds `rto_initiated` (status code 9) and `rto_delivered` (status code 10), which the scale scenario uses. A return record can only be `initiated`, so finished returns appear as refunds, not as Shiprocket returns.
 - **Meta Ads** has campaigns, ad sets, and insights only. There are no ads, creatives, or purchase counts, so return on ad spend is computed by joining GA4 on the campaign key.
 - **GA4** rows have no line items, so revenue by style comes from Shopify.
 - **No sandbox** exists for store sales, marketplaces, email, or product reviews.
@@ -345,7 +357,8 @@ Record these as gaps; do not bend the facts to fit.
 ## Composed environment
 
 `environments/apparel-lifestyle-brand.yaml` starts the six services from the
-small scenarios. Order `20501` is the join key for a first check: it must
+small scenarios, and `environments/apparel-lifestyle-brand-scale.yaml` from
+the scale ones. Order `20395` is the join key for a first check: it must
 resolve in Shopify, Razorpay, Shiprocket, Gupshup, and GA4, and its campaign
 key must resolve in Meta Ads.
 

@@ -442,3 +442,30 @@ func createOrderBody(orderID string) string {
 		"weight": 1
 	}`
 }
+
+func TestReturnToOriginShipmentsTrackWithShiprocketStatusCodes(t *testing.T) {
+	db := openTestDB(t, loadScenario(t, "apparel-lifestyle-brand-scale.v1.json"))
+	handler := newTestHandler(t, db, &testIDs{})
+
+	for awb, want := range map[string]string{
+		"SR18654AWB": `"shipment_status":10`,
+		"SR20396AWB": `"shipment_status":9`,
+	} {
+		tracked := request(t, handler, http.MethodGet, "/v1/external/courier/track/awb/"+awb, "", testToken)
+		if tracked.Code != http.StatusOK || !strings.Contains(tracked.Body.String(), want) {
+			t.Fatalf("track %s = %d %s", awb, tracked.Code, tracked.Body.String())
+		}
+	}
+	// A shipment on its way back is no longer waiting on a delivery decision.
+	ndr := request(t, handler, http.MethodGet, "/v1/external/ndr/all", "", testToken)
+	if ndr.Code != http.StatusOK || strings.Contains(ndr.Body.String(), "SR18654AWB") || !strings.Contains(ndr.Body.String(), "SR20410AWB") {
+		t.Fatalf("ndr = %d %s", ndr.Code, ndr.Body.String())
+	}
+
+	raw := []byte(strings.Replace(string(loadScenario(t, "apparel-lifestyle-brand.v1.json").State), `"status":"delivered","awb":"SR20395AWB","courierId":10,"courierName":"Delhivery"`, `"status":"rto_delivered","awb":"","courierId":0,"courierName":""`, 1))
+	doc := loadScenario(t, "apparel-lifestyle-brand.v1.json")
+	doc.State = raw
+	if err := NewResource().Scenarios().Validate(context.Background(), doc); err == nil || !strings.Contains(err.Error(), "requires an AWB and courier") {
+		t.Fatalf("a returned shipment without an AWB must be rejected, got %v", err)
+	}
+}

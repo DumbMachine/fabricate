@@ -11,6 +11,24 @@
       }
     },
     {
+      "id": "razorpay.apparel-lifestyle-brand-scale.v1",
+      "counts": {
+        "orders": 1238,
+        "paymentLinks": 0,
+        "payments": 1238,
+        "refunds": 95
+      }
+    },
+    {
+      "id": "razorpay.apparel-lifestyle-brand.v1",
+      "counts": {
+        "orders": 5,
+        "paymentLinks": 0,
+        "payments": 5,
+        "refunds": 1
+      }
+    },
+    {
       "id": "razorpay.minimal.v1",
       "counts": {
         "orders": 0,

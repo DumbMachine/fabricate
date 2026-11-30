@@ -243,6 +243,7 @@ func TestCompiledOpenAPIContractIsValid(t *testing.T) {
 		"northwind-market.myshopify.com",
 		"tinyshop.myshopify.com",
 		"fernworks-studio.myshopify.com",
+		"apparel-lifestyle-brand.myshopify.com",
 	}
 	if len(descriptor.ProviderHosts) != len(wantHosts) {
 		t.Fatalf("hosts = %v", descriptor.ProviderHosts)

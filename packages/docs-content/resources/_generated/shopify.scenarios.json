@@ -24,6 +24,28 @@
       }
     },
     {
+      "id": "shopify.apparel-lifestyle-brand-scale.v1",
+      "counts": {
+        "customers": 1401,
+        "fulfillments": 1830,
+        "orders": 1842,
+        "products": 12,
+        "refunds": 132,
+        "shops": 1
+      }
+    },
+    {
+      "id": "shopify.apparel-lifestyle-brand.v1",
+      "counts": {
+        "customers": 6,
+        "fulfillments": 5,
+        "orders": 6,
+        "products": 12,
+        "refunds": 1,
+        "shops": 1
+      }
+    },
+    {
       "id": "shopify.minimal.v1",
       "counts": {
         "customers": 0,

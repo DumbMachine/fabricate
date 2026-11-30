@@ -11,6 +11,24 @@
       }
     },
     {
+      "id": "shiprocket.apparel-lifestyle-brand-scale.v1",
+      "counts": {
+        "couriers": 3,
+        "orders": 1830,
+        "pickups": 1,
+        "returns": 8
+      }
+    },
+    {
+      "id": "shiprocket.apparel-lifestyle-brand.v1",
+      "counts": {
+        "couriers": 3,
+        "orders": 5,
+        "pickups": 1,
+        "returns": 1
+      }
+    },
+    {
       "id": "shiprocket.minimal.v1",
       "counts": {
         "couriers": 0,
