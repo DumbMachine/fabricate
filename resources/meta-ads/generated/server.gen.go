@@ -43,6 +43,27 @@ func (e AdSetStatus) Valid() bool {
 	}
 }
 
+// Defines values for AdSetUpdateStatus.
+const (
+	AdSetUpdateStatusACTIVE   AdSetUpdateStatus = "ACTIVE"
+	AdSetUpdateStatusARCHIVED AdSetUpdateStatus = "ARCHIVED"
+	AdSetUpdateStatusPAUSED   AdSetUpdateStatus = "PAUSED"
+)
+
+// Valid indicates whether the value is a known member of the AdSetUpdateStatus enum.
+func (e AdSetUpdateStatus) Valid() bool {
+	switch e {
+	case AdSetUpdateStatusACTIVE:
+		return true
+	case AdSetUpdateStatusARCHIVED:
+		return true
+	case AdSetUpdateStatusPAUSED:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CampaignStatus.
 const (
 	CampaignStatusACTIVE   CampaignStatus = "ACTIVE"
@@ -137,10 +158,14 @@ type AdSet struct {
 // AdSetStatus defines model for AdSet.Status.
 type AdSetStatus string
 
-// Budget defines model for Budget.
-type Budget struct {
-	DailyBudget int `json:"daily_budget"`
+// AdSetUpdate Set an absolute daily budget in account minor units, a status, or both.
+type AdSetUpdate struct {
+	DailyBudget *int               `json:"daily_budget,omitempty"`
+	Status      *AdSetUpdateStatus `json:"status,omitempty"`
 }
+
+// AdSetUpdateStatus defines model for AdSetUpdate.Status.
+type AdSetUpdateStatus string
 
 // Campaign defines model for Campaign.
 type Campaign struct {
@@ -234,10 +259,10 @@ type GetNodeParams struct {
 }
 
 // UpdateAdSetJSONRequestBody defines body for UpdateAdSet for application/json ContentType.
-type UpdateAdSetJSONRequestBody = Budget
+type UpdateAdSetJSONRequestBody = AdSetUpdate
 
 // UpdateAdSetFormdataRequestBody defines body for UpdateAdSet for application/x-www-form-urlencoded ContentType.
-type UpdateAdSetFormdataRequestBody = Budget
+type UpdateAdSetFormdataRequestBody = AdSetUpdate
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
@@ -1164,26 +1189,26 @@ func (sh *strictHandler) UpdateAdSet(w http.ResponseWriter, r *http.Request, nod
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"7FhLbxs3EP4ri2luXT1i9xL1JDtGKiBxjbjOoYZqUMvRivEuyQxJ2aqh/16Q+9BKWsuWU+Rh2AdjRXKG",
-	"M9/MfBzyDhKVayVRWgODOzDJDHMWPof8HK3/YJwLK5Rk2RkpjWQFGhhMWWYwBt0YugOWJMpJeyW4/6WZ",
-	"tUgSBvDP5bDzN+v82++8ueqMf30FMdiFRhiAsSRkCssYEpZrJlL5JGHORLa4mjieFjY3pfudN/dIPWUn",
-	"yXL0UlsTxjLrAgooXQ6DSxge/zX6dAIxnA0vzk/eQgzDj8d/jD6dvIXxluZlDIRfnCDkXlZwiJtwruNT",
-	"mlFvugHASruafMbEevOOamz2iOcmrDm7Fbl37nW//IshF7Ieq/cV0mKKtOXWg2Yel15+w8T7qbJgPe5t",
-	"CJ4QKdoTPnyCTKJ4E4I64jHkaAxL2/DZcK9aGBfKtr3ZWF+Y2eb0SBqRzr6OrrZiybjBeyc36Gp7PhPJ",
-	"tWmd4szilbGM7K5ppVtnpx4QlMmidVbkmtAYoWT71kaj5A8HZgfx1KCs+dG0et2KGolq86YLbaE8LfPq",
-	"BzlZEkdUwV2V9MW5L+PR6UeI4eTC/393dNZSzc/1XAp7tcXujKVeaE8icWQUmX1rd2qRHpHJYVmbrRJv",
-	"7cPylXGt3GQwcSTs4tx3TYVZE2SENHR2VrdTXqgYXsVtZq2Gpdch5FSFoxZNQkJ772EAwyLd46jK3Thi",
-	"vGPQRkzyyNcarwZEQX0mImTc/B6xiVGZsxiF3OsUuRc57YVMNzpVEeMRx0zMkRZxZBmlaIVM42gisix8",
-	"/OntjyNmLYmJ8yZFCcsSl7HwrShy0jitFXk7kKdout43YTPv3Ae0LPrA6DrojYZnoyhxFGw2TPKJuoUY",
-	"5kim8HV+cNjt+4gojZJpAQM47Pa7hxD7EpgFWHt3KwJY9gIHhfGyrHxiBNtGHAbwXhgbulcTVBDL0aJP",
-	"sMs7EH5Hr7ZK48E62a1ib8lhXDbE+5bjMi53+uKQFqutpgIzHqiwVvtIyUzkwq4JNnuxZhfW1oO16yxq",
-	"Y0Pne5SpT97X/YPfHu2XcXnOwsCWYxOlMmQSlsuxR9doJU1RKgf9ftFHSIuyOLq1zkQSAtn7bJRc3Uj2",
-	"7lttEBEW8zDwinAKA/ilt7ru9Mq7Tq+46CxrZxkRW/jfumazXeIl5213upZBraOFPvzpsFbz53VFaVJz",
-	"wZGiCq9wlOCUuczuBdkuu4s+cV87wvr1aqwoandBHterXmrypSYfSs76GvhSlk8ty6ovuLcq36EdVWue",
-	"T03iHLOd9lVdcGgiWhveds1W5HhFTIb76v3qX7jje3NH9RbwQh37UIdUHD1v7KKLcDV/DFWUyn4Envja",
-	"LN0FeMDj5417DFqZlkhfhLti0RZ/l2iPC01o7JHii/8Np/IJ3DveVHLbubm56UwV5R1HGcpEceRP0Lrc",
-	"9H/57QjSuCRBY1p5ep3FqpXPib8aTzEhR5uPMJdjn04GaV5lsKOsfIExg14vJaZn3SlLcKLUdTdRea98",
-	"kBgv/wsAAP//",
+	"7FhNb9s4E/4rBN/eXvmj7V7qPblp0DXQdoNm08MG3oAWxzIbiWSHQyfewP99QUqyZVtx4rToR5AcAlnk",
+	"DIfPzDx6yBuemsIaDZocH9xwl86gEPFxKE+BwoOQUpEyWuQnaCwgKXB8MBW5g4TbxqsbLtLUeE0XSoZf",
+	"VhABaj7g/5wPO3+Lzr/9zquLzvj/z3jCaWGBD7gjVDrjy4SnorBCZfpBxlKofHEx8TID2rbud17dYvWQ",
+	"lbQoIFjtDDgS5CMKoH3BB+d8ePTX6NMxT/jJ8Oz0+A1P+PDj0R+jT8dv+HjH8zLhCF+8QpDBVkmeNOHc",
+	"xKcKY7XoFgBr72byGVIK4cV0nlkpCO5MqgSXorJhnA/4KRATmomJM7knYHEpVi7FlGZVlKxQ2iDzWpFL",
+	"mGBlaAkzyCaGZl2e8ELp5mrPt8tnO4uFuFZFwPJ5v/qLPlbvVttUmiAD/DZp2IHuqEL+OzbDL1WZm7XY",
+	"VnzHiAYPhA8eYJMa2YSgURYFOCeyNny2tldPTEpnu7vZml+G2bbpkXYqm30dhe7kUkgHtw5uUejueK7S",
+	"S9c6FHjhwpFA2jdsbOvoNAACOl20jqrCIjinjG5f2lnQ8u7E7CHDFSgb+2hGvRnFCol68eYW2lL5oaqr",
+	"n+Rrl3rEGu66pc9OQxuPPnzkCT8+C//fvj5p6ebH+q2Ma7Xl7kRkwehAIvHoDLoDrcSUAO9RyXFaW6wa",
+	"rulu+zq4Vm5ykHpUtDgNSq4MawICAYeeZiuJF4zK1+u8zYgsXwYfSk9NmLqpA4ZluSesrt2ECdlxUR1I",
+	"FnpN1i9USX2OIQjpft/SDp1KOwSzshKYj8LEddkHw4RkEnI1B1wkjARmQEpnCZuoPI8Pf4atJEwQoZr4",
+	"EB1LRZ76XMTnKEKct9ZgCAlkBi6oD1KUh32+BxLsvcDL6JcNT0Ys9RjDd0LLibnmCZ8DunLb8xcvu/2Q",
+	"HGNBC6v4gL/s9rsveRK6YRYR7t2suWDZi3QU31cdFmokxjaSfMDfKUdRjbnoAkUBBKHWzm+4CisGt3VF",
+	"DzZ5b10GhB6SSq8f2pnLpFrpiwdcrJeaKsil402397TMVaFow7Cp3ZqqbVez3eazbJMtn+9AZ6GOn/df",
+	"/HbvfTlfFAIXG74q04kxOQjNl8txQNdZo13ZNS/6/VJSaAJdfsWtzVUaE9n77IxeH5gO5AkpKJoogiK+",
+	"eIYw5QP+v976NNYrPbteeQ5b61KBKBbht10R2z7ziv62OSSGsPLRwiTLnWPAqqMsmrmSgKzGK35VYCp8",
+	"TgdBti/uUjIeGkecv9mNNVvtb8ij1aynnnzqybuKc3UifGrLh7ZlLRFu7cq3QKN6zuPpSZhDvje+WhBH",
+	"EdGqfds9kyrgAoXOYK/7J+740dxRFfUTdRxEHdpICLyxjy7iKf0+VFE5+xl44murdB/gEY9fN+8Jt8a1",
+	"ZLq8xC5l8Q/J9rj0BI5eG7n4Zjg1b+jD7puerjtXV1edqcGi4zEHHe4m5UNdL7eRWH4/qnQ+TcG5Vsbe",
+	"5LN65mNissb9TKzW5s3M+TgUlgOc17XsMa+uZdyg18tQ2Fl3KlKYGHPZTU3Rq64mxsv/BgA=",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

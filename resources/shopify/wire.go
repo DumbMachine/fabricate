@@ -30,7 +30,7 @@ func productWire(product fixtureProduct) generated.Product {
 	}
 	return generated.Product{
 		AdminGraphqlApiId: gid("Product", product.ID), CreatedAt: product.CreatedAt, Handle: slug(product.Title),
-		Id: product.ID, ProductType: strPtr(product.ProductType), Status: product.Status, Title: product.Title,
+		Id: product.ID, ProductType: product.ProductType, Status: product.Status, Title: product.Title,
 		UpdatedAt: updated, Variants: variants, Vendor: product.Vendor,
 	}
 }
@@ -43,7 +43,7 @@ func variantWire(product fixtureProduct, variant fixtureVariant, position int) g
 	}
 	if variant.InventoryQuantity != nil {
 		qty := *variant.InventoryQuantity
-		wire.InventoryQuantity = &qty
+		wire.InventoryQuantity = qty
 		management := "shopify"
 		wire.InventoryManagement = &management
 	}

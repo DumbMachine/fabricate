@@ -350,6 +350,9 @@ Record these as gaps; do not bend the facts to fit.
 - **Shopify hosts and shop names are fixed lists** in `resources/shopify/resource.go` and `scenario.go`. `apparel-lifestyle-brand.myshopify.com` is added to both.
 - **Shopify** has no collections, discount codes, abandoned checkouts, or per-location stock. The Collection column above is a fact for documents and product type only.
 - **Shiprocket** had no status for a shipment that comes back to the warehouse. This world adds `rto_initiated` (status code 9) and `rto_delivered` (status code 10), which the scale scenario uses. A return record can only be `initiated`, so finished returns appear as refunds, not as Shiprocket returns.
+- **Shopify** left `fulfillment_status` out of an unshipped order, and left out an empty `product_type` and an untracked `inventory_quantity`. Admin REST always returns the three, so the sandbox now does too.
+- **Meta Ads** could change an ad set's daily budget but not its status. Its ad set update now accepts `status` (`ACTIVE`, `PAUSED`, `ARCHIVED`), a daily budget, or both.
+- **Gupshup** sends a template whatever its approval status. A real account refuses one that is still `PENDING`, such as `festive_preview_2026`.
 - **Meta Ads** has campaigns, ad sets, and insights only. There are no ads, creatives, or purchase counts, so return on ad spend is computed by joining GA4 on the campaign key.
 - **GA4** rows have no line items, so revenue by style comes from Shopify.
 - **No sandbox** exists for store sales, marketplaces, email, or product reviews.
