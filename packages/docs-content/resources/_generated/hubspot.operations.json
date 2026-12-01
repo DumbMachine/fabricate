@@ -94,6 +94,54 @@
     },
     {
       "method": "GET",
+      "path": "/crm/v3/objects/notes",
+      "operationId": "Getcrmv3objectsnotesGetPage",
+      "summary": "List"
+    },
+    {
+      "method": "POST",
+      "path": "/crm/v3/objects/notes",
+      "operationId": "Postcrmv3objectsnotesCreate",
+      "summary": "Create"
+    },
+    {
+      "method": "GET",
+      "path": "/crm/v3/objects/notes/{noteId}",
+      "operationId": "Getcrmv3objectsnotesNoteIdGetById",
+      "summary": "Read"
+    },
+    {
+      "method": "GET",
+      "path": "/crm/v3/objects/tasks",
+      "operationId": "Getcrmv3objectstasksGetPage",
+      "summary": "List"
+    },
+    {
+      "method": "POST",
+      "path": "/crm/v3/objects/tasks",
+      "operationId": "Postcrmv3objectstasksCreate",
+      "summary": "Create"
+    },
+    {
+      "method": "POST",
+      "path": "/crm/v3/objects/tasks/search",
+      "operationId": "Postcrmv3objectstaskssearchDoSearch",
+      "summary": "Search for tasks using specified criteria."
+    },
+    {
+      "method": "GET",
+      "path": "/crm/v3/objects/tasks/{taskId}",
+      "operationId": "Getcrmv3objectstasksTaskIdGetById",
+      "summary": "Read"
+    },
+    {
+      "method": "PATCH",
+      "path": "/crm/v3/objects/tasks/{taskId}",
+      "operationId": "Patchcrmv3objectstasksTaskIdUpdate",
+      "summary": "Update"
+    },
+    {
+      "method": "GET",
       "path": "/crm/v3/objects/tickets",
       "operationId": "Getcrmv3objectsticketsGetPage",
       "summary": "List"
@@ -121,6 +169,41 @@
       "path": "/crm/v3/objects/tickets/{ticketId}",
       "operationId": "Patchcrmv3objectsticketsTicketIdUpdate",
       "summary": "Update"
+    },
+    {
+      "method": "GET",
+      "path": "/crm/v3/owners",
+      "operationId": "Getcrmv3ownerscrmv3owners"
+    },
+    {
+      "method": "GET",
+      "path": "/crm/v3/owners/{ownerId}",
+      "operationId": "Getcrmv3ownersOwnerIdGetById",
+      "summary": "Retrieve a specific owner by ID"
+    },
+    {
+      "method": "GET",
+      "path": "/crm/v3/pipelines/{objectType}",
+      "operationId": "Getcrmv3pipelinesObjectTypeGetAll",
+      "summary": "Retrieve all pipelines"
+    },
+    {
+      "method": "GET",
+      "path": "/crm/v3/pipelines/{objectType}/{pipelineId}",
+      "operationId": "Getcrmv3pipelinesObjectTypePipelineIdGetById",
+      "summary": "Return a pipeline by ID"
+    },
+    {
+      "method": "PUT",
+      "path": "/crm/v4/objects/{fromObjectType}/{fromObjectId}/associations/default/{toObjectType}/{toObjectId}",
+      "operationId": "Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault",
+      "summary": "Associate records (default)"
+    },
+    {
+      "method": "GET",
+      "path": "/crm/v4/objects/{objectType}/{objectId}/associations/{toObjectType}",
+      "operationId": "Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage",
+      "summary": "Retrieve all associations by object type"
     }
   ]
 }

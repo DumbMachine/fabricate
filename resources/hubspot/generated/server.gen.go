@@ -27,22 +27,70 @@ import (
 
 // Defines values for AssociationSpecAssociationCategory.
 const (
-	HUBSPOTDEFINED    AssociationSpecAssociationCategory = "HUBSPOT_DEFINED"
-	INTEGRATORDEFINED AssociationSpecAssociationCategory = "INTEGRATOR_DEFINED"
-	USERDEFINED       AssociationSpecAssociationCategory = "USER_DEFINED"
-	WORK              AssociationSpecAssociationCategory = "WORK"
+	AssociationSpecAssociationCategoryHUBSPOTDEFINED    AssociationSpecAssociationCategory = "HUBSPOT_DEFINED"
+	AssociationSpecAssociationCategoryINTEGRATORDEFINED AssociationSpecAssociationCategory = "INTEGRATOR_DEFINED"
+	AssociationSpecAssociationCategoryUSERDEFINED       AssociationSpecAssociationCategory = "USER_DEFINED"
+	AssociationSpecAssociationCategoryWORK              AssociationSpecAssociationCategory = "WORK"
 )
 
 // Valid indicates whether the value is a known member of the AssociationSpecAssociationCategory enum.
 func (e AssociationSpecAssociationCategory) Valid() bool {
 	switch e {
-	case HUBSPOTDEFINED:
+	case AssociationSpecAssociationCategoryHUBSPOTDEFINED:
 		return true
-	case INTEGRATORDEFINED:
+	case AssociationSpecAssociationCategoryINTEGRATORDEFINED:
 		return true
-	case USERDEFINED:
+	case AssociationSpecAssociationCategoryUSERDEFINED:
 		return true
-	case WORK:
+	case AssociationSpecAssociationCategoryWORK:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AssociationSpecWithLabelCategory.
+const (
+	AssociationSpecWithLabelCategoryHUBSPOTDEFINED    AssociationSpecWithLabelCategory = "HUBSPOT_DEFINED"
+	AssociationSpecWithLabelCategoryINTEGRATORDEFINED AssociationSpecWithLabelCategory = "INTEGRATOR_DEFINED"
+	AssociationSpecWithLabelCategoryUSERDEFINED       AssociationSpecWithLabelCategory = "USER_DEFINED"
+	AssociationSpecWithLabelCategoryWORK              AssociationSpecWithLabelCategory = "WORK"
+)
+
+// Valid indicates whether the value is a known member of the AssociationSpecWithLabelCategory enum.
+func (e AssociationSpecWithLabelCategory) Valid() bool {
+	switch e {
+	case AssociationSpecWithLabelCategoryHUBSPOTDEFINED:
+		return true
+	case AssociationSpecWithLabelCategoryINTEGRATORDEFINED:
+		return true
+	case AssociationSpecWithLabelCategoryUSERDEFINED:
+		return true
+	case AssociationSpecWithLabelCategoryWORK:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BatchResponsePublicDefaultAssociationStatus.
+const (
+	CANCELED   BatchResponsePublicDefaultAssociationStatus = "CANCELED"
+	COMPLETE   BatchResponsePublicDefaultAssociationStatus = "COMPLETE"
+	PENDING    BatchResponsePublicDefaultAssociationStatus = "PENDING"
+	PROCESSING BatchResponsePublicDefaultAssociationStatus = "PROCESSING"
+)
+
+// Valid indicates whether the value is a known member of the BatchResponsePublicDefaultAssociationStatus enum.
+func (e BatchResponsePublicDefaultAssociationStatus) Valid() bool {
+	switch e {
+	case CANCELED:
+		return true
+	case COMPLETE:
+		return true
+	case PENDING:
+		return true
+	case PROCESSING:
 		return true
 	default:
 		return false
@@ -100,6 +148,63 @@ func (e FilterOperator) Valid() bool {
 	}
 }
 
+// Defines values for PipelineStageWritePermissions.
+const (
+	CRMPERMISSIONSENFORCEMENT PipelineStageWritePermissions = "CRM_PERMISSIONS_ENFORCEMENT"
+	INTERNALONLY              PipelineStageWritePermissions = "INTERNAL_ONLY"
+	READONLY                  PipelineStageWritePermissions = "READ_ONLY"
+)
+
+// Valid indicates whether the value is a known member of the PipelineStageWritePermissions enum.
+func (e PipelineStageWritePermissions) Valid() bool {
+	switch e {
+	case CRMPERMISSIONSENFORCEMENT:
+		return true
+	case INTERNALONLY:
+		return true
+	case READONLY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PublicOwnerType.
+const (
+	PERSON PublicOwnerType = "PERSON"
+	QUEUE  PublicOwnerType = "QUEUE"
+)
+
+// Valid indicates whether the value is a known member of the PublicOwnerType enum.
+func (e PublicOwnerType) Valid() bool {
+	switch e {
+	case PERSON:
+		return true
+	case QUEUE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Getcrmv3ownersOwnerIdGetByIdParamsIdProperty.
+const (
+	Id     Getcrmv3ownersOwnerIdGetByIdParamsIdProperty = "id"
+	UserId Getcrmv3ownersOwnerIdGetByIdParamsIdProperty = "userId"
+)
+
+// Valid indicates whether the value is a known member of the Getcrmv3ownersOwnerIdGetByIdParamsIdProperty enum.
+func (e Getcrmv3ownersOwnerIdGetByIdParamsIdProperty) Valid() bool {
+	switch e {
+	case Id:
+		return true
+	case UserId:
+		return true
+	default:
+		return false
+	}
+}
+
 // AssociatedId Contains the id and type of an association
 type AssociatedId struct {
 	// Id The ID for the association type.
@@ -121,10 +226,76 @@ type AssociationSpec struct {
 // AssociationSpecAssociationCategory The category of the association, such as "HUBSPOT_DEFINED".
 type AssociationSpecAssociationCategory string
 
+// AssociationSpecWithLabel Defines the type, direction, and details of the relationship between two CRM objects.
+type AssociationSpecWithLabel struct {
+	// Category The category of the association, such as HUBSPOT_DEFINED, USER_DEFINED, or INTEGRATOR_DEFINED.
+	Category         AssociationSpecWithLabelCategory `json:"category"`
+	FromObjectTypeId *string                          `json:"fromObjectTypeId,omitempty"`
+
+	// Label A label describing the association between two objects.
+	Label          *string `json:"label,omitempty"`
+	ToObjectTypeId *string `json:"toObjectTypeId,omitempty"`
+
+	// TypeId The unique identifier for the type of association.
+	TypeId int32 `json:"typeId"`
+}
+
+// AssociationSpecWithLabelCategory The category of the association, such as HUBSPOT_DEFINED, USER_DEFINED, or INTEGRATOR_DEFINED.
+type AssociationSpecWithLabelCategory string
+
+// BatchResponsePublicDefaultAssociation The response returned after performing a batch operation on associations.
+type BatchResponsePublicDefaultAssociation struct {
+	// CompletedAt The timestamp when the batch process was completed, in ISO 8601 format.
+	CompletedAt time.Time `json:"completedAt"`
+
+	// Errors An array of StandardError objects detailing any errors that occurred during the batch operation.
+	Errors *[]StandardError `json:"errors,omitempty"`
+
+	// Links An object containing relevant links related to the batch request.
+	Links *map[string]string `json:"links,omitempty"`
+
+	// NumErrors The number of errors encountered during the batch processing.
+	NumErrors *int32 `json:"numErrors,omitempty"`
+
+	// RequestedAt The timestamp when the batch process was initiated, in ISO 8601 format.
+	RequestedAt *time.Time `json:"requestedAt,omitempty"`
+
+	// Results An array of PublicDefaultAssociation objects representing the results of the batch operation.
+	Results []PublicDefaultAssociation1 `json:"results"`
+
+	// StartedAt The timestamp when the batch process began execution, in ISO 8601 format.
+	StartedAt time.Time `json:"startedAt"`
+
+	// Status The status of the batch processing request: "PENDING", "PROCESSING", "CANCELLED", or "COMPLETE".
+	Status BatchResponsePublicDefaultAssociationStatus `json:"status"`
+}
+
+// BatchResponsePublicDefaultAssociationStatus The status of the batch processing request: "PENDING", "PROCESSING", "CANCELLED", or "COMPLETE".
+type BatchResponsePublicDefaultAssociationStatus string
+
 // CollectionResponseAssociatedId defines model for CollectionResponseAssociatedId.
 type CollectionResponseAssociatedId struct {
 	Paging  *Paging        `json:"paging,omitempty"`
 	Results []AssociatedId `json:"results"`
+}
+
+// CollectionResponseMultiAssociatedObjectWithLabelForwardPaging Represents a paginated collection of objects that are associated with multiple labels, including the results and pagination details. This component is used when retrieving associated objects with specific labels in a forward-paging manner.
+type CollectionResponseMultiAssociatedObjectWithLabelForwardPaging struct {
+	Paging *ForwardPaging `json:"paging,omitempty"`
+
+	// Results The list of objects that are associated with multiple labels, returned as part of the collection.
+	Results []MultiAssociatedObjectWithLabel `json:"results"`
+}
+
+// CollectionResponsePipelineNoPaging defines model for CollectionResponsePipelineNoPaging.
+type CollectionResponsePipelineNoPaging struct {
+	Results []Pipeline `json:"results"`
+}
+
+// CollectionResponsePublicOwnerForwardPaging defines model for CollectionResponsePublicOwnerForwardPaging.
+type CollectionResponsePublicOwnerForwardPaging struct {
+	Paging  *ForwardPaging `json:"paging,omitempty"`
+	Results []PublicOwner  `json:"results"`
 }
 
 // CollectionResponseSimplePublicObjectWithAssociationsForwardPaging defines model for CollectionResponseSimplePublicObjectWithAssociationsForwardPaging.
@@ -216,6 +387,15 @@ type ForwardPaging struct {
 	Next *NextPage `json:"next,omitempty"`
 }
 
+// MultiAssociatedObjectWithLabel Represents an object that is associated with multiple other objects, with optional context.
+type MultiAssociatedObjectWithLabel struct {
+	// AssociationTypes An array of association types that define the relationships between this object and other objects. This property is required.
+	AssociationTypes []AssociationSpecWithLabel `json:"associationTypes"`
+
+	// ToObjectId The unique identifier for the target object in the association.
+	ToObjectId string `json:"toObjectId"`
+}
+
 // NextPage Specifies the paging information needed to retrieve the next set of results in a paginated API response
 type NextPage struct {
 	// After A paging cursor token for retrieving subsequent pages.
@@ -234,6 +414,70 @@ type Paging struct {
 	Prev *PreviousPage `json:"prev,omitempty"`
 }
 
+// Pipeline A pipeline definition.
+type Pipeline struct {
+	// Archived Whether the pipeline is archived.
+	Archived bool `json:"archived"`
+
+	// ArchivedAt The date the pipeline was archived. `archivedAt` will only be present if the pipeline is archived.
+	ArchivedAt *time.Time `json:"archivedAt,omitempty"`
+
+	// CreatedAt The date the pipeline was created. The default pipelines will have createdAt = 0.
+	CreatedAt time.Time `json:"createdAt"`
+
+	// DisplayOrder The order for displaying this pipeline. If two pipelines have a matching `displayOrder`, they will be sorted alphabetically by label.
+	DisplayOrder int32 `json:"displayOrder"`
+
+	// Id A unique identifier generated by HubSpot that can be used to retrieve and update the pipeline.
+	Id string `json:"id"`
+
+	// Label A unique label used to organize pipelines in HubSpot's UI
+	Label string `json:"label"`
+
+	// Stages The stages associated with the pipeline. They can be retrieved and updated via the pipeline stages endpoints.
+	Stages []PipelineStage `json:"stages"`
+
+	// UpdatedAt The date the pipeline was last updated.
+	UpdatedAt time.Time `json:"updatedAt"`
+}
+
+// PipelineStage A pipeline stage definition.
+type PipelineStage struct {
+	// Archived Whether the pipeline is archived.
+	Archived bool `json:"archived"`
+
+	// ArchivedAt The date the pipeline was archived. `archivedAt` will only be present if the pipeline is archived.
+	ArchivedAt *time.Time `json:"archivedAt,omitempty"`
+
+	// CreatedAt The date the pipeline stage was created. The stages on default pipelines will have createdAt = 0.
+	CreatedAt time.Time `json:"createdAt"`
+
+	// DisplayOrder The order for displaying this pipeline stage. If two pipeline stages have a matching `displayOrder`, they will be sorted alphabetically by label.
+	DisplayOrder int32 `json:"displayOrder"`
+
+	// Id A unique identifier generated by HubSpot that can be used to retrieve and update the pipeline stage.
+	Id string `json:"id"`
+
+	// Label A label used to organize pipeline stages in HubSpot's UI. Each pipeline stage's label must be unique within that pipeline.
+	Label string `json:"label"`
+
+	// Metadata A JSON object containing properties that are not present on all object pipelines.
+	//
+	// For `deals` pipelines, the `probability` field is required (`{ "probability": 0.5 }`), and represents the likelihood a deal will close. Possible values are between 0.0 and 1.0 in increments of 0.1.
+	//
+	// For `tickets` pipelines, the `ticketState` field is optional (`{ "ticketState": "OPEN" }`), and represents whether the ticket remains open or has been closed by a member of your Support team. Possible values are `OPEN` or `CLOSED`.
+	Metadata map[string]string `json:"metadata"`
+
+	// UpdatedAt The date the pipeline stage was last updated.
+	UpdatedAt time.Time `json:"updatedAt"`
+
+	// WritePermissions Defines the level of write access for the pipeline stage, with possible values being CRM_PERMISSIONS_ENFORCEMENT, READ_ONLY, or INTERNAL_ONLY.
+	WritePermissions *PipelineStageWritePermissions `json:"writePermissions,omitempty"`
+}
+
+// PipelineStageWritePermissions Defines the level of write access for the pipeline stage, with possible values being CRM_PERMISSIONS_ENFORCEMENT, READ_ONLY, or INTERNAL_ONLY.
+type PipelineStageWritePermissions string
+
 // PreviousPage specifies the paging information needed to retrieve the previous set of results in a paginated API response
 type PreviousPage struct {
 	// Before A paging cursor token for retrieving previous pages.
@@ -248,6 +492,18 @@ type PublicAssociationsForObject struct {
 	// To Contains the Id of a Public Object
 	To    PublicObjectId    `json:"to"`
 	Types []AssociationSpec `json:"types"`
+}
+
+// PublicDefaultAssociation1 The PublicDefaultAssociation component represents the default association configuration between two objects in HubSpot. It is used to define how objects are related to each other within the platform.
+type PublicDefaultAssociation1 struct {
+	// AssociationSpec Defines the type, direction, and details of the relationship between two CRM objects.
+	AssociationSpec AssociationSpec `json:"associationSpec"`
+
+	// From Contains the Id of a Public Object
+	From PublicObjectId `json:"from"`
+
+	// To Contains the Id of a Public Object
+	To PublicObjectId `json:"to"`
 }
 
 // PublicObjectId Contains the Id of a Public Object
@@ -282,6 +538,50 @@ type PublicObjectWarning struct {
 	Category string            `json:"category"`
 	Context  map[string]string `json:"context"`
 	Message  string            `json:"message"`
+}
+
+// PublicOwner defines model for PublicOwner.
+type PublicOwner struct {
+	// Archived Indicates whether the owner is archived.
+	Archived bool `json:"archived"`
+
+	// CreatedAt The date and time when the owner was created.
+	CreatedAt time.Time `json:"createdAt"`
+
+	// Email The email address of the owner.
+	Email *string `json:"email,omitempty"`
+
+	// FirstName The first name of the owner.
+	FirstName *string `json:"firstName,omitempty"`
+
+	// Id The unique identifier of the owner.
+	Id string `json:"id"`
+
+	// LastName The last name of the owner.
+	LastName *string       `json:"lastName,omitempty"`
+	Teams    *[]PublicTeam `json:"teams,omitempty"`
+
+	// Type The type of the owner, which can be either PERSON or QUEUE.
+	Type PublicOwnerType `json:"type"`
+
+	// UpdatedAt The date and time when the owner was last updated.
+	UpdatedAt time.Time `json:"updatedAt"`
+
+	// UserId The user ID of the owner.
+	UserId *int32 `json:"userId,omitempty"`
+
+	// UserIdIncludingInactive The user ID of the owner, including inactive users.
+	UserIdIncludingInactive *int32 `json:"userIdIncludingInactive,omitempty"`
+}
+
+// PublicOwnerType The type of the owner, which can be either PERSON or QUEUE.
+type PublicOwnerType string
+
+// PublicTeam defines model for PublicTeam.
+type PublicTeam struct {
+	Id      string `json:"id"`
+	Name    string `json:"name"`
+	Primary bool   `json:"primary"`
 }
 
 // SimplePublicObject A simple public object.
@@ -361,6 +661,33 @@ type SimplePublicObjectWithAssociations struct {
 	// Url The URL on the API that provide direct navigation to the corresponding UI pages for the connectors.
 	Url      *string                `json:"url,omitempty"`
 	Warnings *[]PublicObjectWarning `json:"warnings,omitempty"`
+}
+
+// StandardError Represents a standard error response in the HubSpot API, providing detailed information about an error that occurred during an API request.
+type StandardError struct {
+	// Category The main category of the error.
+	Category string `json:"category"`
+
+	// Context Additional context-specific information related to the error.
+	Context map[string][]string `json:"context"`
+
+	// Errors The detailed error objects.
+	Errors []ErrorDetail `json:"errors"`
+
+	// Id A unique ID for the error instance.
+	Id *string `json:"id,omitempty"`
+
+	// Links URLs linking to documentation or resources associated with the error.
+	Links map[string]string `json:"links"`
+
+	// Message A human-readable string describing the error and possible remediation steps.
+	Message string `json:"message"`
+
+	// Status The HTTP status code associated with the error.
+	Status string `json:"status"`
+
+	// SubCategory A more specific error category within each main category.
+	SubCategory *map[string]interface{} `json:"subCategory,omitempty"`
 }
 
 // ValueWithTimestamp Property model that includes timestamp.
@@ -519,6 +846,90 @@ type Patchcrmv3objectscontactsContactIdUpdateParams struct {
 	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
 }
 
+// Getcrmv3objectsnotesGetPageParams defines parameters for Getcrmv3objectsnotesGetPage.
+type Getcrmv3objectsnotesGetPageParams struct {
+	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// Limit The maximum number of results to display per page.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
+// Getcrmv3objectsnotesNoteIdGetByIdParams defines parameters for Getcrmv3objectsnotesNoteIdGetById.
+type Getcrmv3objectsnotesNoteIdGetByIdParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// IdProperty The name of a property whose values are unique for this object type
+	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
+// Getcrmv3objectstasksGetPageParams defines parameters for Getcrmv3objectstasksGetPage.
+type Getcrmv3objectstasksGetPageParams struct {
+	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// Limit The maximum number of results to display per page.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored. Usage of this parameter will reduce the maximum number of objects that can be read by a single request.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
+// Getcrmv3objectstasksTaskIdGetByIdParams defines parameters for Getcrmv3objectstasksTaskIdGetById.
+type Getcrmv3objectstasksTaskIdGetByIdParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Associations A comma separated list of object types to retrieve associated IDs for. If any of the specified associations do not exist, they will be ignored.
+	Associations *[]string `form:"associations,omitempty" json:"associations,omitempty"`
+
+	// IdProperty The name of a property whose values are unique for this object type
+	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
+
+	// Properties A comma separated list of the properties to be returned in the response. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	Properties *[]string `form:"properties,omitempty" json:"properties,omitempty"`
+
+	// PropertiesWithHistory A comma separated list of the properties to be returned along with their history of previous values. If any of the specified properties are not present on the requested object(s), they will be ignored.
+	PropertiesWithHistory *[]string `form:"propertiesWithHistory,omitempty" json:"propertiesWithHistory,omitempty"`
+}
+
+// Patchcrmv3objectstasksTaskIdUpdateParams defines parameters for Patchcrmv3objectstasksTaskIdUpdate.
+type Patchcrmv3objectstasksTaskIdUpdateParams struct {
+	// IdProperty The name of a property whose values are unique for this object type
+	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
+}
+
 // Getcrmv3objectsticketsGetPageParams defines parameters for Getcrmv3objectsticketsGetPage.
 type Getcrmv3objectsticketsGetPageParams struct {
 	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
@@ -564,6 +975,40 @@ type Patchcrmv3objectsticketsTicketIdUpdateParams struct {
 	IdProperty *string `form:"idProperty,omitempty" json:"idProperty,omitempty"`
 }
 
+// Getcrmv3ownerscrmv3ownersParams defines parameters for Getcrmv3ownerscrmv3owners.
+type Getcrmv3ownerscrmv3ownersParams struct {
+	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Archived Whether to return only results that have been archived.
+	Archived *bool `form:"archived,omitempty" json:"archived,omitempty"`
+
+	// Email Filter by email address (optional)
+	Email *string `form:"email,omitempty" json:"email,omitempty"`
+
+	// Limit The maximum number of results to display per page.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// Getcrmv3ownersOwnerIdGetByIdParams defines parameters for Getcrmv3ownersOwnerIdGetById.
+type Getcrmv3ownersOwnerIdGetByIdParams struct {
+	// Archived Whether to return only results that have been archived.
+	Archived   *bool                                         `form:"archived,omitempty" json:"archived,omitempty"`
+	IdProperty *Getcrmv3ownersOwnerIdGetByIdParamsIdProperty `form:"idProperty,omitempty" json:"idProperty,omitempty"`
+}
+
+// Getcrmv3ownersOwnerIdGetByIdParamsIdProperty defines parameters for Getcrmv3ownersOwnerIdGetById.
+type Getcrmv3ownersOwnerIdGetByIdParamsIdProperty string
+
+// Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageParams defines parameters for Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage.
+type Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageParams struct {
+	// After The paging cursor token of the last successfully read resource will be returned as the `paging.next.after` JSON property of a paged response containing more results.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Limit The maximum number of results to display per page.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
 // Postcrmv3objects03CreateJSONRequestBody defines body for Postcrmv3objects03Create for application/json ContentType.
 type Postcrmv3objects03CreateJSONRequestBody = SimplePublicObjectInputForCreate
 
@@ -590,6 +1035,18 @@ type Postcrmv3objectscontactssearchDoSearchJSONRequestBody = PublicObjectSearchR
 
 // Patchcrmv3objectscontactsContactIdUpdateJSONRequestBody defines body for Patchcrmv3objectscontactsContactIdUpdate for application/json ContentType.
 type Patchcrmv3objectscontactsContactIdUpdateJSONRequestBody = SimplePublicObjectInput
+
+// Postcrmv3objectsnotesCreateJSONRequestBody defines body for Postcrmv3objectsnotesCreate for application/json ContentType.
+type Postcrmv3objectsnotesCreateJSONRequestBody = SimplePublicObjectInputForCreate
+
+// Postcrmv3objectstasksCreateJSONRequestBody defines body for Postcrmv3objectstasksCreate for application/json ContentType.
+type Postcrmv3objectstasksCreateJSONRequestBody = SimplePublicObjectInputForCreate
+
+// Postcrmv3objectstaskssearchDoSearchJSONRequestBody defines body for Postcrmv3objectstaskssearchDoSearch for application/json ContentType.
+type Postcrmv3objectstaskssearchDoSearchJSONRequestBody = PublicObjectSearchRequest
+
+// Patchcrmv3objectstasksTaskIdUpdateJSONRequestBody defines body for Patchcrmv3objectstasksTaskIdUpdate for application/json ContentType.
+type Patchcrmv3objectstasksTaskIdUpdateJSONRequestBody = SimplePublicObjectInput
 
 // Postcrmv3objectsticketsCreateJSONRequestBody defines body for Postcrmv3objectsticketsCreate for application/json ContentType.
 type Postcrmv3objectsticketsCreateJSONRequestBody = SimplePublicObjectInputForCreate
@@ -647,6 +1104,30 @@ type ServerInterface interface {
 	// Patchcrmv3objectscontactsContactIdUpdate Update a contact
 	// (PATCH /crm/v3/objects/contacts/{contactId})
 	Patchcrmv3objectscontactsContactIdUpdate(w http.ResponseWriter, r *http.Request, contactId string, params Patchcrmv3objectscontactsContactIdUpdateParams)
+	// Getcrmv3objectsnotesGetPage List
+	// (GET /crm/v3/objects/notes)
+	Getcrmv3objectsnotesGetPage(w http.ResponseWriter, r *http.Request, params Getcrmv3objectsnotesGetPageParams)
+	// Postcrmv3objectsnotesCreate Create
+	// (POST /crm/v3/objects/notes)
+	Postcrmv3objectsnotesCreate(w http.ResponseWriter, r *http.Request)
+	// Getcrmv3objectsnotesNoteIdGetById Read
+	// (GET /crm/v3/objects/notes/{noteId})
+	Getcrmv3objectsnotesNoteIdGetById(w http.ResponseWriter, r *http.Request, noteId string, params Getcrmv3objectsnotesNoteIdGetByIdParams)
+	// Getcrmv3objectstasksGetPage List
+	// (GET /crm/v3/objects/tasks)
+	Getcrmv3objectstasksGetPage(w http.ResponseWriter, r *http.Request, params Getcrmv3objectstasksGetPageParams)
+	// Postcrmv3objectstasksCreate Create
+	// (POST /crm/v3/objects/tasks)
+	Postcrmv3objectstasksCreate(w http.ResponseWriter, r *http.Request)
+	// Postcrmv3objectstaskssearchDoSearch Search for tasks using specified criteria.
+	// (POST /crm/v3/objects/tasks/search)
+	Postcrmv3objectstaskssearchDoSearch(w http.ResponseWriter, r *http.Request)
+	// Getcrmv3objectstasksTaskIdGetById Read
+	// (GET /crm/v3/objects/tasks/{taskId})
+	Getcrmv3objectstasksTaskIdGetById(w http.ResponseWriter, r *http.Request, taskId string, params Getcrmv3objectstasksTaskIdGetByIdParams)
+	// Patchcrmv3objectstasksTaskIdUpdate Update
+	// (PATCH /crm/v3/objects/tasks/{taskId})
+	Patchcrmv3objectstasksTaskIdUpdate(w http.ResponseWriter, r *http.Request, taskId string, params Patchcrmv3objectstasksTaskIdUpdateParams)
 	// Getcrmv3objectsticketsGetPage List
 	// (GET /crm/v3/objects/tickets)
 	Getcrmv3objectsticketsGetPage(w http.ResponseWriter, r *http.Request, params Getcrmv3objectsticketsGetPageParams)
@@ -662,6 +1143,24 @@ type ServerInterface interface {
 	// Patchcrmv3objectsticketsTicketIdUpdate Update
 	// (PATCH /crm/v3/objects/tickets/{ticketId})
 	Patchcrmv3objectsticketsTicketIdUpdate(w http.ResponseWriter, r *http.Request, ticketId string, params Patchcrmv3objectsticketsTicketIdUpdateParams)
+
+	// (GET /crm/v3/owners)
+	Getcrmv3ownerscrmv3owners(w http.ResponseWriter, r *http.Request, params Getcrmv3ownerscrmv3ownersParams)
+	// Getcrmv3ownersOwnerIdGetById Retrieve a specific owner by ID
+	// (GET /crm/v3/owners/{ownerId})
+	Getcrmv3ownersOwnerIdGetById(w http.ResponseWriter, r *http.Request, ownerId int32, params Getcrmv3ownersOwnerIdGetByIdParams)
+	// Getcrmv3pipelinesObjectTypeGetAll Retrieve all pipelines
+	// (GET /crm/v3/pipelines/{objectType})
+	Getcrmv3pipelinesObjectTypeGetAll(w http.ResponseWriter, r *http.Request, objectType string)
+	// Getcrmv3pipelinesObjectTypePipelineIdGetById Return a pipeline by ID
+	// (GET /crm/v3/pipelines/{objectType}/{pipelineId})
+	Getcrmv3pipelinesObjectTypePipelineIdGetById(w http.ResponseWriter, r *http.Request, objectType string, pipelineId string)
+	// Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault Associate records (default)
+	// (PUT /crm/v4/objects/{fromObjectType}/{fromObjectId}/associations/default/{toObjectType}/{toObjectId})
+	Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault(w http.ResponseWriter, r *http.Request, fromObjectType string, fromObjectId string, toObjectType string, toObjectId string)
+	// Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage Retrieve all associations by object type
+	// (GET /crm/v4/objects/{objectType}/{objectId}/associations/{toObjectType})
+	Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage(w http.ResponseWriter, r *http.Request, objectType string, objectId string, toObjectType string, params Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageParams)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -1459,6 +1958,474 @@ func (siw *ServerInterfaceWrapper) Patchcrmv3objectscontactsContactIdUpdate(w ht
 	handler.ServeHTTP(w, r)
 }
 
+// Getcrmv3objectsnotesGetPage operation middleware
+func (siw *ServerInterfaceWrapper) Getcrmv3objectsnotesGetPage(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params Getcrmv3objectsnotesGetPageParams
+
+	// ------------- Optional query parameter "after" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "after", r.URL.Query(), &params.After, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "after"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "after", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "archived" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "archived", r.URL.Query(), &params.Archived, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "archived"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "archived", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "associations" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "associations", r.URL.Query(), &params.Associations, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "associations"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "associations", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "properties" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "properties", r.URL.Query(), &params.Properties, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "properties"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "properties", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "propertiesWithHistory" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "propertiesWithHistory", r.URL.Query(), &params.PropertiesWithHistory, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "propertiesWithHistory"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "propertiesWithHistory", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Getcrmv3objectsnotesGetPage(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// Postcrmv3objectsnotesCreate operation middleware
+func (siw *ServerInterfaceWrapper) Postcrmv3objectsnotesCreate(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Postcrmv3objectsnotesCreate(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// Getcrmv3objectsnotesNoteIdGetById operation middleware
+func (siw *ServerInterfaceWrapper) Getcrmv3objectsnotesNoteIdGetById(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "noteId" -------------
+	var noteId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "noteId", r.PathValue("noteId"), &noteId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "noteId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params Getcrmv3objectsnotesNoteIdGetByIdParams
+
+	// ------------- Optional query parameter "archived" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "archived", r.URL.Query(), &params.Archived, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "archived"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "archived", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "associations" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "associations", r.URL.Query(), &params.Associations, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "associations"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "associations", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "idProperty" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "idProperty", r.URL.Query(), &params.IdProperty, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "idProperty"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "idProperty", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "properties" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "properties", r.URL.Query(), &params.Properties, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "properties"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "properties", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "propertiesWithHistory" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "propertiesWithHistory", r.URL.Query(), &params.PropertiesWithHistory, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "propertiesWithHistory"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "propertiesWithHistory", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Getcrmv3objectsnotesNoteIdGetById(w, r, noteId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// Getcrmv3objectstasksGetPage operation middleware
+func (siw *ServerInterfaceWrapper) Getcrmv3objectstasksGetPage(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params Getcrmv3objectstasksGetPageParams
+
+	// ------------- Optional query parameter "after" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "after", r.URL.Query(), &params.After, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "after"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "after", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "archived" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "archived", r.URL.Query(), &params.Archived, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "archived"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "archived", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "associations" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "associations", r.URL.Query(), &params.Associations, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "associations"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "associations", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "properties" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "properties", r.URL.Query(), &params.Properties, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "properties"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "properties", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "propertiesWithHistory" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "propertiesWithHistory", r.URL.Query(), &params.PropertiesWithHistory, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "propertiesWithHistory"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "propertiesWithHistory", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Getcrmv3objectstasksGetPage(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// Postcrmv3objectstasksCreate operation middleware
+func (siw *ServerInterfaceWrapper) Postcrmv3objectstasksCreate(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Postcrmv3objectstasksCreate(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// Postcrmv3objectstaskssearchDoSearch operation middleware
+func (siw *ServerInterfaceWrapper) Postcrmv3objectstaskssearchDoSearch(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Postcrmv3objectstaskssearchDoSearch(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// Getcrmv3objectstasksTaskIdGetById operation middleware
+func (siw *ServerInterfaceWrapper) Getcrmv3objectstasksTaskIdGetById(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "taskId" -------------
+	var taskId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "taskId", r.PathValue("taskId"), &taskId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "taskId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params Getcrmv3objectstasksTaskIdGetByIdParams
+
+	// ------------- Optional query parameter "archived" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "archived", r.URL.Query(), &params.Archived, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "archived"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "archived", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "associations" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "associations", r.URL.Query(), &params.Associations, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "associations"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "associations", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "idProperty" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "idProperty", r.URL.Query(), &params.IdProperty, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "idProperty"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "idProperty", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "properties" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "properties", r.URL.Query(), &params.Properties, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "properties"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "properties", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "propertiesWithHistory" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "propertiesWithHistory", r.URL.Query(), &params.PropertiesWithHistory, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "propertiesWithHistory"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "propertiesWithHistory", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Getcrmv3objectstasksTaskIdGetById(w, r, taskId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// Patchcrmv3objectstasksTaskIdUpdate operation middleware
+func (siw *ServerInterfaceWrapper) Patchcrmv3objectstasksTaskIdUpdate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "taskId" -------------
+	var taskId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "taskId", r.PathValue("taskId"), &taskId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "taskId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params Patchcrmv3objectstasksTaskIdUpdateParams
+
+	// ------------- Optional query parameter "idProperty" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "idProperty", r.URL.Query(), &params.IdProperty, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "idProperty"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "idProperty", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Patchcrmv3objectstasksTaskIdUpdate(w, r, taskId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // Getcrmv3objectsticketsGetPage operation middleware
 func (siw *ServerInterfaceWrapper) Getcrmv3objectsticketsGetPage(w http.ResponseWriter, r *http.Request) {
 
@@ -1721,6 +2688,320 @@ func (siw *ServerInterfaceWrapper) Patchcrmv3objectsticketsTicketIdUpdate(w http
 	handler.ServeHTTP(w, r)
 }
 
+// Getcrmv3ownerscrmv3owners operation middleware
+func (siw *ServerInterfaceWrapper) Getcrmv3ownerscrmv3owners(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params Getcrmv3ownerscrmv3ownersParams
+
+	// ------------- Optional query parameter "after" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "after", r.URL.Query(), &params.After, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "after"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "after", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "archived" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "archived", r.URL.Query(), &params.Archived, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "archived"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "archived", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "email" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "email", r.URL.Query(), &params.Email, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "email"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "email", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Getcrmv3ownerscrmv3owners(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// Getcrmv3ownersOwnerIdGetById operation middleware
+func (siw *ServerInterfaceWrapper) Getcrmv3ownersOwnerIdGetById(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "ownerId" -------------
+	var ownerId int32
+
+	err = runtime.BindStyledParameterWithOptions("simple", "ownerId", r.PathValue("ownerId"), &ownerId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int32", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ownerId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params Getcrmv3ownersOwnerIdGetByIdParams
+
+	// ------------- Optional query parameter "archived" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "archived", r.URL.Query(), &params.Archived, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "archived"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "archived", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "idProperty" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "idProperty", r.URL.Query(), &params.IdProperty, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "idProperty"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "idProperty", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Getcrmv3ownersOwnerIdGetById(w, r, ownerId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// Getcrmv3pipelinesObjectTypeGetAll operation middleware
+func (siw *ServerInterfaceWrapper) Getcrmv3pipelinesObjectTypeGetAll(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "objectType" -------------
+	var objectType string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "objectType", r.PathValue("objectType"), &objectType, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "objectType", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Getcrmv3pipelinesObjectTypeGetAll(w, r, objectType)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// Getcrmv3pipelinesObjectTypePipelineIdGetById operation middleware
+func (siw *ServerInterfaceWrapper) Getcrmv3pipelinesObjectTypePipelineIdGetById(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "objectType" -------------
+	var objectType string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "objectType", r.PathValue("objectType"), &objectType, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "objectType", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "pipelineId" -------------
+	var pipelineId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "pipelineId", r.PathValue("pipelineId"), &pipelineId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pipelineId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Getcrmv3pipelinesObjectTypePipelineIdGetById(w, r, objectType, pipelineId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault operation middleware
+func (siw *ServerInterfaceWrapper) Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "fromObjectType" -------------
+	var fromObjectType string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "fromObjectType", r.PathValue("fromObjectType"), &fromObjectType, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fromObjectType", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "fromObjectId" -------------
+	var fromObjectId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "fromObjectId", r.PathValue("fromObjectId"), &fromObjectId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fromObjectId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "toObjectType" -------------
+	var toObjectType string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "toObjectType", r.PathValue("toObjectType"), &toObjectType, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "toObjectType", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "toObjectId" -------------
+	var toObjectId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "toObjectId", r.PathValue("toObjectId"), &toObjectId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "toObjectId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault(w, r, fromObjectType, fromObjectId, toObjectType, toObjectId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage operation middleware
+func (siw *ServerInterfaceWrapper) Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "objectType" -------------
+	var objectType string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "objectType", r.PathValue("objectType"), &objectType, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "objectType", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "objectId" -------------
+	var objectId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "objectId", r.PathValue("objectId"), &objectId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "objectId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "toObjectType" -------------
+	var toObjectType string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "toObjectType", r.PathValue("toObjectType"), &toObjectType, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "toObjectType", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageParams
+
+	// ------------- Optional query parameter "after" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "after", r.URL.Query(), &params.After, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "after"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "after", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int32"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage(w, r, objectType, objectId, toObjectType, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 type UnescapedCookieParamError struct {
 	ParamName string
 	Err       error
@@ -1856,11 +3137,25 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/crm/v3/objects/contacts/search", wrapper.Postcrmv3objectscontactssearchDoSearch)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/crm/v3/objects/contacts/{contactId}", wrapper.Getcrmv3objectscontactsContactIdGetById)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/crm/v3/objects/contacts/{contactId}", wrapper.Patchcrmv3objectscontactsContactIdUpdate)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/crm/v3/objects/notes", wrapper.Getcrmv3objectsnotesGetPage)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/crm/v3/objects/notes", wrapper.Postcrmv3objectsnotesCreate)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/crm/v3/objects/notes/{noteId}", wrapper.Getcrmv3objectsnotesNoteIdGetById)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/crm/v3/objects/tasks", wrapper.Getcrmv3objectstasksGetPage)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/crm/v3/objects/tasks", wrapper.Postcrmv3objectstasksCreate)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/crm/v3/objects/tasks/search", wrapper.Postcrmv3objectstaskssearchDoSearch)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/crm/v3/objects/tasks/{taskId}", wrapper.Getcrmv3objectstasksTaskIdGetById)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/crm/v3/objects/tasks/{taskId}", wrapper.Patchcrmv3objectstasksTaskIdUpdate)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/crm/v3/objects/tickets", wrapper.Getcrmv3objectsticketsGetPage)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/crm/v3/objects/tickets", wrapper.Postcrmv3objectsticketsCreate)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/crm/v3/objects/tickets/search", wrapper.Postcrmv3objectsticketssearchDoSearch)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/crm/v3/objects/tickets/{ticketId}", wrapper.Getcrmv3objectsticketsTicketIdGetById)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/crm/v3/objects/tickets/{ticketId}", wrapper.Patchcrmv3objectsticketsTicketIdUpdate)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/crm/v3/owners", wrapper.Getcrmv3ownerscrmv3owners)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/crm/v3/owners/{ownerId}", wrapper.Getcrmv3ownersOwnerIdGetById)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/crm/v3/pipelines/{objectType}", wrapper.Getcrmv3pipelinesObjectTypeGetAll)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/crm/v3/pipelines/{objectType}/{pipelineId}", wrapper.Getcrmv3pipelinesObjectTypePipelineIdGetById)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/crm/v4/objects/{fromObjectType}/{fromObjectId}/associations/default/{toObjectType}/{toObjectId}", wrapper.Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/crm/v4/objects/{objectType}/{objectId}/associations/{toObjectType}", wrapper.Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage)
 
 	return m
 }
@@ -2541,6 +3836,382 @@ func (response Patchcrmv3objectscontactsContactIdUpdatedefaultAsteriskResponse) 
 	return err
 }
 
+type Getcrmv3objectsnotesGetPageRequestObject struct {
+	Params Getcrmv3objectsnotesGetPageParams
+}
+
+type Getcrmv3objectsnotesGetPageResponseObject interface {
+	VisitGetcrmv3objectsnotesGetPageResponse(w http.ResponseWriter) error
+}
+
+type Getcrmv3objectsnotesGetPage200JSONResponse CollectionResponseSimplePublicObjectWithAssociationsForwardPaging
+
+func (response Getcrmv3objectsnotesGetPage200JSONResponse) VisitGetcrmv3objectsnotesGetPageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Getcrmv3objectsnotesGetPagedefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Getcrmv3objectsnotesGetPagedefaultAsteriskResponse) VisitGetcrmv3objectsnotesGetPageResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type Postcrmv3objectsnotesCreateRequestObject struct {
+	Body *Postcrmv3objectsnotesCreateJSONRequestBody
+}
+
+type Postcrmv3objectsnotesCreateResponseObject interface {
+	VisitPostcrmv3objectsnotesCreateResponse(w http.ResponseWriter) error
+}
+
+type Postcrmv3objectsnotesCreate201ResponseHeaders struct {
+	Location *string
+}
+
+type Postcrmv3objectsnotesCreate201JSONResponse struct {
+	Body    SimplePublicObject
+	Headers Postcrmv3objectsnotesCreate201ResponseHeaders
+}
+
+func (response Postcrmv3objectsnotesCreate201JSONResponse) VisitPostcrmv3objectsnotesCreateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.Location != nil {
+		w.Header().Set("Location", fmt.Sprint(*response.Headers.Location))
+	}
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Postcrmv3objectsnotesCreatedefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Postcrmv3objectsnotesCreatedefaultAsteriskResponse) VisitPostcrmv3objectsnotesCreateResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type Getcrmv3objectsnotesNoteIdGetByIdRequestObject struct {
+	NoteId string `json:"noteId"`
+	Params Getcrmv3objectsnotesNoteIdGetByIdParams
+}
+
+type Getcrmv3objectsnotesNoteIdGetByIdResponseObject interface {
+	VisitGetcrmv3objectsnotesNoteIdGetByIdResponse(w http.ResponseWriter) error
+}
+
+type Getcrmv3objectsnotesNoteIdGetById200JSONResponse SimplePublicObjectWithAssociations
+
+func (response Getcrmv3objectsnotesNoteIdGetById200JSONResponse) VisitGetcrmv3objectsnotesNoteIdGetByIdResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Getcrmv3objectsnotesNoteIdGetByIddefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Getcrmv3objectsnotesNoteIdGetByIddefaultAsteriskResponse) VisitGetcrmv3objectsnotesNoteIdGetByIdResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type Getcrmv3objectstasksGetPageRequestObject struct {
+	Params Getcrmv3objectstasksGetPageParams
+}
+
+type Getcrmv3objectstasksGetPageResponseObject interface {
+	VisitGetcrmv3objectstasksGetPageResponse(w http.ResponseWriter) error
+}
+
+type Getcrmv3objectstasksGetPage200JSONResponse CollectionResponseSimplePublicObjectWithAssociationsForwardPaging
+
+func (response Getcrmv3objectstasksGetPage200JSONResponse) VisitGetcrmv3objectstasksGetPageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Getcrmv3objectstasksGetPagedefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Getcrmv3objectstasksGetPagedefaultAsteriskResponse) VisitGetcrmv3objectstasksGetPageResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type Postcrmv3objectstasksCreateRequestObject struct {
+	Body *Postcrmv3objectstasksCreateJSONRequestBody
+}
+
+type Postcrmv3objectstasksCreateResponseObject interface {
+	VisitPostcrmv3objectstasksCreateResponse(w http.ResponseWriter) error
+}
+
+type Postcrmv3objectstasksCreate201ResponseHeaders struct {
+	Location *string
+}
+
+type Postcrmv3objectstasksCreate201JSONResponse struct {
+	Body    SimplePublicObject
+	Headers Postcrmv3objectstasksCreate201ResponseHeaders
+}
+
+func (response Postcrmv3objectstasksCreate201JSONResponse) VisitPostcrmv3objectstasksCreateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	if response.Headers.Location != nil {
+		w.Header().Set("Location", fmt.Sprint(*response.Headers.Location))
+	}
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Postcrmv3objectstasksCreatedefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Postcrmv3objectstasksCreatedefaultAsteriskResponse) VisitPostcrmv3objectstasksCreateResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type Postcrmv3objectstaskssearchDoSearchRequestObject struct {
+	Body *Postcrmv3objectstaskssearchDoSearchJSONRequestBody
+}
+
+type Postcrmv3objectstaskssearchDoSearchResponseObject interface {
+	VisitPostcrmv3objectstaskssearchDoSearchResponse(w http.ResponseWriter) error
+}
+
+type Postcrmv3objectstaskssearchDoSearch200JSONResponse CollectionResponseWithTotalSimplePublicObject
+
+func (response Postcrmv3objectstaskssearchDoSearch200JSONResponse) VisitPostcrmv3objectstaskssearchDoSearchResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Postcrmv3objectstaskssearchDoSearchdefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Postcrmv3objectstaskssearchDoSearchdefaultAsteriskResponse) VisitPostcrmv3objectstaskssearchDoSearchResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type Getcrmv3objectstasksTaskIdGetByIdRequestObject struct {
+	TaskId string `json:"taskId"`
+	Params Getcrmv3objectstasksTaskIdGetByIdParams
+}
+
+type Getcrmv3objectstasksTaskIdGetByIdResponseObject interface {
+	VisitGetcrmv3objectstasksTaskIdGetByIdResponse(w http.ResponseWriter) error
+}
+
+type Getcrmv3objectstasksTaskIdGetById200JSONResponse SimplePublicObjectWithAssociations
+
+func (response Getcrmv3objectstasksTaskIdGetById200JSONResponse) VisitGetcrmv3objectstasksTaskIdGetByIdResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Getcrmv3objectstasksTaskIdGetByIddefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Getcrmv3objectstasksTaskIdGetByIddefaultAsteriskResponse) VisitGetcrmv3objectstasksTaskIdGetByIdResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type Patchcrmv3objectstasksTaskIdUpdateRequestObject struct {
+	TaskId string `json:"taskId"`
+	Params Patchcrmv3objectstasksTaskIdUpdateParams
+	Body   *Patchcrmv3objectstasksTaskIdUpdateJSONRequestBody
+}
+
+type Patchcrmv3objectstasksTaskIdUpdateResponseObject interface {
+	VisitPatchcrmv3objectstasksTaskIdUpdateResponse(w http.ResponseWriter) error
+}
+
+type Patchcrmv3objectstasksTaskIdUpdate200JSONResponse SimplePublicObject
+
+func (response Patchcrmv3objectstasksTaskIdUpdate200JSONResponse) VisitPatchcrmv3objectstasksTaskIdUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Patchcrmv3objectstasksTaskIdUpdatedefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Patchcrmv3objectstasksTaskIdUpdatedefaultAsteriskResponse) VisitPatchcrmv3objectstasksTaskIdUpdateResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
 type Getcrmv3objectsticketsGetPageRequestObject struct {
 	Params Getcrmv3objectsticketsGetPageParams
 }
@@ -2764,6 +4435,278 @@ func (response Patchcrmv3objectsticketsTicketIdUpdatedefaultAsteriskResponse) Vi
 	return err
 }
 
+type Getcrmv3ownerscrmv3ownersRequestObject struct {
+	Params Getcrmv3ownerscrmv3ownersParams
+}
+
+type Getcrmv3ownerscrmv3ownersResponseObject interface {
+	VisitGetcrmv3ownerscrmv3ownersResponse(w http.ResponseWriter) error
+}
+
+type Getcrmv3ownerscrmv3owners200JSONResponse CollectionResponsePublicOwnerForwardPaging
+
+func (response Getcrmv3ownerscrmv3owners200JSONResponse) VisitGetcrmv3ownerscrmv3ownersResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Getcrmv3ownerscrmv3ownersdefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Getcrmv3ownerscrmv3ownersdefaultAsteriskResponse) VisitGetcrmv3ownerscrmv3ownersResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type Getcrmv3ownersOwnerIdGetByIdRequestObject struct {
+	OwnerId int32 `json:"ownerId"`
+	Params  Getcrmv3ownersOwnerIdGetByIdParams
+}
+
+type Getcrmv3ownersOwnerIdGetByIdResponseObject interface {
+	VisitGetcrmv3ownersOwnerIdGetByIdResponse(w http.ResponseWriter) error
+}
+
+type Getcrmv3ownersOwnerIdGetById200JSONResponse PublicOwner
+
+func (response Getcrmv3ownersOwnerIdGetById200JSONResponse) VisitGetcrmv3ownersOwnerIdGetByIdResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Getcrmv3ownersOwnerIdGetByIddefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Getcrmv3ownersOwnerIdGetByIddefaultAsteriskResponse) VisitGetcrmv3ownersOwnerIdGetByIdResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type Getcrmv3pipelinesObjectTypeGetAllRequestObject struct {
+	ObjectType string `json:"objectType"`
+}
+
+type Getcrmv3pipelinesObjectTypeGetAllResponseObject interface {
+	VisitGetcrmv3pipelinesObjectTypeGetAllResponse(w http.ResponseWriter) error
+}
+
+type Getcrmv3pipelinesObjectTypeGetAll200JSONResponse CollectionResponsePipelineNoPaging
+
+func (response Getcrmv3pipelinesObjectTypeGetAll200JSONResponse) VisitGetcrmv3pipelinesObjectTypeGetAllResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Getcrmv3pipelinesObjectTypeGetAlldefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Getcrmv3pipelinesObjectTypeGetAlldefaultAsteriskResponse) VisitGetcrmv3pipelinesObjectTypeGetAllResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type Getcrmv3pipelinesObjectTypePipelineIdGetByIdRequestObject struct {
+	ObjectType string `json:"objectType"`
+	PipelineId string `json:"pipelineId"`
+}
+
+type Getcrmv3pipelinesObjectTypePipelineIdGetByIdResponseObject interface {
+	VisitGetcrmv3pipelinesObjectTypePipelineIdGetByIdResponse(w http.ResponseWriter) error
+}
+
+type Getcrmv3pipelinesObjectTypePipelineIdGetById200JSONResponse Pipeline
+
+func (response Getcrmv3pipelinesObjectTypePipelineIdGetById200JSONResponse) VisitGetcrmv3pipelinesObjectTypePipelineIdGetByIdResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Getcrmv3pipelinesObjectTypePipelineIdGetByIddefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Getcrmv3pipelinesObjectTypePipelineIdGetByIddefaultAsteriskResponse) VisitGetcrmv3pipelinesObjectTypePipelineIdGetByIdResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultRequestObject struct {
+	FromObjectType string `json:"fromObjectType"`
+	FromObjectId   string `json:"fromObjectId"`
+	ToObjectType   string `json:"toObjectType"`
+	ToObjectId     string `json:"toObjectId"`
+}
+
+type Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultResponseObject interface {
+	VisitPutcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultResponse(w http.ResponseWriter) error
+}
+
+type Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault200JSONResponse BatchResponsePublicDefaultAssociation
+
+func (response Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault200JSONResponse) VisitPutcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultdefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultdefaultAsteriskResponse) VisitPutcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageRequestObject struct {
+	ObjectType   string `json:"objectType"`
+	ObjectId     string `json:"objectId"`
+	ToObjectType string `json:"toObjectType"`
+	Params       Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageParams
+}
+
+type Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageResponseObject interface {
+	VisitGetcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageResponse(w http.ResponseWriter) error
+}
+
+type Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage200JSONResponse CollectionResponseMultiAssociatedObjectWithLabelForwardPaging
+
+func (response Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage200JSONResponse) VisitGetcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPagedefaultAsteriskResponse struct {
+	Body          io.Reader
+	StatusCode    int
+	ContentType   string
+	ContentLength int64
+}
+
+func (response Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPagedefaultAsteriskResponse) VisitGetcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.WriteHeader(response.StatusCode)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 	// Getcrmv3objects03GetPage List
@@ -2811,6 +4754,30 @@ type StrictServerInterface interface {
 	// Patchcrmv3objectscontactsContactIdUpdate Update a contact
 	// (PATCH /crm/v3/objects/contacts/{contactId})
 	Patchcrmv3objectscontactsContactIdUpdate(ctx context.Context, request Patchcrmv3objectscontactsContactIdUpdateRequestObject) (Patchcrmv3objectscontactsContactIdUpdateResponseObject, error)
+	// Getcrmv3objectsnotesGetPage List
+	// (GET /crm/v3/objects/notes)
+	Getcrmv3objectsnotesGetPage(ctx context.Context, request Getcrmv3objectsnotesGetPageRequestObject) (Getcrmv3objectsnotesGetPageResponseObject, error)
+	// Postcrmv3objectsnotesCreate Create
+	// (POST /crm/v3/objects/notes)
+	Postcrmv3objectsnotesCreate(ctx context.Context, request Postcrmv3objectsnotesCreateRequestObject) (Postcrmv3objectsnotesCreateResponseObject, error)
+	// Getcrmv3objectsnotesNoteIdGetById Read
+	// (GET /crm/v3/objects/notes/{noteId})
+	Getcrmv3objectsnotesNoteIdGetById(ctx context.Context, request Getcrmv3objectsnotesNoteIdGetByIdRequestObject) (Getcrmv3objectsnotesNoteIdGetByIdResponseObject, error)
+	// Getcrmv3objectstasksGetPage List
+	// (GET /crm/v3/objects/tasks)
+	Getcrmv3objectstasksGetPage(ctx context.Context, request Getcrmv3objectstasksGetPageRequestObject) (Getcrmv3objectstasksGetPageResponseObject, error)
+	// Postcrmv3objectstasksCreate Create
+	// (POST /crm/v3/objects/tasks)
+	Postcrmv3objectstasksCreate(ctx context.Context, request Postcrmv3objectstasksCreateRequestObject) (Postcrmv3objectstasksCreateResponseObject, error)
+	// Postcrmv3objectstaskssearchDoSearch Search for tasks using specified criteria.
+	// (POST /crm/v3/objects/tasks/search)
+	Postcrmv3objectstaskssearchDoSearch(ctx context.Context, request Postcrmv3objectstaskssearchDoSearchRequestObject) (Postcrmv3objectstaskssearchDoSearchResponseObject, error)
+	// Getcrmv3objectstasksTaskIdGetById Read
+	// (GET /crm/v3/objects/tasks/{taskId})
+	Getcrmv3objectstasksTaskIdGetById(ctx context.Context, request Getcrmv3objectstasksTaskIdGetByIdRequestObject) (Getcrmv3objectstasksTaskIdGetByIdResponseObject, error)
+	// Patchcrmv3objectstasksTaskIdUpdate Update
+	// (PATCH /crm/v3/objects/tasks/{taskId})
+	Patchcrmv3objectstasksTaskIdUpdate(ctx context.Context, request Patchcrmv3objectstasksTaskIdUpdateRequestObject) (Patchcrmv3objectstasksTaskIdUpdateResponseObject, error)
 	// Getcrmv3objectsticketsGetPage List
 	// (GET /crm/v3/objects/tickets)
 	Getcrmv3objectsticketsGetPage(ctx context.Context, request Getcrmv3objectsticketsGetPageRequestObject) (Getcrmv3objectsticketsGetPageResponseObject, error)
@@ -2826,6 +4793,24 @@ type StrictServerInterface interface {
 	// Patchcrmv3objectsticketsTicketIdUpdate Update
 	// (PATCH /crm/v3/objects/tickets/{ticketId})
 	Patchcrmv3objectsticketsTicketIdUpdate(ctx context.Context, request Patchcrmv3objectsticketsTicketIdUpdateRequestObject) (Patchcrmv3objectsticketsTicketIdUpdateResponseObject, error)
+
+	// (GET /crm/v3/owners)
+	Getcrmv3ownerscrmv3owners(ctx context.Context, request Getcrmv3ownerscrmv3ownersRequestObject) (Getcrmv3ownerscrmv3ownersResponseObject, error)
+	// Getcrmv3ownersOwnerIdGetById Retrieve a specific owner by ID
+	// (GET /crm/v3/owners/{ownerId})
+	Getcrmv3ownersOwnerIdGetById(ctx context.Context, request Getcrmv3ownersOwnerIdGetByIdRequestObject) (Getcrmv3ownersOwnerIdGetByIdResponseObject, error)
+	// Getcrmv3pipelinesObjectTypeGetAll Retrieve all pipelines
+	// (GET /crm/v3/pipelines/{objectType})
+	Getcrmv3pipelinesObjectTypeGetAll(ctx context.Context, request Getcrmv3pipelinesObjectTypeGetAllRequestObject) (Getcrmv3pipelinesObjectTypeGetAllResponseObject, error)
+	// Getcrmv3pipelinesObjectTypePipelineIdGetById Return a pipeline by ID
+	// (GET /crm/v3/pipelines/{objectType}/{pipelineId})
+	Getcrmv3pipelinesObjectTypePipelineIdGetById(ctx context.Context, request Getcrmv3pipelinesObjectTypePipelineIdGetByIdRequestObject) (Getcrmv3pipelinesObjectTypePipelineIdGetByIdResponseObject, error)
+	// Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault Associate records (default)
+	// (PUT /crm/v4/objects/{fromObjectType}/{fromObjectId}/associations/default/{toObjectType}/{toObjectId})
+	Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault(ctx context.Context, request Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultRequestObject) (Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultResponseObject, error)
+	// Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage Retrieve all associations by object type
+	// (GET /crm/v4/objects/{objectType}/{objectId}/associations/{toObjectType})
+	Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage(ctx context.Context, request Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageRequestObject) (Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageResponseObject, error)
 }
 
 type StrictHandlerFunc func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error)
@@ -3314,6 +5299,239 @@ func (sh *strictHandler) Patchcrmv3objectscontactsContactIdUpdate(w http.Respons
 	}
 }
 
+// Getcrmv3objectsnotesGetPage operation middleware
+func (sh *strictHandler) Getcrmv3objectsnotesGetPage(w http.ResponseWriter, r *http.Request, params Getcrmv3objectsnotesGetPageParams) {
+	var request Getcrmv3objectsnotesGetPageRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Getcrmv3objectsnotesGetPage(ctx, request.(Getcrmv3objectsnotesGetPageRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Getcrmv3objectsnotesGetPage")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Getcrmv3objectsnotesGetPageResponseObject); ok {
+		if err := validResponse.VisitGetcrmv3objectsnotesGetPageResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// Postcrmv3objectsnotesCreate operation middleware
+func (sh *strictHandler) Postcrmv3objectsnotesCreate(w http.ResponseWriter, r *http.Request) {
+	var request Postcrmv3objectsnotesCreateRequestObject
+
+	var body Postcrmv3objectsnotesCreateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Postcrmv3objectsnotesCreate(ctx, request.(Postcrmv3objectsnotesCreateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Postcrmv3objectsnotesCreate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Postcrmv3objectsnotesCreateResponseObject); ok {
+		if err := validResponse.VisitPostcrmv3objectsnotesCreateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// Getcrmv3objectsnotesNoteIdGetById operation middleware
+func (sh *strictHandler) Getcrmv3objectsnotesNoteIdGetById(w http.ResponseWriter, r *http.Request, noteId string, params Getcrmv3objectsnotesNoteIdGetByIdParams) {
+	var request Getcrmv3objectsnotesNoteIdGetByIdRequestObject
+
+	request.NoteId = noteId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Getcrmv3objectsnotesNoteIdGetById(ctx, request.(Getcrmv3objectsnotesNoteIdGetByIdRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Getcrmv3objectsnotesNoteIdGetById")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Getcrmv3objectsnotesNoteIdGetByIdResponseObject); ok {
+		if err := validResponse.VisitGetcrmv3objectsnotesNoteIdGetByIdResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// Getcrmv3objectstasksGetPage operation middleware
+func (sh *strictHandler) Getcrmv3objectstasksGetPage(w http.ResponseWriter, r *http.Request, params Getcrmv3objectstasksGetPageParams) {
+	var request Getcrmv3objectstasksGetPageRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Getcrmv3objectstasksGetPage(ctx, request.(Getcrmv3objectstasksGetPageRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Getcrmv3objectstasksGetPage")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Getcrmv3objectstasksGetPageResponseObject); ok {
+		if err := validResponse.VisitGetcrmv3objectstasksGetPageResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// Postcrmv3objectstasksCreate operation middleware
+func (sh *strictHandler) Postcrmv3objectstasksCreate(w http.ResponseWriter, r *http.Request) {
+	var request Postcrmv3objectstasksCreateRequestObject
+
+	var body Postcrmv3objectstasksCreateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Postcrmv3objectstasksCreate(ctx, request.(Postcrmv3objectstasksCreateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Postcrmv3objectstasksCreate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Postcrmv3objectstasksCreateResponseObject); ok {
+		if err := validResponse.VisitPostcrmv3objectstasksCreateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// Postcrmv3objectstaskssearchDoSearch operation middleware
+func (sh *strictHandler) Postcrmv3objectstaskssearchDoSearch(w http.ResponseWriter, r *http.Request) {
+	var request Postcrmv3objectstaskssearchDoSearchRequestObject
+
+	var body Postcrmv3objectstaskssearchDoSearchJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Postcrmv3objectstaskssearchDoSearch(ctx, request.(Postcrmv3objectstaskssearchDoSearchRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Postcrmv3objectstaskssearchDoSearch")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Postcrmv3objectstaskssearchDoSearchResponseObject); ok {
+		if err := validResponse.VisitPostcrmv3objectstaskssearchDoSearchResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// Getcrmv3objectstasksTaskIdGetById operation middleware
+func (sh *strictHandler) Getcrmv3objectstasksTaskIdGetById(w http.ResponseWriter, r *http.Request, taskId string, params Getcrmv3objectstasksTaskIdGetByIdParams) {
+	var request Getcrmv3objectstasksTaskIdGetByIdRequestObject
+
+	request.TaskId = taskId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Getcrmv3objectstasksTaskIdGetById(ctx, request.(Getcrmv3objectstasksTaskIdGetByIdRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Getcrmv3objectstasksTaskIdGetById")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Getcrmv3objectstasksTaskIdGetByIdResponseObject); ok {
+		if err := validResponse.VisitGetcrmv3objectstasksTaskIdGetByIdResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// Patchcrmv3objectstasksTaskIdUpdate operation middleware
+func (sh *strictHandler) Patchcrmv3objectstasksTaskIdUpdate(w http.ResponseWriter, r *http.Request, taskId string, params Patchcrmv3objectstasksTaskIdUpdateParams) {
+	var request Patchcrmv3objectstasksTaskIdUpdateRequestObject
+
+	request.TaskId = taskId
+	request.Params = params
+
+	var body Patchcrmv3objectstasksTaskIdUpdateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Patchcrmv3objectstasksTaskIdUpdate(ctx, request.(Patchcrmv3objectstasksTaskIdUpdateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Patchcrmv3objectstasksTaskIdUpdate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Patchcrmv3objectstasksTaskIdUpdateResponseObject); ok {
+		if err := validResponse.VisitPatchcrmv3objectstasksTaskIdUpdateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // Getcrmv3objectsticketsGetPage operation middleware
 func (sh *strictHandler) Getcrmv3objectsticketsGetPage(w http.ResponseWriter, r *http.Request, params Getcrmv3objectsticketsGetPageParams) {
 	var request Getcrmv3objectsticketsGetPageRequestObject
@@ -3463,100 +5681,328 @@ func (sh *strictHandler) Patchcrmv3objectsticketsTicketIdUpdate(w http.ResponseW
 	}
 }
 
+// Getcrmv3ownerscrmv3owners operation middleware
+func (sh *strictHandler) Getcrmv3ownerscrmv3owners(w http.ResponseWriter, r *http.Request, params Getcrmv3ownerscrmv3ownersParams) {
+	var request Getcrmv3ownerscrmv3ownersRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Getcrmv3ownerscrmv3owners(ctx, request.(Getcrmv3ownerscrmv3ownersRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Getcrmv3ownerscrmv3owners")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Getcrmv3ownerscrmv3ownersResponseObject); ok {
+		if err := validResponse.VisitGetcrmv3ownerscrmv3ownersResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// Getcrmv3ownersOwnerIdGetById operation middleware
+func (sh *strictHandler) Getcrmv3ownersOwnerIdGetById(w http.ResponseWriter, r *http.Request, ownerId int32, params Getcrmv3ownersOwnerIdGetByIdParams) {
+	var request Getcrmv3ownersOwnerIdGetByIdRequestObject
+
+	request.OwnerId = ownerId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Getcrmv3ownersOwnerIdGetById(ctx, request.(Getcrmv3ownersOwnerIdGetByIdRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Getcrmv3ownersOwnerIdGetById")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Getcrmv3ownersOwnerIdGetByIdResponseObject); ok {
+		if err := validResponse.VisitGetcrmv3ownersOwnerIdGetByIdResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// Getcrmv3pipelinesObjectTypeGetAll operation middleware
+func (sh *strictHandler) Getcrmv3pipelinesObjectTypeGetAll(w http.ResponseWriter, r *http.Request, objectType string) {
+	var request Getcrmv3pipelinesObjectTypeGetAllRequestObject
+
+	request.ObjectType = objectType
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Getcrmv3pipelinesObjectTypeGetAll(ctx, request.(Getcrmv3pipelinesObjectTypeGetAllRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Getcrmv3pipelinesObjectTypeGetAll")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Getcrmv3pipelinesObjectTypeGetAllResponseObject); ok {
+		if err := validResponse.VisitGetcrmv3pipelinesObjectTypeGetAllResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// Getcrmv3pipelinesObjectTypePipelineIdGetById operation middleware
+func (sh *strictHandler) Getcrmv3pipelinesObjectTypePipelineIdGetById(w http.ResponseWriter, r *http.Request, objectType string, pipelineId string) {
+	var request Getcrmv3pipelinesObjectTypePipelineIdGetByIdRequestObject
+
+	request.ObjectType = objectType
+	request.PipelineId = pipelineId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Getcrmv3pipelinesObjectTypePipelineIdGetById(ctx, request.(Getcrmv3pipelinesObjectTypePipelineIdGetByIdRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Getcrmv3pipelinesObjectTypePipelineIdGetById")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Getcrmv3pipelinesObjectTypePipelineIdGetByIdResponseObject); ok {
+		if err := validResponse.VisitGetcrmv3pipelinesObjectTypePipelineIdGetByIdResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault operation middleware
+func (sh *strictHandler) Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault(w http.ResponseWriter, r *http.Request, fromObjectType string, fromObjectId string, toObjectType string, toObjectId string) {
+	var request Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultRequestObject
+
+	request.FromObjectType = fromObjectType
+	request.FromObjectId = fromObjectId
+	request.ToObjectType = toObjectType
+	request.ToObjectId = toObjectId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault(ctx, request.(Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefault")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Putcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultResponseObject); ok {
+		if err := validResponse.VisitPutcrmv4objectsFromObjectTypeFromObjectIdassociationsdefaultToObjectTypeToObjectIdCreateDefaultResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage operation middleware
+func (sh *strictHandler) Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage(w http.ResponseWriter, r *http.Request, objectType string, objectId string, toObjectType string, params Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageParams) {
+	var request Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageRequestObject
+
+	request.ObjectType = objectType
+	request.ObjectId = objectId
+	request.ToObjectType = toObjectType
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage(ctx, request.(Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPage")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(Getcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageResponseObject); ok {
+		if err := validResponse.VisitGetcrmv4objectsObjectTypeObjectIdassociationsToObjectTypeGetPageResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // Base64 encoded, compressed with deflate, json marshaled OpenAPI spec.
 // Stored as a slice of fixed-width chunks rather than one concatenated
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"fwAAAP//",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

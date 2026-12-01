@@ -1,0 +1,10 @@
+{
+  "openapi": "3.0.1",
+  "info": {"title": "HubSpot published-spec gaps", "version": "1"},
+  "paths": {},
+  "components": {
+    "schemas": {
+      "Void": {"type": "object"}
+    }
+  }
+}

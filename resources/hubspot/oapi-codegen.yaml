@@ -27,3 +27,17 @@ output-options:
     - get-/crm/v3/objects/tickets/{ticketId}_getById
     - patch-/crm/v3/objects/tickets/{ticketId}_update
     - post-/crm/v3/objects/tickets/search_doSearch
+    - get-/crm/v4/objects/{objectType}/{objectId}/associations/{toObjectType}_getPage
+    - put-/crm/v4/objects/{fromObjectType}/{fromObjectId}/associations/default/{toObjectType}/{toObjectId}_createDefault
+    - get-/crm/v3/objects/notes_getPage
+    - post-/crm/v3/objects/notes_create
+    - get-/crm/v3/objects/notes/{noteId}_getById
+    - get-/crm/v3/objects/tasks_getPage
+    - post-/crm/v3/objects/tasks_create
+    - get-/crm/v3/objects/tasks/{taskId}_getById
+    - patch-/crm/v3/objects/tasks/{taskId}_update
+    - post-/crm/v3/objects/tasks/search_doSearch
+    - get-/crm/v3/owners_/crm/v3/owners
+    - get-/crm/v3/owners/{ownerId}_getById
+    - get-/crm/v3/pipelines/{objectType}_getAll
+    - get-/crm/v3/pipelines/{objectType}/{pipelineId}_getById

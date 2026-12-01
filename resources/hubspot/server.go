@@ -118,7 +118,11 @@ func (s *server) Getcrmv3objectscontactsContactIdGetById(ctx context.Context, re
 	if err != nil {
 		return nil, err
 	}
-	return generated.Getcrmv3objectscontactsContactIdGetById200JSONResponse(withAssociations(object)), nil
+	out, err := s.withRequestedAssociations(ctx, "contacts", object, request.Params.Associations)
+	if err != nil {
+		return nil, err
+	}
+	return generated.Getcrmv3objectscontactsContactIdGetById200JSONResponse(out), nil
 }
 
 func (s *server) Patchcrmv3objectscontactsContactIdUpdate(ctx context.Context, request generated.Patchcrmv3objectscontactsContactIdUpdateRequestObject) (generated.Patchcrmv3objectscontactsContactIdUpdateResponseObject, error) {
@@ -164,7 +168,11 @@ func (s *server) Getcrmv3objectscompaniesCompanyIdGetById(ctx context.Context, r
 	if err != nil {
 		return nil, err
 	}
-	return generated.Getcrmv3objectscompaniesCompanyIdGetById200JSONResponse(withAssociations(object)), nil
+	out, err := s.withRequestedAssociations(ctx, "companies", object, request.Params.Associations)
+	if err != nil {
+		return nil, err
+	}
+	return generated.Getcrmv3objectscompaniesCompanyIdGetById200JSONResponse(out), nil
 }
 
 func (s *server) Patchcrmv3objectscompaniesCompanyIdUpdate(ctx context.Context, request generated.Patchcrmv3objectscompaniesCompanyIdUpdateRequestObject) (generated.Patchcrmv3objectscompaniesCompanyIdUpdateResponseObject, error) {
@@ -210,7 +218,11 @@ func (s *server) Getcrmv3objects03DealIdGetById(ctx context.Context, request gen
 	if err != nil {
 		return nil, err
 	}
-	return generated.Getcrmv3objects03DealIdGetById200JSONResponse(withAssociations(object)), nil
+	out, err := s.withRequestedAssociations(ctx, "deals", object, request.Params.Associations)
+	if err != nil {
+		return nil, err
+	}
+	return generated.Getcrmv3objects03DealIdGetById200JSONResponse(out), nil
 }
 
 func (s *server) Patchcrmv3objects03DealIdUpdate(ctx context.Context, request generated.Patchcrmv3objects03DealIdUpdateRequestObject) (generated.Patchcrmv3objects03DealIdUpdateResponseObject, error) {
@@ -256,7 +268,11 @@ func (s *server) Getcrmv3objectsticketsTicketIdGetById(ctx context.Context, requ
 	if err != nil {
 		return nil, err
 	}
-	return generated.Getcrmv3objectsticketsTicketIdGetById200JSONResponse(withAssociations(object)), nil
+	out, err := s.withRequestedAssociations(ctx, "tickets", object, request.Params.Associations)
+	if err != nil {
+		return nil, err
+	}
+	return generated.Getcrmv3objectsticketsTicketIdGetById200JSONResponse(out), nil
 }
 
 func (s *server) Patchcrmv3objectsticketsTicketIdUpdate(ctx context.Context, request generated.Patchcrmv3objectsticketsTicketIdUpdateRequestObject) (generated.Patchcrmv3objectsticketsTicketIdUpdateResponseObject, error) {
