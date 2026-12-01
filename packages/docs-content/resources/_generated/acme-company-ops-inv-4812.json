@@ -223,19 +223,19 @@
   ],
   "provenance": {
     "algorithm": "docs-examples-root-v1",
-    "digest": "sha256:cc5477071e8664630d7cd15e8946c46a38dba8e94360f357ded5cdf11cbdaa75",
+    "digest": "sha256:974596f0a219b168d92eae0f49e380ffa1452ec1f2dc92f54e924813b000ec85",
     "roots": [
       {
         "path": "cli/run.go",
-        "digest": "sha256:952ee0374bd0bc40caac1e8808c2fb82eb385ead47dd40f9023d4910a0187623"
+        "digest": "sha256:22c95a70a95151d97ebeffcd277b6d6a600acef14c19b64896f704c0622d6601"
       },
       {
         "path": "engine/http",
-        "digest": "sha256:634fdb247cc440ab8378d0a9333b8aa7d89bb3f00c8b3b8cc9f6041eb3869b5c"
+        "digest": "sha256:f7ba08c3f365978f6c33e5466e3678efa369b4c0799d0447a0f4a25d052cceb8"
       },
       {
         "path": "environment",
-        "digest": "sha256:19f5fa8429b3e9bb474fd6017504dc66cc7f1d1039ffb418d701935ae2e08ff9"
+        "digest": "sha256:aa0ec5630d0528f39744280720a9ee026f5a9d73bad58c2e09be1942745806de"
       },
       {
         "path": "environments/acme-company-ops.yaml",
@@ -243,7 +243,7 @@
       },
       {
         "path": "httpresource",
-        "digest": "sha256:37a2ba36c22aceb4f79ac60060b9820004e3e63e90bd26c674f8be54d8333919"
+        "digest": "sha256:67fad3629380c61549e1b9566ef966fd3c3a38a083cc855ee19f39267a74e0b3"
       },
       {
         "path": "packages/docs-content/resources/_examples/acme-company-ops-inv-4812.json",
@@ -251,55 +251,55 @@
       },
       {
         "path": "requestlog",
-        "digest": "sha256:fd3ddc6bbc63fc619cf24e179134455e2ae5787d60a627ae823525943d6be905"
+        "digest": "sha256:4af593de1f1c86480b615abc5625a454fba6a515d66ff89051bfc008352413ce"
       },
       {
         "path": "resources/asana",
-        "digest": "sha256:106aa032b5e464b393b68d82b3c3c82359c4e4b3e80d9fa25e4fdb68009e728b"
+        "digest": "sha256:4a13d68926098d92f8d678e3ee52b20f2306850fc7094b03ae64f2dba99f78e4"
       },
       {
         "path": "resources/bamboohr",
-        "digest": "sha256:46aa29cc80de07b1c0aa49513cf5aa04e0d55195bd03004e5d91a5645f2a39e5"
+        "digest": "sha256:b7ba7f1023078411615af0472f3cbb370b891663c3395705767fcaae4cb12823"
       },
       {
         "path": "resources/chargebee",
-        "digest": "sha256:c21a8c8fdac52be4316b2a9c4d7dda28bdbe21f19ddb5859f0fb42300117b4c2"
+        "digest": "sha256:709eb3de83d352d14d15cebedb9af9d9825efa48cbc294e104d5d04406051058"
       },
       {
         "path": "resources/gainsight",
-        "digest": "sha256:b034a00e17db9e6a8dbe7909494c2a7348eb81a88f0dd07725893dd3e2373d95"
+        "digest": "sha256:498095ea673659640df0b6cb54c938f79cd097d837a80ba4b919c7beaf620f32"
       },
       {
         "path": "resources/gmail",
-        "digest": "sha256:4afbc2b2c3151001b5cf101126f2e6d7febf8afa27beb0c246c841450b5ee381"
+        "digest": "sha256:0c79cdeb0468c149a118990ec0695c4f7174c89eccf72a03dc20c01475cb3bf7"
       },
       {
         "path": "resources/googledrive",
-        "digest": "sha256:506fffab80c27d750ebfa0b2f0a40879296786df5405289e57d4d56601a3c560"
+        "digest": "sha256:8cfa125d664d1109f01604cfc28c99ebe4e243696a9ccc578c6df0b11acfe7ee"
       },
       {
         "path": "resources/hubspot",
-        "digest": "sha256:0a480a8abf00d0ef377b2bb5f2464affbb4bb26521183d3fc18c8ae6ae527545"
+        "digest": "sha256:77137977ccf830fb7fefcbe23d3c6c05f467670d57a36776c691528d0b2008ef"
       },
       {
         "path": "resources/intercom",
-        "digest": "sha256:05b913adce76d35918c830853b5f8e79020320fcdcc74eb7b9c2991a4388ac1a"
+        "digest": "sha256:0ec2ca1388b864acee1f347336dd374784a46b674e816b0ecfcdaf436e3ba536"
       },
       {
         "path": "resources/jsm",
-        "digest": "sha256:3f21f10e20a3383d191469e711f066e6bf92a36b89774e7076a49bc3a037fc6c"
+        "digest": "sha256:bddea45de2626e9f47552c19114b2ad04dc91d268948ba2470930878a18e3ce5"
       },
       {
         "path": "resources/okta",
-        "digest": "sha256:33567448b6d66f3776cb5929ac5d1461cc490fb7e4ccfdb4f26827fa021682dc"
+        "digest": "sha256:d7f0a9b9df496e0e0f9777273d02f109709a643d11e55940875f2ebd21f65a35"
       },
       {
         "path": "resources/slack",
-        "digest": "sha256:20e5b02786e16f19373e27e133a07091d57817b68c0f9d7dea571c520768437f"
+        "digest": "sha256:d55aadc51b931d1ee5b8dbffa341b86cc64a567d3d9137cfddb1921fce3a76a1"
       },
       {
         "path": "resources/zohobooks",
-        "digest": "sha256:0348f4b92ddd544e7bc7a2dca5f34803ee811f1d915b27462e7bb3adff2aba13"
+        "digest": "sha256:30859baab061e46e773642be8e2c402d1df5aeef3fb1c2a5e571e52fa1382adb"
       },
       {
         "path": "scenario",

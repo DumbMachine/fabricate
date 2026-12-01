@@ -46,36 +46,76 @@
       "threadId": "thr-double-charge"
     },
     {
+      "admin_assignee_id": null,
+      "ai_agent_participated": false,
       "contacts": {
         "contacts": [
           {
-            "id": "contact-dana"
+            "external_id": null,
+            "id": "contact-dana",
+            "type": "contact"
           }
         ],
         "type": "contact.list"
       },
       "conversation_parts": {
-        "conversation_parts": [
-          {
-            "author": {
-              "id": "contact-dana",
-              "type": "user"
-            },
-            "body": "We were billed twice for INV-4812 ($1,240). Both charges have settled. Need a refund today.",
-            "created_at": 1756132800,
-            "id": "part-billing-1",
-            "part_type": "comment"
-          }
-        ],
-        "total_count": 1,
+        "conversation_parts": [],
+        "total_count": 0,
         "type": "conversation_part.list"
       },
+      "conversation_rating": null,
       "created_at": 1755525600,
+      "custom_attributes": {},
+      "first_contact_reply": null,
       "id": "101",
+      "linked_objects": {
+        "data": [],
+        "has_more": false,
+        "total_count": 0,
+        "type": "list"
+      },
       "open": true,
+      "priority": "not_priority",
+      "read": false,
+      "sla_applied": null,
+      "snoozed_until": null,
+      "source": {
+        "attachments": [],
+        "author": {
+          "email": "dana@northwind.example",
+          "id": "contact-dana",
+          "name": "Dana Whitfield",
+          "type": "user"
+        },
+        "body": "We were billed twice for INV-4812 ($1,240). Both charges have settled. Need a refund today.",
+        "delivered_as": "customer_initiated",
+        "id": "part-billing-1",
+        "redacted": false,
+        "subject": "Charged twice for INV-4812",
+        "type": "conversation",
+        "url": null
+      },
       "state": "open",
+      "statistics": null,
+      "tags": {
+        "tags": [
+          {
+            "id": "9001",
+            "name": "billing",
+            "type": "tag"
+          }
+        ],
+        "type": "tag.list"
+      },
+      "team_assignee_id": null,
+      "teammates": {
+        "teammates": [],
+        "type": "admin.list"
+      },
       "title": "Charged twice for INV-4812",
-      "updated_at": 1756132800
+      "type": "conversation",
+      "updated_at": 1756132800,
+      "waiting_since": null
     },
     {
       "archived": false,
@@ -94,19 +134,19 @@
   ],
   "provenance": {
     "algorithm": "docs-examples-root-v1",
-    "digest": "sha256:0a56497577de5b5692aa7c0661fab9c80ba8b8d84772673788be3068fa7f6729",
+    "digest": "sha256:ac44799a34109d8d3c7c7f46ec87c598d0c2906786b86659e0bd805844905262",
     "roots": [
       {
         "path": "cli/run.go",
-        "digest": "sha256:952ee0374bd0bc40caac1e8808c2fb82eb385ead47dd40f9023d4910a0187623"
+        "digest": "sha256:22c95a70a95151d97ebeffcd277b6d6a600acef14c19b64896f704c0622d6601"
       },
       {
         "path": "engine/http",
-        "digest": "sha256:634fdb247cc440ab8378d0a9333b8aa7d89bb3f00c8b3b8cc9f6041eb3869b5c"
+        "digest": "sha256:f7ba08c3f365978f6c33e5466e3678efa369b4c0799d0447a0f4a25d052cceb8"
       },
       {
         "path": "environment",
-        "digest": "sha256:88bd4645954970ba3a3219e4006a0f56653b7a2ece326be41ab01c55fc70e948"
+        "digest": "sha256:aa0ec5630d0528f39744280720a9ee026f5a9d73bad58c2e09be1942745806de"
       },
       {
         "path": "environments/acme-billing-ops.yaml",
@@ -114,7 +154,7 @@
       },
       {
         "path": "httpresource",
-        "digest": "sha256:92cfde6e04e185db121b95c6fdddf6e00e450fc88f5edb3d1dd35a329d255dae"
+        "digest": "sha256:67fad3629380c61549e1b9566ef966fd3c3a38a083cc855ee19f39267a74e0b3"
       },
       {
         "path": "packages/docs-content/resources/_examples/acme-billing-ops-inv-4812.json",
@@ -122,19 +162,19 @@
       },
       {
         "path": "requestlog",
-        "digest": "sha256:fd3ddc6bbc63fc619cf24e179134455e2ae5787d60a627ae823525943d6be905"
+        "digest": "sha256:4af593de1f1c86480b615abc5625a454fba6a515d66ff89051bfc008352413ce"
       },
       {
         "path": "resources/gmail",
-        "digest": "sha256:da7d9821ce14f4120d503c09971f0f4eed3ab56f76a0addb5dbf285ac75a8459"
+        "digest": "sha256:0c79cdeb0468c149a118990ec0695c4f7174c89eccf72a03dc20c01475cb3bf7"
       },
       {
         "path": "resources/hubspot",
-        "digest": "sha256:0a480a8abf00d0ef377b2bb5f2464affbb4bb26521183d3fc18c8ae6ae527545"
+        "digest": "sha256:77137977ccf830fb7fefcbe23d3c6c05f467670d57a36776c691528d0b2008ef"
       },
       {
         "path": "resources/intercom",
-        "digest": "sha256:05b913adce76d35918c830853b5f8e79020320fcdcc74eb7b9c2991a4388ac1a"
+        "digest": "sha256:0ec2ca1388b864acee1f347336dd374784a46b674e816b0ecfcdaf436e3ba536"
       },
       {
         "path": "scenario",
