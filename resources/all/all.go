@@ -52,6 +52,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/vanta"
 	"github.com/dumbmachine/fabricate/resources/zendesk"
 	"github.com/dumbmachine/fabricate/resources/zohobooks"
+	"github.com/dumbmachine/fabricate/resources/zohodesk"
 	"github.com/dumbmachine/fabricate/resources/zohoinventory"
 )
 
@@ -106,6 +107,7 @@ func Registry() *httpresource.Registry {
 		zohobooks.NewResource(),
 		zohoinventory.NewResource(),
 		zendesk.NewResource(),
+		zohodesk.NewResource(),
 	)
 	if err != nil {
 		panic(fmt.Sprintf("official HTTP resource registry: %v", err))

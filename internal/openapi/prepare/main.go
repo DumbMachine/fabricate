@@ -6,6 +6,9 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
+	"sort"
+	"strconv"
 	"strings"
 
 	"gopkg.in/yaml.v3"
@@ -25,6 +28,7 @@ func main() {
 	out := flag.String("out", "", "prepared JSON path for oapi-codegen")
 	stripExamples := flag.Bool("strip-examples", false, "drop example keys that vendor documents often leave invalid")
 	assignIDs := flag.Bool("assign-operation-ids", false, "fill missing operationId values from method+path")
+	opaqueResponses := flag.Bool("opaque-responses", false, "replace response body schemas with free-form ones, for resources whose handlers write the vendor's JSON directly")
 	dropUnionQuery := flag.Bool("drop-union-query-params", false, "drop query parameters whose schema is oneOf/anyOf (oapi-codegen cannot bind them); the resource reads them from the raw query")
 	openapiVersion := flag.String("openapi-version", "", "rewrite the openapi version (use 3.0.3 for OAS 3.1 vendor docs)")
 	var keepIDs stringList
@@ -79,9 +83,14 @@ func main() {
 	if *dropUnionQuery {
 		dropUnionQueryParameters(merged)
 	}
+	if *opaqueResponses {
+		makeResponsesOpaque(merged)
+	}
 	stripCodegenIncompatibilities(merged, *stripExamples)
+	repairSchemaValues(merged)
 	// After stripping: vendor x- keys are removed, ours must survive.
 	dedupeParameterGoNames(merged)
+	dedupeComponentGoNames(merged)
 	encoded, err := json.Marshal(merged)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "openapi prepare: marshal: %v\n", err)
@@ -399,11 +408,16 @@ func isParameterIn(in string) bool {
 	}
 }
 
+// normalizeNullableTypes rewrites OAS 3.1 type arrays for OAS 3.0 codegen:
+// ["x", "null"] becomes x + nullable, ["x"] becomes x, and a multi-type
+// array (Zoho Desk's ["string", "integer"]) becomes the numeric type when
+// the schema has numeric bounds or a numeric default, else string when
+// allowed, else the first type.
 func normalizeNullableTypes(value any) {
 	switch typed := value.(type) {
 	case map[string]any:
 		if types, ok := typed["type"].([]any); ok {
-			var nonNull string
+			var names []string
 			null := false
 			for _, item := range types {
 				name, _ := item.(string)
@@ -411,15 +425,17 @@ func normalizeNullableTypes(value any) {
 					null = true
 					continue
 				}
-				if nonNull == "" {
-					nonNull = name
-				} else {
-					nonNull = ""
-					break
+				if name != "" {
+					names = append(names, name)
 				}
 			}
-			if null && nonNull != "" {
-				typed["type"] = nonNull
+			switch {
+			case len(names) == 1:
+				typed["type"] = names[0]
+			case len(names) > 1:
+				typed["type"] = pickType(names, typed)
+			}
+			if null && len(names) > 0 {
 				typed["nullable"] = true
 			}
 		}
@@ -532,6 +548,9 @@ func dropUnionQueryParameters(doc map[string]any) {
 func dedupeParameterGoNames(doc map[string]any) {
 	forEachOperation(doc, func(item, op map[string]any) {
 		seen := map[string]bool{}
+		// The same parameter at path and operation level is an override,
+		// not a collision.
+		names := map[string]string{}
 		var all []any
 		if list, ok := item["parameters"].([]any); ok {
 			all = append(all, list...)
@@ -551,6 +570,10 @@ func dedupeParameterGoNames(doc map[string]any) {
 			}
 			if !seen[key] {
 				seen[key] = true
+				names[key] = name
+				continue
+			}
+			if names[key] == name {
 				continue
 			}
 			suffix := "Alt"
@@ -583,4 +606,145 @@ func goParameterName(name string) string {
 		upper = false
 	}
 	return out.String()
+}
+
+// dedupeComponentGoNames gives x-go-name to component schemas whose names
+// differ only in case or punctuation (Zoho Desk's contact_json and
+// contactjson), which oapi-codegen refuses as duplicate type names.
+func dedupeComponentGoNames(doc map[string]any) {
+	components, _ := doc["components"].(map[string]any)
+	schemas, _ := components["schemas"].(map[string]any)
+	names := make([]string, 0, len(schemas))
+	for name := range schemas {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	seen := map[string]int{}
+	for _, name := range names {
+		key := strings.ToLower(goParameterName(name))
+		seen[key]++
+		if seen[key] == 1 {
+			continue
+		}
+		if schema, ok := schemas[name].(map[string]any); ok {
+			schema["x-go-name"] = fmt.Sprintf("%s%d", goParameterName(name), seen[key])
+		}
+	}
+}
+
+// makeResponsesOpaque replaces every response body schema with a free-form
+// object so oapi-codegen emits no response models (an empty schema would
+// become interface{}, which cannot carry the Visit methods). Request parameters and bodies keep
+// their schemas and are still validated.
+func makeResponsesOpaque(doc map[string]any) {
+	opaque := func(response any) {
+		r, _ := response.(map[string]any)
+		content, _ := r["content"].(map[string]any)
+		for _, media := range content {
+			if m, ok := media.(map[string]any); ok {
+				m["schema"] = map[string]any{"type": "object"}
+				delete(m, "examples")
+				delete(m, "example")
+			}
+		}
+	}
+	forEachOperation(doc, func(_, op map[string]any) {
+		responses, _ := op["responses"].(map[string]any)
+		for _, response := range responses {
+			opaque(response)
+		}
+	})
+	components, _ := doc["components"].(map[string]any)
+	responses, _ := components["responses"].(map[string]any)
+	for _, response := range responses {
+		opaque(response)
+	}
+}
+
+func pickType(names []string, schema map[string]any) string {
+	numeric := ""
+	hasString := false
+	for _, name := range names {
+		switch name {
+		case "integer", "number":
+			if numeric == "" {
+				numeric = name
+			}
+		case "string":
+			hasString = true
+		}
+	}
+	if numeric != "" {
+		_, min := schema["minimum"]
+		_, max := schema["maximum"]
+		_, numericDefault := asNumber(schema["default"])
+		if !hasString || min || max || numericDefault {
+			return numeric
+		}
+	}
+	if hasString {
+		return "string"
+	}
+	return names[0]
+}
+
+// repairSchemaValues fixes vendor schema values that Go validators reject on
+// every request: a pattern Go's regexp cannot compile (Java classes such as
+// \P{InBasicLatin}) is dropped, a query parameter declared with the
+// path-only style simple becomes form, and a default whose type disagrees with
+// the schema (string on boolean or number, number on string) is converted.
+func repairSchemaValues(value any) {
+	switch typed := value.(type) {
+	case map[string]any:
+		// style: simple is only valid for path and header parameters.
+		if typed["in"] == "query" && typed["style"] == "simple" {
+			typed["style"] = "form"
+		}
+		if pattern, ok := typed["pattern"].(string); ok {
+			if _, err := regexp.Compile(pattern); err != nil {
+				delete(typed, "pattern")
+			}
+		}
+		if def, ok := asNumber(typed["default"]); ok && typed["type"] == "string" {
+			typed["default"] = strconv.FormatFloat(def, 'f', -1, 64)
+		}
+		if def, ok := typed["default"].(string); ok {
+			switch typed["type"] {
+			case "boolean":
+				if b, err := strconv.ParseBool(def); err == nil {
+					typed["default"] = b
+				} else {
+					delete(typed, "default")
+				}
+			case "integer", "number":
+				if n, err := strconv.ParseFloat(def, 64); err == nil {
+					typed["default"] = n
+				} else {
+					delete(typed, "default")
+				}
+			}
+		}
+		for _, child := range typed {
+			repairSchemaValues(child)
+		}
+	case []any:
+		for _, child := range typed {
+			repairSchemaValues(child)
+		}
+	}
+}
+
+// asNumber reads a decoded JSON or YAML number.
+func asNumber(value any) (float64, bool) {
+	switch n := value.(type) {
+	case float64:
+		return n, true
+	case int:
+		return float64(n), true
+	case int64:
+		return float64(n), true
+	case uint64:
+		return float64(n), true
+	}
+	return 0, false
 }

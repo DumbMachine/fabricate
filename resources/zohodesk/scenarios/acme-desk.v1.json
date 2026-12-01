@@ -1,0 +1,250 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "zohodesk.acme-desk.v1",
+  "$resource": "zohodesk",
+  "$resourceVersion": "v1",
+  "state": {
+    "orgId": "60001000000",
+    "orgName": "Acme",
+    "portalName": "acme",
+    "currentAgentId": "602000000000001",
+    "departments": [
+      {
+        "id": "601000000000001",
+        "name": "Billing",
+        "description": "Invoices and refunds",
+        "createdTime": "2026-11-01T09:00:00.000Z"
+      },
+      {
+        "id": "601000000000002",
+        "name": "Technical",
+        "createdTime": "2026-11-01T09:00:00.000Z"
+      }
+    ],
+    "agents": [
+      {
+        "id": "602000000000001",
+        "firstName": "Val",
+        "lastName": "Ortega",
+        "emailId": "val@acme.example",
+        "roleName": "Administrator",
+        "departmentIds": [
+          "601000000000001",
+          "601000000000002"
+        ],
+        "createdTime": "2026-11-01T09:00:00.000Z"
+      },
+      {
+        "id": "602000000000002",
+        "firstName": "Harper",
+        "lastName": "Liu",
+        "emailId": "harper@acme.example",
+        "departmentIds": [
+          "601000000000002"
+        ],
+        "createdTime": "2026-11-01T09:00:00.000Z"
+      }
+    ],
+    "accounts": [
+      {
+        "id": "603000000000001",
+        "accountName": "Northwind",
+        "website": "northwind.example",
+        "industry": "Retail",
+        "cf": {
+          "cf_plan": "Enterprise"
+        },
+        "createdTime": "2026-11-01T09:00:00.000Z",
+        "modifiedTime": "2026-11-01T09:00:00.000Z"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "604000000000001",
+        "firstName": "Dana",
+        "lastName": "Whitfield",
+        "email": "dana@northwind.example",
+        "phone": "+1 415 555 0142",
+        "accountId": "603000000000001",
+        "createdTime": "2026-11-02T09:00:00.000Z",
+        "modifiedTime": "2026-11-02T09:00:00.000Z"
+      },
+      {
+        "id": "604000000000002",
+        "firstName": "Ben",
+        "lastName": "Okafor",
+        "email": "ben@laketech.example",
+        "createdTime": "2026-11-02T10:00:00.000Z",
+        "modifiedTime": "2026-11-02T10:00:00.000Z"
+      }
+    ],
+    "tickets": [
+      {
+        "id": "605000000000001",
+        "ticketNumber": "101",
+        "subject": "Refund for duplicate invoice INV-4812",
+        "description": "We were charged twice for invoice INV-4812 in October.",
+        "status": "Open",
+        "priority": "High",
+        "channel": "Email",
+        "category": "Billing",
+        "departmentId": "601000000000001",
+        "contactId": "604000000000001",
+        "accountId": "603000000000001",
+        "assigneeId": "602000000000001",
+        "email": "dana@northwind.example",
+        "tags": [
+          "refund"
+        ],
+        "cf": {
+          "cf_account_id": "ACC-1001"
+        },
+        "createdTime": "2026-11-10T09:00:00.000Z",
+        "modifiedTime": "2026-11-10T11:00:00.000Z"
+      },
+      {
+        "id": "605000000000002",
+        "ticketNumber": "102",
+        "subject": "SSO login loop after certificate rotation",
+        "description": "Since we rotated our Okta certificate every login loops.",
+        "status": "Open",
+        "priority": "High",
+        "channel": "Web",
+        "departmentId": "601000000000002",
+        "contactId": "604000000000002",
+        "email": "ben@laketech.example",
+        "createdTime": "2026-11-11T08:00:00.000Z",
+        "modifiedTime": "2026-11-11T08:00:00.000Z"
+      },
+      {
+        "id": "605000000000003",
+        "ticketNumber": "103",
+        "subject": "How do I export my data?",
+        "description": "Is there a CSV export?",
+        "status": "Closed",
+        "priority": "Low",
+        "channel": "Email",
+        "departmentId": "601000000000002",
+        "contactId": "604000000000002",
+        "assigneeId": "602000000000002",
+        "closedTime": "2026-11-06T09:00:00.000Z",
+        "createdTime": "2026-11-05T09:00:00.000Z",
+        "modifiedTime": "2026-11-06T09:00:00.000Z"
+      }
+    ],
+    "threads": [
+      {
+        "id": "606000000000001",
+        "ticketId": "605000000000001",
+        "direction": "in",
+        "channel": "EMAIL",
+        "authorType": "END_USER",
+        "authorId": "604000000000001",
+        "fromEmailAddress": "dana@northwind.example",
+        "content": "We were charged twice for invoice INV-4812 in October.",
+        "contentType": "plainText",
+        "isDescriptionThread": true,
+        "createdTime": "2026-11-10T09:00:00.000Z"
+      },
+      {
+        "id": "606000000000002",
+        "ticketId": "605000000000002",
+        "direction": "in",
+        "channel": "WEB",
+        "authorType": "END_USER",
+        "authorId": "604000000000002",
+        "content": "Since we rotated our Okta certificate every login loops.",
+        "contentType": "plainText",
+        "isDescriptionThread": true,
+        "createdTime": "2026-11-11T08:00:00.000Z"
+      },
+      {
+        "id": "606000000000003",
+        "ticketId": "605000000000003",
+        "direction": "in",
+        "channel": "EMAIL",
+        "authorType": "END_USER",
+        "authorId": "604000000000002",
+        "content": "Is there a CSV export?",
+        "contentType": "plainText",
+        "isDescriptionThread": true,
+        "createdTime": "2026-11-05T09:00:00.000Z"
+      },
+      {
+        "id": "606000000000004",
+        "ticketId": "605000000000003",
+        "direction": "out",
+        "channel": "EMAIL",
+        "authorType": "AGENT",
+        "authorId": "602000000000002",
+        "to": "ben@laketech.example",
+        "content": "<p>Yes: Settings &gt; Data &gt; Export creates a ZIP of CSV files.</p>",
+        "contentType": "html",
+        "createdTime": "2026-11-06T09:00:00.000Z"
+      }
+    ],
+    "comments": [
+      {
+        "id": "607000000000001",
+        "ticketId": "605000000000001",
+        "commenterId": "602000000000001",
+        "content": "Duplicate confirmed; refund pending finance approval.",
+        "commentedTime": "2026-11-10T11:00:00.000Z"
+      }
+    ],
+    "articleCategories": [
+      {
+        "id": "608000000000001",
+        "name": "Billing"
+      },
+      {
+        "id": "608000000000002",
+        "name": "Security"
+      }
+    ],
+    "articles": [
+      {
+        "id": "609000000000001",
+        "title": "How refunds work",
+        "answer": "<p>Refunds go back to the original payment method within <strong>5-10 business days</strong>. Duplicate charges are refunded in full.</p>",
+        "summary": "Refund timelines and duplicate charges.",
+        "categoryId": "608000000000001",
+        "status": "Published",
+        "permalink": "how-refunds-work",
+        "tags": [
+          "refund",
+          "billing"
+        ],
+        "authorId": "602000000000001",
+        "createdTime": "2026-11-01T09:00:00.000Z",
+        "modifiedTime": "2026-11-03T09:00:00.000Z"
+      },
+      {
+        "id": "609000000000002",
+        "title": "Rotating your SSO certificate",
+        "answer": "<p>After rotating the IdP certificate, re-upload the metadata XML under Settings &gt; Security &gt; SSO.</p>",
+        "categoryId": "608000000000002",
+        "status": "Published",
+        "permalink": "rotating-sso-certificate",
+        "tags": [
+          "sso"
+        ],
+        "authorId": "602000000000002",
+        "createdTime": "2026-11-01T09:00:00.000Z",
+        "modifiedTime": "2026-11-01T09:00:00.000Z"
+      },
+      {
+        "id": "609000000000003",
+        "title": "Old refund policy",
+        "answer": "<p>Refunds take 30 days.</p>",
+        "categoryId": "608000000000001",
+        "status": "Draft",
+        "permalink": "old-refund-policy",
+        "authorId": "602000000000001",
+        "createdTime": "2026-11-01T09:00:00.000Z",
+        "modifiedTime": "2026-11-01T09:00:00.000Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "integration": "zohodesk",
+  "api": "Zoho Desk v1",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts",
+      "operationId": "getAccounts",
+      "summary": "List accounts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts/search",
+      "operationId": "searchAccounts",
+      "summary": "Search Accounts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts/{accountId}",
+      "operationId": "getAccount",
+      "summary": "Get Account"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/accounts/{accountId}/tickets",
+      "operationId": "getTicketsByAccount",
+      "summary": "List tickets by account"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/agents",
+      "operationId": "getAgents",
+      "summary": "Get Agents"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/agents/{agentId}",
+      "operationId": "getAgent",
+      "summary": "Get Agent"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/articles",
+      "operationId": "getArticles",
+      "summary": "List articles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/articles/search",
+      "operationId": "searchSolutions",
+      "summary": "Search Articles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/articles/{id}",
+      "operationId": "getArticle",
+      "summary": "Get article"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/contacts",
+      "operationId": "getContacts",
+      "summary": "List Contacts"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/contacts",
+      "operationId": "createContact",
+      "summary": "Create Contact"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/contacts/search",
+      "operationId": "searchContacts",
+      "summary": "Search Contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/contacts/{contactId}",
+      "operationId": "getContact",
+      "summary": "Get Contact"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/contacts/{contactId}/tickets",
+      "operationId": "getTicketsByContact",
+      "summary": "List tickets by contact"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/departments",
+      "operationId": "getDepartments",
+      "summary": "Get Departments"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/departments/{departmentId}",
+      "operationId": "getDepartment",
+      "summary": "Get Department"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/myinfo",
+      "operationId": "getMyInfo",
+      "summary": "Get My Information"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tickets",
+      "operationId": "getTickets",
+      "summary": "Get Tickets"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tickets",
+      "operationId": "createTicket",
+      "summary": "Create Ticket"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tickets/search",
+      "operationId": "searchTickets",
+      "summary": "Search Tickets"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tickets/{ticketId}",
+      "operationId": "getTicket",
+      "summary": "Get Ticket"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/tickets/{ticketId}",
+      "operationId": "updateTicket",
+      "summary": "Update Ticket"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tickets/{ticketId}/associateTag",
+      "operationId": "associateTagsToTicket",
+      "summary": "Associate Tag"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tickets/{ticketId}/comments",
+      "operationId": "getTicketComments",
+      "summary": "List all ticket comments"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tickets/{ticketId}/comments",
+      "operationId": "createTicketComment",
+      "summary": "Create ticket comment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tickets/{ticketId}/comments/{commentId}",
+      "operationId": "getTicketComment",
+      "summary": "Get ticket comment"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tickets/{ticketId}/conversations",
+      "operationId": "getTicketConversations",
+      "summary": "List conversations of a ticket"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tickets/{ticketId}/dissociateTag",
+      "operationId": "dissociateTagsFromTicket",
+      "summary": "Dissociate Tag"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tickets/{ticketId}/latestThread",
+      "operationId": "getLastThreadMessage",
+      "summary": "Get Latest thread"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tickets/{ticketId}/sendReply",
+      "operationId": "sendReply",
+      "summary": "Send Email Reply"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tickets/{ticketId}/tags",
+      "operationId": "getTagsByTicket",
+      "summary": "Get Tags in a Ticket"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tickets/{ticketId}/threads",
+      "operationId": "getThreads",
+      "summary": "List all threads"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tickets/{ticketId}/threads/{threadId}",
+      "operationId": "getThread",
+      "summary": "Get a thread"
+    }
+  ]
+}

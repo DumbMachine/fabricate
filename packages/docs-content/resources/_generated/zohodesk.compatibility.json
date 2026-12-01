@@ -1,0 +1,44 @@
+{
+  "api": "Zoho Desk API v1",
+  "environment": {
+    "label": "Acme Zoho Desk",
+    "manifest": "environments/acme-zohodesk.yaml",
+    "messages": 3
+  },
+  "integration": "zohodesk",
+  "modes": {
+    "direct": {
+      "messagesAfter": 2,
+      "messagesBefore": 1,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    },
+    "proxy": {
+      "messagesAfter": 2,
+      "messagesBefore": 1,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    }
+  },
+  "operationLabels": {
+    "read": "Search tickets and articles",
+    "write": "Reply to the SSO ticket",
+    "persistence": "Confirm persistence"
+  },
+  "verification": {
+    "kind": "curl",
+    "label": "HTTP client",
+    "client": "curl@8",
+    "title": "HTTP API verification"
+  },
+  "testedAt": "2026-12-01T14:14:00.753Z",
+  "testedCommit": "e9613c554319860406804e89277bccea3099992a"
+}
