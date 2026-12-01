@@ -439,6 +439,20 @@ func stripCodegenIncompatibilities(value any, stripExamples bool) {
 				delete(typed, key)
 				continue
 			}
+			// `type: any` is not a JSON Schema type; vendors (HighLevel) mean
+			// an unconstrained value, which is a schema without a type.
+			if key == "type" && child == "any" {
+				delete(typed, key)
+				continue
+			}
+			// A schema's `examples` must be an array; vendors (HighLevel)
+			// leave an object there, which kin-openapi refuses to load.
+			if key == "examples" && stripExamples && isSchemaNode(typed) {
+				if _, isArray := child.([]any); !isArray {
+					delete(typed, key)
+					continue
+				}
+			}
 			stripCodegenIncompatibilities(child, stripExamples)
 		}
 	case []any:
@@ -446,4 +460,21 @@ func stripCodegenIncompatibilities(value any, stripExamples bool) {
 			stripCodegenIncompatibilities(child, stripExamples)
 		}
 	}
+}
+
+// isSchemaNode reports whether an object looks like a JSON Schema rather than
+// a media type or parameter, which may carry an `examples` map.
+func isSchemaNode(node map[string]any) bool {
+	if _, ok := node["in"]; ok {
+		return false
+	}
+	if _, ok := node["schema"]; ok {
+		return false
+	}
+	for _, key := range []string{"type", "properties", "items", "allOf", "oneOf", "anyOf", "enum"} {
+		if _, ok := node[key]; ok {
+			return true
+		}
+	}
+	return false
 }
