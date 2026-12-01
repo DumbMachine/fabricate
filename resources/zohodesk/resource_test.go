@@ -267,12 +267,15 @@ func TestTicketLifecycleThreadsAndComments(t *testing.T) {
 		t.Logf("status %d", code)
 		t.Fatalf("new contact = %v", contacts)
 	}
-	code, reply := do(t, handler, http.MethodPost, "/api/v1/tickets/"+id+"/sendReply", `{"channel":"EMAIL","content":"<p>We added a travel notice. Please retry.</p>","contentType":"html"}`)
+	code, reply := do(t, handler, http.MethodPost, "/api/v1/tickets/"+id+"/sendReply", `{"channel":"EMAIL","fromEmailAddress":"support@acme.example","content":"<p>We added a travel notice. Please retry.</p>","contentType":"html"}`)
 	if code != 200 || reply["direction"] != "out" || reply["to"] != "rui@costa.example" {
 		t.Fatalf("reply = %d %v", code, reply)
 	}
-	if code, _ := do(t, handler, http.MethodPost, "/api/v1/tickets/"+id+"/sendReply", `{"channel":"EMAIL"}`); code != 422 {
+	if code, _ := do(t, handler, http.MethodPost, "/api/v1/tickets/"+id+"/sendReply", `{"channel":"EMAIL","fromEmailAddress":"support@acme.example"}`); code != 422 {
 		t.Fatalf("empty reply = %d", code)
+	}
+	if code, body := do(t, handler, http.MethodPost, "/api/v1/tickets/"+id+"/sendReply", `{"channel":"EMAIL","content":"no sender"}`); code != 422 || !strings.Contains(fmt.Sprint(body), "fromEmailAddress") {
+		t.Fatalf("email reply without fromEmailAddress = %d %v", code, body)
 	}
 	code, note := do(t, handler, http.MethodPost, "/api/v1/tickets/"+id+"/comments", `{"content":"Checked with the processor.","isPublic":false}`)
 	if code != 200 || note["isPublic"] != false || note["commenterId"] != "602000000000001" {
@@ -358,7 +361,7 @@ func TestTwoZohoDeskInstancesAreIsolated(t *testing.T) {
 	doc := loadScenario(t, "acme-desk.v1.json")
 	first := newTestHandler(t, openTestDB(t, doc), &testIDs{})
 	second := newTestHandler(t, openTestDB(t, doc), &testIDs{})
-	if code, _ := do(t, first, http.MethodPost, "/api/v1/tickets/605000000000001/sendReply", `{"channel":"EMAIL","content":"Refund approved."}`); code != 200 {
+	if code, _ := do(t, first, http.MethodPost, "/api/v1/tickets/605000000000001/sendReply", `{"channel":"EMAIL","fromEmailAddress":"support@acme.example","content":"Refund approved."}`); code != 200 {
 		t.Fatalf("reply = %d", code)
 	}
 	_, body := do(t, second, http.MethodGet, "/api/v1/tickets/605000000000001/threads", "")

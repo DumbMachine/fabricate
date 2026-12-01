@@ -45,7 +45,7 @@ call -G "$base/api/v1/tickets/search" --data-urlencode '_all=okta' | jq -e '.cou
 
 call -G "$base/api/v1/articles/search" --data-urlencode '_all=refund' | jq -e '.data[0].permalink == "how-refunds-work"' >/dev/null
 
-call -X POST "$base/api/v1/tickets/605000000000002/sendReply" -d '{"channel":"EMAIL","content":"Re-upload the IdP metadata after rotating the certificate.","contentType":"plainText"}' \
+call -X POST "$base/api/v1/tickets/605000000000002/sendReply" -d '{"channel":"EMAIL","fromEmailAddress":"support@acme.example","content":"Re-upload the IdP metadata after rotating the certificate.","contentType":"plainText"}' \
   | jq -e '.direction == "out" and .to == "ben@laketech.example"' >/dev/null
 
 call "$base/api/v1/tickets/605000000000002/threads" | jq -e '(.data | length) == 2 and .data[0].direction == "out"' >/dev/null

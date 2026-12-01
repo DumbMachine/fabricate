@@ -840,6 +840,11 @@ func (s *server) SendReply(ctx context.Context, request generated.SendReplyReque
 	if content == "" {
 		return invalid("content", "missing"), nil
 	}
+	// Email replies go out from one of the department's reply addresses;
+	// Zoho requires it (emailThreadSendReply.required).
+	if channel == "EMAIL" && strings.TrimSpace(str(fields, "fromEmailAddress")) == "" {
+		return invalid("fromEmailAddress", "missing"), nil
+	}
 	meta, err := s.meta(ctx)
 	if err != nil {
 		return nil, err
@@ -859,7 +864,7 @@ func (s *server) SendReply(ctx context.Context, request generated.SendReplyReque
 	}
 	contentType := orDefault(str(fields, "contentType"), "html")
 	th := thread{ID: id, TicketID: t.ID, Direction: "out", Channel: channel, AuthorType: "AGENT", AuthorID: me.ID,
-		FromEmail: orDefault(str(fields, "fromEmailAddress"), "support@"+meta["portalName"]+".zohodesk.com"), To: to,
+		FromEmail: str(fields, "fromEmailAddress"), To: to,
 		Content: content, ContentType: contentType, Private: query(ctx).Get("isPrivate") == "true", CreatedTime: s.now()}
 	if err := s.st().putThread(ctx, th); err != nil {
 		return nil, err
