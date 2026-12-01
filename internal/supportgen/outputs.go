@@ -512,10 +512,14 @@ func (w *World) answers() map[string]any {
 		}
 		list = append(list, a)
 	}
+	groups := map[string]string{}
+	for _, g := range p.Groups {
+		groups[g.ID] = g.Name
+	}
 	return map[string]any{
 		"pack": p.ID, "company": p.Company.Name, "first_day": p.Feed.FirstDay, "days": p.Feed.Days,
 		"support_lead": map[string]any{"name": w.Agents[0].Name, "email": w.Agents[0].Email},
-		"corrections":  p.Corrections, "tickets": list,
+		"groups":       groups, "corrections": p.Corrections, "tickets": list,
 	}
 }
 

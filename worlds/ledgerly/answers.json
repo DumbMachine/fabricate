@@ -52,6 +52,14 @@
   ],
   "days": 5,
   "first_day": "2026-11-30",
+  "groups": {
+    "accounts": "Accounts \u0026 Verification",
+    "business": "Business Banking",
+    "cards": "Cards",
+    "disputes": "Disputes",
+    "payments": "Payments",
+    "trust": "Trust \u0026 Safety"
+  },
   "pack": "ledgerly",
   "support_lead": {
     "email": "priya@ledgerly.example",
