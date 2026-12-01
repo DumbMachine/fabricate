@@ -18,11 +18,30 @@ import (
 	"net/url"
 	"path"
 	"strings"
+	"time"
 
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/oapi-codegen/runtime"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
+
+// Defines values for Active1.
+const (
+	N0 Active1 = 0
+	N1 Active1 = 1
+)
+
+// Valid indicates whether the value is a known member of the Active1 enum.
+func (e Active1) Valid() bool {
+	switch e {
+	case N0:
+		return true
+	case N1:
+		return true
+	default:
+		return false
+	}
+}
 
 // Defines values for ContentEncoding.
 const (
@@ -57,11 +76,226 @@ func (e Disposition) Valid() bool {
 	}
 }
 
+// Defines values for Editor1.
+const (
+	Code   Editor1 = "code"
+	Design Editor1 = "design"
+)
+
+// Valid indicates whether the value is a known member of the Editor1 enum.
+func (e Editor1) Valid() bool {
+	switch e {
+	case Code:
+		return true
+	case Design:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Generation1.
+const (
+	Generation1Dynamic Generation1 = "dynamic"
+	Generation1Legacy  Generation1 = "legacy"
+)
+
+// Valid indicates whether the value is a known member of the Generation1 enum.
+func (e Generation1) Valid() bool {
+	switch e {
+	case Generation1Dynamic:
+		return true
+	case Generation1Legacy:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Generations.
+const (
+	GenerationsDynamic       Generations = "dynamic"
+	GenerationsLegacy        Generations = "legacy"
+	GenerationsLegacydynamic Generations = "legacy,dynamic"
+)
+
+// Valid indicates whether the value is a known member of the Generations enum.
+func (e Generations) Valid() bool {
+	switch e {
+	case GenerationsDynamic:
+		return true
+	case GenerationsLegacy:
+		return true
+	case GenerationsLegacydynamic:
+		return true
+	default:
+		return false
+	}
+}
+
+// Active1 defines model for Active1.
+type Active1 int
+
+// BlocksResponse defines model for BlocksResponse.
+type BlocksResponse = []struct {
+	// Created A Unix timestamp indicating when the email address was added to the blocks list.
+	Created int `json:"created"`
+
+	// Email The email address that was added to the block list.
+	Email openapi_types.Email `json:"email"`
+
+	// Reason An explanation for the reason of the block.
+	Reason string `json:"reason"`
+
+	// Status The status of the block.
+	Status string `json:"status"`
+}
+
+// BounceResponse defines model for BounceResponse.
+type BounceResponse struct {
+	// Created The unix timestamp for when the bounce record was created at SendGrid.
+	Created *float32 `json:"created,omitempty"`
+
+	// Email The email address that was added to the bounce list.
+	Email *openapi_types.Email `json:"email,omitempty"`
+
+	// Reason The reason for the bounce. This typically will be a bounce code, an enhanced code, and a description.
+	Reason *string `json:"reason,omitempty"`
+
+	// Status Enhanced SMTP bounce response
+	Status *string `json:"status,omitempty"`
+}
+
+// ContactDetails defines model for ContactDetails.
+type ContactDetails struct {
+	UnderscoreMetadata  *SelfMetadata           `json:"_metadata,omitempty"`
+	AddressLine1        *string                 `json:"address_line_1,omitempty"`
+	AddressLine2        *string                 `json:"address_line_2,omitempty"`
+	AlternateEmails     *[]openapi_types.Email  `json:"alternate_emails,omitempty"`
+	AnonymousId         *string                 `json:"anonymous_id,omitempty"`
+	City                *string                 `json:"city,omitempty"`
+	Country             *string                 `json:"country,omitempty"`
+	CreatedAt           time.Time               `json:"created_at"`
+	CustomFields        *map[string]interface{} `json:"custom_fields,omitempty"`
+	Email               *openapi_types.Email    `json:"email,omitempty"`
+	ExternalId          *string                 `json:"external_id,omitempty"`
+	Facebook            *string                 `json:"facebook,omitempty"`
+	FirstName           *string                 `json:"first_name,omitempty"`
+	Id                  openapi_types.UUID      `json:"id"`
+	LastName            *string                 `json:"last_name,omitempty"`
+	Line                *string                 `json:"line,omitempty"`
+	ListIds             []openapi_types.UUID    `json:"list_ids"`
+	PhoneNumber         *string                 `json:"phone_number,omitempty"`
+	PhoneNumberId       *string                 `json:"phone_number_id,omitempty"`
+	PostalCode          *string                 `json:"postal_code,omitempty"`
+	SegmentIds          *[]openapi_types.UUID   `json:"segment_ids,omitempty"`
+	StateProvinceRegion *string                 `json:"state_province_region,omitempty"`
+	UniqueName          *string                 `json:"unique_name,omitempty"`
+	UpdatedAt           time.Time               `json:"updated_at"`
+	Whatsapp            *string                 `json:"whatsapp,omitempty"`
+}
+
+// ContactDetails3 defines model for ContactDetails3.
+type ContactDetails3 struct {
+	UnderscoreMetadata  *SelfMetadata           `json:"_metadata,omitempty"`
+	AddressLine1        *string                 `json:"address_line_1,omitempty"`
+	AddressLine2        *string                 `json:"address_line_2,omitempty"`
+	AlternateEmails     *[]string               `json:"alternate_emails,omitempty"`
+	AnonymousId         *string                 `json:"anonymous_id,omitempty"`
+	City                *string                 `json:"city,omitempty"`
+	Country             *string                 `json:"country,omitempty"`
+	CreatedAt           string                  `json:"created_at"`
+	CustomFields        *map[string]interface{} `json:"custom_fields,omitempty"`
+	Email               *string                 `json:"email,omitempty"`
+	ExternalId          *string                 `json:"external_id,omitempty"`
+	Facebook            *string                 `json:"facebook,omitempty"`
+	FirstName           *string                 `json:"first_name,omitempty"`
+	Id                  string                  `json:"id"`
+	LastName            *string                 `json:"last_name,omitempty"`
+	Line                *string                 `json:"line,omitempty"`
+	ListIds             []string                `json:"list_ids"`
+	PhoneNumber         *string                 `json:"phone_number,omitempty"`
+	PhoneNumberId       *string                 `json:"phone_number_id,omitempty"`
+	PostalCode          *string                 `json:"postal_code,omitempty"`
+	SegmentIds          []string                `json:"segment_ids"`
+	StateProvinceRegion *string                 `json:"state_province_region,omitempty"`
+	UniqueName          *string                 `json:"unique_name,omitempty"`
+	UpdatedAt           string                  `json:"updated_at"`
+	Whatsapp            *string                 `json:"whatsapp,omitempty"`
+}
+
+// ContactRequest defines model for ContactRequest.
+type ContactRequest struct {
+	// AddressLine1 The first line of the address.
+	AddressLine1 *string `json:"address_line_1,omitempty"`
+
+	// AddressLine2 An optional second line for the address.
+	AddressLine2 *string `json:"address_line_2,omitempty"`
+
+	// AlternateEmails Additional emails associated with the contact.
+	AlternateEmails *[]string `json:"alternate_emails,omitempty"`
+
+	// AnonymousId The contact's Anonymous ID.
+	AnonymousId *string `json:"anonymous_id,omitempty"`
+
+	// City The contact's city.
+	City *string `json:"city,omitempty"`
+
+	// Country The contact's country. Can be a full name or an abbreviation.
+	Country *string `json:"country,omitempty"`
+
+	// CustomFields An object of custom field IDs and the values you want to associate with those custom fields. You can retrieve the IDs of your custom fields from the [Get All Field Definitions endpoint](https://docs.sendgrid.com/api-reference/custom-fields/get-all-field-definitions).
+	CustomFields *struct {
+		// W1 The properties in this object are made up of a key (the custom field ID) and value you want associated with that custom field. For example `{"w1": "coffee"}`.
+		W1 *string `json:"w1,omitempty"`
+	} `json:"custom_fields,omitempty"`
+
+	// Email The contact's primary email. This is required to be a valid email.
+	Email *string `json:"email,omitempty"`
+
+	// ExternalId The contact's External ID.
+	ExternalId *string `json:"external_id,omitempty"`
+
+	// FirstName The contact's personal name.
+	FirstName *string `json:"first_name,omitempty"`
+
+	// LastName The contact's family name.
+	LastName *string `json:"last_name,omitempty"`
+
+	// PhoneNumberId The contact's Phone Number ID. This must be a valid phone number.
+	PhoneNumberId *string `json:"phone_number_id,omitempty"`
+
+	// PostalCode The contact's ZIP code or other postal code.
+	PostalCode *string `json:"postal_code,omitempty"`
+
+	// StateProvinceRegion The contact's state, province, or region.
+	StateProvinceRegion *string `json:"state_province_region,omitempty"`
+}
+
+// ContactsError defines model for ContactsError.
+type ContactsError struct {
+	ErrorId   *string `json:"error_id,omitempty"`
+	Field     *string `json:"field,omitempty"`
+	Message   string  `json:"message"`
+	Parameter *string `json:"parameter,omitempty"`
+}
+
 // ContentEncoding defines model for ContentEncoding.
 type ContentEncoding string
 
 // Disposition defines model for Disposition.
 type Disposition string
+
+// Editor1 defines model for Editor1.
+type Editor1 string
+
+// Error defines model for Error.
+type Error struct {
+	ErrorId   *string `json:"error_id,omitempty"`
+	Field     *string `json:"field,omitempty"`
+	Message   string  `json:"message"`
+	Parameter *string `json:"parameter,omitempty"`
+}
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
@@ -78,6 +312,26 @@ type ErrorResponse struct {
 
 	// Id When applicable, this property value will be an error ID.
 	Id *string `json:"id,omitempty"`
+}
+
+// Generation1 defines model for Generation1.
+type Generation1 string
+
+// Generations defines model for Generations.
+type Generations string
+
+// List defines model for List.
+type List struct {
+	UnderscoreMetadata *SelfMetadata `json:"_metadata,omitempty"`
+
+	// ContactCount The number of contacts currently stored on the list.
+	ContactCount *int `json:"contact_count,omitempty"`
+
+	// Id The generated ID for your list.
+	Id *string `json:"id,omitempty"`
+
+	// Name The name you gave your list.
+	Name *string `json:"name,omitempty"`
 }
 
 // MailBatchResponse defines model for MailBatchResponse.
@@ -104,14 +358,123 @@ type MailTo struct {
 	Name *string `json:"name,omitempty"`
 }
 
+// Metadata defines model for Metadata.
+type Metadata struct {
+	Count *int    `json:"count,omitempty"`
+	Next  *string `json:"next,omitempty"`
+	Prev  *string `json:"prev,omitempty"`
+	Self  *string `json:"self,omitempty"`
+}
+
+// SelfMetadata defines model for SelfMetadata.
+type SelfMetadata struct {
+	// Self A link to this object.
+	Self *string `json:"self,omitempty"`
+}
+
+// SpamReportsResponse defines model for SpamReportsResponse.
+type SpamReportsResponse = []struct {
+	// Created A Unix timestamp that indicates when the recipient marked your message as spam.
+	Created int `json:"created"`
+
+	// Email The email address of the recipient that marked your message as spam.
+	Email openapi_types.Email `json:"email"`
+
+	// Ip The IP address that the message was sent from.
+	Ip string `json:"ip"`
+}
+
+// TransactionalTemplate defines model for TransactionalTemplate.
+type TransactionalTemplate struct {
+	Generation Generation1 `json:"generation"`
+
+	// Id The ID of the transactional template.
+	Id openapi_types.UUID `json:"id"`
+
+	// Name The name for the transactional template.
+	Name string `json:"name"`
+
+	// UpdatedAt The date and time that this transactional template version was updated.
+	UpdatedAt string `json:"updated_at"`
+
+	// Versions The different versions of this transactional template.
+	Versions *[]TransactionalTemplatesVersionOutputLean `json:"versions,omitempty"`
+	Warning  *TransactionalTemplateWarning              `json:"warning,omitempty"`
+}
+
+// TransactionalTemplateWarning defines model for TransactionalTemplateWarning.
+type TransactionalTemplateWarning struct {
+	// Message Warning message for the user
+	Message *string `json:"message,omitempty"`
+}
+
+// TransactionalTemplatesTemplateLean defines model for TransactionalTemplatesTemplateLean.
+type TransactionalTemplatesTemplateLean struct {
+	Generation Generation1 `json:"generation"`
+
+	// Id The ID of the transactional template.
+	Id openapi_types.UUID `json:"id"`
+
+	// Name The name for the transactional template.
+	Name string `json:"name"`
+
+	// UpdatedAt The date and time that this transactional template version was updated.
+	UpdatedAt string `json:"updated_at"`
+
+	// Versions The different versions of this transactional template.
+	Versions *[]TransactionalTemplatesVersionOutputLean `json:"versions,omitempty"`
+}
+
+// TransactionalTemplatesVersionOutputLean defines model for TransactionalTemplatesVersionOutputLean.
+type TransactionalTemplatesVersionOutputLean struct {
+	Active *Active1 `json:"active,omitempty"`
+	Editor *Editor1 `json:"editor,omitempty"`
+
+	// GeneratePlainContent If true, plain_content is always generated from html_content. If false, plain_content is not altered.
+	GeneratePlainContent *bool `json:"generate_plain_content,omitempty"`
+
+	// HtmlContent The HTML content of the Design.
+	HtmlContent *string `json:"html_content,omitempty"`
+
+	// Id ID of the transactional template version.
+	Id *openapi_types.UUID `json:"id,omitempty"`
+
+	// Name Name of the transactional template version.
+	Name *string `json:"name,omitempty"`
+
+	// PlainContent Plain text content of the Design.
+	PlainContent *string `json:"plain_content,omitempty"`
+
+	// Subject Subject of the new transactional template version.
+	Subject *string `json:"subject,omitempty"`
+
+	// TemplateId ID of the transactional template.
+	TemplateId *string `json:"template_id,omitempty"`
+
+	// ThumbnailUrl A Thumbnail preview of the template's html content.
+	ThumbnailUrl *string `json:"thumbnail_url,omitempty"`
+
+	// UpdatedAt The date and time that this transactional template version was updated.
+	UpdatedAt *string `json:"updated_at,omitempty"`
+}
+
 // BatchId defines model for BatchId.
 type BatchId = string
+
+// EmailPartialMatch defines model for EmailPartialMatch.
+type EmailPartialMatch = string
 
 // MailBodyCompression defines model for MailBodyCompression.
 type MailBodyCompression = ContentEncoding
 
 // OnBehalfOf defines model for OnBehalfOf.
 type OnBehalfOf = string
+
+// PaginationCommonLimit defines model for PaginationCommonLimit.
+type PaginationCommonLimit = int
+
+// PaginationCommonOffset defines model for PaginationCommonOffset.
+type PaginationCommonOffset = int
 
 // MailBatch2xx defines model for MailBatch2xx.
 type MailBatch2xx = MailBatchResponse
@@ -133,6 +496,22 @@ type MailBatch405 = ErrorResponse
 
 // MailBatch500 defines model for MailBatch500.
 type MailBatch500 = ErrorResponse
+
+// MarketingContacts401 defines model for MarketingContacts401.
+type MarketingContacts401 = ErrorResponse
+
+// MarketingContacts403 defines model for MarketingContacts403.
+type MarketingContacts403 = ErrorResponse
+
+// MarketingContacts404 defines model for MarketingContacts404.
+type MarketingContacts404 = ErrorResponse
+
+// MarketingContacts500 defines model for MarketingContacts500.
+type MarketingContacts500 struct {
+	Errors *[]struct {
+		Message *string `json:"message,omitempty"`
+	} `json:"errors,omitempty"`
+}
 
 // PostMailSend400 defines model for PostMailSend400.
 type PostMailSend400 = ErrorResponse
@@ -354,6 +733,12 @@ type PostMailSend struct {
 	} `json:"tracking_settings,omitempty"`
 }
 
+// GetGlobalSuppressionParams defines parameters for GetGlobalSuppression.
+type GetGlobalSuppressionParams struct {
+	// OnBehalfOf Use the `on-behalf-of` header to make API calls for a particular Subuser through the parent account. You can use this header to automate bulk updates or to administer a Subuser without changing the authentication in your code. You will use the parent account's API key when using this header.
+	OnBehalfOf *OnBehalfOf `json:"on-behalf-of,omitempty"`
+}
+
 // CreateMailBatchParams defines parameters for CreateMailBatch.
 type CreateMailBatchParams struct {
 	// OnBehalfOf Use the `on-behalf-of` header to make API calls for a particular Subuser through the parent account. You can use this header to automate bulk updates or to administer a Subuser without changing the authentication in your code. You will use the parent account's API key when using this header.
@@ -571,11 +956,166 @@ type SendMailParams struct {
 	ContentEncoding *MailBodyCompression `json:"Content-Encoding,omitempty"`
 }
 
+// UpdateContactJSONBody defines parameters for UpdateContact.
+type UpdateContactJSONBody struct {
+	// Contacts One or more contacts objects that you intend to upsert. Each contact needs to include at least one of `email`, `phone_number_id`, `external_id`, or `anonymous_id` as an identifier.
+	Contacts []ContactRequest `json:"contacts"`
+
+	// ListIds An array of List ID strings that this contact will be added to.
+	ListIds *[]openapi_types.UUID `json:"list_ids,omitempty"`
+}
+
+// ListContactByEmailJSONBody defines parameters for ListContactByEmail.
+type ListContactByEmailJSONBody struct {
+	// AnonymousId The contact's Anonymous ID.
+	AnonymousId *string `json:"anonymous_id,omitempty"`
+
+	// Emails One or more primary and/or alternate email addresses to search for in your Marketing Campaigns contacts.
+	Emails []string `json:"emails"`
+
+	// ExternalId The contact's External ID.
+	ExternalId *string `json:"external_id,omitempty"`
+
+	// PhoneNumberId The contact's Phone Number ID. This is required to be a valid phone number.
+	PhoneNumberId *string `json:"phone_number_id,omitempty"`
+}
+
+// ListMarketingListParams defines parameters for ListMarketingList.
+type ListMarketingListParams struct {
+	// PageSize Maximum number of elements to return. Defaults to 100, returns 1000 max
+	PageSize  *float32 `form:"page_size,omitempty" json:"page_size,omitempty"`
+	PageToken *string  `form:"page_token,omitempty" json:"page_token,omitempty"`
+}
+
+// GetMarketingListParams defines parameters for GetMarketingList.
+type GetMarketingListParams struct {
+	// ContactSample Setting this parameter to the true  will cause the contact_sample to be returned
+	ContactSample *bool `form:"contact_sample,omitempty" json:"contact_sample,omitempty"`
+}
+
+// ListSuppressionBlockParams defines parameters for ListSuppressionBlock.
+type ListSuppressionBlockParams struct {
+	// StartTime The start of the time range when a blocked email was created (inclusive). This is a unix timestamp.
+	StartTime *int `form:"start_time,omitempty" json:"start_time,omitempty"`
+
+	// EndTime The end of the time range when a blocked email was created (inclusive). This is a unix timestamp.
+	EndTime *int `form:"end_time,omitempty" json:"end_time,omitempty"`
+
+	// Limit `limit` sets the page size, i.e. maximum number of items from the list to be returned for a single API request. If omitted, the default page size is used. The maximum page size for this endpoint is 500 items per page.
+	Limit *PaginationCommonLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset The number of items in the list to skip over before starting to retrieve the items for the requested page. The default `offset` of `0` represents the beginning of the list, i.e. the start of the first page. To request the second page of the list, set the `offset` to the page size as determined by `limit`. Use multiples of the page size as your `offset` to request further consecutive pages. E.g. assume your page size is set to `10`. An `offset` of `10` requests the second page, an `offset` of `20` requests the third page and so on, provided there are sufficiently many items in your list.
+	Offset *PaginationCommonOffset `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Email Specifies which records to return based on the records' associated email addresses. For example, `sales` returns records with email addresses that start with 'sales', such as `salesdepartment@example.com` or `sales@example.com`.  You can also use `%25` as a wildcard. For example, `%25market` returns records containing email addresses with the string 'market' anywhere in the email address, and `%25market%25tree` returns records containing email addresses with the string 'market' followed by the string 'tree'. Any reserved characters should be [percent-encoded](https://en.wikipedia.org/wiki/Percent-encoding#Reserved_characters), e.g., the `@` symbol should be encoded as `%40`.
+	Email *EmailPartialMatch `form:"email,omitempty" json:"email,omitempty"`
+
+	// OnBehalfOf Use the `on-behalf-of` header to make API calls for a particular Subuser through the parent account. You can use this header to automate bulk updates or to administer a Subuser without changing the authentication in your code. You will use the parent account's API key when using this header.
+	OnBehalfOf *OnBehalfOf `json:"on-behalf-of,omitempty"`
+}
+
+// GetSuppressionBlockParams defines parameters for GetSuppressionBlock.
+type GetSuppressionBlockParams struct {
+	// OnBehalfOf Use the `on-behalf-of` header to make API calls for a particular Subuser through the parent account. You can use this header to automate bulk updates or to administer a Subuser without changing the authentication in your code. You will use the parent account's API key when using this header.
+	OnBehalfOf *OnBehalfOf `json:"on-behalf-of,omitempty"`
+}
+
+// ListSuppressionBouncesParams defines parameters for ListSuppressionBounces.
+type ListSuppressionBouncesParams struct {
+	// StartTime Refers start of the time range in unix timestamp when a bounce was created (inclusive).
+	StartTime *int `form:"start_time,omitempty" json:"start_time,omitempty"`
+
+	// EndTime Refers end of the time range in unix timestamp when a bounce was created (inclusive).
+	EndTime *int `form:"end_time,omitempty" json:"end_time,omitempty"`
+
+	// Limit `limit` sets the page size, i.e. maximum number of items from the list to be returned for a single API request. If omitted, the default page size is used. The maximum page size for this endpoint is 500 items per page.
+	Limit *PaginationCommonLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset The number of items in the list to skip over before starting to retrieve the items for the requested page. The default `offset` of `0` represents the beginning of the list, i.e. the start of the first page. To request the second page of the list, set the `offset` to the page size as determined by `limit`. Use multiples of the page size as your `offset` to request further consecutive pages. E.g. assume your page size is set to `10`. An `offset` of `10` requests the second page, an `offset` of `20` requests the third page and so on, provided there are sufficiently many items in your list.
+	Offset *PaginationCommonOffset `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Email Specifies which records to return based on the records' associated email addresses. For example, `sales` returns records with email addresses that start with 'sales', such as `salesdepartment@example.com` or `sales@example.com`.  You can also use `%25` as a wildcard. For example, `%25market` returns records containing email addresses with the string 'market' anywhere in the email address, and `%25market%25tree` returns records containing email addresses with the string 'market' followed by the string 'tree'. Any reserved characters should be [percent-encoded](https://en.wikipedia.org/wiki/Percent-encoding#Reserved_characters), e.g., the `@` symbol should be encoded as `%40`.
+	Email  *EmailPartialMatch `form:"email,omitempty" json:"email,omitempty"`
+	Accept string             `json:"Accept"`
+
+	// OnBehalfOf Use the `on-behalf-of` header to make API calls for a particular Subuser through the parent account. You can use this header to automate bulk updates or to administer a Subuser without changing the authentication in your code. You will use the parent account's API key when using this header.
+	OnBehalfOf *OnBehalfOf `json:"on-behalf-of,omitempty"`
+}
+
+// DeleteSuppressionBounceParams defines parameters for DeleteSuppressionBounce.
+type DeleteSuppressionBounceParams struct {
+	// OnBehalfOf Use the `on-behalf-of` header to make API calls for a particular Subuser through the parent account. You can use this header to automate bulk updates or to administer a Subuser without changing the authentication in your code. You will use the parent account's API key when using this header.
+	OnBehalfOf *OnBehalfOf `json:"on-behalf-of,omitempty"`
+}
+
+// GetSuppressionBouncesParams defines parameters for GetSuppressionBounces.
+type GetSuppressionBouncesParams struct {
+	// OnBehalfOf Use the `on-behalf-of` header to make API calls for a particular Subuser through the parent account. You can use this header to automate bulk updates or to administer a Subuser without changing the authentication in your code. You will use the parent account's API key when using this header.
+	OnBehalfOf *OnBehalfOf `json:"on-behalf-of,omitempty"`
+}
+
+// ListSpamReportParams defines parameters for ListSpamReport.
+type ListSpamReportParams struct {
+	// StartTime The start of the time range when a spam report was created (inclusive). This is a unix timestamp.
+	StartTime *int `form:"start_time,omitempty" json:"start_time,omitempty"`
+
+	// EndTime The end of the time range when a spam report was created (inclusive). This is a unix timestamp.
+	EndTime *int `form:"end_time,omitempty" json:"end_time,omitempty"`
+
+	// Limit `limit` sets the page size, i.e. maximum number of items from the list to be returned for a single API request. If omitted, the default page size is used. The maximum page size for this endpoint is 500 items per page.
+	Limit *PaginationCommonLimit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset The number of items in the list to skip over before starting to retrieve the items for the requested page. The default `offset` of `0` represents the beginning of the list, i.e. the start of the first page. To request the second page of the list, set the `offset` to the page size as determined by `limit`. Use multiples of the page size as your `offset` to request further consecutive pages. E.g. assume your page size is set to `10`. An `offset` of `10` requests the second page, an `offset` of `20` requests the third page and so on, provided there are sufficiently many items in your list.
+	Offset *PaginationCommonOffset `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Email Specifies which records to return based on the records' associated email addresses. For example, `sales` returns records with email addresses that start with 'sales', such as `salesdepartment@example.com` or `sales@example.com`.  You can also use `%25` as a wildcard. For example, `%25market` returns records containing email addresses with the string 'market' anywhere in the email address, and `%25market%25tree` returns records containing email addresses with the string 'market' followed by the string 'tree'. Any reserved characters should be [percent-encoded](https://en.wikipedia.org/wiki/Percent-encoding#Reserved_characters), e.g., the `@` symbol should be encoded as `%40`.
+	Email *EmailPartialMatch `form:"email,omitempty" json:"email,omitempty"`
+
+	// OnBehalfOf Use the `on-behalf-of` header to make API calls for a particular Subuser through the parent account. You can use this header to automate bulk updates or to administer a Subuser without changing the authentication in your code. You will use the parent account's API key when using this header.
+	OnBehalfOf *OnBehalfOf `json:"on-behalf-of,omitempty"`
+}
+
+// GetSpamReportParams defines parameters for GetSpamReport.
+type GetSpamReportParams struct {
+	// OnBehalfOf Use the `on-behalf-of` header to make API calls for a particular Subuser through the parent account. You can use this header to automate bulk updates or to administer a Subuser without changing the authentication in your code. You will use the parent account's API key when using this header.
+	OnBehalfOf *OnBehalfOf `json:"on-behalf-of,omitempty"`
+}
+
+// ListTemplateParams defines parameters for ListTemplate.
+type ListTemplateParams struct {
+	// Generations Comma-delimited list specifying which generations of templates to return. Options are `legacy`, `dynamic` or `legacy,dynamic`.
+	Generations *Generations `form:"generations,omitempty" json:"generations,omitempty"`
+
+	// PageSize The number of templates to be returned in each page of results
+	PageSize float32 `form:"page_size" json:"page_size"`
+
+	// PageToken A token corresponding to a specific page of results, as provided by metadata
+	PageToken *string `form:"page_token,omitempty" json:"page_token,omitempty"`
+
+	// OnBehalfOf Use the `on-behalf-of` header to make API calls for a particular Subuser through the parent account. You can use this header to automate bulk updates or to administer a Subuser without changing the authentication in your code. You will use the parent account's API key when using this header.
+	OnBehalfOf *OnBehalfOf `json:"on-behalf-of,omitempty"`
+}
+
+// GetTemplateParams defines parameters for GetTemplate.
+type GetTemplateParams struct {
+	// OnBehalfOf Use the `on-behalf-of` header to make API calls for a particular Subuser through the parent account. You can use this header to automate bulk updates or to administer a Subuser without changing the authentication in your code. You will use the parent account's API key when using this header.
+	OnBehalfOf *OnBehalfOf `json:"on-behalf-of,omitempty"`
+}
+
 // SendMailJSONRequestBody defines body for SendMail for application/json ContentType.
 type SendMailJSONRequestBody SendMailJSONBody
 
+// UpdateContactJSONRequestBody defines body for UpdateContact for application/json ContentType.
+type UpdateContactJSONRequestBody UpdateContactJSONBody
+
+// ListContactByEmailJSONRequestBody defines body for ListContactByEmail for application/json ContentType.
+type ListContactByEmailJSONRequestBody ListContactByEmailJSONBody
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
+	// GetGlobalSuppression Retrieve a Global Suppression
+	// (GET /v3/asm/suppressions/global/{email})
+	GetGlobalSuppression(w http.ResponseWriter, r *http.Request, email string, params GetGlobalSuppressionParams)
 	// CreateMailBatch Create a batch ID.
 	// (POST /v3/mail/batch)
 	CreateMailBatch(w http.ResponseWriter, r *http.Request, params CreateMailBatchParams)
@@ -585,6 +1125,48 @@ type ServerInterface interface {
 	// SendMail Send Email with Twilio SendGrid.
 	// (POST /v3/mail/send)
 	SendMail(w http.ResponseWriter, r *http.Request, params SendMailParams)
+	// UpdateContact Add or Update a Contact
+	// (PUT /v3/marketing/contacts)
+	UpdateContact(w http.ResponseWriter, r *http.Request)
+	// ListContactByEmail Get Contacts by Emails
+	// (POST /v3/marketing/contacts/search/emails)
+	ListContactByEmail(w http.ResponseWriter, r *http.Request)
+	// GetContact Get a Contact by ID
+	// (GET /v3/marketing/contacts/{id})
+	GetContact(w http.ResponseWriter, r *http.Request, id string)
+	// ListMarketingList Get All Lists
+	// (GET /v3/marketing/lists)
+	ListMarketingList(w http.ResponseWriter, r *http.Request, params ListMarketingListParams)
+	// GetMarketingList Get a List by ID
+	// (GET /v3/marketing/lists/{id})
+	GetMarketingList(w http.ResponseWriter, r *http.Request, id string, params GetMarketingListParams)
+	// ListSuppressionBlock Retrieve all blocks
+	// (GET /v3/suppression/blocks)
+	ListSuppressionBlock(w http.ResponseWriter, r *http.Request, params ListSuppressionBlockParams)
+	// GetSuppressionBlock Retrieve a specific block
+	// (GET /v3/suppression/blocks/{email})
+	GetSuppressionBlock(w http.ResponseWriter, r *http.Request, email openapi_types.Email, params GetSuppressionBlockParams)
+	// ListSuppressionBounces Retrieve all bounces
+	// (GET /v3/suppression/bounces)
+	ListSuppressionBounces(w http.ResponseWriter, r *http.Request, params ListSuppressionBouncesParams)
+	// DeleteSuppressionBounce Delete a bounce
+	// (DELETE /v3/suppression/bounces/{email})
+	DeleteSuppressionBounce(w http.ResponseWriter, r *http.Request, email openapi_types.Email, params DeleteSuppressionBounceParams)
+	// GetSuppressionBounces Retrieve a Bounce
+	// (GET /v3/suppression/bounces/{email})
+	GetSuppressionBounces(w http.ResponseWriter, r *http.Request, email openapi_types.Email, params GetSuppressionBouncesParams)
+	// ListSpamReport Retrieve all spam reports
+	// (GET /v3/suppression/spam_reports)
+	ListSpamReport(w http.ResponseWriter, r *http.Request, params ListSpamReportParams)
+	// GetSpamReport Retrieve a specific spam report
+	// (GET /v3/suppression/spam_reports/{email})
+	GetSpamReport(w http.ResponseWriter, r *http.Request, email openapi_types.Email, params GetSpamReportParams)
+	// ListTemplate Retrieve paged transactional templates.
+	// (GET /v3/templates)
+	ListTemplate(w http.ResponseWriter, r *http.Request, params ListTemplateParams)
+	// GetTemplate Retrieve a single transactional template.
+	// (GET /v3/templates/{template_id})
+	GetTemplate(w http.ResponseWriter, r *http.Request, templateId string, params GetTemplateParams)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -595,6 +1177,56 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// GetGlobalSuppression operation middleware
+func (siw *ServerInterfaceWrapper) GetGlobalSuppression(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "email" -------------
+	var email string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "email", r.PathValue("email"), &email, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "email", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetGlobalSuppressionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "on-behalf-of" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("on-behalf-of")]; found {
+		var OnBehalfOf OnBehalfOf
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "on-behalf-of", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "on-behalf-of", valueList[0], &OnBehalfOf, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "on-behalf-of", Err: err})
+			return
+		}
+
+		params.OnBehalfOf = &OnBehalfOf
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetGlobalSuppression(w, r, email, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // CreateMailBatch operation middleware
 func (siw *ServerInterfaceWrapper) CreateMailBatch(w http.ResponseWriter, r *http.Request) {
@@ -728,6 +1360,819 @@ func (siw *ServerInterfaceWrapper) SendMail(w http.ResponseWriter, r *http.Reque
 	handler.ServeHTTP(w, r)
 }
 
+// UpdateContact operation middleware
+func (siw *ServerInterfaceWrapper) UpdateContact(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateContact(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListContactByEmail operation middleware
+func (siw *ServerInterfaceWrapper) ListContactByEmail(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListContactByEmail(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetContact operation middleware
+func (siw *ServerInterfaceWrapper) GetContact(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetContact(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListMarketingList operation middleware
+func (siw *ServerInterfaceWrapper) ListMarketingList(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListMarketingListParams
+
+	// ------------- Optional query parameter "page_size" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page_size", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "number", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page_size"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page_size", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "page_token" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page_token", r.URL.Query(), &params.PageToken, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page_token"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page_token", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListMarketingList(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetMarketingList operation middleware
+func (siw *ServerInterfaceWrapper) GetMarketingList(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetMarketingListParams
+
+	// ------------- Optional query parameter "contact_sample" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "contact_sample", r.URL.Query(), &params.ContactSample, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "contact_sample"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "contact_sample", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetMarketingList(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListSuppressionBlock operation middleware
+func (siw *ServerInterfaceWrapper) ListSuppressionBlock(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListSuppressionBlockParams
+
+	// ------------- Optional query parameter "start_time" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "start_time", r.URL.Query(), &params.StartTime, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "start_time"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "start_time", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "end_time" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "end_time", r.URL.Query(), &params.EndTime, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "end_time"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "end_time", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "offset" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "offset", r.URL.Query(), &params.Offset, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "offset"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "offset", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "email" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "email", r.URL.Query(), &params.Email, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "email"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "email", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "on-behalf-of" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("on-behalf-of")]; found {
+		var OnBehalfOf OnBehalfOf
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "on-behalf-of", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "on-behalf-of", valueList[0], &OnBehalfOf, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "on-behalf-of", Err: err})
+			return
+		}
+
+		params.OnBehalfOf = &OnBehalfOf
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListSuppressionBlock(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetSuppressionBlock operation middleware
+func (siw *ServerInterfaceWrapper) GetSuppressionBlock(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "email" -------------
+	var email openapi_types.Email
+
+	err = runtime.BindStyledParameterWithOptions("simple", "email", r.PathValue("email"), &email, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "email", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "email", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSuppressionBlockParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "on-behalf-of" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("on-behalf-of")]; found {
+		var OnBehalfOf OnBehalfOf
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "on-behalf-of", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "on-behalf-of", valueList[0], &OnBehalfOf, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "on-behalf-of", Err: err})
+			return
+		}
+
+		params.OnBehalfOf = &OnBehalfOf
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSuppressionBlock(w, r, email, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListSuppressionBounces operation middleware
+func (siw *ServerInterfaceWrapper) ListSuppressionBounces(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListSuppressionBouncesParams
+
+	// ------------- Optional query parameter "start_time" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "start_time", r.URL.Query(), &params.StartTime, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "start_time"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "start_time", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "end_time" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "end_time", r.URL.Query(), &params.EndTime, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "end_time"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "end_time", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "offset" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "offset", r.URL.Query(), &params.Offset, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "offset"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "offset", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "email" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "email", r.URL.Query(), &params.Email, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "email"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "email", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Required header parameter "Accept" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Accept")]; found {
+		var Accept string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Accept", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Accept", valueList[0], &Accept, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Accept", Err: err})
+			return
+		}
+
+		params.Accept = Accept
+
+	} else {
+		err := fmt.Errorf("Header parameter Accept is required, but not found")
+		siw.ErrorHandlerFunc(w, r, &RequiredHeaderError{ParamName: "Accept", Err: err})
+		return
+	}
+
+	// ------------- Optional header parameter "on-behalf-of" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("on-behalf-of")]; found {
+		var OnBehalfOf OnBehalfOf
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "on-behalf-of", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "on-behalf-of", valueList[0], &OnBehalfOf, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "on-behalf-of", Err: err})
+			return
+		}
+
+		params.OnBehalfOf = &OnBehalfOf
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListSuppressionBounces(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteSuppressionBounce operation middleware
+func (siw *ServerInterfaceWrapper) DeleteSuppressionBounce(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "email" -------------
+	var email openapi_types.Email
+
+	err = runtime.BindStyledParameterWithOptions("simple", "email", r.PathValue("email"), &email, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "email", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "email", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteSuppressionBounceParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "on-behalf-of" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("on-behalf-of")]; found {
+		var OnBehalfOf OnBehalfOf
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "on-behalf-of", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "on-behalf-of", valueList[0], &OnBehalfOf, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "on-behalf-of", Err: err})
+			return
+		}
+
+		params.OnBehalfOf = &OnBehalfOf
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteSuppressionBounce(w, r, email, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetSuppressionBounces operation middleware
+func (siw *ServerInterfaceWrapper) GetSuppressionBounces(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "email" -------------
+	var email openapi_types.Email
+
+	err = runtime.BindStyledParameterWithOptions("simple", "email", r.PathValue("email"), &email, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "email", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "email", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSuppressionBouncesParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "on-behalf-of" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("on-behalf-of")]; found {
+		var OnBehalfOf OnBehalfOf
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "on-behalf-of", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "on-behalf-of", valueList[0], &OnBehalfOf, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "on-behalf-of", Err: err})
+			return
+		}
+
+		params.OnBehalfOf = &OnBehalfOf
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSuppressionBounces(w, r, email, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListSpamReport operation middleware
+func (siw *ServerInterfaceWrapper) ListSpamReport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListSpamReportParams
+
+	// ------------- Optional query parameter "start_time" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "start_time", r.URL.Query(), &params.StartTime, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "start_time"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "start_time", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "end_time" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "end_time", r.URL.Query(), &params.EndTime, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "end_time"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "end_time", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "offset" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "offset", r.URL.Query(), &params.Offset, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "offset"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "offset", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "email" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "email", r.URL.Query(), &params.Email, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "email"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "email", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "on-behalf-of" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("on-behalf-of")]; found {
+		var OnBehalfOf OnBehalfOf
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "on-behalf-of", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "on-behalf-of", valueList[0], &OnBehalfOf, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "on-behalf-of", Err: err})
+			return
+		}
+
+		params.OnBehalfOf = &OnBehalfOf
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListSpamReport(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetSpamReport operation middleware
+func (siw *ServerInterfaceWrapper) GetSpamReport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "email" -------------
+	var email openapi_types.Email
+
+	err = runtime.BindStyledParameterWithOptions("simple", "email", r.PathValue("email"), &email, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "email", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "email", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSpamReportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "on-behalf-of" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("on-behalf-of")]; found {
+		var OnBehalfOf OnBehalfOf
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "on-behalf-of", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "on-behalf-of", valueList[0], &OnBehalfOf, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "on-behalf-of", Err: err})
+			return
+		}
+
+		params.OnBehalfOf = &OnBehalfOf
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSpamReport(w, r, email, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListTemplate operation middleware
+func (siw *ServerInterfaceWrapper) ListTemplate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListTemplateParams
+
+	// ------------- Optional query parameter "generations" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "generations", r.URL.Query(), &params.Generations, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "generations"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "generations", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "page_size" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "page_size", r.URL.Query(), &params.PageSize, runtime.BindQueryParameterOptions{Type: "number", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page_size"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page_size", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "page_token" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page_token", r.URL.Query(), &params.PageToken, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page_token"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page_token", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "on-behalf-of" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("on-behalf-of")]; found {
+		var OnBehalfOf OnBehalfOf
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "on-behalf-of", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "on-behalf-of", valueList[0], &OnBehalfOf, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "on-behalf-of", Err: err})
+			return
+		}
+
+		params.OnBehalfOf = &OnBehalfOf
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListTemplate(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetTemplate operation middleware
+func (siw *ServerInterfaceWrapper) GetTemplate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "template_id" -------------
+	var templateId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "template_id", r.PathValue("template_id"), &templateId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "template_id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetTemplateParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "on-behalf-of" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("on-behalf-of")]; found {
+		var OnBehalfOf OnBehalfOf
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "on-behalf-of", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "on-behalf-of", valueList[0], &OnBehalfOf, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "on-behalf-of", Err: err})
+			return
+		}
+
+		params.OnBehalfOf = &OnBehalfOf
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetTemplate(w, r, templateId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 type UnescapedCookieParamError struct {
 	ParamName string
 	Err       error
@@ -848,9 +2293,24 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 		ErrorHandlerFunc:   options.ErrorHandlerFunc,
 	}
 
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/asm/suppressions/global/{email}", wrapper.GetGlobalSuppression)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v3/mail/batch", wrapper.CreateMailBatch)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/mail/batch/{batch_id}", wrapper.GetMailBatch)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v3/mail/send", wrapper.SendMail)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v3/marketing/contacts", wrapper.UpdateContact)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v3/marketing/contacts/search/emails", wrapper.ListContactByEmail)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/marketing/contacts/{id}", wrapper.GetContact)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/marketing/lists", wrapper.ListMarketingList)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/marketing/lists/{id}", wrapper.GetMarketingList)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/suppression/blocks", wrapper.ListSuppressionBlock)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/suppression/blocks/{email}", wrapper.GetSuppressionBlock)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/suppression/bounces", wrapper.ListSuppressionBounces)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v3/suppression/bounces/{email}", wrapper.DeleteSuppressionBounce)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/suppression/bounces/{email}", wrapper.GetSuppressionBounces)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/suppression/spam_reports", wrapper.ListSpamReport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/suppression/spam_reports/{email}", wrapper.GetSpamReport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/templates", wrapper.ListTemplate)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v3/templates/{template_id}", wrapper.GetTemplate)
 
 	return m
 }
@@ -869,6 +2329,18 @@ type MailBatch405JSONResponse ErrorResponse
 
 type MailBatch500JSONResponse ErrorResponse
 
+type MarketingContacts401JSONResponse ErrorResponse
+
+type MarketingContacts403JSONResponse ErrorResponse
+
+type MarketingContacts404JSONResponse ErrorResponse
+
+type MarketingContacts500JSONResponse struct {
+	Errors *[]struct {
+		Message *string `json:"message,omitempty"`
+	} `json:"errors,omitempty"`
+}
+
 type PostMailSend400JSONResponse ErrorResponse
 
 type PostMailSend401JSONResponse ErrorResponse
@@ -882,6 +2354,32 @@ type PostMailSend405JSONResponse ErrorResponse
 type PostMailSend413JSONResponse ErrorResponse
 
 type PostMailSend500JSONResponse ErrorResponse
+
+type GetGlobalSuppressionRequestObject struct {
+	Email  string `json:"email"`
+	Params GetGlobalSuppressionParams
+}
+
+type GetGlobalSuppressionResponseObject interface {
+	VisitGetGlobalSuppressionResponse(w http.ResponseWriter) error
+}
+
+type GetGlobalSuppression200JSONResponse struct {
+	// RecipientEmail The email address that is globally suppressed. This will be an empty object if the email address you included in your call is not globally suppressed.
+	RecipientEmail openapi_types.Email `json:"recipient_email"`
+}
+
+func (response GetGlobalSuppression200JSONResponse) VisitGetGlobalSuppressionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
 
 type CreateMailBatchRequestObject struct {
 	Params CreateMailBatchParams
@@ -1197,8 +2695,617 @@ func (response SendMail500JSONResponse) VisitSendMailResponse(w http.ResponseWri
 	return err
 }
 
+type UpdateContactRequestObject struct {
+	Body *UpdateContactJSONRequestBody
+}
+
+type UpdateContactResponseObject interface {
+	VisitUpdateContactResponse(w http.ResponseWriter) error
+}
+
+type UpdateContact202JSONResponse struct {
+	// JobId Indicates that the contacts are queued for processing. Check the job status with the "Import Contacts Status" endpoint.
+	JobId *string `json:"job_id,omitempty"`
+}
+
+func (response UpdateContact202JSONResponse) VisitUpdateContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(202)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContact400JSONResponse struct {
+	Errors *[]ContactsError `json:"errors,omitempty"`
+}
+
+func (response UpdateContact400JSONResponse) VisitUpdateContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContact401JSONResponse struct {
+	MarketingContacts401JSONResponse
+}
+
+func (response UpdateContact401JSONResponse) VisitUpdateContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContact403JSONResponse struct {
+	MarketingContacts403JSONResponse
+}
+
+func (response UpdateContact403JSONResponse) VisitUpdateContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContact404JSONResponse struct {
+	MarketingContacts404JSONResponse
+}
+
+func (response UpdateContact404JSONResponse) VisitUpdateContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContact500JSONResponse struct {
+	MarketingContacts500JSONResponse
+}
+
+func (response UpdateContact500JSONResponse) VisitUpdateContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactByEmailRequestObject struct {
+	Body *ListContactByEmailJSONRequestBody
+}
+
+type ListContactByEmailResponseObject interface {
+	VisitListContactByEmailResponse(w http.ResponseWriter) error
+}
+
+type ListContactByEmail200JSONResponse struct {
+	Result *map[string]interface{} `json:"result,omitempty"`
+}
+
+func (response ListContactByEmail200JSONResponse) VisitListContactByEmailResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactByEmail400JSONResponse ErrorResponse
+
+func (response ListContactByEmail400JSONResponse) VisitListContactByEmailResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactByEmail401JSONResponse struct {
+	MarketingContacts401JSONResponse
+}
+
+func (response ListContactByEmail401JSONResponse) VisitListContactByEmailResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactByEmail403JSONResponse struct {
+	MarketingContacts403JSONResponse
+}
+
+func (response ListContactByEmail403JSONResponse) VisitListContactByEmailResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactByEmail404JSONResponse ErrorResponse
+
+func (response ListContactByEmail404JSONResponse) VisitListContactByEmailResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactByEmail500JSONResponse struct {
+	Errors *[]struct {
+		Message *string `json:"message,omitempty"`
+	} `json:"errors,omitempty"`
+}
+
+func (response ListContactByEmail500JSONResponse) VisitListContactByEmailResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactRequestObject struct {
+	Id string `json:"id"`
+}
+
+type GetContactResponseObject interface {
+	VisitGetContactResponse(w http.ResponseWriter) error
+}
+
+type GetContact200JSONResponse ContactDetails3
+
+func (response GetContact200JSONResponse) VisitGetContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContact401JSONResponse struct {
+	MarketingContacts401JSONResponse
+}
+
+func (response GetContact401JSONResponse) VisitGetContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContact403JSONResponse struct {
+	MarketingContacts403JSONResponse
+}
+
+func (response GetContact403JSONResponse) VisitGetContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContact404Response struct {
+}
+
+func (response GetContact404Response) VisitGetContactResponse(w http.ResponseWriter) error {
+	w.WriteHeader(404)
+	return nil
+}
+
+type GetContact500JSONResponse struct {
+	MarketingContacts500JSONResponse
+}
+
+func (response GetContact500JSONResponse) VisitGetContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMarketingListRequestObject struct {
+	Params ListMarketingListParams
+}
+
+type ListMarketingListResponseObject interface {
+	VisitListMarketingListResponse(w http.ResponseWriter) error
+}
+
+type ListMarketingList200JSONResponse struct {
+	UnderscoreMetadata *Metadata `json:"_metadata,omitempty"`
+	Result             *[]List   `json:"result,omitempty"`
+}
+
+func (response ListMarketingList200JSONResponse) VisitListMarketingListResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetMarketingListRequestObject struct {
+	Id     string `json:"id"`
+	Params GetMarketingListParams
+}
+
+type GetMarketingListResponseObject interface {
+	VisitGetMarketingListResponse(w http.ResponseWriter) error
+}
+
+type GetMarketingList200JSONResponse struct {
+	UnderscoreMetadata *SelfMetadata `json:"_metadata,omitempty"`
+
+	// ContactCount The number of contacts currently stored on the list.
+	ContactCount  *int            `json:"contact_count,omitempty"`
+	ContactSample *ContactDetails `json:"contact_sample,omitempty"`
+
+	// Id The generated ID for your list.
+	Id *string `json:"id,omitempty"`
+
+	// Name The name you gave your list.
+	Name *string `json:"name,omitempty"`
+}
+
+func (response GetMarketingList200JSONResponse) VisitGetMarketingListResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetMarketingList404JSONResponse []Error
+
+func (response GetMarketingList404JSONResponse) VisitGetMarketingListResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSuppressionBlockRequestObject struct {
+	Params ListSuppressionBlockParams
+}
+
+type ListSuppressionBlockResponseObject interface {
+	VisitListSuppressionBlockResponse(w http.ResponseWriter) error
+}
+
+type ListSuppressionBlock200JSONResponse BlocksResponse
+
+func (response ListSuppressionBlock200JSONResponse) VisitListSuppressionBlockResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSuppressionBlockRequestObject struct {
+	Email  openapi_types.Email `json:"email"`
+	Params GetSuppressionBlockParams
+}
+
+type GetSuppressionBlockResponseObject interface {
+	VisitGetSuppressionBlockResponse(w http.ResponseWriter) error
+}
+
+type GetSuppressionBlock200JSONResponse BlocksResponse
+
+func (response GetSuppressionBlock200JSONResponse) VisitGetSuppressionBlockResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSuppressionBouncesRequestObject struct {
+	Params ListSuppressionBouncesParams
+}
+
+type ListSuppressionBouncesResponseObject interface {
+	VisitListSuppressionBouncesResponse(w http.ResponseWriter) error
+}
+
+type ListSuppressionBounces200JSONResponse []BounceResponse
+
+func (response ListSuppressionBounces200JSONResponse) VisitListSuppressionBouncesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSuppressionBounces401JSONResponse ErrorResponse
+
+func (response ListSuppressionBounces401JSONResponse) VisitListSuppressionBouncesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSuppressionBounceRequestObject struct {
+	Email  openapi_types.Email `json:"email"`
+	Params DeleteSuppressionBounceParams
+}
+
+type DeleteSuppressionBounceResponseObject interface {
+	VisitDeleteSuppressionBounceResponse(w http.ResponseWriter) error
+}
+
+type DeleteSuppressionBounce204Response struct {
+}
+
+func (response DeleteSuppressionBounce204Response) VisitDeleteSuppressionBounceResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteSuppressionBounce401JSONResponse ErrorResponse
+
+func (response DeleteSuppressionBounce401JSONResponse) VisitDeleteSuppressionBounceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSuppressionBouncesRequestObject struct {
+	Email  openapi_types.Email `json:"email"`
+	Params GetSuppressionBouncesParams
+}
+
+type GetSuppressionBouncesResponseObject interface {
+	VisitGetSuppressionBouncesResponse(w http.ResponseWriter) error
+}
+
+type GetSuppressionBounces200JSONResponse []BounceResponse
+
+func (response GetSuppressionBounces200JSONResponse) VisitGetSuppressionBouncesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListSpamReportRequestObject struct {
+	Params ListSpamReportParams
+}
+
+type ListSpamReportResponseObject interface {
+	VisitListSpamReportResponse(w http.ResponseWriter) error
+}
+
+type ListSpamReport200JSONResponse SpamReportsResponse
+
+func (response ListSpamReport200JSONResponse) VisitListSpamReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSpamReportRequestObject struct {
+	Email  openapi_types.Email `json:"email"`
+	Params GetSpamReportParams
+}
+
+type GetSpamReportResponseObject interface {
+	VisitGetSpamReportResponse(w http.ResponseWriter) error
+}
+
+type GetSpamReport200JSONResponse SpamReportsResponse
+
+func (response GetSpamReport200JSONResponse) VisitGetSpamReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListTemplateRequestObject struct {
+	Params ListTemplateParams
+}
+
+type ListTemplateResponseObject interface {
+	VisitListTemplateResponse(w http.ResponseWriter) error
+}
+
+type ListTemplate200JSONResponse struct {
+	UnderscoreMetadata *Metadata                             `json:"_metadata,omitempty"`
+	Result             *[]TransactionalTemplatesTemplateLean `json:"result,omitempty"`
+}
+
+func (response ListTemplate200JSONResponse) VisitListTemplateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListTemplate400JSONResponse struct {
+	Errors *[]struct {
+		ErrorId *string `json:"error_id,omitempty"`
+		Message *string `json:"message,omitempty"`
+	} `json:"errors,omitempty"`
+}
+
+func (response ListTemplate400JSONResponse) VisitListTemplateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetTemplateRequestObject struct {
+	TemplateId string `json:"template_id"`
+	Params     GetTemplateParams
+}
+
+type GetTemplateResponseObject interface {
+	VisitGetTemplateResponse(w http.ResponseWriter) error
+}
+
+type GetTemplate200JSONResponse TransactionalTemplate
+
+func (response GetTemplate200JSONResponse) VisitGetTemplateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
+	// GetGlobalSuppression Retrieve a Global Suppression
+	// (GET /v3/asm/suppressions/global/{email})
+	GetGlobalSuppression(ctx context.Context, request GetGlobalSuppressionRequestObject) (GetGlobalSuppressionResponseObject, error)
 	// CreateMailBatch Create a batch ID.
 	// (POST /v3/mail/batch)
 	CreateMailBatch(ctx context.Context, request CreateMailBatchRequestObject) (CreateMailBatchResponseObject, error)
@@ -1208,6 +3315,48 @@ type StrictServerInterface interface {
 	// SendMail Send Email with Twilio SendGrid.
 	// (POST /v3/mail/send)
 	SendMail(ctx context.Context, request SendMailRequestObject) (SendMailResponseObject, error)
+	// UpdateContact Add or Update a Contact
+	// (PUT /v3/marketing/contacts)
+	UpdateContact(ctx context.Context, request UpdateContactRequestObject) (UpdateContactResponseObject, error)
+	// ListContactByEmail Get Contacts by Emails
+	// (POST /v3/marketing/contacts/search/emails)
+	ListContactByEmail(ctx context.Context, request ListContactByEmailRequestObject) (ListContactByEmailResponseObject, error)
+	// GetContact Get a Contact by ID
+	// (GET /v3/marketing/contacts/{id})
+	GetContact(ctx context.Context, request GetContactRequestObject) (GetContactResponseObject, error)
+	// ListMarketingList Get All Lists
+	// (GET /v3/marketing/lists)
+	ListMarketingList(ctx context.Context, request ListMarketingListRequestObject) (ListMarketingListResponseObject, error)
+	// GetMarketingList Get a List by ID
+	// (GET /v3/marketing/lists/{id})
+	GetMarketingList(ctx context.Context, request GetMarketingListRequestObject) (GetMarketingListResponseObject, error)
+	// ListSuppressionBlock Retrieve all blocks
+	// (GET /v3/suppression/blocks)
+	ListSuppressionBlock(ctx context.Context, request ListSuppressionBlockRequestObject) (ListSuppressionBlockResponseObject, error)
+	// GetSuppressionBlock Retrieve a specific block
+	// (GET /v3/suppression/blocks/{email})
+	GetSuppressionBlock(ctx context.Context, request GetSuppressionBlockRequestObject) (GetSuppressionBlockResponseObject, error)
+	// ListSuppressionBounces Retrieve all bounces
+	// (GET /v3/suppression/bounces)
+	ListSuppressionBounces(ctx context.Context, request ListSuppressionBouncesRequestObject) (ListSuppressionBouncesResponseObject, error)
+	// DeleteSuppressionBounce Delete a bounce
+	// (DELETE /v3/suppression/bounces/{email})
+	DeleteSuppressionBounce(ctx context.Context, request DeleteSuppressionBounceRequestObject) (DeleteSuppressionBounceResponseObject, error)
+	// GetSuppressionBounces Retrieve a Bounce
+	// (GET /v3/suppression/bounces/{email})
+	GetSuppressionBounces(ctx context.Context, request GetSuppressionBouncesRequestObject) (GetSuppressionBouncesResponseObject, error)
+	// ListSpamReport Retrieve all spam reports
+	// (GET /v3/suppression/spam_reports)
+	ListSpamReport(ctx context.Context, request ListSpamReportRequestObject) (ListSpamReportResponseObject, error)
+	// GetSpamReport Retrieve a specific spam report
+	// (GET /v3/suppression/spam_reports/{email})
+	GetSpamReport(ctx context.Context, request GetSpamReportRequestObject) (GetSpamReportResponseObject, error)
+	// ListTemplate Retrieve paged transactional templates.
+	// (GET /v3/templates)
+	ListTemplate(ctx context.Context, request ListTemplateRequestObject) (ListTemplateResponseObject, error)
+	// GetTemplate Retrieve a single transactional template.
+	// (GET /v3/templates/{template_id})
+	GetTemplate(ctx context.Context, request GetTemplateRequestObject) (GetTemplateResponseObject, error)
 }
 
 type StrictHandlerFunc func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error)
@@ -1247,6 +3396,33 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// GetGlobalSuppression operation middleware
+func (sh *strictHandler) GetGlobalSuppression(w http.ResponseWriter, r *http.Request, email string, params GetGlobalSuppressionParams) {
+	var request GetGlobalSuppressionRequestObject
+
+	request.Email = email
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetGlobalSuppression(ctx, request.(GetGlobalSuppressionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetGlobalSuppression")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetGlobalSuppressionResponseObject); ok {
+		if err := validResponse.VisitGetGlobalSuppressionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // CreateMailBatch operation middleware
@@ -1338,140 +3514,640 @@ func (sh *strictHandler) SendMail(w http.ResponseWriter, r *http.Request, params
 	}
 }
 
+// UpdateContact operation middleware
+func (sh *strictHandler) UpdateContact(w http.ResponseWriter, r *http.Request) {
+	var request UpdateContactRequestObject
+
+	var body UpdateContactJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateContact(ctx, request.(UpdateContactRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateContact")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateContactResponseObject); ok {
+		if err := validResponse.VisitUpdateContactResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListContactByEmail operation middleware
+func (sh *strictHandler) ListContactByEmail(w http.ResponseWriter, r *http.Request) {
+	var request ListContactByEmailRequestObject
+
+	var body ListContactByEmailJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListContactByEmail(ctx, request.(ListContactByEmailRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListContactByEmail")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListContactByEmailResponseObject); ok {
+		if err := validResponse.VisitListContactByEmailResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetContact operation middleware
+func (sh *strictHandler) GetContact(w http.ResponseWriter, r *http.Request, id string) {
+	var request GetContactRequestObject
+
+	request.Id = id
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetContact(ctx, request.(GetContactRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetContact")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetContactResponseObject); ok {
+		if err := validResponse.VisitGetContactResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListMarketingList operation middleware
+func (sh *strictHandler) ListMarketingList(w http.ResponseWriter, r *http.Request, params ListMarketingListParams) {
+	var request ListMarketingListRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListMarketingList(ctx, request.(ListMarketingListRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListMarketingList")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListMarketingListResponseObject); ok {
+		if err := validResponse.VisitListMarketingListResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetMarketingList operation middleware
+func (sh *strictHandler) GetMarketingList(w http.ResponseWriter, r *http.Request, id string, params GetMarketingListParams) {
+	var request GetMarketingListRequestObject
+
+	request.Id = id
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetMarketingList(ctx, request.(GetMarketingListRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetMarketingList")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetMarketingListResponseObject); ok {
+		if err := validResponse.VisitGetMarketingListResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListSuppressionBlock operation middleware
+func (sh *strictHandler) ListSuppressionBlock(w http.ResponseWriter, r *http.Request, params ListSuppressionBlockParams) {
+	var request ListSuppressionBlockRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListSuppressionBlock(ctx, request.(ListSuppressionBlockRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListSuppressionBlock")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListSuppressionBlockResponseObject); ok {
+		if err := validResponse.VisitListSuppressionBlockResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSuppressionBlock operation middleware
+func (sh *strictHandler) GetSuppressionBlock(w http.ResponseWriter, r *http.Request, email openapi_types.Email, params GetSuppressionBlockParams) {
+	var request GetSuppressionBlockRequestObject
+
+	request.Email = email
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetSuppressionBlock(ctx, request.(GetSuppressionBlockRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSuppressionBlock")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSuppressionBlockResponseObject); ok {
+		if err := validResponse.VisitGetSuppressionBlockResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListSuppressionBounces operation middleware
+func (sh *strictHandler) ListSuppressionBounces(w http.ResponseWriter, r *http.Request, params ListSuppressionBouncesParams) {
+	var request ListSuppressionBouncesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListSuppressionBounces(ctx, request.(ListSuppressionBouncesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListSuppressionBounces")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListSuppressionBouncesResponseObject); ok {
+		if err := validResponse.VisitListSuppressionBouncesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteSuppressionBounce operation middleware
+func (sh *strictHandler) DeleteSuppressionBounce(w http.ResponseWriter, r *http.Request, email openapi_types.Email, params DeleteSuppressionBounceParams) {
+	var request DeleteSuppressionBounceRequestObject
+
+	request.Email = email
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteSuppressionBounce(ctx, request.(DeleteSuppressionBounceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteSuppressionBounce")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteSuppressionBounceResponseObject); ok {
+		if err := validResponse.VisitDeleteSuppressionBounceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSuppressionBounces operation middleware
+func (sh *strictHandler) GetSuppressionBounces(w http.ResponseWriter, r *http.Request, email openapi_types.Email, params GetSuppressionBouncesParams) {
+	var request GetSuppressionBouncesRequestObject
+
+	request.Email = email
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetSuppressionBounces(ctx, request.(GetSuppressionBouncesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSuppressionBounces")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSuppressionBouncesResponseObject); ok {
+		if err := validResponse.VisitGetSuppressionBouncesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListSpamReport operation middleware
+func (sh *strictHandler) ListSpamReport(w http.ResponseWriter, r *http.Request, params ListSpamReportParams) {
+	var request ListSpamReportRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListSpamReport(ctx, request.(ListSpamReportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListSpamReport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListSpamReportResponseObject); ok {
+		if err := validResponse.VisitListSpamReportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSpamReport operation middleware
+func (sh *strictHandler) GetSpamReport(w http.ResponseWriter, r *http.Request, email openapi_types.Email, params GetSpamReportParams) {
+	var request GetSpamReportRequestObject
+
+	request.Email = email
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetSpamReport(ctx, request.(GetSpamReportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSpamReport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSpamReportResponseObject); ok {
+		if err := validResponse.VisitGetSpamReportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListTemplate operation middleware
+func (sh *strictHandler) ListTemplate(w http.ResponseWriter, r *http.Request, params ListTemplateParams) {
+	var request ListTemplateRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListTemplate(ctx, request.(ListTemplateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListTemplate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListTemplateResponseObject); ok {
+		if err := validResponse.VisitListTemplateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetTemplate operation middleware
+func (sh *strictHandler) GetTemplate(w http.ResponseWriter, r *http.Request, templateId string, params GetTemplateParams) {
+	var request GetTemplateRequestObject
+
+	request.TemplateId = templateId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetTemplate(ctx, request.(GetTemplateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetTemplate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetTemplateResponseObject); ok {
+		if err := validResponse.VisitGetTemplateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // Base64 encoded, compressed with deflate, json marshaled OpenAPI spec.
 // Stored as a slice of fixed-width chunks rather than one concatenated
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"7H3rdhM5tvCr6Ks5s2gY27GdC5BvzfoGEprOHGgyJEB3E04sV8m2SFWpuqRKYlhZ6zzEecLzJN/S3pJK",
+	"dXOcAA3d0z9mmriqdNna2vfLxyAUSSZSlioZ7H4M2CVNspjBv59THj+mKlyMLy/137JIEpovg93gEUko",
+	"j8lUPyQH+4OgF5zTuGD6LfjxlEfBbjAab9JpuLW9E7HZ/QcPF/z9MLi6uuoFGc1pwhTLYR6Y4yDS/4yY",
+	"DHOeKS7SYDc4YoqoBZfEvU+UIGrB3MxELai6IwmVUoScKhaRC64W8A4sUbI0IktRkAuaKv11zlTO2TnT",
+	"a+Z6koyqRdALUpqwYLdcfS/I2a8Fz1kU7Kq8YL1AhguWUL1Ktcz0u1LlPJ0HekNP9GSHNFecxs/1EC2b",
+	"yVjIZ5xJcrHg4YLkLBR5JM2aijwlUypZREQKqzeP7/hbY7AlGkU5k5LJAfle5MScWI9MJI2ZnJjRpJsA",
+	"AFL7FOBGpKK5wud34OM7PSKLcEGoNKNFLKO5Sliq/mHmGYQimRCRmxcqPw8I+VkUJKQpobEUpJCMTP46",
+	"3p7oASm54HEU0jyqr/uv4+2E5mdMNdceilRRnvJ03tiBO2c8BnIHx7hDaLq8WLCcEY6QrHzYIzSNvCn/",
+	"Ot5WOWOfZ+aZiGNxwSIyXVae6xnuDMijdElyJll+ziISLmhOQ30FiFyIIo7IlJG3GctDlqo+S0MRsejd",
+	"dwulMrm7scHSwQU/4xmLOB2IfL6h/9o49F/n6fwvL83wp+Xwd3uEDeaDHqxo8o8JkctkKmJvVjMZnPpf",
+	"t4YTdzV+LVi+LO8GwCFYfRGAZohouSeSTIMLcL9+FV5Jhvd6wWjEcnKxYCncVA0tSuYfeEZCMwCLDK0R",
+	"0XJAntt/uudcpIRLQs8pj+k0Zvo+SZEwsuDzBTkXcZEwQsNQFKmSA3JUTBOuCCVv9fVmEmiCLLJM5KqE",
+	"tvlhoNc0z3mksXtjEW6wtF/Iu/qTBT1nuFCW6mnh3i5Fkdu5HBBxjyUU90Sq9Jk9MWdWAeh/5GwW7AZ/",
+	"2Sip8gY+lRvmQ/edBveL9DFb0Hj2YtYFZUYmIu1P4a2+mE0szJUgCT1j5NHhAQlpHEsyEzmhmtQqHhYx",
+	"zTWsCqlfXeSimCPKZzRnqXKbdPe9qB2pEoQWSiRUMTIt4jNSZBFVTGrKoZ9FCU+51BSdunn0vRKF0lcj",
+	"nWtU0BPSQi1YqnhIFRy1gbLGWJz9gsexmb6+vDsStnfGlohihcRR3TI7D8kH2TUYf0jnPIXF7YkkEekz",
+	"nnDVPI1JrH+fEMmUNEudMyL5B9YjfMAGJKGXPCkSkhbJlOVEzAhXLJFklosEPog5YuuUGWLFInNmelsx",
+	"HqXB6gE5mBGRcKVYhDc/YjNaxKqcVt+aQrJoQI6BWeLs5WM9NICKpVEmeKr0B9vDoVlWxnJ4uYtYwHYr",
+	"oDNTBLvbw2Ev0OcPf416Fqg8VWzO8laovpjNJGsBq157HWKG7lt4yTOeEXHOcjJlM5EzZHuACaU4AF8Y",
+	"gMPGmQUli3CfACYLxYmA9Uz0pJOh5h6aGOnriuIJm/MUeIeYubWYc0bGoBmveTbjuVR2DkEcXdLvsVCk",
+	"OH91JMmUudtmHUYuKo+PShJpiSnhKTIkg4ADoulCUsSKaznPDlv5EG6YP7Rd06zI1YLp25dKFhaKn+OX",
+	"ckCeDOYDLatocgvfVxAN1ivIZDScaD5Yhd8IAAgzyPq2Nb+uvj2uv60WPDcw0rxdCiLSHslycc41V1Mg",
+	"C1B97sVsxkPOUhUvSULTZYkvsGIN2i50xhVU8NngQrDrY/OwBZuvUJZkUj0WEUfZ+lBIpZnZEUtB8A2R",
+	"uOt/0iyLDbnbeC+Rf9bFcv3Z/jKlCQ+PWZLFVLHm3XiE7FK/62EVVfraa3lMP3ia84iYkYgdqiLPU5no",
+	"/8xzUWQg1o/Gm1vbPfxBnipxGnGZxXQZ7L6FR++uegFVioaLBLWKt972gsO9758cD3989eb14+8Pni6G",
+	"0zcXf9t7fymipyN58PRyMU3ChwfJ6+Lg/dZ/7vFH84O9Rw/o09eLX/a3/vNgD/6G36ZvXg9/Pnr8nj79",
+	"fhmOXw8Pj/75+vWTn9WLvYO/me/gf4dPR3H09Mmc/vByGO6N4vCn11n0fsjf7I1e/+totD8djy5+/ull",
+	"9nNyGR/wx++n4+3hL2+29Xj/fHk8in95GsV6LS1zFz+/GcWHR/8c0zevN8OnD5fR3sH85/HDInr6uoj2",
+	"hzwax2fR0/nDX56+HtM3P8bPfoqyX354KZ7tPc6mSTykb76Xz3768f3Pby7jw+MnxfP62n94mUVPL+PD",
+	"s5fnP2++VrCuvYdD+tNL+cuxWdP+xbmFj4XXz8nDM3Zc/v1s/M/zX344+9veXDx4NjYwn//970Ev0Gcn",
+	"JDcYUx5b0AtmPGYG+3kascvBQiVa/DP4rdil2oCfrt71fK3vkYy+n//w/iz+1wV7efxzcSCyDz+Frx//",
+	"mAzp0f7sqX6U/BK+nv74/Nc3LFejD2ny4nBM5f7378/0BCFVbC5yuClvg5CesaAXZFz//5Seab77rhdo",
+	"tgg3A4TS3UDkEcsr6kh5eZ/gj+SFfofsiXTG8wQuWHDVC3h2mgkRn5qXVU5TSUP9lMbEyrz6P6eSKc03",
+	"4BZOlxmV8lTTjNOEpnTOEnN/USAMdmc0luyqF8yEUCxveyJpGk3F5WkiItZ8rvVklku9DP4BVot3KcLb",
+	"eqrMbT2NqKKGhriNnSJT7FDCe0FYSCUSlttdP4rZpaZuxfQ9C/U9/YHFsegR+P2qFygBc1to05hdtsPa",
+	"fFC+OhUxbX/1sYhpcPVOo0/Osnh5qicpP3RL1CoND9nqs90zb5MjfJscM5rolWsZ/pSqYHe0M7o/3hlu",
+	"aenDwQ4wNuq3AOksTkbjzVRkW9s7v+by/oOHqjgfXi4/6CuQ01AjYgUjwpiHZ6f2kX+eaD/Av071vSlR",
+	"QGQsXfGNLKZScVXAkSo6D3aDv+pP+vDJX2F/xdQR/daRDDZZ7UxT/R/FzbgGaLwRz1moWSdPw7jQrNVQ",
+	"dWC7qSDqT/bxJ/v4nbAPh1FvPzZX5NA3OCmGw80wg/8wIImojx1f8JgLJ0H9H3xvw7xY+erI2DWc1YgZ",
+	"wySSKZUXoGNMlyRi5ywWmubDjUKrkv5LayQ4plS5SOc4sOIJ60t6rumPmd9/3Gv5RIY0plMec7Vs/UJP",
+	"2/wqYjE/Z/mSsMuM5YpL1vLxYAUIfJJVfQ0O/9+XlU/DsMJWI5p28Mp9mlIAVu2LcEHzmHfwxj18CN99",
+	"SQbea+4kZh1resbaD71hTW6e+ZF+xfH12oZ43rHIg/xrCRmlMPWzVi9XoO7vVaK48vXhLBdAHlBLNXy/",
+	"JlukRABMCI1jcaHJ4lIUYKQB78iSLMQFmlfTKGakSM1apkwOyBtNQS3JBcOA95xwtAbgddcPkc7mLOSZ",
+	"1vmJomfgfGFgHloSkam+KMAMk7OQ8XOznJwkTEq0ajwC27BnZ/amgJXTM4bODY0BaPec8VixnIjcfVtb",
+	"amR9CchLYErmvFUD8r21+GmakbEQzCzGTuO208PvWpaXM1nE1rrEc3/mATlijLy9d+/I++wpSGL37pXm",
+	"74uLi4ECDgeG70iEcsOawjdoxvs5m7GcpSHb8OaXfW+mPsp3G2HOqGJ92k/ZRd97GZ/fBdaWCHDWzIS5",
+	"Dlp+rCJTKT222f98LIA3wcJs3WaW8XKJQEYYaEC99aAAluISAnrLVet/97Y37qIxXTOOlrUc7MtB0LQK",
+	"tUrALfeF5jld+t4o1bZj49ADRye4dWJ+xoyx2IzOIgCLdyGMp9EfLHNblM7qyfGfGr3KoXhaRcc7kkxz",
+	"cSGtNwduGNCvxhwxT8+czc1cNTC7KZZIz8bugSqhlwf4dLztQAmQCax1DT21b0tUeedeRJIT1PWKTmCL",
+	"maFSQC1ysGeCkyNiM54yQtMl8UYyYHZaUemANnsjT2i4sITPnKQmGRMjhE6IwfZlz/iGk0IqPSYlj6lk",
+	"O1vORWc8ioYYlIsgXEkWz4x3U+970iMTK4Lrf3uS+sS8ZqY/5ZFbAbeuYcXiuDQQVqlyderK0VWvrWfU",
+	"bN7a2s6sLtnYmh4/4ekzls7VwncXWB+ME+Y7CUQ52B3pJjrYR5N+BQzGJ+JwuAo335LN05inbAKQrJ8F",
+	"EHyeoPnaMjo09cfNW6nxxVwn8GwaCCCxClq2W1G6VvsM971Xr3yd7Fow2Vd7BrErW2CXiqXSkOrG+vCH",
+	"thmeHzx/QvRju0l7GPqG0dwuQc/1HTqtJwDGjfcZm2PUgW8dz6LZ5O61+FEjEBYpPWi0kYoqkfE11Ba6",
+	"cbBfeoDQh40BKmKGx2hphARrifHt0IQRrcMNyIGDMCUTO9HE0UhrhQFUklZiMvTG42xIlKnCyQfkQGEY",
+	"Bopt7sOQpiGLNTAzav2mTsWDcymHKFlluGBREbMIiEKNW1YYJUgLVW7ZzuYJnWrxS+LITvjqxntfsV9F",
+	"vM17S6IPF2KD+DxF9gfAcnR5zw2IsLUQQsZtpUCtmpdTwzvICCoDlOEUQEBkRvWy4yVAHIQgMmcpy2lc",
+	"4dga6XMWs3MTnrQURXVdOSOpUCRh5gU7gd6MFs0JTyN+zqOCxmXEkwkNAojPc5qCO9/u4YOBviZcRrjv",
+	"OQf6BBWiU5rPZcmXtCBcgapGIr0sdhkyFpHx9rYX0OKkzDciP3Omj3JTvqjZFLRmIu+XlpANExbSB7TY",
+	"KM+hW3R0zCihl5YqjLe3WxCqFCtGw9qN7wVFyn8tmHmudaerXjdDa5EdeoRptu9JbtSiFNB5jxXpo3jr",
+	"aKMHHAuGQSI+8DjGyB+W9l8d4TV7w6YbPxwfH248ppKH8lTMTuFPPdapHkvexSAJECisjkUViRmVWgD0",
+	"STLanJx51/mIwSvtftQAVwuaVj/uaZVGcz0j5eizge3DyMY5DRBaIS7cgm+4u20Y6AQMdyXi4vtc2nVZ",
+	"rgK2viymPEWu4mx/a/ATz7jdXKknxvjyrV2fNEGAkQ/3+h5AfOvawk3ZHTy1S16H0XkEoLnF13oYj3SZ",
+	"/YT2iDX/yxlGXcJLEJ0z1fQiz/W2aSyatlCNeVxJUKzPuVqSiCoKsVrOVCFxJE1zpowkNGJafcG1EprP",
+	"CxDFe0QKEM+NnAxL4C0swAHXrg8jFyJDYQHFqmOvULBsFE0lUFUf2DnLcx5FLIX4iwpl1WKkEQTqlkES",
+	"62uvb52icf0z/oHBJfWI72jYGw6HZLpUTLbyTWtqWyUoPqc8/l6/d9UzwVBtTJaEIo4Zmj/EjPzz6MWP",
+	"JSiBL+ijdL8A0pGM8lx2G3y0TqF/56lUeREiCDT98KQBpGFm2waseEoYcqm/N6veJZPLvpz3eaS1Hvgn",
+	"w3+jkYfBv6MznvQ1TlBV5KAf2bC8Y6M7ub9zmsoZy128nn54LPT/a3jp/x6hnU//8yXL4mUfH+/t6f9/",
+	"vLc38U6lvHdVW3UbLTk4JIdCxF2YZy6Zk/70MQ/sR60SDUA0YpGWn1lUd2LoT8sgV54SsMO7YEeg/Jq8",
+	"5SLGcCozHEiOxqvgWL9dxmpeX/ANE6rXp2nUt7bPDZ71NWxWMHmPt+9sVSjiuJXR10z+q/E64jMQXZWV",
+	"qPDD8iBcxGPVcFk/o/JskFCg/hyZMFY3rAlV0lpVTsmsSI3HQlNCFAlz4pkHDYSNlxbHuB2Y9aDrmuCM",
+	"k2QqijRkNTdJDZoVNQW/M9qt/tbF5bFUFihMKI8XcGlRCqmxszBpsTKjiVa0RI4yU9WqJJVhElJZprNg",
+	"4RmL/q+H1mjzkowICGTzvtKkxZCIqvUGCLsx6hqxV48tkimE1jleNmn3I03Mt54ypf/vJHiMkPFNiScB",
+	"kSUa6nOvmGoleXHO8nPOLvzzbmpfBa+JzeCA7VeMln/B1VZ+9HABdTNzeLgB2UQK6xCoo8BBijRGEm6E",
+	"F4NzBOJJIWDaI4pTIWJGU5BdGnSy2zu3BtrROG4zlkKcoA/XtdGRgZZsAm4dbhokMTqgSOOl09N4SljC",
+	"8jlLQ27dDxyFkqkUcaFYvCQpCzW25UucHicpDbUGLWWFJa6DlloUQkSvneSfuPgpuCgzmtyOBEqPgt2e",
+	"Dj5GQvonCfz3QjvvrG+HffNYTGncwJlPRsI6Vn95JAQrMAyDFrbmzpDIl0ojQgHl4Kpb+U/k/qrIXcbU",
+	"1OeQLFeSUKuJ44tWa54KpX809iDFLlEk/OH4+TMyhTD7ug1GYuoDHCWYeoyzjF2qqv/Lt62zumMKV1E6",
+	"/fQicbNfFnS9AELTWhVF2HTd8oQLbXfQQMBI20hgEkNorj1e26HWw6FqqbD4lDwXEat5NUCppUQxqUrV",
+	"ySdOFY8I+Mu4JOc05hEcJ2owChyKOcarfg20boNJMwJslRXZeR+Mg5FrPFYULWO+Q9lzH07qU0xs+ABN",
+	"0awlivkCjhRiVgC+LEUj8//+9/9wZTwbWk4VVpy1xJimFV+DMWzq5YF7WB+O/bF0hjiV12ith7UVriZ0",
+	"K30B9c1urOESqOm0Ybj6EEp+p9HwYiESQsk05mlEQppPRUpCkS3dFUGEtSZFCYqBf1RwTFryh/HBJm/c",
+	"A35cxh1ZzThuGYPZISiEMYG1IF52DJbSpBpfcZ0d8FjUnSPDYYud+Daws+AqRYx/F2jd3qrOZd1E/G9p",
+	"Wp9xFkfX2b4TennoXXF9FsMWUtyZQrPCLlixc8vqEbigSpf7z3NkQDITGP5dNYq7JNWJLI3HEJ/aV2JS",
+	"Cc+ZEC1Xwzlpur0ia8/9YrcFh13Njgd8d88xIfrtD0CkpzSXt3bMwkj9hRvoLpHLVNFL6xexu6+5yXlq",
+	"BG3EazRaNHZmw6IMG+MRSxV60aZLQrUI57J5JmV2Lww2ifoTx3x+wDAmSG2hKXliCJBaNGa83qBa3f5C",
+	"XPSV6Osf+zTFH/t65L5Btb5d4wqbdlM0/tNx8w06blysdxPKb4uUX0JQj1Q0ya4r3/Eq5Zen+u27nVAG",
+	"e6EfIezuDzLMRygxl3qrdIE6pav+/pgsRJED0aHROU1D1h6S6iLW23QD87Aq7eDdinnKSAwOGAJp5tLz",
+	"dPOUvH35/R4ZPxiPqzHG+Szss4grkQNM8lmo/6ff+4tRk/vjwWgwwiszL3ikl665k10LTOwiT8zca3jw",
+	"/Sh4DFePIo6SwWFLTIIffPetc4hKWC350d5t/0rj3TN5/0qxPCWTk0ZmwEmwe4JxA1gjxW7gJJhg5KQC",
+	"B7UFwLnJ9rdLqIB4Fd/GUhI1CccEO9QElYpPE3Vv5HG2dAgyNMsi78gmYe9gSOb2fAWm5O+QHNP5p4RH",
+	"+TDvKzpf7UBdR1LCbJkbSfl/ONl+Zby5Eq1RNdfpA34u0nqrsF+A/fHGh6K/Bv/Tt3gklSpCjINFGEif",
+	"3bMfDZWXPwMovGfTQuFFFmrxuXW49oDAP4YsUCOJ+uCmrBa+hKwIt+uB/Po4ppsLGsaYL3Jyag1KMNRp",
+	"pwjiSQMYoc/T5nJcToe+Ap4syqWd0ZcqfqeCTaWwQQuNMDZVqwAe7Gu0cX+CyOJlqNjVaAHCCBv/+9//",
+	"Y28ou1T6kBYqif/3v/+nClawFDS/trJNCUSDPC2mS1FGT5qIuIOZr7we7GOdJVky1Z51rZOorgo7b9CF",
+	"yM88p06rKcCPfD6wHoZy2kgwaSSGOU/bppeKphHNo1Jbv3YhFXnJX8C3r7wab9KFH+7tPmn3QLSluzaK",
+	"f5qoK1FWsmoNs7KR8OgtVDkPQRA2r+Y+O9QkSF8pXGNdjXl7796xWdgnRlbZ/a0bXdXM9F3l0jWB/7NK",
+	"Nh8MoS9UNcHOpVN8afdUJRl5/WFLJuYS6FwctBekbTScGuVf08U4pymNl4qH8jrI4iZcXkRZRWy6JE+F",
+	"gCp7diyHM/UHcMXdxT9SVHGpf78elewIgEzoUOfpfGMOE/Td45W3sGKE/S0OvlDJaUiTjPJ52lGgTyuh",
+	"NnLfvNlKFmCorhyLVybtxUVnQnYvVoM0g2JCNY3OsUwFGK47J0pYxIuWJPUfvdViDQ4NBXx7YDMIgPze",
+	"7RpaiiIP2eqhIT0qZznBl93IiE09ciQSti8SylONHj3NDp+71ayeXhPLbvgZTXUJPDqjPCJnbHkh8kiu",
+	"6dxtVBhYi1Z5aiGVRI+B14p7yW8mrg7qdphSnhm/ZDEmU5KWLEkrIRisGZA3NnPTZV7YyXpALk0hQ1Pj",
+	"0YwujQR9rOUf+w53N0KJRqy0C5Sx05Sb+i3uXLOKw+pTcKk/FbMMUXReDWo2NpUaoD2dgyrNYETo+aEw",
+	"IU7y3CoSelSrZ2pVjYZlSWQNIo+8avCvG1LQVZVi1b7NfnDb9i1SBu8gr7x5SIkRGg5mbXH5BtZQrdNC",
+	"ylXvTM+sx74cCGo5gNrl0vDqBzz5TUl6e6gJAAL9cjTLWBpZr19p77GFsX1ou9PWm2+lxmtgc4mqDcxy",
+	"s/pxba9ePjOiu6/ZmvRukNOr+spUWDkc44HAvopRQiWw0ez56uWz2nHigsxybHpv7Z7dkSUy8CqFgmsG",
+	"u0gFKQ3RNpaFp/ObRPFotP38h7ROiEvNMtaIdzEOraa57MrUSJWZSGV774Eb1Ec9KsKQyU67j311ozJF",
+	"tZTNdfYi+OylWS9WeK2ewmPbn0DiYojd3CCwRdL1G1vD4Q0395i6qnz6T5eJyPJc5FhUChzlwW6QFjGU",
+	"u0IsA/sLxklhbjqPgqt3V+vv+4meYa09T2GN7fsd3XC/r1JaqIXI+Qd2+43bIfD2ORz9Qtsvqktuh8Pm",
+	"V4ED4uJM5FOw630pCLgJOre/9TW2b/EeTDczUaRfDAXcBJ0A2P4aAEiYWgjcPsVOFZ8ZAE+ZKluzNGfr",
+	"gMb2jangZ4EG2II0n4WWGTmBb74kQFonrMPEaHh7IlU0VHI9ivmZVtuxgs2vvoKtr7yC9TC0qxSeRcaP",
+	"XXGoDic/rqMINdyRDWmqbU9+wfmtr3XhUP6w33/eq1ZWLW7IH9W9/3FFkBIE3TJIFRZ/RDGkhEKHHFIF",
+	"wVcRRb6UBFLuvUMEqe79jymFlEC4TgSpQGP0VS6DdYwqIUhM8zn7YsBozNQNiy8rkf22Ithz1wbwWvnL",
+	"TQpbegRBbSO0sBVJsPt22Bu9a4tmeByL8Ey6RXQzeiwE1uaZJ68q0SLW+AzuVGvRrgTegMGZRp55Zwqr",
+	"cF1smss0NY/bPDTVodHO1jq+Gx6NU15XuIZ9KmdUtnV/e5QSdpnF1ITXle2W9OvWsgaTtRsLFVWF7AhR",
+	"hWfXjVEvCGgOpee2Ylbu5motm8RVDDWwEeru8JuhXpgo62PHmkiBtW0raKGB5fDB1NPAjoVwXmYoQpXz",
+	"VHj7Ny1BPgMmlIU8Pg0Vjstzt2iAY1tPwjLjIUSPuWQSO3koImwOxdIFTUNI+ItMCXtKvGluhERP7GBH",
+	"z48PSwDXz9YXzy0e4LtNPChRxmgT+0xRHrdQh1Ob4HcdzTti8ey5ffeqF5jTOo15yk5HrWHLlVfG7a/E",
+	"QB4VO8WalRU6dv0Za87mFxqvXwOainSZiEKa0KRmeUeulu0PRJGqvOMZYryJwXOrjKhifX1tWutIYi4W",
+	"sGQ/yLs8KXc/rt82u0Sm0rWrGQ3ZVIiz9oc8l8pVgGo8xiHdGooC+tJ6pY82dyoBYfrPxiAxXTWFxoeO",
+	"B1Kd8qgDC8xSOkq/loeeLUTKXC+ilmn8F7pAmAmpaHwamlzi5mVm8wQL+H7iajVVYKcQ85GG7DRnc1Ni",
+	"t+llh1jQbrBit8uboeXFgipJs6zdDOBzLNiNO6DKJahM/a4kTyHSnn6ExGd8PX3a/H0RqGsP97egP59C",
+	"ar4CZfmitOLbpg1fjRZ8xmvv7+02RGBzBRF4Wapwtb4ejavcFOmwoymEMNty7iZboMq+Rl6U/SpK0Gwi",
+	"YtIKbKdQmMpKkDeaq4Wk1GYr/fGmlHdbr3kD2e7yw1sryw9vX0+u2kvN0hCaHNt3TS/+a2e2pG7VoPqd",
+	"eqXFYW8ldVw5HL42IHuYL0XJrIhjExqYa0GeTqc5O+dtJR63h+uIcV29ZsTMlZCBHPKDfVdVw8ajQxSP",
+	"qbDd6BwiJKsMIMuElUr7YD2uDRCqvF/2cH77lCnyKI7J97CSfTbjKcf0BNtmef0mJDhHH+fYmDPVp3GM",
+	"f/ajcuS7zYihi46L61XBselAtl9PbkoDFBmmoZ+xJfnOS+a3oL3rZRs6qDavDFWVD7FeuTEokcnHk+Bi",
+	"dBLskpMgFLMZYyfB1WTNOLEVum2JjVnOE5ovK7X0uHR2eRtAYwrLuGDjay9WjWevWsIT8+q6d7bK0Vdu",
+	"zgTeuHy3625She2vGnlGEx4v1x63hYGvGv1Qv05+xG7e2J6DS68XCh4GDGp6frfq9jWRYNWMvxwcgtlA",
+	"UyAsRIYfY3v5LsNBq1iwahr4yLSkTkMGsbz45fVQvGqyb2te7ebeEqyiHZ7ITnkSTdQtT7r9k73AVby+",
+	"Xn6xw3gSCRp8OzbCUmVz9z0jbDD/wDPPJFcuZb/aF8W+j51aAr/7T+vnTyBhy7f3BoBDYFDm87T9o987",
+	"oKv285v7rt1mqhcAwrCN02Aas14tEBP5gzXqYV8ZzT+AMWCfDIW929FKr+9Jh4GphNCCxdknrkQP4aW2",
+	"mVwaJUgkQqhVY+KeBbyJUca5KKYxkwshVHXBzaTg8nibJnFwRnjtsG4cCWC1uk/YPrXrQJ60xhKe4llx",
+	"kVYuTszmNFwGrtJO690pv5Urv+2Zn3qrBnvG27SVW1ssDK09BbG1I6sFGZWWLg3VJWGR5yxV8ZJIJbQc",
+	"YVqsdftkurhieQcwng6lSjvODU2A3awdxG+NxXN6zqpzdPMhSEBvwYVmZGyz4lp3FyWsRmeDpVavAHx6",
+	"GG2npU0Xd2cnJkfoO+xY5Pemrk6N1K3rFAFp3jRqc1X6cuZySLh0r5bZbZScsxxTXk2rSJsCUE8tMQmF",
+	"A5PiWdZMrWQetyTM1jJwy+/KHO1KQi0RhZL6VaOkt+Xgup4jazgAWrHskVPx4PBatecqeGWhj1WSk+Co",
+	"yDKRq5NAf34CnWlPgusderhCj/lBQ02E5gtEhA7EOBZro4XLpXauMmFwgvqpR6bOwr/7Sd766I7F9Qfn",
+	"kfh6/0FDvBOe8kRzl2EbDU5NIkXpL8h5q2KRs/N13pMsnl3/nkfOSi7Vsr0KZ2ps0c5VPyort9Q6B3Wv",
+	"QfrTtC0jo8lLyEj9vIEOWEfQZSo553aZ2Aw5mFG1nRKVUHT6E+Mc6j11TRHT1fNdf3141tnPpeJXr6cP",
+	"QndA6OJyi5iFik7UDFOA1hnm/FYFKxz7LdNtQYHm+c6d6HadYOULiCvknYN9l3dXadpuywhUIH87R+g1",
+	"UpA1H3fPf601uWrpb84T2foPGv0tDnDZMaUWGKBBs8YNMzSY8rBkV7Ab/Nd3JyfRx62rvv7P2P7nLvnu",
+	"O/Ov3cY/7v5HG8aamTqiasp2OPY915OsG1hr1d5pxTb5Gmd5UaisUM9MSmIdUS9onhrDwI1neGO+bfQO",
+	"LrG6h94WwJkud0pl7LL6xq77ZxsdXbmgVZHhNbUOv3D0w2JvIVm+ks7bqdZdmrT/gIP4kxD8SQi+KULQ",
+	"5iI1l7Zym295gwnMuvZdaS646T+FqNLr4GFjT7U0A2bJa8NgjfHyyu2bnULplGo9jRktYmUNaLVs8RmB",
+	"n0nlMyhnFF/QpfRMEqAAL1QSn7qyCwczMqOxbPsco68Vy1dlm5+u7BVeb3Cgr+c+GGVbjfRttOU6umJR",
+	"uo2+rElB/Ooe109yLRFpOT5/tsPWVg3XQKaz7tpRWVlND5Gyi5ttob3B7spqZOtQ+uaIiyKZppTHp0Xe",
+	"ppWTY/sC0eoaZxdlPQcc9o4E1HUVQ4KvRr+7mXQnXTIEhiCF6aBOoIKGRc7VEuxgJnOc0Zzljwp9Wo09",
+	"1UxQhqS6Mhq0UAuWKtDRUNnnCnqAS1Nxlab6L3LGllgjwfzhnHfY+FwSSqawDKLEGXOFEB5VkqOwHrQG",
+	"EBA3IBbwUbnThVIZxvpbh+u+aCvuVNvXHc2vZjzkNCauhmrVtK+nBcwK/Hp+CsYp+1JYpzwQm3QmbLIE",
+	"xauF5KEBVWPOaswg8feqq38RbrC0X8hmzWEN3/rQ55vYU1LDvaWhiqvdIkMaY2VH8sPx8SEeVpkiYmMQ",
+	"iFmSJAlNl2hjAl5faU7Za1aqhJakFl17YK/yWqdDIcBaXwETC4BBIbazOVS6+mAM0nrQni0iOOPzImfG",
+	"0uaKVkivVpzt3WONTyJjqZk65uGZF7wBzfFNr3fXOZ3wVAk0Q+sdNHZoSmrigNhJH79zVZ2tCRsikGIe",
+	"MmMqMVjx/OC4gQHgbl786uMZ/tNhWl9QuTGNxXQjoTzdeHaw9+THoydI0pOE5svPjRjrAwlIGcsT+WJ2",
+	"xPJzHrLu2xOzOY03lJCBR+xqS7brDZw4GuwGo8FwMLTFp2jGg91gczAcbKIYvIC7v3G+uUFlslHpg4Wl",
+	"PTc+wk6vUGVpoer37oHd3l2AKqxcmA8tS4W6OWqwwhI+/lhKIObmCdTsqxuOQcLKGY2WZvB4aYdn0eDe",
+	"vZP0JD2YtZhX9eIsthtK+urlM6Lh4TWinpitT1ZNBEVx0BZmPChggi77YFFVr/t7UInsg8WwVE+o9afK",
+	"pFoAbJ0QQJGpJfYjMJFGk49XE6/IjypyU1NLE2ug0QcRZtY/hTG9/mmB5yXHVLM2kbl8ZeNF+pgtaDx7",
+	"MQuu3tUq0IxvnAOXe3ZRl/fmjIunxiwZKCbVP8x3+lIEtWy3qr7Q+H7NpB1X1bYCc+Oe8v29cAC2fvM1",
+	"aBY5p1VI43jF2a5jKK2pbvWNemray/L64ZkT79Bb0nNWZcJXKObKgfV4dK7xKGg+lMG7qwa2rWlvbpKQ",
+	"SvyhJTYD8iLv6SPxH0IrxS4yYrzNzfExK7BnLmjzNpMFy1FZ1wvXBMSq0bteUpw9K9QeS4Stn6uGjKbF",
+	"UFwWmASgtZDddNfd7RrhtTonoaCSVF3ESBpP0hfQh9Krs+ES4XqusF0Z1MmVrejv+Jnm3RmVWpI9Sbkr",
+	"f1fpMmfO7m0pLLk1rx+xCZV19fPyX3cHJynGudEzJvXqMiElhyqkjvEWseJZ7FYkbSJey2JO0unSNGXC",
+	"Nk0MI0+lVk4d6BBwj0qYaZy404xt9oFUl9Ewi1/LQYmIbME7bwDsVu7FdZankVHNJUVuJSiKM6AuoVUL",
+	"t9CyqeaRK2Z+BCLIo8ODatHtLiG9HjULU/ZdbXQ4hdUlVfVyUcuxMl+M9SrLruwnaYND7QEOuqCIz8yc",
+	"Rl0WIfdercBZLzBlP9b8SL8NH41u9NEIP9q80Ueb+NHWjT7awo+2b/TRtv5o+0aA0G9X2QaerEdyBh6v",
+	"KGNTgndXDUq48dGGwFwri3bRRAiDxfnb6KGpSWkqF7uwWfuWCQArBwdZAOUsQslkPBxObB41hMbaSPmS",
+	"vCrJ4tmgOZPW5+uTAe/CGUwXSTLZ0lNg3EJ9IloPhKsQKVd3PWVljLbXf86QEXwQilTyCDoXw6KgPwJW",
+	"45sVcSnoJoymtpGw9cq6GRdUkiljaclQpoXSRNotxbquy4/9z5qra5VkvxSRGP4BicRXuO+vyxt37Y2/",
+	"6QHCdwdQAsWjFRpTVghNx+28v1vDB8XeM4Odb5I3bKp5KNCM7zEDR5ju086r8+jwoOcVaNacecag8xoy",
+	"fmhLgRFGPZLFjEpGpGXY5QIfHR6UY2d0zm7FuEuRSS9Zg6AyJmrfRlGREAAjbcMEs2uMJNKr+bXg4Rk0",
+	"ZcKNmLjfmE9zmpsm0HNmm1L6bQ0qmj07ZymZUalY3iYB6Kmfo/R8M6QAXBTRck8kThvB6w3yn37UjdD2",
+	"Fc7khl/UJbhq0Ie27LowZJli0dq0oF5YbF1yUC/KtS5FqBewWldyqFd9WpeY1Csm6e9GN13naHNtOlSv",
+	"w1MlRXCfvN4fNeNZgyzBwXtyiClst2FDloHIFOsbxOBmF5lkuap3NAK7cL4sWxrha3fJd6YKt8iN9+Ou",
+	"JjBFpi/ZJjaCs8uB1Jid54/1CxFV1DRZY5p8cUliccHye/cGJ+ljFlJbLBt4M5A/rUPADJWobC4hvVAu",
+	"03CRi1QUEP+uBYE2m5dm6rZXFU8SFoHWOGMsmtLwzOrYZgBNF2zKH26XRW7iAXlJ1YLlZblp1wMrBSsr",
+	"GQ/H5exeyR8vpRRDi38tWMGgoFll5tyNtPXTT0ZyMnPo50ZS1KDBPI4BOcKAZBTL5MLSOQMGrWemcy9z",
+	"6WCf4JBgvSwbsLvFLeg5Q1HHOLZgUVHk6972nCD50WYoaZ37wPbMy2WbNn0Tpc6MClmQ9o/+dNnn5RRa",
+	"0z5EHpUK1+yokqdp5cpyV9ZgaivrWHOMgZ1E2PHcJpLa4BEHoCnTELW4MSDHgkQYluk4poOP0Sv2cE31",
+	"FNGWDNGbQKiSLIrb6fs/eimjGlI/W8Fd83NKJu/FFDoZOtuIwVolKi35jYGxZitAq5WqVGjy7gx5L6YW",
+	"MlI04XKQZCL3UOcIB/k0eFiM4TB4iTS4wrsDZ3Q3TxwqsEsulWvPKZdSsaQHzTRYqkB4kMU04Uqjyzmn",
+	"NZEBYGqIFNha9WjepRuQg5SIPAIfqX2R2qfgkNLQ06KY+9RDcudxBfcBdIVLlxa9hVmVS0e2Fi6joSVA",
+	"m4DIL8kFy5nWmSrEoOwtZ4/W24rdAQpnKHhiWpdrVb6g6dxoQ3GM5LwfUslMby8Lam4LTqERyrUtA8Ml",
+	"gl/rYa5TWUgzrmhMYqa0/NRrhWwZpV6du9as0nPQV6W5V/DAIGHQEMZuWRzWZ8RVDvwiBRMZ2KQcObFN",
+	"7FznDa5nNSeh75JpyGj3rClaxS1KFdG3SxGB1RkmsPtJj0xq2br6Jy+deQKseeKXJZiARz/10G/teK9a",
+	"lYlKMYRNbEWa8NR2Y2xGf/oVR7r7YD7jUkERfrBMSy9Qo0QJ4wgx5c0qG7hh/aB6iLY92NZ+B+2i+C1x",
+	"CGnzqgYgzjhxvVQxIHuOWr8XU0ux3eU5CdrJ8UngiNx6/SNayxRvfe5Ky2tgocmWvnVp5TWtHy2Vvde3",
+	"grQU5V7fZNpST3t9q0hLKeyqSvIoAqHvlWVVJYW0msieuwrdisiGZDQPFxtlHZaVDqPrHPWoXYw81YIk",
+	"VIULK13jbCyy9M96wr5j8q5v8tBsfVKvEjMZ3LtHTtKTtJ7XpS8VlgNCg5/j2gmjxh3jr11LSUpLYk1v",
+	"HsRK2SoVZ2yJwqZeM5maGCtLw2yFjpZ0LDOa1qIYlDfA/pQosdqdi9zyAvN7Y7sNd7wWgwGcLBq0wcHK",
+	"RrhgK2VEomK8hQFMTzhQf2xUz4It7+TMpNCixbXhlS4nQbWlpOSWtxOUK56Af9tyAH1A7NL4sp0YZNbp",
+	"OnMaEccFH6C9yT+5Mq/TdgyH7j/WS3gSHOGQFvM94uja+KInzBjP2aU+yvoW9YpqULN8HMtVvD3CGlCo",
+	"5P2rYPmSPKPpvKBzRr47evqvZ3dL6bjimATZeHUzcW/o/q966H5sht64S2ZcY4lJ2EIAaubheSDsiq2j",
+	"0BQdzlge6mHnZav4Uvu/wHKmSQKmy0vTALGmc3qs6MllhRX5YNaww0U6jTqGJC9IlESskS1Hi6cuW30h",
+	"sFlNEqpExb9rmoDA9mWhGZdW+d5UQFR6cyuo7Jrfmdtie8mW3mDNwqVI/O8AW3EJpfB8seCxwQ/p8Nms",
+	"gpKM5oqbaA3nDDEXADuYmVo4CY1YzzRBNISzIjyUtADsGaLs9Vt34mBlHfO2VZArqA5Agw3qkV3p8gFZ",
+	"eTxbw62W40lFdZ1YBN01/LMNPRvzD9Ajjt4pf1R/9RB4sSy5R5X0G/cXIlUjpNagtezE65zNi5jm8dJE",
+	"ytLwDNkYPRc8IlzKgklNrmOhqSlVtKmkaJHX3IbHyyde6ManaypftCJZV/k1Xwmy7JCm0YbIiWNTDbJZ",
+	"8kp97DZkqeyeuWfahcrSVNdRuK09Mr+ujXzBqk+fpYRSd2Wra4optWVnr6vQfKboOQkJKx+D9zRlp5Fg",
+	"lci5ath1pdgHJkYHJ8VwuBnaB6dFHsMvrK0qaRA0iw/Cb40igW9hOd5qRrCcd7aynv7K1cULqsUZd7Wy",
+	"N+oPN/vD8fFoe3e8vbt1/5egWc+uzGRu37xfAVTP4RcIC/5JoeSRxpiAymjW/+dZ3P9wuXf++Ef9pVfx",
+	"K9gXLLDFPQO/wuTu23f1Kp36eaW+VlCrQwnfdBTJ0u9WimUG1cSsEjKbQ4DMzu5oR0OmLJGJAXzvBU3T",
+	"NmTAKkeuUpbf6Et/tUi/HQxaH1eG/eHoJrjSts2b48qvb9jL4+U3jSrD/mjcH69ClataaG1XhUjPZyI8",
+	"hiNmrYpHuyJZkeYqjL1Zf7EkayaH87Dy+L/ePur/Qvsfhv2HJyeD07+enPyt/+5v/6j82n/3t5OTgfnp",
+	"3cdxb+fqP9aoUuLWThsrb6zbeEgExMO5mEM6Feda+puzS6NWtbSzL6/UGvYXV3BaY7Gtp3a7/qNfxMb0",
+	"yf3EvrqB6Lfb6u++U1rFtFV3WD5B6n1Dy9bHNYL9GvoN1MQr4piYYs2oWcWxKylrFJqylJCZD9zjx6Ad",
+	"d/tbfUW55quz7mBMz6R+aeNG3JrvDLmx8Lce1jVoxDd6xTqvwifbV/UpOqsqHON+OwY2ooxaovnBkXGb",
+	"UH6L1ZrlyxtjM/W8MsaD6bMaSE+Qg3v3WvVZB6NnWHhuZdbFc3rJkyLxqvOxmJlMQ2HWMyD7mAkvjZG4",
+	"5xY6Gg6HJKGXNhcC7F4l+DI6Z6eSf2BBVawwefWgLia4AvgL/Vjmz0Yjnqvex+5ZIEM2WHk4X0bnahOC",
+	"rQmRZrya39DEjf/nYPT30XCoZeXxTrmhv5soNADX20+ebINOw9F4czTuX24ut/qj8eZWn07DSP/r1wu2",
+	"tb2Tq2VLPcehFXfX+dydi56yD/9utCi7ZdlJv+RkKRSu5byCy/C5mNyjOAZvqc/b8O8WxoaQvxVX03s1",
+	"SRXUsq4QS07eu3eSHmEeL/AfV+PfS2W0pygBhf+uqdekwjFrbzTDVaYiWg7IKzCrbQ+thJ8IqSBCPVWl",
+	"9FtksaCRiWiC0sE2jluvt5miiFwXeLYla4BtmHcpxepkxhsRuRJOXHrwMRK6BgsxAWdlkFwFMMYMZFfU",
+	"Qe2q37STPKz60ajq8Y0Sp43Rw4d0On34oD+ks83+Fn0Q9aeb90f9nQej0Wz2YDsa7oxb6MW4VwdGWeTO",
+	"6KM7WlHf6Y92jkf3d4ebu9tbgwc7oKwDpQk3t7a2Zw8e9LfDnYf9rfHm/f6DHbbTf8jChxF7uP1guD2s",
+	"atTBWmt9V9OLt+4/AL14uHM83NndHu1uDgfD8dYvti7KeqO2kbzPQvC+Vp3d5umtL3T+7ur0rqcE30wz",
+	"XIsndQVSrMOCKIbr1OVby4XWSLYtC8oAgRbWoeznz2Ysn4k8MRzG0OCOzNdbyspe3u0G9uT89KoDGZ3z",
+	"FNAMt4ZSdMPvYT1o5f0QxqbjNwfFPLGfa9G5E0jmmBDgAVWmYqJcMc1CS3YQruewsIzDw/xJjSl6LWn1",
+	"Iw37hCtZBgYn9Iw1k1sH5JVdkpjNJGtfk54zFzFOYar+W24Pi/KqNOstKJorC1Gwf5V9fWDB7a40L+Mb",
+	"Gn0Ga6AhTmWrDvGEkZymc+s8xpNwDki/a+d34NuX/JzdLR03tNYCdNDBq2HWU9NbroGkjhJqlaMlTT2N",
+	"fvMFszRab7nX5Moc4tXgIt0TSSLSZxqNg1t8+AKQbZ0vwQx0iI7055D3tcZHX7zWxFuv7O5oa2tzZ3s0",
+	"2t4qHQPm85pfwLZmRdsbiTiF3OacJUK5UINd+J2oMCOj4WD7/mC0PR6MdsAhQVJBclEokCkXAoRX2141",
+	"2DJlW9qWtt1Y2qhrbUVKTUJ8zqSIzxl5/pPtezsrE8z1Z7vQ3XmGju/6Ot6t31e61tP5JrUktF6AdL9k",
+	"YzhcqU01mcTnK1Hj9KqWsvUtzKBNG7me7v2J7Z3Y/ttgWXnMU3NCDVy7bYGS6si3rgtybQGYVokJ+ih/",
+	"MZEJ8R/n+FMQup0gZE7oGux6yWYsl53SEE/rvc2tuIGNtLvkjM8t/phltktAn3mR37LIA+vF0ovlgjEZ",
+	"eOUld4agJhFv0U3/CKLVeHu4uXl/Zzhcm9lsbw/J9mA0GBGP5GKXlzKRR1/ICGkYDRdlgQlIYxoQk7mo",
+	"8iWJoOFUH5LqrLXUVc+6I+tsX+RELTMBkYNFmrKQSUnzJZEZ1USQPGM0T5FiUUVIvSrlXIg5bglLE9BU",
+	"XrB8Y2f74Q4Rowc7ko83HzzcfrDFBRvsbJI+mctEZcRnjLD5mhj4KWDEmBzFpIJPx//Q/+TpXH+B0Tm7",
+	"5KXr6mAhkbP3LFQs2tV0VcPiLBUXQCvPea4KGhMacyqJAmGzZf01xr6WSQSpZcnh17GNOHfmb+W3XyHI",
+	"OmLvpAvzS7soiw99WTZiMVPs5ow8EeesmRfhCbFIgruE2H2YtsG2ghvLRFgCoogjEx7t1ubSB/yVfDFZ",
+	"6VOpYIeTej1Eu9YsbwM33rqGgGkRx17Hu4BWavw6QDQcaZ8TkxEHHLtuReLe51K2DBZMl7VCmdcrWOvJ",
+	"U2tI67iCNoTF5X6zyPmF9MGxZ2JA4IyAU/zJn9v582/F37o02sfd17SF18iMJqc5tjT6UuqinoOYOf5U",
+	"F2+gLrpuYZ/BYu4dwu/BXv5Flvuntfw34Bdbo5JfFJLldXs0z4LdYDQc7GwOxsPxYDTsMm1vVccZrzHO",
+	"DYyGba34bijW+3TNo7d+l7jrie4XsFj7d2ddSWoFqfm2kGx7a2tzc7S1UyKHFka6kOzBw8HmeLD9m2JG",
+	"60F048dtJNaOw3ZiVqMK9he3Prt+FZ+Mx3Hc0QGmM7TV6xS3EpSa5tJ+xEDWsDIKAnIJtQmBX5cdr1A5",
+	"sLP7ka8vMnxOcy26QF/tSY9MTGttqAYwqbbbnnTxJG+6YF0M9Xt+dzDXMt6nsoFpNeUYhPDMZJGbbO41",
+	"gna78cWF7Y7XiNqtdx3CdjahyJEIQOkILPlqkb221B6hskxGni6J1wL2E0KCe99Cy4NKMJgJ7Br11onW",
+	"K69iNUrY7zJY9oeHcLYZZffDhw+2+2z6cNzfmm7d7z98+OB+f/yAheOH0TTcefjAIxu49tNmX0ebUTbq",
+	"j8ZkNN4dDneHDwO/I97bd99A1O8aPRo/oY7NF83dgRdMDnMj9O03TuxxLE/fq6iTanusz8G6lIvcexsf",
+	"vUZnn0McwkoQHW3R2sWgbk7y9QnCiuu7NYzozpDt9Hd2Zpv9rfF4s/9wa7jTn9LtB9P7s+1t6kej7hcc",
+	"0hQjEYu8KyN0NCbbD3bHO7s72/X7u74k1d4H+Way1MpT7ECtdXJ4/K56NwtQ9DrDweB+TzhN3vTj/Lxd",
+	"BJmJ3HYW0ToNJqTJYgp/NDpa1al70OSaesAnrwim/EK/khVjsaI23DsHv46mb5Xy04MSemVZ3BZGDuXa",
+	"yw5e1bLt/gBY7vvq3dX/DwAA//8=",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

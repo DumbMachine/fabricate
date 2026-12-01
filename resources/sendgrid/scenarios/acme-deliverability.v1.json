@@ -1,0 +1,302 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "sendgrid.acme-deliverability.v1",
+  "$resource": "sendgrid",
+  "$resourceVersion": "v3",
+  "state": {
+    "batches": [
+      {
+        "id": "batch_inv2207",
+        "status": "generated",
+        "created_at": "2026-08-25T11:00:00Z"
+      }
+    ],
+    "messages": [
+      {
+        "id": "msg_helix",
+        "from": {
+          "email": "marketing@acme.example"
+        },
+        "personalizations": [
+          {
+            "to": [
+              {
+                "email": "noah@helixbio.example"
+              }
+            ]
+          }
+        ],
+        "subject": "Helix Bio trial — workspace ready",
+        "content": [
+          {
+            "type": "text/plain",
+            "value": "Hi Noah, your Helix Bio evaluation workspace is live. Log in to invite your team and start the 14-day trial."
+          }
+        ],
+        "status": "delivered",
+        "created_at": "2026-08-21T10:30:00Z"
+      },
+      {
+        "id": "msg_inv4812",
+        "from": {
+          "email": "billing@acme.example"
+        },
+        "personalizations": [
+          {
+            "to": [
+              {
+                "email": "dana@northwind.example"
+              }
+            ]
+          }
+        ],
+        "subject": "INV-4812 receipt",
+        "content": [
+          {
+            "type": "text/plain",
+            "value": "Invoice INV-4812 for $1,240"
+          }
+        ],
+        "status": "delivered",
+        "created_at": "2026-08-18T14:00:00Z"
+      },
+      {
+        "id": "msg_inv4812_jules",
+        "from": {
+          "email": "billing@acme.example"
+        },
+        "personalizations": [
+          {
+            "to": [
+              {
+                "email": "jules@northwind.example"
+              }
+            ]
+          }
+        ],
+        "subject": "INV-4812 receipt",
+        "content": [
+          {
+            "type": "text/plain",
+            "value": "Invoice INV-4812 for $1,240"
+          }
+        ],
+        "status": "bounce",
+        "created_at": "2026-11-28T09:14:00Z"
+      },
+      {
+        "id": "msg_rita",
+        "from": {
+          "email": "marketing@acme.example"
+        },
+        "personalizations": [
+          {
+            "to": [
+              {
+                "email": "rita@contoso.example"
+              }
+            ]
+          }
+        ],
+        "subject": "Procurement teams: streamline vendor onboarding",
+        "content": [
+          {
+            "type": "text/plain",
+            "value": "Hi Rita, Contoso procurement leads are cutting vendor setup time with Acme's approval workflows. Reply if you'd like a short walkthrough."
+          }
+        ],
+        "status": "processed",
+        "created_at": "2026-08-26T15:45:00Z"
+      },
+      {
+        "id": "msg_theo",
+        "from": {
+          "email": "billing@acme.example"
+        },
+        "personalizations": [
+          {
+            "to": [
+              {
+                "email": "theo@orbiter.example"
+              }
+            ]
+          }
+        ],
+        "subject": "Orbiter usage statement — August 2026",
+        "content": [
+          {
+            "type": "text/plain",
+            "value": "Theo, your Orbiter workspace usage statement for August is attached. Contact billing@acme.example with any questions."
+          }
+        ],
+        "status": "delivered",
+        "created_at": "2026-08-23T09:00:00Z"
+      }
+    ],
+    "bounces": [
+      {
+        "email": "jules@northwind.example",
+        "created": 1795857245,
+        "reason": "552 5.2.2 The email account that you tried to reach is over quota.",
+        "status": "5.2.2"
+      },
+      {
+        "email": "ops@oldvendor.example",
+        "created": 1790946000,
+        "reason": "550 5.1.1 The email account that you tried to reach does not exist.",
+        "status": "5.1.1"
+      }
+    ],
+    "blocks": [
+      {
+        "email": "rita@contoso.example",
+        "created": 1795707960,
+        "reason": "550 5.7.1 Message rejected by recipient's content filter (bulk marketing).",
+        "status": "5.7.1"
+      }
+    ],
+    "spam_reports": [
+      {
+        "email": "theo@orbiter.example",
+        "created": 1795593720,
+        "ip": "198.51.100.24"
+      }
+    ],
+    "global_unsubscribes": [
+      {
+        "email": "marco@tinyshop.example",
+        "created": 1795536600
+      }
+    ],
+    "templates": [
+      {
+        "id": "6f2a1c8e-41d2-4b7a-9c55-2e8d0f3b7a10",
+        "name": "Invoice receipt (legacy)",
+        "generation": "legacy",
+        "updated_at": "2025-03-02 10:00:00",
+        "versions": [
+          {
+            "id": "b4f0c2d1-77aa-4e0e-8d6b-0c1e2f3a4b5c",
+            "template_id": "6f2a1c8e-41d2-4b7a-9c55-2e8d0f3b7a10",
+            "active": 1,
+            "name": "v1",
+            "subject": "Your invoice <%subject%>",
+            "html_content": "<p><%body%></p>",
+            "plain_content": "<%body%>",
+            "updated_at": "2025-03-02 10:00:00"
+          }
+        ]
+      },
+      {
+        "id": "d-3c9b5f1e2a7d4e8f9a0b1c2d3e4f5a6b",
+        "name": "Invoice receipt",
+        "generation": "dynamic",
+        "updated_at": "2026-09-14 09:30:00",
+        "versions": [
+          {
+            "id": "8e1d2c3b-4a5f-4e6d-9c8b-7a6f5e4d3c2b",
+            "template_id": "d-3c9b5f1e2a7d4e8f9a0b1c2d3e4f5a6b",
+            "active": 1,
+            "name": "Receipt v3",
+            "subject": "Receipt for {{invoice_number}}",
+            "html_content": "<p>Hi {{first_name}}, thanks for your payment of {{amount}} for {{invoice_number}}.</p>",
+            "plain_content": "Hi {{first_name}}, thanks for your payment of {{amount}} for {{invoice_number}}.",
+            "updated_at": "2026-09-14 09:30:00"
+          }
+        ]
+      },
+      {
+        "id": "d-7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b",
+        "name": "Trial welcome",
+        "generation": "dynamic",
+        "updated_at": "2026-10-01 12:00:00",
+        "versions": [
+          {
+            "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
+            "template_id": "d-7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b",
+            "active": 1,
+            "name": "Welcome v2",
+            "subject": "Your {{company}} trial is ready",
+            "html_content": "<p>Hi {{first_name}}, your trial workspace is live.</p>",
+            "plain_content": "Hi {{first_name}}, your trial workspace is live.",
+            "updated_at": "2026-10-01 12:00:00"
+          }
+        ]
+      }
+    ],
+    "lists": [
+      {
+        "id": "4b1f6a2e-9c3d-4e5f-8a7b-1c2d3e4f5a6b",
+        "name": "Trial users"
+      },
+      {
+        "id": "7c2e8b3f-1a4d-4b6e-9f0a-2b3c4d5e6f7a",
+        "name": "Customers"
+      },
+      {
+        "id": "9d3f0c4a-2b5e-4c7f-8a1b-3c4d5e6f7a8b",
+        "name": "Product newsletter"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "c1a2b3c4-0001-4000-8000-000000000001",
+        "email": "noah@helixbio.example",
+        "first_name": "Noah",
+        "last_name": "Patel",
+        "list_ids": [
+          "4b1f6a2e-9c3d-4e5f-8a7b-1c2d3e4f5a6b"
+        ],
+        "created_at": "2026-08-21T10:30:00Z",
+        "updated_at": "2026-08-21T10:30:00Z"
+      },
+      {
+        "id": "c1a2b3c4-0002-4000-8000-000000000002",
+        "email": "dana@northwind.example",
+        "first_name": "Dana",
+        "last_name": "Whitfield",
+        "list_ids": [
+          "7c2e8b3f-1a4d-4b6e-9f0a-2b3c4d5e6f7a",
+          "9d3f0c4a-2b5e-4c7f-8a1b-3c4d5e6f7a8b"
+        ],
+        "created_at": "2026-02-03T09:00:00Z",
+        "updated_at": "2026-08-18T14:00:00Z"
+      },
+      {
+        "id": "c1a2b3c4-0003-4000-8000-000000000003",
+        "email": "jules@northwind.example",
+        "first_name": "Jules",
+        "last_name": "Okonkwo",
+        "list_ids": [
+          "7c2e8b3f-1a4d-4b6e-9f0a-2b3c4d5e6f7a"
+        ],
+        "created_at": "2026-02-03T09:00:00Z",
+        "updated_at": "2026-02-03T09:00:00Z"
+      },
+      {
+        "id": "c1a2b3c4-0004-4000-8000-000000000004",
+        "email": "priya@fernworks.example",
+        "first_name": "Priya",
+        "last_name": "Nair",
+        "list_ids": [
+          "7c2e8b3f-1a4d-4b6e-9f0a-2b3c4d5e6f7a",
+          "9d3f0c4a-2b5e-4c7f-8a1b-3c4d5e6f7a8b"
+        ],
+        "created_at": "2026-04-11T11:00:00Z",
+        "updated_at": "2026-04-11T11:00:00Z"
+      },
+      {
+        "id": "c1a2b3c4-0005-4000-8000-000000000005",
+        "email": "marco@tinyshop.example",
+        "first_name": "Marco",
+        "last_name": "Silva",
+        "list_ids": [
+          "9d3f0c4a-2b5e-4c7f-8a1b-3c4d5e6f7a8b"
+        ],
+        "created_at": "2026-08-12T08:30:00Z",
+        "updated_at": "2026-11-24T16:10:00Z"
+      }
+    ]
+  }
+}

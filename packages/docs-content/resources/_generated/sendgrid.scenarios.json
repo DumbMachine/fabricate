@@ -2,6 +2,20 @@
   "integration": "sendgrid",
   "scenarios": [
     {
+      "id": "sendgrid.acme-deliverability.v1",
+      "counts": {
+        "batches": 1,
+        "blocks": 1,
+        "bounces": 2,
+        "contacts": 5,
+        "global_unsubscribes": 1,
+        "lists": 3,
+        "messages": 5,
+        "spam_reports": 1,
+        "templates": 3
+      }
+    },
+    {
       "id": "sendgrid.acme-outbox.v1",
       "counts": {
         "batches": 1,
