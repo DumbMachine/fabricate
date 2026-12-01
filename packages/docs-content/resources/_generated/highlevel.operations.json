@@ -1,0 +1,96 @@
+{
+  "integration": "highlevel",
+  "api": "HighLevel 2021-07-28",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/calendars/events",
+      "operationId": "GetCalendarEvents",
+      "summary": "Get Calendar Events"
+    },
+    {
+      "method": "GET",
+      "path": "/calendars/events/appointments/{eventId}",
+      "operationId": "GetAppointment",
+      "summary": "Get Appointment"
+    },
+    {
+      "method": "PUT",
+      "path": "/calendars/events/appointments/{eventId}",
+      "operationId": "EditAppointment",
+      "summary": "Update Appointment"
+    },
+    {
+      "method": "POST",
+      "path": "/contacts/",
+      "operationId": "CreateContact",
+      "summary": "Create Contact"
+    },
+    {
+      "method": "POST",
+      "path": "/contacts/search",
+      "operationId": "SearchContactsAdvanced",
+      "summary": "Search Contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/contacts/{contactId}",
+      "operationId": "GetContact",
+      "summary": "Get Contact"
+    },
+    {
+      "method": "PUT",
+      "path": "/contacts/{contactId}",
+      "operationId": "UpdateContact",
+      "summary": "Update Contact"
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/messages",
+      "operationId": "SendANewMessage",
+      "summary": "Send a new message"
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/search",
+      "operationId": "SearchConversation",
+      "summary": "Search Conversations"
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/{conversationId}",
+      "operationId": "GetConversation",
+      "summary": "Get Conversation"
+    },
+    {
+      "method": "GET",
+      "path": "/conversations/{conversationId}/messages",
+      "operationId": "GetMessages",
+      "summary": "Get messages by conversation id"
+    },
+    {
+      "method": "GET",
+      "path": "/opportunities/pipelines",
+      "operationId": "GetPipelines",
+      "summary": "Get Pipelines"
+    },
+    {
+      "method": "GET",
+      "path": "/opportunities/search",
+      "operationId": "SearchOpportunity",
+      "summary": "Search Opportunity"
+    },
+    {
+      "method": "GET",
+      "path": "/opportunities/{id}",
+      "operationId": "GetOpportunity",
+      "summary": "Get Opportunity"
+    },
+    {
+      "method": "PUT",
+      "path": "/opportunities/{id}",
+      "operationId": "UpdateOpportunity",
+      "summary": "Update Opportunity"
+    }
+  ]
+}

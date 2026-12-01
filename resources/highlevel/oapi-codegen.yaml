@@ -1,0 +1,24 @@
+package: generated
+generate:
+  models: true
+  std-http-server: true
+  strict-server: true
+  embedded-spec: true
+output: generated/server.gen.go
+output-options:
+  include-operation-ids:
+    - search-contacts-advanced
+    - get-contact
+    - create-contact
+    - update-contact
+    - search-conversation
+    - get-conversation
+    - get-messages
+    - send-a-new-message
+    - search-opportunity
+    - get-opportunity
+    - update-opportunity
+    - get-pipelines
+    - get-calendar-events
+    - get-appointment
+    - edit-appointment

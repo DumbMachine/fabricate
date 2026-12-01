@@ -1,0 +1,83 @@
+---
+title: Datadog
+description: Monitors, events, log search, incidents, and downtimes.
+sidebar:
+  icon: /integrations/datadog.svg
+---
+
+<ResourceCoverage resource="datadog" />
+
+Monitors, events, log search, incidents, and downtimes across Datadog API v1
+and v2. Local Datadog that takes Datadog's log query syntax and JSON:API
+incidents. A scenario can follow the clock, so "logs from the last 30
+minutes" finds it on any day.
+
+## Integration
+
+| | Details |
+| --- | --- |
+| API | Datadog API v1 and v2 |
+| Auth | `DD-API-KEY` and `DD-APPLICATION-KEY` (both the environment token) |
+| Hosts | `api.datadoghq.com` |
+| Direct URL | Yes |
+| Transparent proxy | Yes |
+
+### Start it with a direct URL
+
+Use `fab run` without `--proxy`. The command below downloads Fabricate's
+example manifest directly, so you do not need to clone this repository.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-datadog.yaml | \
+  fab run /dev/stdin -- \
+    sh -c 'curl -sS -H "DD-API-KEY: $FAB_DATADOG_TOKEN" -H "DD-APPLICATION-KEY: $FAB_DATADOG_TOKEN" "$FAB_DATADOG_URL/api/v1/monitor?monitor_tags=service:checkout-api"'
+```
+
+The service is named `datadog` in the example manifest, so the variables are
+`FAB_DATADOG_URL` and `FAB_DATADOG_TOKEN`.
+
+### Start it through the proxy
+
+Use this when your app uses the normal Datadog URLs. This one-paste check
+calls Datadog's production hostname. The proxy replaces `Authorization` on that host with the environment's ephemeral token.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-datadog.yaml | \
+  fab run /dev/stdin --proxy -- \
+    curl -sS "https://api.datadoghq.com/api/v1/monitor?monitor_tags=service:checkout-api"
+```
+
+Fabricate handles `api.datadoghq.com` locally. Other hosts are forwarded unchanged.
+
+## Scenarios
+
+<ResourceScenarios
+  resource="datadog"
+  descriptions={{
+    "datadog.minimal.v1": "An empty account for a clean test.",
+    "datadog.acme-checkout-incident.v1": "Acme's checkout outage: a deploy and a feature flag, tax-service timeouts in the logs, alerting monitors, a noisy disk monitor, and a past incident.",
+  }}
+/>
+
+Peek at the committed scenario. The table fetches the official scenario JSON
+and stops at 25 rows.
+
+### Seeded data
+
+<ScenarioPeek
+  resource="datadog"
+  scenario="acme-checkout-incident.v1"
+  collection="monitors"
+/>
+
+## Compatibility verification
+
+Fabricate works through any client that can reach an API: `curl`, application
+code, or an official SDK. We continuously test integrations to ensure they
+behave as expected. The latest Datadog check ran against the Acme checkout incident environment with curl:
+
+<IntegrationCompatibility resource="datadog" />
+
+## Supported operations
+
+<SupportedOperations resource="datadog" />

@@ -1,0 +1,83 @@
+---
+title: HighLevel
+description: Contacts, SMS and email conversations, opportunities and pipelines, and calendar appointments.
+sidebar:
+  icon: /integrations/highlevel.svg
+---
+
+<ResourceCoverage resource="highlevel" />
+
+Contacts, SMS and email conversations, opportunities and pipelines, and
+calendar appointments for one location. Local HighLevel API that requires the
+`Version` header each operation declares, refuses SMS to a contact with DND
+on, and refuses a reschedule onto a booked slot.
+
+## Integration
+
+| | Details |
+| --- | --- |
+| API | HighLevel API (`Version` 2021-07-28 and 2021-04-15) |
+| Auth | Synthetic bearer token |
+| Hosts | `services.leadconnectorhq.com` |
+| Direct URL | Yes |
+| Transparent proxy | Yes |
+
+### Start it with a direct URL
+
+Use `fab run` without `--proxy`. The command below downloads Fabricate's
+example manifest directly, so you do not need to clone this repository.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-highlevel.yaml | \
+  fab run /dev/stdin -- \
+    sh -c 'curl -sS -H "Authorization: Bearer $FAB_HIGHLEVEL_TOKEN" -H "Version: 2021-04-15" "$FAB_HIGHLEVEL_URL/conversations/search?locationId=bsd7Q2mK4xVnLp9RtW3c&status=unread"'
+```
+
+The service is named `highlevel` in the example manifest, so the variables are
+`FAB_HIGHLEVEL_URL` and `FAB_HIGHLEVEL_TOKEN`.
+
+### Start it through the proxy
+
+Use this when your app uses the normal HighLevel URLs. This one-paste check
+calls HighLevel's production hostname. The proxy replaces `Authorization` on that host with the environment's ephemeral token.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-highlevel.yaml | \
+  fab run /dev/stdin --proxy -- \
+    curl -sS -H "Version: 2021-04-15" "https://services.leadconnectorhq.com/conversations/search?locationId=bsd7Q2mK4xVnLp9RtW3c&status=unread"
+```
+
+Fabricate handles `services.leadconnectorhq.com` locally. Other hosts are forwarded unchanged.
+
+## Scenarios
+
+<ResourceScenarios
+  resource="highlevel"
+  descriptions={{
+    "highlevel.minimal.v1": "An empty location for a clean test.",
+    "highlevel.brightsmile-frontdesk.v1": "A dental clinic's front desk: unread patient texts, a cleaning to reschedule around a booked slot, an SMS DND patient, and treatment opportunities.",
+  }}
+/>
+
+Peek at the committed scenario. The table fetches the official scenario JSON
+and stops at 25 rows.
+
+### Seeded data
+
+<ScenarioPeek
+  resource="highlevel"
+  scenario="brightsmile-frontdesk.v1"
+  collection="contacts"
+/>
+
+## Compatibility verification
+
+Fabricate works through any client that can reach an API: `curl`, application
+code, or an official SDK. We continuously test integrations to ensure they
+behave as expected. The latest HighLevel check ran against the BrightSmile front desk environment with curl:
+
+<IntegrationCompatibility resource="highlevel" />
+
+## Supported operations
+
+<SupportedOperations resource="highlevel" />

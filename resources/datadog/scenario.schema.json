@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fabricate.dev/schemas/resources/datadog/scenario-v1.json",
+  "title": "Fabricate Datadog scenario state v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "monitors",
+    "events",
+    "logs",
+    "incidents",
+    "downtimes"
+  ],
+  "properties": {
+    "liveAnchor": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When set, every time in the scenario is shown shifted so this instant is when the environment started."
+    },
+    "monitors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "query",
+          "overall_state",
+          "tags"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "overall_state": {
+            "enum": [
+              "OK",
+              "Alert",
+              "Warn",
+              "No Data",
+              "Skipped",
+              "Ignored",
+              "Unknown"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "date_happened"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "date_happened": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "logs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "timestamp",
+          "status",
+          "service",
+          "message"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "enum": [
+              "emerg",
+              "alert",
+              "critical",
+              "error",
+              "warn",
+              "notice",
+              "info",
+              "debug",
+              "ok"
+            ]
+          }
+        }
+      }
+    },
+    "incidents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "public_id",
+          "title",
+          "customer_impacted",
+          "severity",
+          "state",
+          "created"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "public_id": {
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "active",
+              "stable",
+              "resolved"
+            ]
+          }
+        }
+      }
+    },
+    "downtimes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "scope"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

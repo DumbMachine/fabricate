@@ -1,0 +1,29 @@
+{
+  "integration": "highlevel",
+  "scenarios": [
+    {
+      "id": "highlevel.brightsmile-frontdesk.v1",
+      "counts": {
+        "calendars": 2,
+        "contacts": 5,
+        "conversations": 4,
+        "events": 4,
+        "messages": 7,
+        "opportunities": 4,
+        "pipelines": 2
+      }
+    },
+    {
+      "id": "highlevel.minimal.v1",
+      "counts": {
+        "calendars": 0,
+        "contacts": 0,
+        "conversations": 0,
+        "events": 0,
+        "messages": 0,
+        "opportunities": 0,
+        "pipelines": 0
+      }
+    }
+  ]
+}

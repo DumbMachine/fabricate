@@ -1,0 +1,12 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: acme-highlevel
+
+# A dental clinic's front desk on HighLevel: unread patient texts, a
+# cleaning to reschedule around a booked slot, a patient with SMS DND, and
+# treatment opportunities to move through their pipeline.
+services:
+  highlevel:
+    resource: highlevel
+    scenario: highlevel.brightsmile-frontdesk.v1

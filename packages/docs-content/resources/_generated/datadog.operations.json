@@ -1,0 +1,66 @@
+{
+  "integration": "datadog",
+  "api": "Datadog v2",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/v1/events",
+      "operationId": "ListEvents",
+      "summary": "Get a list of events"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/monitor",
+      "operationId": "ListMonitors",
+      "summary": "Get all monitors"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/monitor/{monitor_id}",
+      "operationId": "GetMonitor",
+      "summary": "Get a monitor's details"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/downtime",
+      "operationId": "CreateDowntime",
+      "summary": "Schedule a downtime"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/incidents",
+      "operationId": "ListIncidents",
+      "summary": "Get a list of incidents"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/incidents",
+      "operationId": "CreateIncident",
+      "summary": "Create an incident"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/incidents/{incident_id}",
+      "operationId": "GetIncident",
+      "summary": "Get the details of an incident"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v2/incidents/{incident_id}",
+      "operationId": "UpdateIncident",
+      "summary": "Update an existing incident"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/logs/events",
+      "operationId": "ListLogsGet",
+      "summary": "Search logs (GET)"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/logs/events/search",
+      "operationId": "ListLogs",
+      "summary": "Search logs (POST)"
+    }
+  ]
+}
