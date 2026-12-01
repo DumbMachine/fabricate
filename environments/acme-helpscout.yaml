@@ -1,0 +1,9 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: acme-helpscout
+
+services:
+  helpscout:
+    resource: helpscout
+    scenario: helpscout.acme-inbox.v1

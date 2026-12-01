@@ -30,6 +30,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/googledrive"
 	"github.com/dumbmachine/fabricate/resources/greenhouse"
 	"github.com/dumbmachine/fabricate/resources/gupshup"
+	"github.com/dumbmachine/fabricate/resources/helpscout"
 	"github.com/dumbmachine/fabricate/resources/hubspot"
 	"github.com/dumbmachine/fabricate/resources/impact"
 	"github.com/dumbmachine/fabricate/resources/intercom"
@@ -83,6 +84,7 @@ func Registry() *httpresource.Registry {
 		googledrive.NewResource(),
 		greenhouse.NewResource(),
 		gupshup.NewResource(),
+		helpscout.NewResource(),
 		hubspot.NewResource(),
 		impact.NewResource(),
 		intercom.NewResource(),

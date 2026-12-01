@@ -1,0 +1,44 @@
+{
+  "api": "Help Scout Inbox API 2.0",
+  "environment": {
+    "label": "Acme Help Scout",
+    "manifest": "environments/acme-helpscout.yaml",
+    "messages": 3
+  },
+  "integration": "helpscout",
+  "modes": {
+    "direct": {
+      "messagesAfter": 2,
+      "messagesBefore": 1,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    },
+    "proxy": {
+      "messagesAfter": 2,
+      "messagesBefore": 1,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    }
+  },
+  "operationLabels": {
+    "read": "Search conversations",
+    "write": "Reply to the SSO conversation",
+    "persistence": "Confirm persistence"
+  },
+  "verification": {
+    "kind": "curl",
+    "label": "HTTP client",
+    "client": "curl@8",
+    "title": "HTTP API verification"
+  },
+  "testedAt": "2026-12-01T18:39:03.434Z",
+  "testedCommit": "4ac73c61c516922887af8a37e0d4bc2492552cfc"
+}
