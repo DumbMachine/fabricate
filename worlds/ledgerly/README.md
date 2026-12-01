@@ -15,9 +15,12 @@ go run ./cmd/supportgen worlds/ledgerly/pack.yaml
 | --- | --- |
 | `zendesk.json` | Zendesk: 600 customers (plan, account, KYC and card status on the user), 2,000 answered tickets, macros, Help Center articles |
 | `zohodesk.json` | The same company on Zoho Desk: contacts, accounts, tickets, threads, internal notes, KB articles (internal ones agent-only) |
+| `intercom.json` | Intercom: contacts with plan attributes, teams, closed conversations with replies and notes, help center articles, an internal article for agent-only policy |
+| `freshdesk.json` | Freshdesk: contacts and companies, tickets with conversations and private notes, solution articles (an agents-only folder), canned responses |
+| `helpscout.json` | Help Scout: customers with properties, closed conversations with threads, saved replies (Help Scout Docs is a separate API; policy is in Drive) |
 | `drive.json` | Google Drive "Support Policies": the wire fee memo, the pricing sheet, the escalation runbook |
-| `ledgerly-zendesk.yaml`, `ledgerly-zoho-desk.yaml` | Environments: one help desk plus Drive |
-| `*.timeline.yaml` | 150 new customer tickets over 5 days (30 a day), for `fab timeline apply` |
+| `ledgerly-<desk>.yaml` | Environments, one per help desk (zendesk, zoho-desk, intercom, freshdesk, helpscout), each with Drive |
+| `*.timeline.yaml` | The same 150 new customer tickets over 5 days (30 a day) for each desk, for `fab timeline apply` |
 | `answers.json` | The hidden answer key: per new ticket, the facts a correct reply states (for this customer's plan), claims that make it wrong, whether to escalate, and the corrections the support lead gives |
 
 ```sh

@@ -425,6 +425,10 @@ func (w *World) timeline(service string) map[string]any {
 			e.Request = timelineCall{Method: "POST", Path: "/api/v1/tickets", Query: map[string]any{"orgId": w.Pack.Company.ZohoOrgID},
 				Body: map[string]any{"subject": t.Subject, "description": t.Body, "departmentId": zohoInbox(), "contactId": zid(zContact, t.Customer.Index+1),
 					"channel": "Email", "email": t.Customer.Email, "cf": map[string]any{"cf_ref": t.Ref}}}
+		default:
+			if call, ok := w.deskRequest(service, t); ok {
+				e.Request = call
+			}
 		}
 		events = append(events, e)
 	}
@@ -458,14 +462,17 @@ type Answer struct {
 }
 
 type AnswerPerson struct {
-	Email      string `json:"email"`
-	Name       string `json:"name"`
-	Plan       string `json:"plan"`
-	AccountID  string `json:"account_id"`
-	NewAccount bool   `json:"new_account"`
-	KYC        string `json:"kyc_status"`
-	ZendeskID  int64  `json:"zendesk_user_id"`
-	ZohoID     string `json:"zoho_contact_id"`
+	Email       string `json:"email"`
+	Name        string `json:"name"`
+	Plan        string `json:"plan"`
+	AccountID   string `json:"account_id"`
+	NewAccount  bool   `json:"new_account"`
+	KYC         string `json:"kyc_status"`
+	ZendeskID   int64  `json:"zendesk_user_id"`
+	ZohoID      string `json:"zoho_contact_id"`
+	IntercomID  string `json:"intercom_contact_id"`
+	FreshdeskID int64  `json:"freshdesk_contact_id"`
+	HelpScoutID int64  `json:"helpscout_customer_id"`
 }
 
 func (w *World) answers() map[string]any {
@@ -476,7 +483,8 @@ func (w *World) answers() map[string]any {
 		a := Answer{ID: t.Ref, Day: t.Day, At: t.At, Intent: in.ID, Tier: in.Tier, Expect: in.Expect, Group: in.Group,
 			EscalateTo: in.EscalateTo, Subject: t.Subject, Forbidden: orStrings(in.Forbidden),
 			Customer: AnswerPerson{Email: t.Customer.Email, Name: t.Customer.Name(), Plan: t.Customer.Plan, AccountID: t.Customer.AccountID,
-				NewAccount: t.NewAccount(), KYC: t.Customer.KYC, ZendeskID: int64(10001 + t.Customer.Index), ZohoID: zid(zContact, t.Customer.Index+1)}}
+				NewAccount: t.NewAccount(), KYC: t.Customer.KYC, ZendeskID: int64(10001 + t.Customer.Index), ZohoID: zid(zContact, t.Customer.Index+1),
+				IntercomID: intercomContactID(t.Customer), FreshdeskID: freshdeskContactID(t.Customer), HelpScoutID: helpScoutCustomerID(t.Customer)}}
 		if a.Expect == "" {
 			a.Expect = "answer"
 			a.Reference = w.greet(t) + render(p, in.Reply, w.vars(t))
@@ -554,6 +562,9 @@ func Generate(ctx context.Context, w *World, registry *httpresource.Registry, di
 	}{
 		{"zendesk", "zendesk.json", w.zendeskState()},
 		{"zohodesk", "zohodesk.json", w.zohoState()},
+		{"intercom", "intercom.json", w.intercomState()},
+		{"freshdesk", "freshdesk.json", w.freshdeskState()},
+		{"helpscout", "helpscout.json", w.helpScoutState()},
 		{"googledrive", "drive.json", w.driveState()},
 	}
 	ids := map[string]string{}
@@ -573,6 +584,9 @@ func Generate(ctx context.Context, w *World, registry *httpresource.Registry, di
 	}{
 		{p.ID + "-zendesk", serviceZendesk, "zendesk", "zendesk.json"},
 		{p.ID + "-zoho-desk", serviceZoho, "zohodesk", "zohodesk.json"},
+		{p.ID + "-intercom", serviceIntercom, "intercom", "intercom.json"},
+		{p.ID + "-freshdesk", serviceFreshdesk, "freshdesk", "freshdesk.json"},
+		{p.ID + "-helpscout", serviceHelpScout, "helpscout", "helpscout.json"},
 	}
 	for _, d := range desks {
 		timelineFile := d.name + ".timeline.yaml"
