@@ -191,15 +191,23 @@ func TestAuthAndOrgID(t *testing.T) {
 	if code := request(t, handler, http.MethodGet, "/api/v1/myinfo", "", "wrong").Code; code != http.StatusUnauthorized {
 		t.Fatalf("wrong token = %d", code)
 	}
+	bearer := httptest.NewRequest(http.MethodGet, "/api/v1/myinfo", nil)
+	bearer.Header.Set("Authorization", "Bearer "+testToken)
+	bearer.Header.Set("orgId", testOrg)
+	rejected := httptest.NewRecorder()
+	handler.ServeHTTP(rejected, bearer)
+	if rejected.Code != http.StatusUnauthorized {
+		t.Fatalf("Bearer scheme = %d, want 401: Zoho only accepts Zoho-oauthtoken", rejected.Code)
+	}
 	req := httptest.NewRequest(http.MethodGet, "/api/v1/myinfo", nil)
-	req.Header.Set("Authorization", "Bearer "+testToken)
+	req.Header.Set("Authorization", "Zoho-oauthtoken "+testToken)
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, req)
 	if recorder.Code != http.StatusBadRequest || !strings.Contains(recorder.Body.String(), "orgId") {
 		t.Fatalf("missing orgId = %d %s", recorder.Code, recorder.Body.String())
 	}
 	req = httptest.NewRequest(http.MethodGet, "/api/v1/myinfo?orgId=999", nil)
-	req.Header.Set("Authorization", "Bearer "+testToken)
+	req.Header.Set("Authorization", "Zoho-oauthtoken "+testToken)
 	recorder = httptest.NewRecorder()
 	handler.ServeHTTP(recorder, req)
 	if recorder.Code != http.StatusForbidden {

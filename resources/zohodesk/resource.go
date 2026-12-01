@@ -39,6 +39,14 @@ func (*Resource) Descriptor() httpresource.Descriptor {
 		HostPrefixes: map[string]string{
 			"desk.zoho.com": "/api/v1/", "desk.zoho.eu": "/api/v1/", "desk.zoho.in": "/api/v1/", "desk.zoho.com.au": "/api/v1/",
 		},
+		// Zoho accounts mint the OAuth tokens Desk accepts, per data center.
+		ProxyRoutes: []httpresource.ProxyRoute{
+			{Host: "accounts.zoho.com", PathPrefix: "/oauth/v2/token", OAuthToken: true},
+			{Host: "accounts.zoho.eu", PathPrefix: "/oauth/v2/token", OAuthToken: true},
+			{Host: "accounts.zoho.in", PathPrefix: "/oauth/v2/token", OAuthToken: true},
+			{Host: "accounts.zoho.com.au", PathPrefix: "/oauth/v2/token", OAuthToken: true},
+		},
+		TokenSchemes:  []string{"Zoho-oauthtoken"},
 		Unimplemented: &UnimplementedZohoDesk,
 		SDK:           httpresource.SDKDescriptor{Package: "curl", Language: "http", DirectTest: true, ProxyTest: true},
 	}

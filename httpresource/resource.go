@@ -40,6 +40,12 @@ type Descriptor struct {
 	// still replaced with the service token. Choose prefixes no production
 	// credential carries (for example "xoxp-fab-").
 	IdentityTokenPrefixes []string `json:"-"`
+	// TokenSchemes are Authorization schemes the upstream requires instead
+	// of Bearer (Zoho: "Zoho-oauthtoken"). Through the proxy, a request sent
+	// with one of these schemes keeps it, carrying the service token, so the
+	// resource can reject a client that uses the wrong scheme. Any other
+	// scheme still becomes "Bearer <service token>".
+	TokenSchemes []string `json:"token_schemes,omitempty"`
 }
 
 type ProxyRoute struct {

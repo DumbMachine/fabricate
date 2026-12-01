@@ -81,12 +81,13 @@ func newServer(ctx context.Context, dependencies httpresource.ServerDependencies
 func (s *server) Handler() http.Handler       { return s.handler }
 func (s *server) Close(context.Context) error { return nil }
 
-// guard checks the OAuth token (Zoho-oauthtoken, or the Bearer the Fabricate
-// proxy injects) and the orgId every Desk call must carry, before routing.
+// guard checks the OAuth token and the orgId every Desk call must carry,
+// before routing. Zoho Desk only accepts `Zoho-oauthtoken <token>`; a Bearer
+// token is rejected the way Zoho rejects it (the proxy keeps the scheme).
 func (s *server) guard(token string, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		header := r.Header.Get("Authorization")
-		if header != "Zoho-oauthtoken "+token && header != "Bearer "+token {
+		if header != "Zoho-oauthtoken "+token {
 			writeJSON(w, http.StatusUnauthorized, apiError("INVALID_OAUTH", "The OAuth Token you provided is invalid."))
 			return
 		}
