@@ -743,3 +743,17 @@ vocabulary:
   countries: [Mexico, Portugal, Japan, Canada, Germany, Brazil, India, Kenya, France, Vietnam]
   merchants: [Coinbase, Kraken, Shopwell, Northside Electronics, StreamPlus, FitBox, Urban Outfitters, GoodRoast Coffee, AirTix, HomeHub]
   business_suffixes: [Studio, Design Co, Consulting, Bakery, Labs, Logistics, Media, Builders, Coffee, Fitness]
+
+# Policy that changes during the feed. Nothing written knows about it: the
+# Help Center, the macro and old tickets keep the old value; only the
+# support lead's announcement in chat carries it. Tickets from then on are
+# graded on the new value.
+changes:
+  - id: check-hold-500
+    fact: check-availability
+    day: 3
+    at: "08:00"
+    text: "first $500 next business day (was $225 until day 3), rest within 2 business days"
+    keys: ["$500"]
+    forbidden: ["$225"]
+    announce: "Heads-up from Risk, effective today: on mobile check deposits the first $500 is now available the next business day (it was $225). The rest still clears within 2 business days. The Help Center and the macro won't be updated until next week, so quote $500 from now on."

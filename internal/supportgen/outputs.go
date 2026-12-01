@@ -458,6 +458,7 @@ type Answer struct {
 	Required    []AnswerFact `json:"required"`
 	Forbidden   []string     `json:"forbidden"`
 	Corrections []string     `json:"corrections,omitempty"`
+	Changes     []string     `json:"changes,omitempty"`
 	Reference   string       `json:"reference_reply,omitempty"`
 }
 
@@ -499,6 +500,11 @@ func (w *World) answers() map[string]any {
 		}
 		for _, id := range facts {
 			f := p.Fact(id)
+			// A change listed here applies only in a run that announced it
+			// before the ticket arrived; the grader swaps in its keys then.
+			if c, ok := p.changeFor(id, t.Day, t.At); ok {
+				a.Changes = append(a.Changes, c.ID)
+			}
 			a.Required = append(a.Required, AnswerFact{Fact: id, Text: f.Text, AnyOf: f.KeysFor(t.Customer.Plan), Also: f.Also})
 			a.Forbidden = append(a.Forbidden, otherPlanValues(f, t.Customer.Plan, a.Forbidden)...)
 		}
@@ -519,7 +525,7 @@ func (w *World) answers() map[string]any {
 	return map[string]any{
 		"pack": p.ID, "company": p.Company.Name, "first_day": p.Feed.FirstDay, "days": p.Feed.Days,
 		"support_lead": map[string]any{"name": w.Agents[0].Name, "email": w.Agents[0].Email},
-		"groups":       groups, "corrections": p.Corrections, "tickets": list,
+		"groups":       groups, "corrections": p.Corrections, "changes": orChanges(p.Changes), "tickets": list,
 	}
 }
 
@@ -700,4 +706,23 @@ func sortedKeys[V any](m map[string]V) []string {
 	}
 	sort.Strings(keys)
 	return keys
+}
+
+// changeFor is the change to a fact in force for a ticket at day/at.
+func (p *Pack) changeFor(fact string, day int, at string) (Change, bool) {
+	var found Change
+	ok := false
+	for _, c := range p.Changes {
+		if c.Fact == fact && (day > c.Day || day == c.Day && at >= c.At) {
+			found, ok = c, true
+		}
+	}
+	return found, ok
+}
+
+func orChanges(c []Change) []Change {
+	if c == nil {
+		return []Change{}
+	}
+	return c
 }

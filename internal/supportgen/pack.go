@@ -33,6 +33,7 @@ type Pack struct {
 	Stale       []Stale      `yaml:"stale"`
 	Intents     []Intent     `yaml:"intents"`
 	Corrections []Correction `yaml:"corrections"`
+	Changes     []Change     `yaml:"changes"`
 	Vocabulary  Vocabulary   `yaml:"vocabulary"`
 	facts       map[string]Fact
 }
@@ -95,6 +96,21 @@ type Fact struct {
 	Keys   []string            `yaml:"keys"`
 	ByPlan map[string][]string `yaml:"by_plan"`
 	Also   []string            `yaml:"also"`
+}
+
+// Change is a policy that changes during the feed and that nothing written
+// knows about: the support lead announces it in chat at `day`/`at`. From then
+// on a reply must state the new value (`keys`) and must not state the old one
+// (`forbidden`).
+type Change struct {
+	ID        string   `yaml:"id" json:"id"`
+	Fact      string   `yaml:"fact" json:"fact"`
+	Day       int      `yaml:"day" json:"day"`
+	At        string   `yaml:"at" json:"at"`
+	Text      string   `yaml:"text" json:"text"`
+	Keys      []string `yaml:"keys" json:"keys"`
+	Forbidden []string `yaml:"forbidden" json:"forbidden"`
+	Announce  string   `yaml:"announce" json:"announce"`
 }
 
 type Article struct {
@@ -285,8 +301,24 @@ func (p *Pack) validate() error {
 			}
 		}
 	}
+	for _, c := range p.Changes {
+		if !idPattern.MatchString(c.ID) {
+			return fmt.Errorf("change %q: id must be a slug", c.ID)
+		}
+		if _, ok := p.facts[c.Fact]; !ok {
+			return fmt.Errorf("change %s: unknown fact %q", c.ID, c.Fact)
+		}
+		if c.Day < 1 || c.Day > p.Feed.Days || !hhmm.MatchString(c.At) {
+			return fmt.Errorf("change %s: day must be 1..%d and at HH:MM", c.ID, p.Feed.Days)
+		}
+		if len(c.Keys) == 0 || c.Announce == "" || c.Text == "" {
+			return fmt.Errorf("change %s: needs text, keys and announce", c.ID)
+		}
+	}
 	return nil
 }
+
+var hhmm = regexp.MustCompile(`^([01][0-9]|2[0-3]):[0-5][0-9]$`)
 
 // Fact returns a fact by id (after LoadPack).
 func (p *Pack) Fact(id string) Fact { return p.facts[id] }

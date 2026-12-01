@@ -1,4 +1,20 @@
 {
+  "changes": [
+    {
+      "id": "check-hold-500",
+      "fact": "check-availability",
+      "day": 3,
+      "at": "08:00",
+      "text": "first $500 next business day (was $225 until day 3), rest within 2 business days",
+      "keys": [
+        "$500"
+      ],
+      "forbidden": [
+        "$225"
+      ],
+      "announce": "Heads-up from Risk, effective today: on mobile check deposits the first $500 is now available the next business day (it was $225). The rest still clears within 2 business days. The Help Center and the macro won't be updated until next week, so quote $500 from now on."
+    }
+  ],
   "company": "Ledgerly",
   "corrections": [
     {
@@ -3184,6 +3200,9 @@
         }
       ],
       "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
       "reference_reply": "Hi Zane,\n\nThe first $225 is available the next business day and the rest within 2 business days."
     },
     {
@@ -3742,6 +3761,9 @@
         }
       ],
       "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
       "reference_reply": "Hi Omar,\n\nThe first $225 is available the next business day and the rest within 2 business days."
     },
     {
@@ -3900,6 +3922,9 @@
         }
       ],
       "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
       "reference_reply": "Hi Rhea,\n\nThe first $225 is available the next business day and the rest within 2 business days."
     },
     {
@@ -4132,6 +4157,9 @@
         }
       ],
       "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
       "reference_reply": "Hi Zane,\n\nThe first $225 is available the next business day and the rest within 2 business days."
     },
     {
@@ -4398,6 +4426,9 @@
         }
       ],
       "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
       "reference_reply": "Hi Pablo,\n\nThe first $225 is available the next business day and the rest within 2 business days."
     },
     {
@@ -5468,6 +5499,9 @@
         }
       ],
       "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
       "reference_reply": "Hi Ben,\n\nThe first $225 is available the next business day and the rest within 2 business days."
     },
     {
@@ -5775,6 +5809,9 @@
         }
       ],
       "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
       "reference_reply": "Hi Malik,\n\nThe first $225 is available the next business day and the rest within 2 business days."
     },
     {

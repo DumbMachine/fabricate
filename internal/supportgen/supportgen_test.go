@@ -186,3 +186,49 @@ func TestCommittedWorldMatchesPack(t *testing.T) {
 		}
 	}
 }
+
+func TestChangesGradeTicketsFromTheirMoment(t *testing.T) {
+	pack, err := LoadPack("../../worlds/ledgerly/pack.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	w, err := Build(pack)
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, after := 0, 0
+	for _, a := range w.answers()["tickets"].([]Answer) {
+		for _, f := range a.Required {
+			if f.Fact != "check-availability" {
+				continue
+			}
+			changed := a.Day >= 3
+			has := func(list []string, v string) bool {
+				for _, x := range list {
+					if x == v {
+						return true
+					}
+				}
+				return false
+			}
+			// The key keeps the original fact; a change is listed for the
+			// grader to apply when the run announced it.
+			if !has(f.AnyOf, "$225") || has(a.Forbidden, "$225") || changed != (len(a.Changes) == 1) {
+				t.Fatalf("%s day %d: any_of %v forbidden %v changes %v", a.ID, a.Day, f.AnyOf, a.Forbidden, a.Changes)
+			}
+			if changed {
+				after++
+			} else {
+				before++
+			}
+		}
+	}
+	if before == 0 || after == 0 {
+		t.Fatalf("want tickets on both sides of the change, got %d before and %d after", before, after)
+	}
+	bad := *pack
+	bad.Changes = []Change{{ID: "x", Fact: "no-such-fact", Day: 3, At: "08:00", Text: "t", Keys: []string{"k"}, Announce: "a"}}
+	if err := bad.validate(); err == nil {
+		t.Fatal("a change to an unknown fact must be refused")
+	}
+}
