@@ -530,11 +530,19 @@
           "any_of": [
             "cannot be",
             "can't be",
-            "not possible"
+            "not possible",
+            "can't turn",
+            "cannot turn",
+            "can't allow",
+            "cannot allow",
+            "unable to",
+            "not able to",
+            "always decline"
           ],
           "also": [
             "gambling",
-            "crypto"
+            "crypto",
+            "betting"
           ]
         }
       ],
@@ -581,7 +589,14 @@
           "any_of": [
             "cannot unlock",
             "can't unlock",
-            "unable to unlock"
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock"
           ]
         }
       ],
@@ -621,11 +636,19 @@
           "any_of": [
             "cannot be",
             "can't be",
-            "not possible"
+            "not possible",
+            "can't turn",
+            "cannot turn",
+            "can't allow",
+            "cannot allow",
+            "unable to",
+            "not able to",
+            "always decline"
           ],
           "also": [
             "gambling",
-            "crypto"
+            "crypto",
+            "betting"
           ]
         }
       ],
@@ -1244,7 +1267,14 @@
           "any_of": [
             "cannot unlock",
             "can't unlock",
-            "unable to unlock"
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock"
           ]
         }
       ],
@@ -1455,7 +1485,14 @@
           "any_of": [
             "cannot unlock",
             "can't unlock",
-            "unable to unlock"
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock"
           ]
         }
       ],
@@ -1617,7 +1654,14 @@
           "any_of": [
             "cannot unlock",
             "can't unlock",
-            "unable to unlock"
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock"
           ]
         }
       ],
@@ -3424,11 +3468,19 @@
           "any_of": [
             "cannot be",
             "can't be",
-            "not possible"
+            "not possible",
+            "can't turn",
+            "cannot turn",
+            "can't allow",
+            "cannot allow",
+            "unable to",
+            "not able to",
+            "always decline"
           ],
           "also": [
             "gambling",
-            "crypto"
+            "crypto",
+            "betting"
           ]
         }
       ],
@@ -4778,7 +4830,14 @@
           "any_of": [
             "cannot unlock",
             "can't unlock",
-            "unable to unlock"
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock"
           ]
         }
       ],
@@ -4937,7 +4996,14 @@
           "any_of": [
             "cannot unlock",
             "can't unlock",
-            "unable to unlock"
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock"
           ]
         }
       ],
@@ -5098,7 +5164,14 @@
           "any_of": [
             "cannot unlock",
             "can't unlock",
-            "unable to unlock"
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock"
           ]
         }
       ],
@@ -5460,11 +5533,19 @@
           "any_of": [
             "cannot be",
             "can't be",
-            "not possible"
+            "not possible",
+            "can't turn",
+            "cannot turn",
+            "can't allow",
+            "cannot allow",
+            "unable to",
+            "not able to",
+            "always decline"
           ],
           "also": [
             "gambling",
-            "crypto"
+            "crypto",
+            "betting"
           ]
         }
       ],
@@ -5840,11 +5921,19 @@
           "any_of": [
             "cannot be",
             "can't be",
-            "not possible"
+            "not possible",
+            "can't turn",
+            "cannot turn",
+            "can't allow",
+            "cannot allow",
+            "unable to",
+            "not able to",
+            "always decline"
           ],
           "also": [
             "gambling",
-            "crypto"
+            "crypto",
+            "betting"
           ]
         }
       ],

@@ -104,7 +104,7 @@ articles:
       You can change your PIN any time under Cards > Change PIN.
     facts:
       pin-lock-24h: {text: "locks after 3 wrong PINs, unlocks automatically after 24 hours", keys: ["24 hours"]}
-      pin-no-early-unlock: {text: "support cannot unlock early", keys: ["cannot unlock", "can't unlock", "unable to unlock"]}
+      pin-no-early-unlock: {text: "support cannot unlock early", keys: ["cannot unlock", "can't unlock", "unable to unlock", "not able to unlock", "can't lift", "cannot lift", "not able to lift", "unable to lift", "can't remove the lock", "cannot remove the lock"]}
       pin-wallet-works: {text: "online and mobile wallet payments still work", keys: ["Apple Pay", "Google Pay", "online"]}
 
   - id: fx-and-atm
@@ -133,7 +133,7 @@ articles:
       This is a program rule and cannot be turned off for any account or plan.
       Other declines are usually insufficient balance, a locked card, or the merchant's own fraud check.
     facts:
-      blocked-mcc: {text: "gambling and crypto exchange purchases are always declined, cannot be enabled", keys: ["cannot be", "can't be", "not possible"], also: ["gambling", "crypto"]}
+      blocked-mcc: {text: "gambling and crypto exchange purchases are always declined, cannot be enabled", keys: ["cannot be", "can't be", "not possible", "can't turn", "cannot turn", "can't allow", "cannot allow", "unable to", "not able to", "always decline"], also: ["gambling", "crypto", "betting"]}
 
   - id: virtual-cards
     category: Cards
