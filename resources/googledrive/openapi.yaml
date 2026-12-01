@@ -125,6 +125,29 @@ paths:
         '204':
           description: The file was permanently deleted.
         default: {$ref: '#/components/responses/Error'}
+  /drive/v3/files/{fileId}/export:
+    parameters:
+      - $ref: '#/components/parameters/FileId'
+    get:
+      operationId: drive.files.export
+      summary: >-
+        Exports a Google Workspace document to the requested MIME type and
+        returns exported byte content.
+      tags: [files]
+      parameters:
+        - name: mimeType
+          in: query
+          required: true
+          description: >-
+            Required. The MIME type of the format requested for this export.
+          schema: {type: string}
+      responses:
+        '200':
+          description: The exported content.
+          content:
+            text/plain:
+              schema: {type: string}
+        default: {$ref: '#/components/responses/Error'}
   /drive/v3/files/{fileId}/copy:
     post:
       operationId: drive.files.copy

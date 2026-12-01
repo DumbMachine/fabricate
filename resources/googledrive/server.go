@@ -95,6 +95,9 @@ type httpError struct {
 	Status  int
 	Code    string
 	Message string
+	// Reason overrides the error detail's reason, for Drive's specific ones
+	// (fileNotExportable, fileNotDownloadable).
+	Reason string
 }
 
 func (e httpError) Error() string { return e.Message }
@@ -155,7 +158,7 @@ func newServer(ctx context.Context, dependencies httpresource.ServerDependencies
 			writeError(w, status, code, err.Error())
 		},
 	})
-	impl.handler = validator(generatedHandler)
+	impl.handler = impl.media(validator(generatedHandler))
 	return impl, nil
 }
 
@@ -866,7 +869,11 @@ func respondErr[R any](err error, wrap func(generated.ErrorEnvelope, int) R) (R,
 	var zero R
 	var httpErr httpError
 	if errors.As(err, &httpErr) {
-		return wrap(errorEnvelope(httpErr.Status, httpErr.Code, httpErr.Message), httpErr.Status), nil
+		body := errorEnvelope(httpErr.Status, httpErr.Code, httpErr.Message)
+		if httpErr.Reason != "" {
+			body.Error.Errors[0].Reason = httpErr.Reason
+		}
+		return wrap(body, httpErr.Status), nil
 	}
 	return zero, err
 }

@@ -237,6 +237,7 @@ func TestCompiledOpenAPIContractIsValid(t *testing.T) {
 		"DriveFilesUpdate",
 		"DriveFilesDelete",
 		"DriveFilesCopy",
+		"DriveFilesExport",
 		"DrivePermissionsList",
 		"DrivePermissionsCreate",
 		"DrivePermissionsGet",
@@ -483,5 +484,47 @@ func TestQueryClauses(t *testing.T) {
 	}
 	if _, err := matchQuery(file, "name ="); err == nil {
 		t.Fatal("expected invalid q")
+	}
+}
+
+func TestExportAndMediaFollowDrive(t *testing.T) {
+	db := openTestDB(t, loadScenario(t, "acme-drive.v1.json"))
+	handler := newTestHandler(t, db, &testIDs{})
+	doc := request(t, handler, http.MethodPost, "/drive/v3/files", `{"name":"Memo","mimeType":"application/vnd.google-apps.document"}`, testToken)
+	if doc.Code != http.StatusOK {
+		t.Fatalf("create doc = %d %s", doc.Code, doc.Body.String())
+	}
+	var created struct{ ID string }
+	if err := json.Unmarshal(doc.Body.Bytes(), &created); err != nil {
+		t.Fatal(err)
+	}
+	cases := []struct {
+		path, contentType, reason string
+		status                    int
+	}{
+		{"/drive/v3/files/" + created.ID + "/export?mimeType=text/plain", "text/plain", "", http.StatusOK},
+		{"/drive/v3/files/" + created.ID + "/export?mimeType=application/pdf", "", "invalid", http.StatusBadRequest},
+		{"/drive/v3/files/file-razorpay-settlement-2026-08-25/export?mimeType=text/csv", "", "fileNotExportable", http.StatusForbidden},
+		{"/drive/v3/files/file-razorpay-settlement-2026-08-25?alt=media", "text/csv", "", http.StatusOK},
+		{"/drive/v3/files/" + created.ID + "?alt=media", "", "fileNotDownloadable", http.StatusForbidden},
+	}
+	for _, c := range cases {
+		got := request(t, handler, http.MethodGet, c.path, "", testToken)
+		if got.Code != c.status {
+			t.Fatalf("%s = %d %s", c.path, got.Code, got.Body.String())
+		}
+		if c.contentType != "" && !strings.HasPrefix(got.Header().Get("Content-Type"), c.contentType) {
+			t.Fatalf("%s content type = %q", c.path, got.Header().Get("Content-Type"))
+		}
+		if c.reason != "" && !strings.Contains(got.Body.String(), `"reason":"`+c.reason+`"`) {
+			t.Fatalf("%s reason: %s", c.path, got.Body.String())
+		}
+	}
+	media := request(t, handler, http.MethodGet, "/drive/v3/files/file-razorpay-settlement-2026-08-25?alt=media", "", testToken)
+	if strings.Contains(media.Body.String(), `"kind"`) || media.Body.Len() == 0 {
+		t.Fatalf("alt=media returned metadata, not the file: %s", media.Body.String())
+	}
+	if denied := request(t, handler, http.MethodGet, "/drive/v3/files/file-razorpay-settlement-2026-08-25?alt=media", "", "wrong"); denied.Code != http.StatusUnauthorized {
+		t.Fatalf("alt=media without the token = %d", denied.Code)
 	}
 }

@@ -19,7 +19,12 @@ implemented operations are taken from the pinned specification.
 
 Media upload (`/upload/drive/v3`) is not part of this contract. `files.create`
 persists metadata. Seeded file bytes live in the scenario `body` and are
-copied by `files.copy`. `files.get` returns metadata, including `description`.
+copied by `files.copy`. `files.get` returns metadata, including `description`; with Google's
+standard `alt=media` it returns a binary file's bytes and refuses Docs Editors
+files (403 `fileNotDownloadable`). `files.export` (from the pinned spec)
+converts a seeded document to `text/plain`, `text/markdown` or `text/html`,
+and a spreadsheet to `text/csv` or `text/tab-separated-values`; other files
+get 403 `fileNotExportable` and other formats 400.
 `files.copy` puts the copy in My Drive root when `parents` is omitted, and
 folders cannot be copied. `files.delete` also deletes descendants. When
 `orderBy` is omitted, `files.list` sorts by `name`, then `id`.
