@@ -1,0 +1,144 @@
+{
+  "integration": "zendesk",
+  "api": "Zendesk v2",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/v2/groups",
+      "operationId": "ListGroups",
+      "summary": "List Groups"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/macros",
+      "operationId": "ListMacros",
+      "summary": "List Macros"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/macros/active",
+      "operationId": "ListActiveMacros",
+      "summary": "List Active Macros"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/macros/{macro_id}",
+      "operationId": "ShowMacro",
+      "summary": "Show Macro"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/organizations",
+      "operationId": "ListOrganizations",
+      "summary": "List Organizations"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/organizations/{organization_id}",
+      "operationId": "ShowOrganization",
+      "summary": "Show Organization"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/search",
+      "operationId": "ListSearchResults",
+      "summary": "List Search Results"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/search/count",
+      "operationId": "CountSearchResults",
+      "summary": "Show Results Count"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/ticket_fields",
+      "operationId": "ListTicketFields",
+      "summary": "List Ticket Fields"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/tickets",
+      "operationId": "ListTickets",
+      "summary": "List Tickets"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/tickets",
+      "operationId": "CreateTicket",
+      "summary": "Create Ticket"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/tickets/count",
+      "operationId": "CountTickets",
+      "summary": "Count Tickets"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/tickets/{ticket_id}",
+      "operationId": "ShowTicket",
+      "summary": "Show Ticket"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/tickets/{ticket_id}",
+      "operationId": "UpdateTicket",
+      "summary": "Update Ticket"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/tickets/{ticket_id}/comments",
+      "operationId": "ListTicketComments",
+      "summary": "List Comments"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/tickets/{ticket_id}/tags",
+      "operationId": "ListResourceTags",
+      "summary": "List Resource Tags"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/tickets/{ticket_id}/tags",
+      "operationId": "SetTagsTicket",
+      "summary": "Set Tags"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/tickets/{ticket_id}/tags",
+      "operationId": "PutTagsTicket",
+      "summary": "Add Tags"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/users",
+      "operationId": "ListUsers",
+      "summary": "List Users"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/users/me",
+      "operationId": "ShowCurrentUser",
+      "summary": "Show Self"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/users/search",
+      "operationId": "SearchUsers",
+      "summary": "Search Users"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/users/{user_id}",
+      "operationId": "ShowUser",
+      "summary": "Show User"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/users/{user_id}/tickets/requested",
+      "operationId": "ListUserRequestedTickets",
+      "summary": "List User Requested Tickets"
+    }
+  ]
+}

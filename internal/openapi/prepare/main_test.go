@@ -247,3 +247,48 @@ func TestMergeOpenAPIUnionsPaths(t *testing.T) {
 		t.Fatal("deal schema missing")
 	}
 }
+
+func TestDedupeParameterGoNames(t *testing.T) {
+	doc := map[string]any{
+		"components": map[string]any{"parameters": map[string]any{
+			"One":  map[string]any{"name": "role", "in": "query", "schema": map[string]any{"type": "string"}},
+			"Many": map[string]any{"name": "role[]", "in": "query", "schema": map[string]any{"type": "array"}},
+		}},
+		"paths": map[string]any{"/users": map[string]any{"get": map[string]any{
+			"operationId": "ListUsers",
+			"parameters": []any{
+				map[string]any{"$ref": "#/components/parameters/One"},
+				map[string]any{"$ref": "#/components/parameters/Many"},
+				map[string]any{"name": "page_size", "in": "query"},
+			},
+		}}},
+	}
+	dedupeParameterGoNames(doc)
+	params := doc["components"].(map[string]any)["parameters"].(map[string]any)
+	if _, ok := params["One"].(map[string]any)["x-go-name"]; ok {
+		t.Fatal("first parameter must keep its default Go name")
+	}
+	if got := params["Many"].(map[string]any)["x-go-name"]; got != "RoleList" {
+		t.Fatalf("role[] x-go-name = %v, want RoleList", got)
+	}
+}
+
+func TestDropUnionQueryParameters(t *testing.T) {
+	doc := map[string]any{
+		"components": map[string]any{"parameters": map[string]any{
+			"Dual": map[string]any{"name": "page", "in": "query", "schema": map[string]any{"oneOf": []any{map[string]any{"type": "integer"}, map[string]any{"type": "object"}}}},
+		}},
+		"paths": map[string]any{"/tickets": map[string]any{"get": map[string]any{
+			"operationId": "ListTickets",
+			"parameters": []any{
+				map[string]any{"$ref": "#/components/parameters/Dual"},
+				map[string]any{"name": "sort_by", "in": "query", "schema": map[string]any{"type": "string"}},
+			},
+		}}},
+	}
+	dropUnionQueryParameters(doc)
+	params := doc["paths"].(map[string]any)["/tickets"].(map[string]any)["get"].(map[string]any)["parameters"].([]any)
+	if len(params) != 1 || params[0].(map[string]any)["name"] != "sort_by" {
+		t.Fatalf("parameters = %v, want only sort_by", params)
+	}
+}

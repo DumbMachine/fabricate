@@ -1,0 +1,29 @@
+{
+  "integration": "zendesk",
+  "scenarios": [
+    {
+      "id": "zendesk.acme-support.v1",
+      "counts": {
+        "comments": 8,
+        "groups": 2,
+        "macros": 3,
+        "organizations": 2,
+        "ticket_fields": 2,
+        "tickets": 5,
+        "users": 5
+      }
+    },
+    {
+      "id": "zendesk.minimal.v1",
+      "counts": {
+        "comments": 0,
+        "groups": 0,
+        "macros": 0,
+        "organizations": 0,
+        "ticket_fields": 0,
+        "tickets": 0,
+        "users": 1
+      }
+    }
+  ]
+}

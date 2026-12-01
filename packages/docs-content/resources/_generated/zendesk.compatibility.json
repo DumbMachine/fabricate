@@ -1,0 +1,44 @@
+{
+  "api": "Zendesk Support API v2",
+  "environment": {
+    "label": "Acme Zendesk",
+    "manifest": "environments/acme-zendesk.yaml",
+    "messages": 5
+  },
+  "integration": "zendesk",
+  "modes": {
+    "direct": {
+      "messagesAfter": 2,
+      "messagesBefore": 1,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    },
+    "proxy": {
+      "messagesAfter": 2,
+      "messagesBefore": 1,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    }
+  },
+  "operationLabels": {
+    "read": "Search open tickets",
+    "write": "Reply to the SSO ticket",
+    "persistence": "Confirm persistence"
+  },
+  "verification": {
+    "kind": "curl",
+    "label": "HTTP client",
+    "client": "curl@8",
+    "title": "HTTP API verification"
+  },
+  "testedAt": "2026-12-01T13:53:40.546Z",
+  "testedCommit": "623221267f423d4baf22e6ec6e9032f7ed8aac95"
+}

@@ -25,6 +25,7 @@ func main() {
 	out := flag.String("out", "", "prepared JSON path for oapi-codegen")
 	stripExamples := flag.Bool("strip-examples", false, "drop example keys that vendor documents often leave invalid")
 	assignIDs := flag.Bool("assign-operation-ids", false, "fill missing operationId values from method+path")
+	dropUnionQuery := flag.Bool("drop-union-query-params", false, "drop query parameters whose schema is oneOf/anyOf (oapi-codegen cannot bind them); the resource reads them from the raw query")
 	openapiVersion := flag.String("openapi-version", "", "rewrite the openapi version (use 3.0.3 for OAS 3.1 vendor docs)")
 	var keepIDs stringList
 	var dropPaths stringList
@@ -75,7 +76,12 @@ func main() {
 	if isSwagger {
 		dropSwaggerBodyParameters(merged)
 	}
+	if *dropUnionQuery {
+		dropUnionQueryParameters(merged)
+	}
 	stripCodegenIncompatibilities(merged, *stripExamples)
+	// After stripping: vendor x- keys are removed, ours must survive.
+	dedupeParameterGoNames(merged)
 	encoded, err := json.Marshal(merged)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "openapi prepare: marshal: %v\n", err)
@@ -446,4 +452,135 @@ func stripCodegenIncompatibilities(value any, stripExamples bool) {
 			stripCodegenIncompatibilities(child, stripExamples)
 		}
 	}
+}
+
+// operationParameters yields every parameter object an operation sees (path
+// item plus operation level), with $refs resolved to the shared component
+// object so an annotation applies wherever the component is used.
+func forEachOperation(doc map[string]any, visit func(pathItem, op map[string]any)) {
+	paths, _ := doc["paths"].(map[string]any)
+	for _, rawItem := range paths {
+		item, ok := rawItem.(map[string]any)
+		if !ok {
+			continue
+		}
+		for method, rawOp := range item {
+			if !isHTTPMethod(method) {
+				continue
+			}
+			if op, ok := rawOp.(map[string]any); ok {
+				visit(item, op)
+			}
+		}
+	}
+}
+
+func resolveParameter(doc map[string]any, raw any) map[string]any {
+	param, ok := raw.(map[string]any)
+	if !ok {
+		return nil
+	}
+	ref, _ := param["$ref"].(string)
+	if ref == "" {
+		return param
+	}
+	const prefix = "#/components/parameters/"
+	if !strings.HasPrefix(ref, prefix) {
+		return nil
+	}
+	components, _ := doc["components"].(map[string]any)
+	params, _ := components["parameters"].(map[string]any)
+	resolved, _ := params[strings.TrimPrefix(ref, prefix)].(map[string]any)
+	return resolved
+}
+
+// dropUnionQueryParameters removes query parameters whose schema is a
+// oneOf/anyOf (Zendesk's dual offset/cursor `page`). oapi-codegen emits
+// references to undefined variant types for them.
+func dropUnionQueryParameters(doc map[string]any) {
+	isUnion := func(param map[string]any) bool {
+		if param == nil || param["in"] != "query" {
+			return false
+		}
+		schema, _ := param["schema"].(map[string]any)
+		_, oneOf := schema["oneOf"]
+		_, anyOf := schema["anyOf"]
+		return oneOf || anyOf
+	}
+	filter := func(owner map[string]any) {
+		list, ok := owner["parameters"].([]any)
+		if !ok {
+			return
+		}
+		kept := list[:0]
+		for _, raw := range list {
+			if !isUnion(resolveParameter(doc, raw)) {
+				kept = append(kept, raw)
+			}
+		}
+		owner["parameters"] = kept
+	}
+	forEachOperation(doc, func(item, op map[string]any) {
+		filter(item)
+		filter(op)
+	})
+}
+
+// dedupeParameterGoNames gives x-go-name to parameters whose names collapse
+// to the same Go identifier within one operation (`role` and `role[]` both
+// become Role), which otherwise fails to compile.
+func dedupeParameterGoNames(doc map[string]any) {
+	forEachOperation(doc, func(item, op map[string]any) {
+		seen := map[string]bool{}
+		var all []any
+		if list, ok := item["parameters"].([]any); ok {
+			all = append(all, list...)
+		}
+		if list, ok := op["parameters"].([]any); ok {
+			all = append(all, list...)
+		}
+		for _, raw := range all {
+			param := resolveParameter(doc, raw)
+			if param == nil {
+				continue
+			}
+			name, _ := param["name"].(string)
+			key := goParameterName(name)
+			if existing, ok := param["x-go-name"].(string); ok {
+				key = existing
+			}
+			if !seen[key] {
+				seen[key] = true
+				continue
+			}
+			suffix := "Alt"
+			if strings.HasSuffix(name, "[]") {
+				suffix = "List"
+			}
+			candidate := key + suffix
+			for n := 2; seen[candidate]; n++ {
+				candidate = fmt.Sprintf("%s%s%d", key, suffix, n)
+			}
+			param["x-go-name"] = candidate
+			seen[candidate] = true
+		}
+	})
+}
+
+func goParameterName(name string) string {
+	var out strings.Builder
+	upper := true
+	for _, r := range name {
+		isAlnum := (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9')
+		if !isAlnum {
+			upper = true
+			continue
+		}
+		if upper && r >= 'a' && r <= 'z' {
+			r -= 'a' - 'A'
+		}
+		out.WriteRune(r)
+		upper = false
+	}
+	return out.String()
 }
