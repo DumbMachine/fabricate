@@ -1,0 +1,227 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "freshdesk.acme-desk.v1",
+  "$resource": "freshdesk",
+  "$resourceVersion": "v2",
+  "state": {
+    "domain": "acme",
+    "current_agent_id": 11,
+    "agents": [
+      {
+        "id": 11,
+        "name": "Val Ortega",
+        "email": "val@acme.example",
+        "group_ids": [
+          21
+        ]
+      },
+      {
+        "id": 12,
+        "name": "Harper Liu",
+        "email": "harper@acme.example",
+        "group_ids": [
+          22
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": 21,
+        "name": "Billing",
+        "description": "Invoices and refunds"
+      },
+      {
+        "id": 22,
+        "name": "Technical"
+      }
+    ],
+    "companies": [
+      {
+        "id": 31,
+        "name": "Northwind",
+        "domains": [
+          "northwind.example"
+        ],
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "contacts": [
+      {
+        "id": 41,
+        "name": "Dana Whitfield",
+        "email": "dana@northwind.example",
+        "company_id": 31,
+        "custom_fields": {
+          "cf_plan": "Enterprise"
+        },
+        "created_at": "2026-11-02T09:00:00Z",
+        "updated_at": "2026-11-02T09:00:00Z"
+      },
+      {
+        "id": 42,
+        "name": "Ben Okafor",
+        "email": "ben@laketech.example",
+        "created_at": "2026-11-02T10:00:00Z",
+        "updated_at": "2026-11-02T10:00:00Z"
+      }
+    ],
+    "ticket_fields": [
+      {
+        "name": "cf_plan",
+        "label": "Plan",
+        "type": "custom_dropdown",
+        "choices": [
+          "Standard",
+          "Plus",
+          "Enterprise"
+        ]
+      }
+    ],
+    "tickets": [
+      {
+        "id": 1,
+        "subject": "Refund for duplicate invoice INV-4812",
+        "description": "<div>We were charged twice for INV-4812.</div>",
+        "status": 2,
+        "priority": 3,
+        "source": 1,
+        "type": "Incident",
+        "requester_id": 41,
+        "responder_id": 11,
+        "group_id": 21,
+        "company_id": 31,
+        "tags": [
+          "refund"
+        ],
+        "custom_fields": {
+          "cf_plan": "Enterprise"
+        },
+        "created_at": "2026-11-20T09:00:00Z",
+        "updated_at": "2026-11-20T11:00:00Z"
+      },
+      {
+        "id": 2,
+        "subject": "SSO login loop",
+        "description": "<div>Every login loops after the certificate rotation.</div>",
+        "status": 2,
+        "priority": 4,
+        "source": 2,
+        "requester_id": 42,
+        "created_at": "2026-11-21T08:00:00Z",
+        "updated_at": "2026-11-21T08:00:00Z"
+      },
+      {
+        "id": 3,
+        "subject": "Export my data",
+        "description": "<div>Is there a CSV export?</div>",
+        "status": 5,
+        "priority": 1,
+        "source": 1,
+        "type": "Question",
+        "requester_id": 42,
+        "responder_id": 12,
+        "group_id": 22,
+        "created_at": "2026-11-05T09:00:00Z",
+        "updated_at": "2026-11-06T09:00:00Z"
+      }
+    ],
+    "conversations": [
+      {
+        "id": 101,
+        "ticket_id": 1,
+        "body": "<div>Duplicate confirmed; refund pending finance approval.</div>",
+        "private": true,
+        "user_id": 11,
+        "created_at": "2026-11-20T11:00:00Z"
+      },
+      {
+        "id": 102,
+        "ticket_id": 3,
+        "body": "<div>Yes: Settings &gt; Data &gt; Export.</div>",
+        "user_id": 12,
+        "from_email": "support@acme.freshdesk.com",
+        "to_emails": [
+          "ben@laketech.example"
+        ],
+        "created_at": "2026-11-06T09:00:00Z"
+      }
+    ],
+    "solution_categories": [
+      {
+        "id": 51,
+        "name": "Billing"
+      },
+      {
+        "id": 52,
+        "name": "Internal"
+      }
+    ],
+    "solution_folders": [
+      {
+        "id": 61,
+        "category_id": 51,
+        "name": "Refunds",
+        "visibility": 1
+      },
+      {
+        "id": 62,
+        "category_id": 52,
+        "name": "Policies",
+        "visibility": 3
+      }
+    ],
+    "solution_articles": [
+      {
+        "id": 71,
+        "folder_id": 61,
+        "title": "How refunds work",
+        "description": "<p>Refunds go back to the original payment method within 5-10 business days.</p>",
+        "status": 2,
+        "agent_id": 11,
+        "tags": [
+          "refund"
+        ],
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-03T09:00:00Z"
+      },
+      {
+        "id": 72,
+        "folder_id": 62,
+        "title": "Refunds over $1,000",
+        "description": "<p>Refunds over $1,000 need Harper's approval.</p>",
+        "status": 2,
+        "agent_id": 12,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 73,
+        "folder_id": 61,
+        "title": "Old refund policy",
+        "description": "<p>Refunds take 30 days.</p>",
+        "status": 1,
+        "agent_id": 11,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "canned_response_folders": [
+      {
+        "id": 81,
+        "name": "Billing"
+      }
+    ],
+    "canned_responses": [
+      {
+        "id": 91,
+        "folder_id": 81,
+        "title": "Refund issued",
+        "content_html": "<p>We've issued your refund; it takes 5-10 business days.</p>",
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ]
+  }
+}

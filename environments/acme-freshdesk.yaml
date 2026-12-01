@@ -1,0 +1,9 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: acme-freshdesk
+
+services:
+  freshdesk:
+    resource: freshdesk
+    scenario: freshdesk.acme-desk.v1

@@ -21,6 +21,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/cloudflare"
 	"github.com/dumbmachine/fabricate/resources/digitalocean"
 	"github.com/dumbmachine/fabricate/resources/docusign"
+	"github.com/dumbmachine/fabricate/resources/freshdesk"
 	"github.com/dumbmachine/fabricate/resources/ga4"
 	"github.com/dumbmachine/fabricate/resources/gainsight"
 	"github.com/dumbmachine/fabricate/resources/github"
@@ -73,6 +74,7 @@ func Registry() *httpresource.Registry {
 		cloudflare.NewResource(),
 		digitalocean.NewResource(),
 		docusign.NewResource(),
+		freshdesk.NewResource(),
 		ga4.NewResource(),
 		gainsight.NewResource(),
 		github.NewResource(),

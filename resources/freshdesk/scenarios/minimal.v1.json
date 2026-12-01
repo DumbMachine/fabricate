@@ -1,0 +1,23 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "freshdesk.minimal.v1",
+  "$resource": "freshdesk",
+  "$resourceVersion": "v2",
+  "state": {
+    "domain": "acme",
+    "current_agent_id": 11,
+    "agents": [
+      {
+        "id": 11,
+        "name": "Val Ortega",
+        "email": "val@acme.example"
+      }
+    ],
+    "groups": [],
+    "companies": [],
+    "contacts": [],
+    "tickets": [],
+    "conversations": []
+  }
+}
