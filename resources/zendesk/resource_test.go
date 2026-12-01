@@ -169,8 +169,8 @@ func TestCompiledOpenAPIContract(t *testing.T) {
 	for _, item := range spec.Paths.Map() {
 		count += len(item.Operations())
 	}
-	if count != 23 {
-		t.Fatalf("compiled operation count = %d, want 23", count)
+	if count != 30 {
+		t.Fatalf("compiled operation count = %d, want 30", count)
 	}
 	if got, want := resource.Descriptor().OpenAPIDigest, scenario.Digest(resource.Contract().OpenAPIJSON); got != want {
 		t.Fatalf("descriptor digest = %s, want %s", got, want)
@@ -339,7 +339,7 @@ func TestMacrosFieldsAndUnknownRoutes(t *testing.T) {
 	if len(body["ticket_fields"].([]any)) != len(systemFields)+2 {
 		t.Fatalf("ticket fields = %v", body)
 	}
-	recorder := request(t, handler, http.MethodGet, "/api/v2/help_center/articles", "", testToken)
+	recorder := request(t, handler, http.MethodGet, "/api/v2/satisfaction_ratings", "", testToken)
 	if recorder.Code != http.StatusNotFound || !strings.Contains(recorder.Body.String(), "InvalidEndpoint") {
 		t.Fatalf("unimplemented = %d %s", recorder.Code, recorder.Body.String())
 	}
@@ -355,5 +355,57 @@ func TestTwoZendeskInstancesAreIsolated(t *testing.T) {
 	_, body := do(t, second, http.MethodGet, "/api/v2/tickets/1/comments", "")
 	if len(body["comments"].([]any)) != 2 {
 		t.Fatalf("second instance leaked state: %v", body)
+	}
+}
+
+func TestHelpCenter(t *testing.T) {
+	handler := newTestHandler(t, openTestDB(t, loadScenario(t, "acme-support.v1.json")), &testIDs{})
+	_, body := do(t, handler, http.MethodGet, "/api/v2/help_center/articles?per_page=2", "")
+	if fmt.Sprint(ids(t, body["articles"])) != "[920 921]" || body["count"].(float64) != 3 || body["next_page"] == nil {
+		t.Fatalf("articles page = %v", body)
+	}
+	_, body = do(t, handler, http.MethodGet, "/api/v2/help_center/en-us/articles/920", "")
+	if article := body["article"].(map[string]any); !strings.Contains(article["body"].(string), "5-10 business days") {
+		t.Fatalf("locale article = %v", body)
+	}
+	_, body = do(t, handler, http.MethodGet, "/api/v2/help_center/en-us/sections", "")
+	if fmt.Sprint(ids(t, body["sections"])) != "[910 911]" {
+		t.Fatalf("locale sections = %v", body)
+	}
+	_, body = do(t, handler, http.MethodGet, "/api/v2/help_center/categories/901/articles", "")
+	if fmt.Sprint(ids(t, body["articles"])) != "[921]" {
+		t.Fatalf("category articles = %v", body)
+	}
+	_, body = do(t, handler, http.MethodGet, "/api/v2/help_center/sections/910/articles?label_names=refund", "")
+	if fmt.Sprint(ids(t, body["articles"])) != "[920]" {
+		t.Fatalf("section articles by label = %v", body)
+	}
+	cases := []struct{ query, want string }{
+		{"query=refund", "[920]"},
+		{"query=refunds+duplicate", "[920]"},
+		{"query=%22re-upload+the+metadata%22", "[921]"},
+		{"query=certificate&category=900", "[]"},
+		{"label_names=sso", "[921]"},
+		{"query=30+days", "[]"},
+	}
+	for _, tc := range cases {
+		code, body := do(t, handler, http.MethodGet, "/api/v2/help_center/articles/search?"+tc.query, "")
+		if code != 200 {
+			t.Fatalf("%s = %d %v", tc.query, code, body)
+		}
+		if got := fmt.Sprint(ids(t, body["results"])); got != tc.want {
+			t.Errorf("search %s = %s, want %s", tc.query, got, tc.want)
+		}
+	}
+	_, body = do(t, handler, http.MethodGet, "/api/v2/help_center/articles/search?query=refund", "")
+	hit := body["results"].([]any)[0].(map[string]any)
+	if hit["result_type"] != "article" || !strings.Contains(hit["snippet"].(string), "Refunds go back") {
+		t.Fatalf("search hit = %v", hit)
+	}
+	if code, _ := do(t, handler, http.MethodGet, "/api/v2/help_center/articles/search", ""); code != http.StatusBadRequest {
+		t.Fatalf("search without terms = %d", code)
+	}
+	if code, _ := do(t, handler, http.MethodGet, "/api/v2/help_center/articles/404", ""); code != http.StatusNotFound {
+		t.Fatalf("missing article = %d", code)
 	}
 }

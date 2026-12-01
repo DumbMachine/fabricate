@@ -20298,33 +20298,6 @@
           "array"
         ]
       },
-      "Conversation_twitterThreadResponse": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/generalThreadResponseJson"
-          },
-          {
-            "additionalProperties": false,
-            "properties": {
-              "twitterProfile": {
-                "maxLength": 13000,
-                "minLength": 0,
-                "pattern": "(^([a-zA-Z0-9\\s\\.\\?\\_\\-\\,])*$|null|undefined)",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "twitterProfile"
-            ],
-            "type": [
-              "object"
-            ]
-          }
-        ]
-      },
       "CustomerHappiness_customerHappiness": {
         "additionalProperties": false,
         "properties": {
@@ -20568,6 +20541,55 @@
         "type": [
           "object",
           "null"
+        ]
+      },
+      "Thread_twitterThreadResponse": {
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/commonThreadResponseJson"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "twitterProfile": {
+                "maxLength": 13000,
+                "minLength": 0,
+                "pattern": "(^([a-zA-Z0-9\\s\\.\\?\\_\\-\\,])*$|null|undefined)",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "twitterProfile"
+            ],
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          {
+            "properties": {
+              "twitterProfile": {
+                "maxLength": 13000,
+                "minLength": 0,
+                "pattern": "(^([a-zA-Z0-9\\s\\.\\?\\_\\-\\,])*$|null|undefined)",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "twitterProfile"
+            ],
+            "type": [
+              "null",
+              "object"
+            ]
+          }
         ]
       },
       "TicketTag_data": {
@@ -31886,7 +31908,7 @@
             "$ref": "#/components/schemas/facebookThreadResponse"
           },
           {
-            "$ref": "#/components/schemas/Conversation_twitterThreadResponse"
+            "$ref": "#/components/schemas/twitterThreadResponse"
           },
           {
             "$ref": "#/components/schemas/forumThreadResponse"
@@ -38915,10 +38937,9 @@
         ]
       },
       "twitterThreadResponse": {
-        "additionalProperties": false,
         "allOf": [
           {
-            "$ref": "#/components/schemas/commonThreadResponseJson"
+            "$ref": "#/components/schemas/generalThreadResponseJson"
           },
           {
             "additionalProperties": false,
@@ -38937,27 +38958,6 @@
               "twitterProfile"
             ],
             "type": [
-              "object",
-              "null"
-            ]
-          },
-          {
-            "properties": {
-              "twitterProfile": {
-                "maxLength": 13000,
-                "minLength": 0,
-                "pattern": "(^([a-zA-Z0-9\\s\\.\\?\\_\\-\\,])*$|null|undefined)",
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "twitterProfile"
-            ],
-            "type": [
-              "null",
               "object"
             ]
           }
@@ -55765,7 +55765,7 @@
                       "$ref": "#/components/schemas/faceBookThreadResponse"
                     },
                     {
-                      "$ref": "#/components/schemas/twitterThreadResponse"
+                      "$ref": "#/components/schemas/Thread_twitterThreadResponse"
                     },
                     {
                       "$ref": "#/components/schemas/fourmsThreadResponse"

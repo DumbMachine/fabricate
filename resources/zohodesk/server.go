@@ -1301,7 +1301,7 @@ func wordHits(query, text string) int {
 		want = strings.Trim(strings.TrimSuffix(want, "*"), ".,;:!?")
 		count := 0
 		for _, w := range textWords {
-			if w == want || (prefix && strings.HasPrefix(w, want)) {
+			if sameWord(w, want) || (prefix && strings.HasPrefix(w, want)) {
 				count++
 			}
 		}
@@ -1812,4 +1812,26 @@ func stripHTML(s string) string {
 		}
 	}
 	return strings.Join(strings.Fields(strings.NewReplacer("&amp;", "&", "&lt;", "<", "&gt;", ">", "&nbsp;", " ", "&#39;", "'", "&quot;", `"`).Replace(out.String())), " ")
+}
+
+// sameWord matches whole words with light stemming, as Zendesk search does:
+// singular and plural forms (refund, refunds; fee, fees; charge, charges)
+// match each other.
+func sameWord(a, b string) bool {
+	if a == b {
+		return true
+	}
+	return stem(a) == stem(b) && len(stem(a)) > 2
+}
+
+func stem(w string) string {
+	switch {
+	case strings.HasSuffix(w, "ies") && len(w) > 4:
+		return w[:len(w)-3] + "y"
+	case strings.HasSuffix(w, "es") && len(w) > 4 && strings.ContainsAny(w[len(w)-3:len(w)-2], "sxz"):
+		return w[:len(w)-2]
+	case strings.HasSuffix(w, "s") && !strings.HasSuffix(w, "ss") && len(w) > 3:
+		return w[:len(w)-1]
+	}
+	return w
 }

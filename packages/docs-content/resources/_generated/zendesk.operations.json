@@ -10,6 +10,48 @@
     },
     {
       "method": "GET",
+      "path": "/api/v2/help_center/articles",
+      "operationId": "ListArticlesNoLocale",
+      "summary": "List Articles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/help_center/articles/search",
+      "operationId": "ArticleSearch",
+      "summary": "Search Articles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/help_center/articles/{article_id}",
+      "operationId": "ShowArticleNoLocale",
+      "summary": "Show Article"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/help_center/categories",
+      "operationId": "ListCategoriesNoLocale",
+      "summary": "List Categories"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/help_center/categories/{category_id}/articles",
+      "operationId": "ListArticlesByCategoryNoLocale",
+      "summary": "List Articles in Category"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/help_center/sections",
+      "operationId": "ListSectionsNoLocale",
+      "summary": "List Sections"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/help_center/sections/{section_id}/articles",
+      "operationId": "ListArticlesBySectionNoLocale",
+      "summary": "List Articles in Section"
+    },
+    {
+      "method": "GET",
       "path": "/api/v2/macros",
       "operationId": "ListMacros",
       "summary": "List Macros"

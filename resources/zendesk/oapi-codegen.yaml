@@ -32,3 +32,10 @@ output-options:
     - PutTagsTicket
     - SetTagsTicket
     - ListGroups
+    - ListArticlesNoLocale
+    - ShowArticleNoLocale
+    - ArticleSearch
+    - ListSectionsNoLocale
+    - ListCategoriesNoLocale
+    - ListArticlesBySectionNoLocale
+    - ListArticlesByCategoryNoLocale

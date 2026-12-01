@@ -103,3 +103,8 @@ CREATE TABLE comments (
   FOREIGN KEY (ticket_id) REFERENCES tickets(id)
 );
 CREATE INDEX comments_ticket ON comments(ticket_id, created_at, id);
+
+-- Help Center rows keep their scenario JSON.
+CREATE TABLE hc_categories (id INTEGER PRIMARY KEY, body TEXT NOT NULL);
+CREATE TABLE hc_sections (id INTEGER PRIMARY KEY, category_id INTEGER NOT NULL, body TEXT NOT NULL);
+CREATE TABLE hc_articles (id INTEGER PRIMARY KEY, section_id INTEGER NOT NULL, body TEXT NOT NULL);

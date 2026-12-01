@@ -345,6 +345,76 @@
         "body": "Archived thread about a 2025 invoice.",
         "created_at": "2026-11-01T09:00:00Z"
       }
+    ],
+    "hc_categories": [
+      {
+        "id": 900,
+        "name": "Billing",
+        "position": 1,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 901,
+        "name": "Security",
+        "position": 2,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "hc_sections": [
+      {
+        "id": 910,
+        "category_id": 900,
+        "name": "Refunds",
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 911,
+        "category_id": 901,
+        "name": "Single sign-on",
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "hc_articles": [
+      {
+        "id": 920,
+        "section_id": 910,
+        "author_id": 1,
+        "title": "How refunds work",
+        "body": "<p>Refunds go back to the original payment method within <strong>5-10 business days</strong>. Duplicate charges are refunded in full.</p>",
+        "label_names": [
+          "refund",
+          "billing"
+        ],
+        "promoted": true,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-03T09:00:00Z"
+      },
+      {
+        "id": 921,
+        "section_id": 911,
+        "author_id": 2,
+        "title": "Rotating your SSO certificate",
+        "body": "<p>After rotating the IdP certificate, re-upload the metadata XML under Settings &gt; Security &gt; SSO.</p>",
+        "label_names": [
+          "sso"
+        ],
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 922,
+        "section_id": 910,
+        "author_id": 1,
+        "title": "Draft: new refund policy",
+        "body": "<p>Refunds take 30 days.</p>",
+        "draft": true,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
     ]
   }
 }

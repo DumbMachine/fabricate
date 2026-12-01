@@ -1,4 +1,4 @@
-// Command bundle joins vendor OpenAPI modules that reference each other by
+// Command bundle joins vendor OpenAPI modules (JSON or YAML) that reference each other by
 // file (`./Common.json#/components/schemas/X`, as zoho/zohodesk-oas does)
 // into one self-contained document. Paths come from the entry modules;
 // every component reachable through a cross-file reference is copied into
@@ -16,6 +16,8 @@ import (
 	"reflect"
 	"sort"
 	"strings"
+
+	"gopkg.in/yaml.v3"
 )
 
 func main() {
@@ -43,16 +45,61 @@ func main() {
 	}
 }
 
+// readJSON reads a JSON or YAML module as JSON values.
 func readJSON(path string) (map[string]any, error) {
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	var doc map[string]any
-	if err := json.Unmarshal(raw, &doc); err != nil {
+	var decoded any
+	if err := yaml.Unmarshal(raw, &decoded); err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
+	doc, ok := jsonable(decoded).(map[string]any)
+	if !ok {
+		return nil, fmt.Errorf("%s: document must be an object", path)
+	}
 	return doc, nil
+}
+
+// jsonable turns YAML-decoded values into what encoding/json would produce.
+func jsonable(value any) any {
+	switch typed := value.(type) {
+	case map[string]any:
+		out := make(map[string]any, len(typed))
+		for key, child := range typed {
+			out[key] = jsonable(child)
+		}
+		return out
+	case map[any]any:
+		out := make(map[string]any, len(typed))
+		for key, child := range typed {
+			out[fmt.Sprint(key)] = jsonable(child)
+		}
+		return out
+	case []any:
+		out := make([]any, len(typed))
+		for i, child := range typed {
+			out[i] = jsonable(child)
+		}
+		return out
+	case int:
+		return float64(typed)
+	case int64:
+		return float64(typed)
+	case uint64:
+		return float64(typed)
+	}
+	return value
+}
+
+func sortedKeys(m map[string]any) []string {
+	keys := make([]string, 0, len(m))
+	for key := range m {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	return keys
 }
 
 type bundler struct {
@@ -96,9 +143,9 @@ func (b *bundler) bundle(entries []string) (map[string]any, error) {
 		}
 		// The entry's own components are bundled under their own names.
 		if components, ok := doc["components"].(map[string]any); ok {
-			for kind, group := range components {
-				items, _ := group.(map[string]any)
-				for name := range items {
+			for _, kind := range sortedKeys(components) {
+				items, _ := components[kind].(map[string]any)
+				for _, name := range sortedKeys(items) {
 					if _, err := b.component(entry, kind, name); err != nil {
 						return nil, err
 					}
@@ -182,7 +229,7 @@ func (b *bundler) component(file, kind, name string) (string, error) {
 			b.names[key] = bundled
 			return bundled, nil
 		}
-		bundled = strings.TrimSuffix(file, ".json") + "_" + name
+		bundled = moduleName(file) + "_" + name
 	}
 	b.names[key] = bundled
 	outGroup[bundled] = nil // reserve before recursing (cycles)
@@ -199,7 +246,10 @@ func (b *bundler) rewrite(file string, value any) (any, error) {
 	switch typed := value.(type) {
 	case map[string]any:
 		out := make(map[string]any, len(typed))
-		for key, child := range typed {
+		// Sorted, so which of two colliding names keeps the bare name does
+		// not depend on map order.
+		for _, key := range sortedKeys(typed) {
+			child := typed[key]
 			if ref, ok := child.(string); ok && key == "$ref" {
 				local, err := b.localRef(file, ref)
 				if err != nil {
@@ -304,4 +354,8 @@ func mergeScopes(dst, src any) {
 			}
 		}
 	}
+}
+
+func moduleName(file string) string {
+	return strings.TrimSuffix(strings.TrimSuffix(strings.TrimSuffix(file, ".json"), ".yaml"), ".yml")
 }

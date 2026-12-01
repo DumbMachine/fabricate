@@ -12,7 +12,7 @@ go run ./internal/openapi/bundle -dir <zohodesk-oas>/v1.0 -out resources/zohodes
   Search.json Agent.json Department.json Article.json
 ```
 
-- SHA-256 of the bundle: `5a60f62b9b1a81a7e12fd65003f920e571fa8586b48dc865e2ca616613c6afe4`
+- SHA-256 of the bundle: `43aa0406c31ca8b04a05ef4114972821c32d94e0f31ce5c67c25ccc0c5091fc7` (same document as Krucible's zoho-desk preset)
 - Entry modules: Ticket, Thread, TicketComment, TicketTag, Contact, Account,
   Search, Agent, Department, Article (152 paths)
 

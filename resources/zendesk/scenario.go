@@ -54,6 +54,10 @@ type fixtureState struct {
 	Macros        []fixtureMacro        `json:"macros"`
 	Tickets       []fixtureTicket       `json:"tickets"`
 	Comments      []fixtureComment      `json:"comments"`
+	// Help Center (knowledge base); optional.
+	HCCategories []hcCategory `json:"hc_categories,omitempty"`
+	HCSections   []hcSection  `json:"hc_sections,omitempty"`
+	HCArticles   []hcArticle  `json:"hc_articles,omitempty"`
 }
 
 type fixtureOrganization struct {
@@ -323,6 +327,9 @@ func validateState(state fixtureState) error {
 			return err
 		}
 	}
+	if err := validateHelpCenter(state, users); err != nil {
+		return err
+	}
 	comments := ids("comment")
 	for _, comment := range state.Comments {
 		owner := fmt.Sprintf("comment %d", comment.ID)
@@ -418,6 +425,9 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 			return err
 		}
 	}
+	if err := loadHelpCenter(ctx, tx, state); err != nil {
+		return err
+	}
 	if err := tx.Commit(); err != nil {
 		return fmt.Errorf("zendesk scenario: commit load: %w", err)
 	}
@@ -448,6 +458,7 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 	load(func() (e error) { state.Macros, e = loadMacros(ctx, db, order); return })
 	load(func() (e error) { state.Tickets, e = loadTickets(ctx, db, order); return })
 	load(func() (e error) { state.Comments, e = loadComments(ctx, db, order); return })
+	load(func() error { return dumpHelpCenter(ctx, db, &state) })
 	if err != nil {
 		return scenario.Document{}, fmt.Errorf("zendesk scenario: dump: %w", err)
 	}

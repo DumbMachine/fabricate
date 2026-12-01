@@ -48,6 +48,11 @@ call -G "$base/api/v2/search" --data-urlencode 'query=type:ticket status<solved 
 call -X PUT "$base/api/v2/tickets/2" -d '{"ticket":{"comment":{"body":"Re-upload the IdP metadata after rotating the certificate.","public":true},"assignee_id":2}}' \
   | jq -e '.ticket.status == "open" and .audit.events[0].type == "Comment"' >/dev/null
 
+call -G "$base/api/v2/help_center/articles/search" --data-urlencode 'query=certificate' \
+  | jq -e '.count == 1 and .results[0].id == 921 and .results[0].result_type == "article"' >/dev/null
+
+call "$base/api/v2/help_center/en-us/articles/920" | jq -e '.article.body | test("5-10 business days")' >/dev/null
+
 call "$base/api/v2/tickets/2/comments" | jq -e '(.comments | length) == 2 and (.comments[1].body | test("IdP metadata"))' >/dev/null
 
 no_fail=()

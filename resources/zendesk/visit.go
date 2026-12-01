@@ -4,7 +4,18 @@ package zendesk
 
 import "net/http"
 
-func (r raw) VisitListGroupsResponse(w http.ResponseWriter) error               { return r.write(w) }
+func (r raw) VisitListGroupsResponse(w http.ResponseWriter) error             { return r.write(w) }
+func (r raw) VisitListArticlesNoLocaleResponse(w http.ResponseWriter) error   { return r.write(w) }
+func (r raw) VisitArticleSearchResponse(w http.ResponseWriter) error          { return r.write(w) }
+func (r raw) VisitShowArticleNoLocaleResponse(w http.ResponseWriter) error    { return r.write(w) }
+func (r raw) VisitListCategoriesNoLocaleResponse(w http.ResponseWriter) error { return r.write(w) }
+func (r raw) VisitListArticlesByCategoryNoLocaleResponse(w http.ResponseWriter) error {
+	return r.write(w)
+}
+func (r raw) VisitListSectionsNoLocaleResponse(w http.ResponseWriter) error { return r.write(w) }
+func (r raw) VisitListArticlesBySectionNoLocaleResponse(w http.ResponseWriter) error {
+	return r.write(w)
+}
 func (r raw) VisitListMacrosResponse(w http.ResponseWriter) error               { return r.write(w) }
 func (r raw) VisitListActiveMacrosResponse(w http.ResponseWriter) error         { return r.write(w) }
 func (r raw) VisitShowMacroResponse(w http.ResponseWriter) error                { return r.write(w) }

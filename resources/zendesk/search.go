@@ -492,14 +492,14 @@ func textScore(q term, fields ...string) (int, bool) {
 	for _, field := range fields {
 		for _, w := range words(field) {
 			w = normalizeWord(w)
-			if w == needle || (prefix && strings.HasPrefix(w, needle)) {
+			if sameWord(w, needle) || (prefix && strings.HasPrefix(w, needle)) {
 				score++
 				continue
 			}
 			// Compound tokens such as "card-4821" or "ref.ab12" also match
 			// on their parts.
 			for _, part := range strings.FieldsFunc(w, func(r rune) bool { return r == '-' || r == '.' || r == '_' || r == '@' }) {
-				if part == needle || (prefix && strings.HasPrefix(part, needle)) {
+				if sameWord(part, needle) || (prefix && strings.HasPrefix(part, needle)) {
 					score++
 					break
 				}
@@ -722,4 +722,26 @@ func sortHits(hits []hit, by, order string) {
 		}
 		return hits[i].updated > hits[j].updated
 	})
+}
+
+// sameWord matches whole words with light stemming, as Zendesk search does:
+// singular and plural forms (refund, refunds; fee, fees; charge, charges)
+// match each other.
+func sameWord(a, b string) bool {
+	if a == b {
+		return true
+	}
+	return stem(a) == stem(b) && len(stem(a)) > 2
+}
+
+func stem(w string) string {
+	switch {
+	case strings.HasSuffix(w, "ies") && len(w) > 4:
+		return w[:len(w)-3] + "y"
+	case strings.HasSuffix(w, "es") && len(w) > 4 && strings.ContainsAny(w[len(w)-3:len(w)-2], "sxz"):
+		return w[:len(w)-2]
+	case strings.HasSuffix(w, "s") && !strings.HasSuffix(w, "ss") && len(w) > 3:
+		return w[:len(w)-1]
+	}
+	return w
 }

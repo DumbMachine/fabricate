@@ -81,7 +81,7 @@ func newServer(ctx context.Context, dependencies httpresource.ServerDependencies
 			writeJSON(w, status, map[string]any{"error": "InvalidValue", "description": err.Error()})
 		},
 	})
-	impl.handler = withRequest(validator(generatedHandler))
+	impl.handler = withLocalePaths(withRequest(validator(generatedHandler)))
 	return impl, nil
 }
 
