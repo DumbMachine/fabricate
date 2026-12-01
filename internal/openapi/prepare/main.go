@@ -36,6 +36,8 @@ func main() {
 	flag.Var(&keepIDs, "keep-operation-ids", "drop operations whose operationId is not in this list; repeat as needed")
 	flag.Var(&dropPaths, "drop-path", "drop path templates that contain this substring; repeat as needed")
 	flag.Var(&ins, "in", "source OpenAPI file (YAML or JSON); repeat to merge")
+	var extendEnums stringList
+	flag.Var(&extendEnums, "extend-enum", "operationId.param=v1,v2: values a vendor documents for a parameter but leaves out of its enum (cite the vendor page in UPSTREAM.md); repeat as needed")
 	flag.Parse()
 	if len(ins) == 0 || *out == "" {
 		fmt.Fprintln(os.Stderr, "usage: prepare -in openapi.yaml [-in more.json] -out generated/openapi.prepared.json")
@@ -65,6 +67,12 @@ func main() {
 	}
 	if len(dropPaths) > 0 {
 		dropMatchingPaths(merged, dropPaths)
+	}
+	for _, spec := range extendEnums {
+		if err := extendEnum(merged, spec); err != nil {
+			fmt.Fprintf(os.Stderr, "openapi prepare: -extend-enum %s: %v\n", spec, err)
+			os.Exit(1)
+		}
 	}
 	_, isSwagger := merged["swagger"]
 	// Full OAS 3 catalogs (HubSpot, Asana, Intercom) already have parameter
@@ -747,4 +755,74 @@ func asNumber(value any) (float64, bool) {
 		return float64(n), true
 	}
 	return 0, false
+}
+
+// extendEnum adds values to one parameter's enum ("op.param=v1,v2"). The
+// parameter may be inline or a $ref; a component parameter is copied onto
+// the operation first so other operations keep the vendor's enum. A value the
+// vendor already lists is an error, so a fixed vendor document is noticed.
+func extendEnum(doc map[string]any, spec string) error {
+	target, values, ok := strings.Cut(spec, "=")
+	opID, param, ok2 := strings.Cut(target, ".")
+	if !ok || !ok2 || values == "" {
+		return fmt.Errorf("want operationId.param=v1,v2")
+	}
+	paths, _ := doc["paths"].(map[string]any)
+	for _, rawItem := range paths {
+		item, _ := rawItem.(map[string]any)
+		for _, rawOp := range item {
+			op, _ := rawOp.(map[string]any)
+			if op == nil || op["operationId"] != opID {
+				continue
+			}
+			params, _ := op["parameters"].([]any)
+			for i, rawParam := range params {
+				resolved := resolveParameter(doc, rawParam)
+				if resolved == nil {
+					continue
+				}
+				// Copy, so a component other operations share keeps the vendor's enum.
+				p := deepCopy(resolved).(map[string]any)
+				if p["name"] != param {
+					continue
+				}
+				schema, _ := p["schema"].(map[string]any)
+				enum, hasEnum := schema["enum"].([]any)
+				if !hasEnum {
+					return fmt.Errorf("%s.%s has no enum", opID, param)
+				}
+				for _, v := range strings.Split(values, ",") {
+					for _, have := range enum {
+						if have == v {
+							return fmt.Errorf("%s.%s already lists %q; drop the extension", opID, param, v)
+						}
+					}
+					enum = append(enum, v)
+				}
+				schema["enum"] = enum
+				params[i] = p
+				return nil
+			}
+			return fmt.Errorf("%s has no parameter %s", opID, param)
+		}
+	}
+	return fmt.Errorf("no operation %s", opID)
+}
+
+func deepCopy(v any) any {
+	switch t := v.(type) {
+	case map[string]any:
+		out := make(map[string]any, len(t))
+		for k, x := range t {
+			out[k] = deepCopy(x)
+		}
+		return out
+	case []any:
+		out := make([]any, len(t))
+		for i, x := range t {
+			out[i] = deepCopy(x)
+		}
+		return out
+	}
+	return v
 }

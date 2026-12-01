@@ -1,8 +1,8 @@
 package main
 
 import (
-	"fmt"
 	"encoding/json"
+	"fmt"
 	"testing"
 )
 
@@ -376,5 +376,34 @@ func TestRepairSchemaValues(t *testing.T) {
 	}
 	if props["isPrivate"].(map[string]any)["default"] != false || props["limit"].(map[string]any)["default"] != float64(10) {
 		t.Fatalf("defaults = %v", props)
+	}
+}
+
+func TestExtendEnumAddsDocumentedValuesOnce(t *testing.T) {
+	doc := map[string]any{
+		"components": map[string]any{"parameters": map[string]any{
+			"Sort": map[string]any{"name": "sortBy", "in": "query", "schema": map[string]any{"enum": []any{"createdTime"}}},
+		}},
+		"paths": map[string]any{
+			"/tickets":  map[string]any{"get": map[string]any{"operationId": "getTickets", "parameters": []any{map[string]any{"$ref": "#/components/parameters/Sort"}}}},
+			"/contacts": map[string]any{"get": map[string]any{"operationId": "getContacts", "parameters": []any{map[string]any{"$ref": "#/components/parameters/Sort"}}}},
+		},
+	}
+	if err := extendEnum(doc, "getTickets.sortBy=-createdTime"); err != nil {
+		t.Fatal(err)
+	}
+	tickets := doc["paths"].(map[string]any)["/tickets"].(map[string]any)["get"].(map[string]any)["parameters"].([]any)[0].(map[string]any)
+	if got := tickets["schema"].(map[string]any)["enum"]; len(got.([]any)) != 2 {
+		t.Fatalf("tickets enum = %v", got)
+	}
+	shared := doc["components"].(map[string]any)["parameters"].(map[string]any)["Sort"].(map[string]any)
+	if got := shared["schema"].(map[string]any)["enum"]; len(got.([]any)) != 1 {
+		t.Fatalf("the shared component changed: %v", got)
+	}
+	if err := extendEnum(doc, "getTickets.sortBy=createdTime"); err == nil {
+		t.Fatal("a value the vendor lists must be refused")
+	}
+	if err := extendEnum(doc, "missing.sortBy=x"); err == nil {
+		t.Fatal("an unknown operation must be refused")
 	}
 }

@@ -26,3 +26,13 @@ type disagrees with the schema.
 Every call must carry `orgId` (header, or query as the spec declares). The
 sandbox accepts `Zoho-oauthtoken <token>` and the `Bearer <token>` the
 Fabricate proxy injects.
+
+## Documented values the module leaves out
+
+Zoho documents a `-` prefix on `sortBy` for descending order ("The default
+sorting order is ascending. A - prefix denotes descending order of sorting.",
+https://desk.zoho.com/DeskAPIDocument#Tickets#Tickets_Listalltickets), but
+the module's `getTickets` enum lists only the ascending values. `generate.go`
+adds `-dueDate`, `-createdTime` and `-recentThread` with `prepare
+-extend-enum`; `openapi.json` stays the vendor's document. Krucible's pinned
+preset spec carries the same extension.
