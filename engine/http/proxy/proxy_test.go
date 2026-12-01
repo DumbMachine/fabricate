@@ -1,6 +1,7 @@
 package proxy
 
 import (
+	"bytes"
 	"context"
 	"crypto/tls"
 	"crypto/x509"
@@ -9,6 +10,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -277,4 +279,57 @@ func TestProxyAnswersClientCredentialsGrant(t *testing.T) {
 			t.Errorf("%s = %d %s, want %d", body, response.StatusCode, raw, want)
 		}
 	}
+}
+
+// A client that takes SSL_CERT_FILE as its whole trust store must still
+// trust real hosts (passed through, or reached without the proxy) and the
+// proxy's own certificates. NODE_EXTRA_CA_CERTS adds to Node's roots, so it
+// names the CA alone.
+func TestTrustStoreVariablesKeepSystemRoots(t *testing.T) {
+	roots := filepath.Join(t.TempDir(), "roots.pem")
+	system, err := os.ReadFile(proxyTestSystemRoots(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(roots, system, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("SSL_CERT_FILE", roots)
+	p, err := Start(t.TempDir(), []Route{{Host: "gmail.googleapis.com", Target: "http://127.0.0.1:1"}}, nil, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = p.Close(context.Background()) })
+	env := p.Environment()
+	for _, name := range []string{"SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "GIT_SSL_CAINFO"} {
+		if env[name] != p.BundlePath {
+			t.Fatalf("%s = %q, want the bundle", name, env[name])
+		}
+	}
+	if env["NODE_EXTRA_CA_CERTS"] != p.CAPath {
+		t.Fatalf("NODE_EXTRA_CA_CERTS = %q, want the CA alone", env["NODE_EXTRA_CA_CERTS"])
+	}
+	bundle, err := os.ReadFile(p.BundlePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ca, _ := os.ReadFile(p.CAPath)
+	if !bytes.HasPrefix(bundle, system) || !bytes.HasSuffix(bundle, ca) {
+		t.Fatal("bundle must hold the system roots followed by the proxy CA")
+	}
+	pool := x509.NewCertPool()
+	if !pool.AppendCertsFromPEM(bundle) || len(pool.Subjects()) < 2 { //nolint:staticcheck // counting roots in a test
+		t.Fatalf("bundle parsed to %d roots", len(pool.Subjects())) //nolint:staticcheck
+	}
+}
+
+func proxyTestSystemRoots(t *testing.T) string {
+	t.Helper()
+	for _, path := range systemRootFiles {
+		if _, err := os.Stat(path); err == nil {
+			return path
+		}
+	}
+	t.Skip("no system root bundle on this machine")
+	return ""
 }

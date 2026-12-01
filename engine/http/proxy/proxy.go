@@ -61,7 +61,13 @@ type Proxy struct {
 	requests      *requestlog.Log
 	ca            *certificateAuthority
 	CAPath        string
-	URL           string
+	// BundlePath holds the system's trusted roots followed by the proxy CA.
+	// SSL_CERT_FILE and its kin replace a client's trust store rather than
+	// add to it, so pointing them at the CA alone breaks every TLS
+	// connection that does not go through the proxy, or that the proxy
+	// passes through with the host's real certificate.
+	BundlePath string
+	URL        string
 }
 
 type Options struct {
@@ -106,6 +112,11 @@ func Start(stateDir string, routes []Route, requests *requestlog.Log, options Op
 	if err := os.WriteFile(caPath, ca.pem, 0o600); err != nil {
 		return nil, fmt.Errorf("proxy: write CA: %w", err)
 	}
+	bundlePath := filepath.Join(stateDir, "ca-bundle.pem")
+	bundle := append(append(systemRoots(), '\n'), ca.pem...)
+	if err := os.WriteFile(bundlePath, bundle, 0o600); err != nil {
+		return nil, fmt.Errorf("proxy: write CA bundle: %w", err)
+	}
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		return nil, fmt.Errorf("proxy: listen: %w", err)
@@ -113,7 +124,7 @@ func Start(stateDir string, routes []Route, requests *requestlog.Log, options Op
 	p := &Proxy{
 		listener: listener, transport: &http.Transport{DisableCompression: true},
 		routes: compiled, passthrough: make(map[string]bool, len(options.Passthrough)), rejectUnknown: options.RejectUnknown, requests: requests,
-		ca: ca, CAPath: caPath, URL: "http://" + listener.Addr().String(),
+		ca: ca, CAPath: caPath, BundlePath: bundlePath, URL: "http://" + listener.Addr().String(),
 	}
 	for _, host := range options.Passthrough {
 		host = canonicalHost(host)
@@ -133,9 +144,35 @@ func (p *Proxy) Environment() map[string]string {
 		"HTTP_PROXY": p.URL, "HTTPS_PROXY": p.URL,
 		"http_proxy": p.URL, "https_proxy": p.URL,
 		"NO_PROXY": "localhost,127.0.0.1", "no_proxy": "localhost,127.0.0.1",
-		"SSL_CERT_FILE": p.CAPath, "NODE_EXTRA_CA_CERTS": p.CAPath,
-		"REQUESTS_CA_BUNDLE": p.CAPath, "GIT_SSL_CAINFO": p.CAPath,
+		// NODE_EXTRA_CA_CERTS adds to Node's roots; the others replace a
+		// client's roots, so they get the bundle.
+		"SSL_CERT_FILE": p.BundlePath, "NODE_EXTRA_CA_CERTS": p.CAPath,
+		"REQUESTS_CA_BUNDLE": p.BundlePath, "GIT_SSL_CAINFO": p.BundlePath,
 	}
+}
+
+// systemRootFiles are where common systems keep their trusted roots as PEM.
+var systemRootFiles = []string{
+	"/etc/ssl/cert.pem",                  // macOS, Alpine, BSDs
+	"/etc/ssl/certs/ca-certificates.crt", // Debian, Ubuntu
+	"/etc/pki/tls/certs/ca-bundle.crt",   // Fedora, RHEL
+	"/etc/ssl/ca-bundle.pem",             // openSUSE
+	"/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem",
+}
+
+// systemRoots returns the trusted roots the parent environment already
+// names (SSL_CERT_FILE), else the first system bundle found.
+func systemRoots() []byte {
+	candidates := systemRootFiles
+	if own := os.Getenv("SSL_CERT_FILE"); own != "" {
+		candidates = append([]string{own}, candidates...)
+	}
+	for _, path := range candidates {
+		if data, err := os.ReadFile(path); err == nil && bytes.Contains(data, []byte("BEGIN CERTIFICATE")) {
+			return data
+		}
+	}
+	return nil
 }
 
 // InterceptedHosts returns the provider hosts routed to local services.

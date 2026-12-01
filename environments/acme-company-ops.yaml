@@ -40,3 +40,9 @@ services:
   googledrive:
     resource: googledrive
     scenario: googledrive.acme-drive.v1
+proxy:
+  hosts:
+    # Gmail and Google Drive both claim Google's OAuth token route. The proxy
+    # answers it the same way for either and replaces every API request's
+    # token with the target service's own, so one owner serves both.
+    oauth2.googleapis.com/token: support-mail
