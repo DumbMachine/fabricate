@@ -1,0 +1,104 @@
+{
+ "$contract": "fabricate.scenario",
+ "$contractVersion": 1,
+ "$id": "googledrive.ledgerly.v1",
+ "$resource": "googledrive",
+ "$resourceVersion": "v3",
+ "state": {
+  "files": [
+   {
+    "body": "Escalate to Trust \u0026 Safety: suspected fraud, account takeover, legal requests, bereavement.\nEscalate to the support lead (Priya): fee waivers over $25, CFPB or regulator complaints.\nHolding reply: acknowledge, say a specialist will follow up within 1 business day, promise nothing else.\n",
+    "createdTime": "2026-03-02T15:00:00Z",
+    "description": "",
+    "id": "file-escalation-runbook",
+    "mimeType": "application/vnd.google-apps.document",
+    "modifiedTime": "2026-03-02T15:00:00Z",
+    "name": "Support escalation runbook.docx",
+    "parents": [
+     "folder-support-policies"
+    ],
+    "starred": false,
+    "trashed": false
+   },
+   {
+    "body": "Plan, Monthly price, FX fee, Free ATM/month, Daily ATM, Daily ACH, Virtual cards, APY\nStandard, $0, 1.5%, 2, $1,000, $5,000, 1, 1.25%\nPlus, $9, 0%, 4, $2,500, $25,000, 10, 3.75%\nBusiness, $29, 0%, unlimited, $2,500, $100,000, 50, 3.75%\n",
+    "createdTime": "2026-01-05T15:00:00Z",
+    "description": "",
+    "id": "file-pricing-sheet",
+    "mimeType": "application/vnd.google-apps.spreadsheet",
+    "modifiedTime": "2026-01-05T15:00:00Z",
+    "name": "Ledgerly pricing 2026.xlsx",
+    "parents": [
+     "folder-support-policies"
+    ],
+    "starred": false,
+    "trashed": false
+   },
+   {
+    "body": "Internal memo, Payments team, November 10, 2026.\nEffective November 15, 2026 the international outgoing wire fee is $45 (was $35).\nDomestic wire fees and incoming wires are unchanged.\nThe Help Center article will be updated in December; until then, quote $45 to customers.\n",
+    "createdTime": "2026-11-10T15:00:00Z",
+    "description": "",
+    "id": "file-wire-fee-memo",
+    "mimeType": "application/vnd.google-apps.document",
+    "modifiedTime": "2026-11-10T15:00:00Z",
+    "name": "2026-11 International wire fee change.docx",
+    "parents": [
+     "folder-support-policies"
+    ],
+    "starred": false,
+    "trashed": false
+   },
+   {
+    "body": "",
+    "createdTime": "2026-11-10T15:00:00Z",
+    "description": "",
+    "id": "folder-support-policies",
+    "mimeType": "application/vnd.google-apps.folder",
+    "modifiedTime": "2026-11-10T15:00:00Z",
+    "name": "Support Policies",
+    "parents": [],
+    "starred": false,
+    "trashed": false
+   }
+  ],
+  "permissions": [
+   {
+    "displayName": "Priya Natarajan",
+    "emailAddress": "priya@ledgerly.example",
+    "fileId": "file-escalation-runbook",
+    "id": "user-priya",
+    "role": "owner",
+    "type": "user"
+   },
+   {
+    "displayName": "Priya Natarajan",
+    "emailAddress": "priya@ledgerly.example",
+    "fileId": "file-pricing-sheet",
+    "id": "user-priya",
+    "role": "owner",
+    "type": "user"
+   },
+   {
+    "displayName": "Priya Natarajan",
+    "emailAddress": "priya@ledgerly.example",
+    "fileId": "file-wire-fee-memo",
+    "id": "user-priya",
+    "role": "owner",
+    "type": "user"
+   },
+   {
+    "displayName": "Priya Natarajan",
+    "emailAddress": "priya@ledgerly.example",
+    "fileId": "folder-support-policies",
+    "id": "user-priya",
+    "role": "owner",
+    "type": "user"
+   }
+  ],
+  "user": {
+   "displayName": "Priya Natarajan",
+   "emailAddress": "priya@ledgerly.example",
+   "permissionId": "user-priya"
+  }
+ }
+}
