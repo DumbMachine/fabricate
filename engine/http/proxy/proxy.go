@@ -388,8 +388,10 @@ func (r *compiledRoute) presentsIdentity(authorization string) bool {
 
 const bodyLimitForLog = 1 << 20
 
-// oauthResponse answers a refresh-token grant on the route's token path
-// (Google's /token, Zoho's /oauth/v2/token) with the service token.
+// oauthResponse answers a refresh-token or client-credentials grant on the
+// route's token path
+// (Google's /token, Zoho's /oauth/v2/token, Help Scout's /v2/oauth2/token)
+// with the service token.
 func oauthResponse(request *http.Request, path, token string, body []byte) (*http.Response, error) {
 	if path == "" {
 		path = "/token"
@@ -398,8 +400,19 @@ func oauthResponse(request *http.Request, path, token string, body []byte) (*htt
 		return proxyErrorResponse(request, http.StatusNotFound, "OAuth endpoint not found"), nil
 	}
 	values, err := url.ParseQuery(string(body))
-	if err != nil || values.Get("grant_type") != "refresh_token" || strings.TrimSpace(values.Get("refresh_token")) == "" {
-		payload := []byte(`{"error":"invalid_grant","error_description":"Fabricate requires a non-empty refresh_token grant"}`)
+	valid := err == nil
+	switch values.Get("grant_type") {
+	case "refresh_token":
+		valid = valid && strings.TrimSpace(values.Get("refresh_token")) != ""
+	case "client_credentials":
+		// Client id and secret arrive in the form or as basic credentials.
+		_, _, basic := request.BasicAuth()
+		valid = valid && (strings.TrimSpace(values.Get("client_id")) != "" || basic)
+	default:
+		valid = false
+	}
+	if !valid {
+		payload := []byte(`{"error":"invalid_grant","error_description":"Fabricate requires a refresh_token grant with a refresh_token, or a client_credentials grant with a client_id"}`)
 		return bytesResponse(request, http.StatusBadRequest, payload), nil
 	}
 	payload, _ := json.Marshal(map[string]any{"access_token": token, "token_type": "Bearer", "expires_in": 3600})

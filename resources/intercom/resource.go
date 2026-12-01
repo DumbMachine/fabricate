@@ -25,7 +25,7 @@ func (*Resource) Descriptor() httpresource.Descriptor {
 		panic(fmt.Sprintf("intercom: marshal embedded OpenAPI: %v", err))
 	}
 	return httpresource.Descriptor{
-		ID: "intercom", DisplayName: "Intercom", Version: "2.16", OpenAPIVersion: "3.0.1",
+		ID: "intercom", DisplayName: "Intercom", Version: resourceVersion, OpenAPIVersion: "3.0.1",
 		OpenAPIDigest: scenario.Digest(raw), ScenarioVersion: 1,
 		ProviderHosts: []string{"api.intercom.io", "api.eu.intercom.io", "api.au.intercom.io"},
 		SDK:           httpresource.SDKDescriptor{Package: "curl", Language: "http", DirectTest: true, ProxyTest: true},

@@ -5,13 +5,30 @@ generate:
   strict-server: true
   embedded-spec: true
 output: generated/server.gen.go
+compatibility:
+  preserve-original-operation-id-casing-in-embedded-spec: true
 output-options:
   include-operation-ids:
     - identifyAdmin
+    - listAdmins
+    - listTeams
     - ListContacts
     - ShowContact
     - CreateContact
+    - SearchContacts
     - listConversations
     - retrieveConversation
-    - replyConversation
+    - createConversation
     - updateConversation
+    - replyConversation
+    - manageConversation
+    - searchConversations
+    - attachTagToConversation
+    - detachTagFromConversation
+    - listTags
+    - listArticles
+    - retrieveArticle
+    - searchArticles
+    - listAllCollections
+    - listInternalArticles
+    - retrieveInternalArticle

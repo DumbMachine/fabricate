@@ -252,3 +252,29 @@ func TestProxyKeepsDeclaredTokenScheme(t *testing.T) {
 		t.Fatalf("zoho token response = %d %s", response.StatusCode, body)
 	}
 }
+
+func TestProxyAnswersClientCredentialsGrant(t *testing.T) {
+	p, err := Start(t.TempDir(), []Route{
+		{Host: "api.helpscout.net", PathPrefix: "/v2/oauth2/token", Token: "synthetic", OAuthToken: true},
+	}, nil, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = p.Close(context.Background()) })
+	client := proxyClient(t, p)
+	for body, want := range map[string]int{
+		"grant_type=client_credentials&client_id=app&client_secret=secret": http.StatusOK,
+		"grant_type=client_credentials":                                    http.StatusBadRequest,
+		"grant_type=password&username=a&password=b":                        http.StatusBadRequest,
+	} {
+		response, err := client.Post("https://api.helpscout.net/v2/oauth2/token", "application/x-www-form-urlencoded", strings.NewReader(body))
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, _ := io.ReadAll(response.Body)
+		response.Body.Close()
+		if response.StatusCode != want {
+			t.Errorf("%s = %d %s, want %d", body, response.StatusCode, raw, want)
+		}
+	}
+}
