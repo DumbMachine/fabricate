@@ -159,8 +159,8 @@ func TestCompiledOpenAPIContractIsValid(t *testing.T) {
 			seen[operation.OperationID] = method + " " + path
 		}
 	}
-	if len(seen) != 34 {
-		t.Fatalf("compiled operation count = %d, want 34", len(seen))
+	if len(seen) != 24 {
+		t.Fatalf("compiled operation count = %d, want 24", len(seen))
 	}
 	contract := resource.Contract()
 	if got, want := resource.Descriptor().OpenAPIDigest, scenario.Digest(contract.OpenAPIJSON); got != want {

@@ -210,6 +210,9 @@ func TestCheckedInEnvironmentsStart(t *testing.T) {
 	}
 	registry := all.Registry()
 	for _, path := range matches {
+		if strings.HasSuffix(path, ".timeline.yaml") {
+			continue // a timeline, not a manifest; the cli tests validate it
+		}
 		t.Run(filepath.Base(path), func(t *testing.T) {
 			t.Setenv("FAB_LOG_DIR", t.TempDir())
 			spec, err := Load(path)

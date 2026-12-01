@@ -105,7 +105,7 @@ func serveState(ctx context.Context, name string, resource httpresource.Resource
 		_ = resourceServer.Close(ctx)
 		return nil, fmt.Errorf("http service %q: listen: %w", name, err)
 	}
-	handler := resourceServer.Handler()
+	handler := httpresource.UnimplementedMiddleware(resource.Descriptor(), resourceServer.Handler())
 	if requests != nil {
 		handler = requests.Middleware(name, handler)
 	}

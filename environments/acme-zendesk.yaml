@@ -1,0 +1,9 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: acme-zendesk
+
+services:
+  zendesk:
+    resource: zendesk
+    scenario: zendesk.acme-support.v1

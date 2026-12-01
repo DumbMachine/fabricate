@@ -13,6 +13,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"net/url"
 	"path"
@@ -34,29 +35,40 @@ type AuthTestResponse struct {
 	UserId              string  `json:"user_id"`
 }
 
-// Conversation defines model for Conversation.
+// Conversation A channel, private channel, or direct message (is_im, no name, with user).
 type Conversation struct {
-	Created        int          `json:"created"`
-	Creator        string       `json:"creator"`
-	Id             string       `json:"id"`
-	IsArchived     bool         `json:"is_archived"`
-	IsChannel      bool         `json:"is_channel"`
-	IsGeneral      bool         `json:"is_general"`
-	IsIm           bool         `json:"is_im"`
-	IsMember       bool         `json:"is_member"`
-	IsMpim         bool         `json:"is_mpim"`
-	IsOrgShared    bool         `json:"is_org_shared"`
-	IsPrivate      bool         `json:"is_private"`
-	IsShared       bool         `json:"is_shared"`
-	Name           string       `json:"name"`
-	NameNormalized string       `json:"name_normalized"`
-	NumMembers     int          `json:"num_members"`
-	Purpose        TopicPurpose `json:"purpose"`
-	Topic          TopicPurpose `json:"topic"`
+	ContextTeamId      *string       `json:"context_team_id,omitempty"`
+	Created            *int          `json:"created,omitempty"`
+	Creator            *string       `json:"creator,omitempty"`
+	Id                 string        `json:"id"`
+	IsArchived         *bool         `json:"is_archived,omitempty"`
+	IsChannel          *bool         `json:"is_channel,omitempty"`
+	IsGeneral          *bool         `json:"is_general,omitempty"`
+	IsIm               *bool         `json:"is_im,omitempty"`
+	IsMember           *bool         `json:"is_member,omitempty"`
+	IsMpim             *bool         `json:"is_mpim,omitempty"`
+	IsOpen             *bool         `json:"is_open,omitempty"`
+	IsOrgShared        *bool         `json:"is_org_shared,omitempty"`
+	IsPrivate          *bool         `json:"is_private,omitempty"`
+	IsShared           *bool         `json:"is_shared,omitempty"`
+	IsUserDeleted      *bool         `json:"is_user_deleted,omitempty"`
+	LastRead           *string       `json:"last_read,omitempty"`
+	Name               *string       `json:"name,omitempty"`
+	NameNormalized     *string       `json:"name_normalized,omitempty"`
+	NumMembers         *int          `json:"num_members,omitempty"`
+	Priority           *float32      `json:"priority,omitempty"`
+	Purpose            *TopicPurpose `json:"purpose,omitempty"`
+	Topic              *TopicPurpose `json:"topic,omitempty"`
+	UnreadCount        *int          `json:"unread_count,omitempty"`
+	UnreadCountDisplay *int          `json:"unread_count_display,omitempty"`
+
+	// User The other participant of a direct message.
+	User *string `json:"user,omitempty"`
 }
 
 // ConversationsInfoResponse defines model for ConversationsInfoResponse.
 type ConversationsInfoResponse struct {
+	// Channel A channel, private channel, or direct message (is_im, no name, with user).
 	Channel Conversation `json:"channel"`
 	Ok      bool         `json:"ok"`
 }
@@ -85,7 +97,7 @@ type DeleteMessageResponse struct {
 
 // ErrorResponse defines model for ErrorResponse.
 type ErrorResponse struct {
-	// Error Slack error code such as not_authed, invalid_auth, invalid_arguments, channel_not_found, user_not_found, message_not_found, no_text, not_in_channel, is_archived, thread_not_found, cant_update_message, cant_delete_message, invalid_cursor, invalid_ts_latest, or invalid_ts_oldest.
+	// Error Slack error code such as not_authed, invalid_auth, invalid_arguments, channel_not_found, user_not_found, message_not_found, no_text, not_in_channel, is_archived, thread_not_found, cant_update_message, cant_delete_message, users_not_found, user_not_found, users_list_not_supplied, invalid_cursor, invalid_ts_latest, or invalid_ts_oldest.
 	Error string `json:"error"`
 	Ok    bool   `json:"ok"`
 }
@@ -97,6 +109,12 @@ type HistoryResponse struct {
 	Ok               bool              `json:"ok"`
 	PinCount         int               `json:"pin_count"`
 	ResponseMetadata *ResponseMetadata `json:"response_metadata,omitempty"`
+}
+
+// LookupByEmailRequest defines model for LookupByEmailRequest.
+type LookupByEmailRequest struct {
+	Email string  `json:"email"`
+	Token *string `json:"token,omitempty"`
 }
 
 // MembersResponse defines model for MembersResponse.
@@ -115,6 +133,28 @@ type Message struct {
 	Ts         string  `json:"ts"`
 	Type       string  `json:"type"`
 	User       string  `json:"user"`
+}
+
+// OpenConversationRequest defines model for OpenConversationRequest.
+type OpenConversationRequest struct {
+	// Channel Reopen an existing direct message by its D... id.
+	Channel         *string `json:"channel,omitempty"`
+	PreventCreation *bool   `json:"prevent_creation,omitempty"`
+	ReturnIm        *bool   `json:"return_im,omitempty"`
+	Token           *string `json:"token,omitempty"`
+
+	// Users Comma-separated user ids. One user opens a direct message.
+	Users *string `json:"users,omitempty"`
+}
+
+// OpenConversationResponse defines model for OpenConversationResponse.
+type OpenConversationResponse struct {
+	AlreadyOpen *bool `json:"already_open,omitempty"`
+
+	// Channel A channel, private channel, or direct message (is_im, no name, with user).
+	Channel Conversation `json:"channel"`
+	NoOp    *bool        `json:"no_op,omitempty"`
+	Ok      bool         `json:"ok"`
 }
 
 // PostMessageRequest defines model for PostMessageRequest.
@@ -325,6 +365,12 @@ type ConversationsMembersParams struct {
 	Cursor  *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
 
+// ConversationsOpenParams defines parameters for ConversationsOpen.
+type ConversationsOpenParams struct {
+	// Token Slack token parameter. Authorization Bearer with the same secret is accepted.
+	Token *Token `form:"token,omitempty" json:"token,omitempty"`
+}
+
 // ConversationsRepliesParams defines parameters for ConversationsReplies.
 type ConversationsRepliesParams struct {
 	// Token Slack token parameter. Authorization Bearer with the same secret is accepted.
@@ -355,6 +401,19 @@ type UsersListParams struct {
 	IncludeLocale *bool   `form:"include_locale,omitempty" json:"include_locale,omitempty"`
 }
 
+// UsersLookupByEmailParams defines parameters for UsersLookupByEmail.
+type UsersLookupByEmailParams struct {
+	// Token Slack token parameter. Authorization Bearer with the same secret is accepted.
+	Token *Token `form:"token,omitempty" json:"token,omitempty"`
+	Email string `form:"email" json:"email"`
+}
+
+// UsersLookupByEmailPostParams defines parameters for UsersLookupByEmailPost.
+type UsersLookupByEmailPostParams struct {
+	// Token Slack token parameter. Authorization Bearer with the same secret is accepted.
+	Token *Token `form:"token,omitempty" json:"token,omitempty"`
+}
+
 // ChatDeleteJSONRequestBody defines body for ChatDelete for application/json ContentType.
 type ChatDeleteJSONRequestBody = DeleteMessageRequest
 
@@ -372,6 +431,18 @@ type ChatUpdateJSONRequestBody = UpdateMessageRequest
 
 // ChatUpdateFormdataRequestBody defines body for ChatUpdate for application/x-www-form-urlencoded ContentType.
 type ChatUpdateFormdataRequestBody = UpdateMessageRequest
+
+// ConversationsOpenJSONRequestBody defines body for ConversationsOpen for application/json ContentType.
+type ConversationsOpenJSONRequestBody = OpenConversationRequest
+
+// ConversationsOpenFormdataRequestBody defines body for ConversationsOpen for application/x-www-form-urlencoded ContentType.
+type ConversationsOpenFormdataRequestBody = OpenConversationRequest
+
+// UsersLookupByEmailPostJSONRequestBody defines body for UsersLookupByEmailPost for application/json ContentType.
+type UsersLookupByEmailPostJSONRequestBody = LookupByEmailRequest
+
+// UsersLookupByEmailPostFormdataRequestBody defines body for UsersLookupByEmailPost for application/x-www-form-urlencoded ContentType.
+type UsersLookupByEmailPostFormdataRequestBody = LookupByEmailRequest
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
@@ -399,6 +470,9 @@ type ServerInterface interface {
 	// ConversationsMembers Lists members of a channel.
 	// (GET /api/conversations.members)
 	ConversationsMembers(w http.ResponseWriter, r *http.Request, params ConversationsMembersParams)
+	// ConversationsOpen Opens (or finds) the direct message with a user and returns its D... channel.
+	// (POST /api/conversations.open)
+	ConversationsOpen(w http.ResponseWriter, r *http.Request, params ConversationsOpenParams)
 	// ConversationsReplies Returns a thread, parent first.
 	// (GET /api/conversations.replies)
 	ConversationsReplies(w http.ResponseWriter, r *http.Request, params ConversationsRepliesParams)
@@ -408,6 +482,12 @@ type ServerInterface interface {
 	// UsersList Lists users in the workspace.
 	// (GET /api/users.list)
 	UsersList(w http.ResponseWriter, r *http.Request, params UsersListParams)
+	// UsersLookupByEmail Finds a user by email address.
+	// (GET /api/users.lookupByEmail)
+	UsersLookupByEmail(w http.ResponseWriter, r *http.Request, params UsersLookupByEmailParams)
+	// UsersLookupByEmailPost Finds a user by email address (form or JSON body, as the official SDKs send it).
+	// (POST /api/users.lookupByEmail)
+	UsersLookupByEmailPost(w http.ResponseWriter, r *http.Request, params UsersLookupByEmailPostParams)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -891,6 +971,39 @@ func (siw *ServerInterfaceWrapper) ConversationsMembers(w http.ResponseWriter, r
 	handler.ServeHTTP(w, r)
 }
 
+// ConversationsOpen operation middleware
+func (siw *ServerInterfaceWrapper) ConversationsOpen(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ConversationsOpenParams
+
+	// ------------- Optional query parameter "token" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "token", r.URL.Query(), &params.Token, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "token"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "token", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ConversationsOpen(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ConversationsReplies operation middleware
 func (siw *ServerInterfaceWrapper) ConversationsReplies(w http.ResponseWriter, r *http.Request) {
 
@@ -1146,6 +1259,85 @@ func (siw *ServerInterfaceWrapper) UsersList(w http.ResponseWriter, r *http.Requ
 	handler.ServeHTTP(w, r)
 }
 
+// UsersLookupByEmail operation middleware
+func (siw *ServerInterfaceWrapper) UsersLookupByEmail(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UsersLookupByEmailParams
+
+	// ------------- Optional query parameter "token" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "token", r.URL.Query(), &params.Token, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "token"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "token", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "email" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "email", r.URL.Query(), &params.Email, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "email"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "email", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UsersLookupByEmail(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UsersLookupByEmailPost operation middleware
+func (siw *ServerInterfaceWrapper) UsersLookupByEmailPost(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UsersLookupByEmailPostParams
+
+	// ------------- Optional query parameter "token" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "token", r.URL.Query(), &params.Token, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "token"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "token", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UsersLookupByEmailPost(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 type UnescapedCookieParamError struct {
 	ParamName string
 	Err       error
@@ -1269,6 +1461,9 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/auth.test", wrapper.AuthTest)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/users.list", wrapper.UsersList)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/users.info", wrapper.UsersInfo)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/users.lookupByEmail", wrapper.UsersLookupByEmail)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/users.lookupByEmail", wrapper.UsersLookupByEmailPost)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/conversations.open", wrapper.ConversationsOpen)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/conversations.list", wrapper.ConversationsList)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/conversations.info", wrapper.ConversationsInfo)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/conversations.members", wrapper.ConversationsMembers)
@@ -1601,6 +1796,47 @@ func (response ConversationsMembersdefaultJSONResponse) VisitConversationsMember
 	return err
 }
 
+type ConversationsOpenRequestObject struct {
+	Params       ConversationsOpenParams
+	JSONBody     *ConversationsOpenJSONRequestBody
+	FormdataBody *ConversationsOpenFormdataRequestBody
+}
+
+type ConversationsOpenResponseObject interface {
+	VisitConversationsOpenResponse(w http.ResponseWriter) error
+}
+
+type ConversationsOpen200JSONResponse OpenConversationResponse
+
+func (response ConversationsOpen200JSONResponse) VisitConversationsOpenResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConversationsOpendefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response ConversationsOpendefaultJSONResponse) VisitConversationsOpenResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ConversationsRepliesRequestObject struct {
 	Params ConversationsRepliesParams
 }
@@ -1718,6 +1954,86 @@ func (response UsersListdefaultJSONResponse) VisitUsersListResponse(w http.Respo
 	return err
 }
 
+type UsersLookupByEmailRequestObject struct {
+	Params UsersLookupByEmailParams
+}
+
+type UsersLookupByEmailResponseObject interface {
+	VisitUsersLookupByEmailResponse(w http.ResponseWriter) error
+}
+
+type UsersLookupByEmail200JSONResponse UsersInfoResponse
+
+func (response UsersLookupByEmail200JSONResponse) VisitUsersLookupByEmailResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UsersLookupByEmaildefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response UsersLookupByEmaildefaultJSONResponse) VisitUsersLookupByEmailResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UsersLookupByEmailPostRequestObject struct {
+	Params       UsersLookupByEmailPostParams
+	JSONBody     *UsersLookupByEmailPostJSONRequestBody
+	FormdataBody *UsersLookupByEmailPostFormdataRequestBody
+}
+
+type UsersLookupByEmailPostResponseObject interface {
+	VisitUsersLookupByEmailPostResponse(w http.ResponseWriter) error
+}
+
+type UsersLookupByEmailPost200JSONResponse UsersInfoResponse
+
+func (response UsersLookupByEmailPost200JSONResponse) VisitUsersLookupByEmailPostResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UsersLookupByEmailPostdefaultJSONResponse struct {
+	Body       ErrorResponse
+	StatusCode int
+}
+
+func (response UsersLookupByEmailPostdefaultJSONResponse) VisitUsersLookupByEmailPostResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 	// AuthTest Checks authentication and returns identity.
@@ -1744,6 +2060,9 @@ type StrictServerInterface interface {
 	// ConversationsMembers Lists members of a channel.
 	// (GET /api/conversations.members)
 	ConversationsMembers(ctx context.Context, request ConversationsMembersRequestObject) (ConversationsMembersResponseObject, error)
+	// ConversationsOpen Opens (or finds) the direct message with a user and returns its D... channel.
+	// (POST /api/conversations.open)
+	ConversationsOpen(ctx context.Context, request ConversationsOpenRequestObject) (ConversationsOpenResponseObject, error)
 	// ConversationsReplies Returns a thread, parent first.
 	// (GET /api/conversations.replies)
 	ConversationsReplies(ctx context.Context, request ConversationsRepliesRequestObject) (ConversationsRepliesResponseObject, error)
@@ -1753,6 +2072,12 @@ type StrictServerInterface interface {
 	// UsersList Lists users in the workspace.
 	// (GET /api/users.list)
 	UsersList(ctx context.Context, request UsersListRequestObject) (UsersListResponseObject, error)
+	// UsersLookupByEmail Finds a user by email address.
+	// (GET /api/users.lookupByEmail)
+	UsersLookupByEmail(ctx context.Context, request UsersLookupByEmailRequestObject) (UsersLookupByEmailResponseObject, error)
+	// UsersLookupByEmailPost Finds a user by email address (form or JSON body, as the official SDKs send it).
+	// (POST /api/users.lookupByEmail)
+	UsersLookupByEmailPost(ctx context.Context, request UsersLookupByEmailPostRequestObject) (UsersLookupByEmailPostResponseObject, error)
 }
 
 type StrictHandlerFunc func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error)
@@ -2068,6 +2393,56 @@ func (sh *strictHandler) ConversationsMembers(w http.ResponseWriter, r *http.Req
 	}
 }
 
+// ConversationsOpen operation middleware
+func (sh *strictHandler) ConversationsOpen(w http.ResponseWriter, r *http.Request, params ConversationsOpenParams) {
+	var request ConversationsOpenRequestObject
+
+	request.Params = params
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
+
+		var body ConversationsOpenJSONRequestBody
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			if !errors.Is(err, io.EOF) {
+				sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+				return
+			}
+		} else {
+			request.JSONBody = &body
+		}
+	}
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "application/x-www-form-urlencoded") {
+		if err := r.ParseForm(); err != nil {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode formdata: %w", err))
+			return
+		}
+		var body ConversationsOpenFormdataRequestBody
+		if err := runtime.BindForm(&body, r.Form, nil, nil); err != nil {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't bind formdata: %w", err))
+			return
+		}
+		request.FormdataBody = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ConversationsOpen(ctx, request.(ConversationsOpenRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ConversationsOpen")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ConversationsOpenResponseObject); ok {
+		if err := validResponse.VisitConversationsOpenResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ConversationsReplies operation middleware
 func (sh *strictHandler) ConversationsReplies(w http.ResponseWriter, r *http.Request, params ConversationsRepliesParams) {
 	var request ConversationsRepliesRequestObject
@@ -2146,53 +2521,133 @@ func (sh *strictHandler) UsersList(w http.ResponseWriter, r *http.Request, param
 	}
 }
 
+// UsersLookupByEmail operation middleware
+func (sh *strictHandler) UsersLookupByEmail(w http.ResponseWriter, r *http.Request, params UsersLookupByEmailParams) {
+	var request UsersLookupByEmailRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UsersLookupByEmail(ctx, request.(UsersLookupByEmailRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UsersLookupByEmail")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UsersLookupByEmailResponseObject); ok {
+		if err := validResponse.VisitUsersLookupByEmailResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UsersLookupByEmailPost operation middleware
+func (sh *strictHandler) UsersLookupByEmailPost(w http.ResponseWriter, r *http.Request, params UsersLookupByEmailPostParams) {
+	var request UsersLookupByEmailPostRequestObject
+
+	request.Params = params
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
+
+		var body UsersLookupByEmailPostJSONRequestBody
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+		request.JSONBody = &body
+
+	}
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "application/x-www-form-urlencoded") {
+		if err := r.ParseForm(); err != nil {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode formdata: %w", err))
+			return
+		}
+		var body UsersLookupByEmailPostFormdataRequestBody
+		if err := runtime.BindForm(&body, r.Form, nil, nil); err != nil {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't bind formdata: %w", err))
+			return
+		}
+		request.FormdataBody = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UsersLookupByEmailPost(ctx, request.(UsersLookupByEmailPostRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UsersLookupByEmailPost")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UsersLookupByEmailPostResponseObject); ok {
+		if err := validResponse.VisitUsersLookupByEmailPostResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // Base64 encoded, compressed with deflate, json marshaled OpenAPI spec.
 // Stored as a slice of fixed-width chunks rather than one concatenated
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"ySl5+PTw3wAAAP//",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

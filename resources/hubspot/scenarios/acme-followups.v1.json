@@ -323,6 +323,304 @@
         "updatedAt": "2026-08-24T16:00:00Z"
       }
     ],
+    "notes": [
+      {
+        "id": "501",
+        "properties": {
+          "hs_note_body": "Discovery call with Noah Patel. Helix Bio wants a sandbox for 6 sales reps and SSO before they sign. Budget approved for Q1; decision by Dec 12.",
+          "hs_timestamp": "2026-11-24T16:00:00Z",
+          "hubspot_owner_id": "7001"
+        },
+        "createdAt": "2026-11-24T16:30:00Z",
+        "updatedAt": "2026-11-24T16:30:00Z"
+      },
+      {
+        "id": "502",
+        "properties": {
+          "hs_note_body": "Dana says the expansion is on hold until the duplicate INV-4812 charge ($1,240) is refunded. Finance ticket opened.",
+          "hs_timestamp": "2026-11-26T10:00:00Z",
+          "hubspot_owner_id": "7001"
+        },
+        "createdAt": "2026-11-26T10:05:00Z",
+        "updatedAt": "2026-11-26T10:05:00Z"
+      },
+      {
+        "id": "503",
+        "properties": {
+          "hs_note_body": "Priya confirmed the annual upgrade, but wants the CSV export bug fixed first. Promised an ETA by Friday.",
+          "hs_timestamp": "2026-11-27T14:00:00Z",
+          "hubspot_owner_id": "7001"
+        },
+        "createdAt": "2026-11-27T14:10:00Z",
+        "updatedAt": "2026-11-27T14:10:00Z"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "601",
+        "properties": {
+          "hs_task_subject": "Send Helix Bio the sandbox and SSO setup guide",
+          "hs_task_body": "Noah asked for the sandbox link and SAML setup steps after the discovery call.",
+          "hs_task_status": "NOT_STARTED",
+          "hs_task_priority": "HIGH",
+          "hs_task_type": "EMAIL",
+          "hs_timestamp": "2026-11-28T17:00:00Z",
+          "hubspot_owner_id": "7001"
+        },
+        "createdAt": "2026-11-24T16:35:00Z",
+        "updatedAt": "2026-11-24T16:35:00Z"
+      },
+      {
+        "id": "602",
+        "properties": {
+          "hs_task_subject": "Give Priya an ETA on the CSV export fix",
+          "hs_task_status": "NOT_STARTED",
+          "hs_task_priority": "MEDIUM",
+          "hs_task_type": "CALL",
+          "hs_timestamp": "2026-12-04T15:00:00Z",
+          "hubspot_owner_id": "7001"
+        },
+        "createdAt": "2026-11-27T14:12:00Z",
+        "updatedAt": "2026-11-27T14:12:00Z"
+      },
+      {
+        "id": "603",
+        "properties": {
+          "hs_task_subject": "Confirm Brightpath key rotation is complete",
+          "hs_task_status": "COMPLETED",
+          "hs_task_priority": "LOW",
+          "hs_task_type": "TODO",
+          "hs_timestamp": "2026-11-20T12:00:00Z",
+          "hubspot_owner_id": "7002"
+        },
+        "createdAt": "2026-11-18T12:00:00Z",
+        "updatedAt": "2026-11-20T12:30:00Z"
+      }
+    ],
+    "associations": [
+      {
+        "fromType": "contacts",
+        "fromId": "101",
+        "toType": "companies",
+        "toId": "202"
+      },
+      {
+        "fromType": "contacts",
+        "fromId": "102",
+        "toType": "companies",
+        "toId": "201"
+      },
+      {
+        "fromType": "contacts",
+        "fromId": "103",
+        "toType": "companies",
+        "toId": "203"
+      },
+      {
+        "fromType": "contacts",
+        "fromId": "104",
+        "toType": "companies",
+        "toId": "204"
+      },
+      {
+        "fromType": "contacts",
+        "fromId": "105",
+        "toType": "companies",
+        "toId": "202"
+      },
+      {
+        "fromType": "contacts",
+        "fromId": "106",
+        "toType": "companies",
+        "toId": "205"
+      },
+      {
+        "fromType": "contacts",
+        "fromId": "107",
+        "toType": "companies",
+        "toId": "206"
+      },
+      {
+        "fromType": "contacts",
+        "fromId": "108",
+        "toType": "companies",
+        "toId": "207"
+      },
+      {
+        "fromType": "contacts",
+        "fromId": "109",
+        "toType": "companies",
+        "toId": "208"
+      },
+      {
+        "fromType": "contacts",
+        "fromId": "110",
+        "toType": "companies",
+        "toId": "209"
+      },
+      {
+        "fromType": "deals",
+        "fromId": "301",
+        "toType": "companies",
+        "toId": "202"
+      },
+      {
+        "fromType": "deals",
+        "fromId": "301",
+        "toType": "contacts",
+        "toId": "101"
+      },
+      {
+        "fromType": "deals",
+        "fromId": "301",
+        "toType": "contacts",
+        "toId": "105"
+      },
+      {
+        "fromType": "deals",
+        "fromId": "302",
+        "toType": "companies",
+        "toId": "209"
+      },
+      {
+        "fromType": "deals",
+        "fromId": "302",
+        "toType": "contacts",
+        "toId": "110"
+      },
+      {
+        "fromType": "deals",
+        "fromId": "303",
+        "toType": "companies",
+        "toId": "208"
+      },
+      {
+        "fromType": "deals",
+        "fromId": "303",
+        "toType": "contacts",
+        "toId": "109"
+      },
+      {
+        "fromType": "deals",
+        "fromId": "304",
+        "toType": "companies",
+        "toId": "204"
+      },
+      {
+        "fromType": "deals",
+        "fromId": "304",
+        "toType": "contacts",
+        "toId": "104"
+      },
+      {
+        "fromType": "deals",
+        "fromId": "305",
+        "toType": "companies",
+        "toId": "206"
+      },
+      {
+        "fromType": "deals",
+        "fromId": "305",
+        "toType": "contacts",
+        "toId": "107"
+      },
+      {
+        "fromType": "notes",
+        "fromId": "501",
+        "toType": "contacts",
+        "toId": "109"
+      },
+      {
+        "fromType": "notes",
+        "fromId": "501",
+        "toType": "deals",
+        "toId": "303"
+      },
+      {
+        "fromType": "notes",
+        "fromId": "502",
+        "toType": "contacts",
+        "toId": "101"
+      },
+      {
+        "fromType": "notes",
+        "fromId": "502",
+        "toType": "deals",
+        "toId": "301"
+      },
+      {
+        "fromType": "notes",
+        "fromId": "503",
+        "toType": "contacts",
+        "toId": "104"
+      },
+      {
+        "fromType": "notes",
+        "fromId": "503",
+        "toType": "deals",
+        "toId": "304"
+      },
+      {
+        "fromType": "tasks",
+        "fromId": "601",
+        "toType": "contacts",
+        "toId": "109"
+      },
+      {
+        "fromType": "tasks",
+        "fromId": "601",
+        "toType": "deals",
+        "toId": "303"
+      },
+      {
+        "fromType": "tasks",
+        "fromId": "602",
+        "toType": "contacts",
+        "toId": "104"
+      },
+      {
+        "fromType": "tasks",
+        "fromId": "602",
+        "toType": "deals",
+        "toId": "304"
+      },
+      {
+        "fromType": "tasks",
+        "fromId": "603",
+        "toType": "deals",
+        "toId": "305"
+      },
+      {
+        "fromType": "tickets",
+        "fromId": "401",
+        "toType": "contacts",
+        "toId": "103"
+      },
+      {
+        "fromType": "tickets",
+        "fromId": "402",
+        "toType": "contacts",
+        "toId": "108"
+      },
+      {
+        "fromType": "tickets",
+        "fromId": "403",
+        "toType": "contacts",
+        "toId": "106"
+      },
+      {
+        "fromType": "tickets",
+        "fromId": "404",
+        "toType": "contacts",
+        "toId": "110"
+      },
+      {
+        "fromType": "tickets",
+        "fromId": "404",
+        "toType": "deals",
+        "toId": "302"
+      }
+    ],
     "owners": [
       {
         "id": "7001",
@@ -482,452 +780,6 @@
             }
           }
         ]
-      }
-    ],
-    "notes": [
-      {
-        "id": "501",
-        "properties": {
-          "hs_note_body": "Discovery call with Noah Patel. Helix Bio wants a sandbox for 6 sales reps and SSO before they sign. Budget approved for Q1; decision by Dec 12.",
-          "hs_timestamp": "2026-11-24T16:00:00Z",
-          "hubspot_owner_id": "7001"
-        },
-        "createdAt": "2026-11-24T16:30:00Z",
-        "updatedAt": "2026-11-24T16:30:00Z"
-      },
-      {
-        "id": "502",
-        "properties": {
-          "hs_note_body": "Dana says the expansion is on hold until the duplicate INV-4812 charge ($1,240) is refunded. Finance ticket opened.",
-          "hs_timestamp": "2026-11-26T10:00:00Z",
-          "hubspot_owner_id": "7001"
-        },
-        "createdAt": "2026-11-26T10:05:00Z",
-        "updatedAt": "2026-11-26T10:05:00Z"
-      },
-      {
-        "id": "503",
-        "properties": {
-          "hs_note_body": "Priya confirmed the annual upgrade, but wants the CSV export bug fixed first. Promised an ETA by Friday.",
-          "hs_timestamp": "2026-11-27T14:00:00Z",
-          "hubspot_owner_id": "7001"
-        },
-        "createdAt": "2026-11-27T14:10:00Z",
-        "updatedAt": "2026-11-27T14:10:00Z"
-      }
-    ],
-    "tasks": [
-      {
-        "id": "601",
-        "properties": {
-          "hs_task_subject": "Send Helix Bio the sandbox and SSO setup guide",
-          "hs_task_body": "Noah asked for the sandbox link and SAML setup steps after the discovery call.",
-          "hs_task_status": "NOT_STARTED",
-          "hs_task_priority": "HIGH",
-          "hs_task_type": "EMAIL",
-          "hs_timestamp": "2026-11-28T17:00:00Z",
-          "hubspot_owner_id": "7001"
-        },
-        "createdAt": "2026-11-24T16:35:00Z",
-        "updatedAt": "2026-11-24T16:35:00Z"
-      },
-      {
-        "id": "602",
-        "properties": {
-          "hs_task_subject": "Give Priya an ETA on the CSV export fix",
-          "hs_task_status": "NOT_STARTED",
-          "hs_task_priority": "MEDIUM",
-          "hs_task_type": "CALL",
-          "hs_timestamp": "2026-12-04T15:00:00Z",
-          "hubspot_owner_id": "7001"
-        },
-        "createdAt": "2026-11-27T14:12:00Z",
-        "updatedAt": "2026-11-27T14:12:00Z"
-      },
-      {
-        "id": "603",
-        "properties": {
-          "hs_task_subject": "Confirm Brightpath key rotation is complete",
-          "hs_task_status": "COMPLETED",
-          "hs_task_priority": "LOW",
-          "hs_task_type": "TODO",
-          "hs_timestamp": "2026-11-20T12:00:00Z",
-          "hubspot_owner_id": "7002"
-        },
-        "createdAt": "2026-11-18T12:00:00Z",
-        "updatedAt": "2026-11-20T12:30:00Z"
-      }
-    ],
-    "associations": [
-      {
-        "from": {
-          "type": "contacts",
-          "id": "101"
-        },
-        "to": {
-          "type": "companies",
-          "id": "202"
-        }
-      },
-      {
-        "from": {
-          "type": "contacts",
-          "id": "105"
-        },
-        "to": {
-          "type": "companies",
-          "id": "202"
-        }
-      },
-      {
-        "from": {
-          "type": "contacts",
-          "id": "102"
-        },
-        "to": {
-          "type": "companies",
-          "id": "201"
-        }
-      },
-      {
-        "from": {
-          "type": "contacts",
-          "id": "103"
-        },
-        "to": {
-          "type": "companies",
-          "id": "203"
-        }
-      },
-      {
-        "from": {
-          "type": "contacts",
-          "id": "104"
-        },
-        "to": {
-          "type": "companies",
-          "id": "204"
-        }
-      },
-      {
-        "from": {
-          "type": "contacts",
-          "id": "106"
-        },
-        "to": {
-          "type": "companies",
-          "id": "205"
-        }
-      },
-      {
-        "from": {
-          "type": "contacts",
-          "id": "107"
-        },
-        "to": {
-          "type": "companies",
-          "id": "206"
-        }
-      },
-      {
-        "from": {
-          "type": "contacts",
-          "id": "108"
-        },
-        "to": {
-          "type": "companies",
-          "id": "207"
-        }
-      },
-      {
-        "from": {
-          "type": "contacts",
-          "id": "109"
-        },
-        "to": {
-          "type": "companies",
-          "id": "208"
-        }
-      },
-      {
-        "from": {
-          "type": "contacts",
-          "id": "110"
-        },
-        "to": {
-          "type": "companies",
-          "id": "209"
-        }
-      },
-      {
-        "from": {
-          "type": "deals",
-          "id": "301"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "101"
-        }
-      },
-      {
-        "from": {
-          "type": "deals",
-          "id": "301"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "105"
-        }
-      },
-      {
-        "from": {
-          "type": "deals",
-          "id": "301"
-        },
-        "to": {
-          "type": "companies",
-          "id": "202"
-        }
-      },
-      {
-        "from": {
-          "type": "deals",
-          "id": "302"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "110"
-        }
-      },
-      {
-        "from": {
-          "type": "deals",
-          "id": "302"
-        },
-        "to": {
-          "type": "companies",
-          "id": "209"
-        }
-      },
-      {
-        "from": {
-          "type": "deals",
-          "id": "303"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "109"
-        }
-      },
-      {
-        "from": {
-          "type": "deals",
-          "id": "303"
-        },
-        "to": {
-          "type": "companies",
-          "id": "208"
-        }
-      },
-      {
-        "from": {
-          "type": "deals",
-          "id": "304"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "104"
-        }
-      },
-      {
-        "from": {
-          "type": "deals",
-          "id": "304"
-        },
-        "to": {
-          "type": "companies",
-          "id": "204"
-        }
-      },
-      {
-        "from": {
-          "type": "deals",
-          "id": "305"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "107"
-        }
-      },
-      {
-        "from": {
-          "type": "deals",
-          "id": "305"
-        },
-        "to": {
-          "type": "companies",
-          "id": "206"
-        }
-      },
-      {
-        "from": {
-          "type": "tickets",
-          "id": "401"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "103"
-        }
-      },
-      {
-        "from": {
-          "type": "tickets",
-          "id": "402"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "108"
-        }
-      },
-      {
-        "from": {
-          "type": "tickets",
-          "id": "403"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "106"
-        }
-      },
-      {
-        "from": {
-          "type": "tickets",
-          "id": "404"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "110"
-        }
-      },
-      {
-        "from": {
-          "type": "tickets",
-          "id": "404"
-        },
-        "to": {
-          "type": "deals",
-          "id": "302"
-        }
-      },
-      {
-        "from": {
-          "type": "notes",
-          "id": "501"
-        },
-        "to": {
-          "type": "deals",
-          "id": "303"
-        }
-      },
-      {
-        "from": {
-          "type": "notes",
-          "id": "501"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "109"
-        }
-      },
-      {
-        "from": {
-          "type": "notes",
-          "id": "502"
-        },
-        "to": {
-          "type": "deals",
-          "id": "301"
-        }
-      },
-      {
-        "from": {
-          "type": "notes",
-          "id": "502"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "101"
-        }
-      },
-      {
-        "from": {
-          "type": "notes",
-          "id": "503"
-        },
-        "to": {
-          "type": "deals",
-          "id": "304"
-        }
-      },
-      {
-        "from": {
-          "type": "notes",
-          "id": "503"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "104"
-        }
-      },
-      {
-        "from": {
-          "type": "tasks",
-          "id": "601"
-        },
-        "to": {
-          "type": "deals",
-          "id": "303"
-        }
-      },
-      {
-        "from": {
-          "type": "tasks",
-          "id": "601"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "109"
-        }
-      },
-      {
-        "from": {
-          "type": "tasks",
-          "id": "602"
-        },
-        "to": {
-          "type": "deals",
-          "id": "304"
-        }
-      },
-      {
-        "from": {
-          "type": "tasks",
-          "id": "602"
-        },
-        "to": {
-          "type": "contacts",
-          "id": "104"
-        }
-      },
-      {
-        "from": {
-          "type": "tasks",
-          "id": "603"
-        },
-        "to": {
-          "type": "deals",
-          "id": "305"
-        }
       }
     ]
   }

@@ -1,0 +1,30 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: nextdim-gtm
+
+# A seller's world at NextDimension AI (2026-11-26): HubSpot pipeline, Maya's
+# Gmail inbox, her Google Calendar, and the team Slack workspace. All four
+# scenarios share people, practices, and deal names. Service names equal the
+# Krucible kind ids so access harnesses can connect them unchanged.
+# Dated events that move the world through the week of 2026-11-30 (fab timeline).
+timeline: nextdim-gtm.timeline.yaml
+services:
+  hubspot:
+    resource: hubspot
+    scenario: hubspot.nextdim-pipeline.v1
+  gmail:
+    resource: gmail
+    scenario: gmail.nextdim-sales.v1
+  google-calendar:
+    resource: googlecalendar
+    scenario: googlecalendar.nextdim-sales.v1
+  slack:
+    resource: slack
+    scenario: slack.nextdim-workspace.v1
+proxy:
+  hosts:
+    # Gmail and Google Calendar both claim Google's OAuth token route. The
+    # proxy answers it the same way for either and replaces every API
+    # request's token with the target service's own, so one owner serves both.
+    oauth2.googleapis.com/token: gmail

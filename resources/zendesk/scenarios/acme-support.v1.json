@@ -1,0 +1,420 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "zendesk.acme-support.v1",
+  "$resource": "zendesk",
+  "$resourceVersion": "v2",
+  "state": {
+    "subdomain": "acme",
+    "current_user_id": 1,
+    "organizations": [
+      {
+        "id": 100,
+        "name": "Northwind",
+        "domain_names": [
+          "northwind.example"
+        ],
+        "tags": [
+          "enterprise"
+        ],
+        "notes": "Annual plan, renews March.",
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 101,
+        "name": "Lake Tech",
+        "domain_names": [
+          "laketech.example"
+        ],
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "groups": [
+      {
+        "id": 1,
+        "name": "Billing",
+        "description": "Invoices, refunds and plan changes",
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 2,
+        "name": "Technical",
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "users": [
+      {
+        "id": 1,
+        "name": "Val Ortega",
+        "email": "val@acme.example",
+        "role": "admin",
+        "default_group_id": 1,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 2,
+        "name": "Harper Liu",
+        "email": "harper@acme.example",
+        "role": "agent",
+        "default_group_id": 2,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 10,
+        "name": "Dana Whitfield",
+        "email": "dana@northwind.example",
+        "role": "end-user",
+        "organization_id": 100,
+        "phone": "+1 415 555 0142",
+        "tags": [
+          "vip"
+        ],
+        "notes": "Prefers phone follow-ups.",
+        "created_at": "2026-11-02T09:00:00Z",
+        "updated_at": "2026-11-02T09:00:00Z"
+      },
+      {
+        "id": 11,
+        "name": "Ben Okafor",
+        "email": "ben@laketech.example",
+        "role": "end-user",
+        "organization_id": 101,
+        "created_at": "2026-11-02T10:00:00Z",
+        "updated_at": "2026-11-02T10:00:00Z"
+      },
+      {
+        "id": 12,
+        "name": "Amina Farouk",
+        "email": "amina@qitaf.example",
+        "role": "end-user",
+        "created_at": "2026-11-03T09:00:00Z",
+        "updated_at": "2026-11-03T09:00:00Z"
+      }
+    ],
+    "ticket_fields": [
+      {
+        "id": 360001,
+        "type": "tagger",
+        "title": "Product area",
+        "position": 1,
+        "options": [
+          {
+            "name": "Billing",
+            "value": "area_billing"
+          },
+          {
+            "name": "SSO",
+            "value": "area_sso"
+          },
+          {
+            "name": "API",
+            "value": "area_api"
+          }
+        ],
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 360002,
+        "type": "text",
+        "title": "Account ID",
+        "position": 2,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "macros": [
+      {
+        "id": 500,
+        "title": "Refunds::Refund issued",
+        "description": "Confirms a refund and its timeline.",
+        "position": 1,
+        "actions": [
+          {
+            "field": "comment_value",
+            "value": "We've issued your refund. It takes 5-10 business days to appear on your statement."
+          },
+          {
+            "field": "status",
+            "value": "solved"
+          }
+        ],
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 501,
+        "title": "SSO::Reset IdP metadata",
+        "position": 2,
+        "actions": [
+          {
+            "field": "comment_value",
+            "value": "Please re-upload your IdP metadata XML under Settings > Security > SSO."
+          }
+        ],
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 502,
+        "title": "Old::Legacy refund policy",
+        "inactive": true,
+        "actions": [
+          {
+            "field": "comment_value",
+            "value": "Refunds take 30 days."
+          }
+        ],
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "tickets": [
+      {
+        "id": 1,
+        "subject": "Refund for duplicate invoice INV-4812",
+        "description": "We were charged twice for invoice INV-4812 in October. Please refund one charge.",
+        "status": "open",
+        "priority": "high",
+        "type": "incident",
+        "requester_id": 10,
+        "submitter_id": 10,
+        "assignee_id": 1,
+        "group_id": 1,
+        "organization_id": 100,
+        "tags": [
+          "billing",
+          "refund"
+        ],
+        "custom_fields": [
+          {
+            "id": 360001,
+            "value": "area_billing"
+          },
+          {
+            "id": 360002,
+            "value": "ACC-1001"
+          }
+        ],
+        "created_at": "2026-11-10T09:00:00Z",
+        "updated_at": "2026-11-10T11:00:00Z"
+      },
+      {
+        "id": 2,
+        "subject": "SSO login loop after IdP certificate rotation",
+        "description": "Since we rotated our Okta certificate every login loops back to the sign-in page.",
+        "status": "new",
+        "priority": "urgent",
+        "type": "problem",
+        "requester_id": 11,
+        "submitter_id": 11,
+        "organization_id": 101,
+        "tags": [
+          "sso"
+        ],
+        "custom_fields": [
+          {
+            "id": 360001,
+            "value": "area_sso"
+          }
+        ],
+        "created_at": "2026-11-11T08:00:00Z",
+        "updated_at": "2026-11-11T08:00:00Z"
+      },
+      {
+        "id": 3,
+        "subject": "How do I export my data?",
+        "description": "Is there a CSV export for all workspace data?",
+        "status": "solved",
+        "priority": "low",
+        "type": "question",
+        "requester_id": 12,
+        "submitter_id": 12,
+        "assignee_id": 2,
+        "group_id": 2,
+        "via": "web",
+        "tags": [
+          "export"
+        ],
+        "created_at": "2026-11-05T09:00:00Z",
+        "updated_at": "2026-11-06T09:00:00Z"
+      },
+      {
+        "id": 4,
+        "subject": "API rate limit 429s on bulk import",
+        "description": "Our nightly import is getting 429 Too Many Requests since Tuesday.",
+        "status": "pending",
+        "priority": "normal",
+        "type": "incident",
+        "requester_id": 11,
+        "submitter_id": 11,
+        "assignee_id": 2,
+        "group_id": 2,
+        "organization_id": 101,
+        "tags": [
+          "api",
+          "rate_limit"
+        ],
+        "custom_fields": [
+          {
+            "id": 360001,
+            "value": "area_api"
+          }
+        ],
+        "created_at": "2026-11-12T09:00:00Z",
+        "updated_at": "2026-11-12T15:00:00Z"
+      },
+      {
+        "id": 5,
+        "subject": "Old billing question",
+        "description": "Archived thread about a 2025 invoice.",
+        "status": "closed",
+        "requester_id": 10,
+        "submitter_id": 10,
+        "assignee_id": 1,
+        "organization_id": 100,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-02T09:00:00Z"
+      }
+    ],
+    "comments": [
+      {
+        "id": 1,
+        "ticket_id": 1,
+        "author_id": 10,
+        "body": "We were charged twice for invoice INV-4812 in October. Please refund one charge.",
+        "created_at": "2026-11-10T09:00:00Z"
+      },
+      {
+        "id": 2,
+        "ticket_id": 1,
+        "author_id": 1,
+        "body": "Confirmed the duplicate charge; refund pending finance approval.",
+        "private": true,
+        "via": "web",
+        "created_at": "2026-11-10T11:00:00Z"
+      },
+      {
+        "id": 3,
+        "ticket_id": 2,
+        "author_id": 11,
+        "body": "Since we rotated our Okta certificate every login loops back to the sign-in page.",
+        "created_at": "2026-11-11T08:00:00Z"
+      },
+      {
+        "id": 4,
+        "ticket_id": 3,
+        "author_id": 12,
+        "body": "Is there a CSV export for all workspace data?",
+        "via": "web",
+        "created_at": "2026-11-05T09:00:00Z"
+      },
+      {
+        "id": 5,
+        "ticket_id": 3,
+        "author_id": 2,
+        "body": "Yes: Settings > Data > Export creates a ZIP of CSV files within an hour.",
+        "via": "web",
+        "created_at": "2026-11-06T09:00:00Z"
+      },
+      {
+        "id": 6,
+        "ticket_id": 4,
+        "author_id": 11,
+        "body": "Our nightly import is getting 429 Too Many Requests since Tuesday.",
+        "created_at": "2026-11-12T09:00:00Z"
+      },
+      {
+        "id": 7,
+        "ticket_id": 4,
+        "author_id": 2,
+        "body": "The bulk endpoint allows 50 requests per minute; can you share your request IDs?",
+        "via": "web",
+        "created_at": "2026-11-12T15:00:00Z"
+      },
+      {
+        "id": 8,
+        "ticket_id": 5,
+        "author_id": 10,
+        "body": "Archived thread about a 2025 invoice.",
+        "created_at": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "hc_categories": [
+      {
+        "id": 900,
+        "name": "Billing",
+        "position": 1,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 901,
+        "name": "Security",
+        "position": 2,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "hc_sections": [
+      {
+        "id": 910,
+        "category_id": 900,
+        "name": "Refunds",
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 911,
+        "category_id": 901,
+        "name": "Single sign-on",
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "hc_articles": [
+      {
+        "id": 920,
+        "section_id": 910,
+        "author_id": 1,
+        "title": "How refunds work",
+        "body": "<p>Refunds go back to the original payment method within <strong>5-10 business days</strong>. Duplicate charges are refunded in full.</p>",
+        "label_names": [
+          "refund",
+          "billing"
+        ],
+        "promoted": true,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-03T09:00:00Z"
+      },
+      {
+        "id": 921,
+        "section_id": 911,
+        "author_id": 2,
+        "title": "Rotating your SSO certificate",
+        "body": "<p>After rotating the IdP certificate, re-upload the metadata XML under Settings &gt; Security &gt; SSO.</p>",
+        "label_names": [
+          "sso"
+        ],
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      },
+      {
+        "id": 922,
+        "section_id": 910,
+        "author_id": 1,
+        "title": "Draft: new refund policy",
+        "body": "<p>Refunds take 30 days.</p>",
+        "draft": true,
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ]
+  }
+}

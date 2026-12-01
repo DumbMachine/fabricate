@@ -53,3 +53,29 @@ func TestFindRejectsPathTraversal(t *testing.T) {
 		t.Fatal("expected invalid environment name error")
 	}
 }
+
+func TestEntryRecordsUnimplementedOperations(t *testing.T) {
+	t.Setenv("FAB_LOG_DIR", t.TempDir())
+	log, err := New("unimplemented")
+	if err != nil {
+		t.Fatal(err)
+	}
+	handler := log.Middleware("gmail", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/missing" {
+			w.Header().Set("X-Fabricate-Unimplemented", "GET /missing")
+		}
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	for _, path := range []string{"/missing", "/real"} {
+		handler.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest("GET", path, nil))
+	}
+	_ = log.Close()
+	raw, err := os.ReadFile(log.Path())
+	if err != nil {
+		t.Fatal(err)
+	}
+	lines := strings.Split(strings.TrimSpace(string(raw)), "\n")
+	if len(lines) != 2 || !strings.Contains(lines[0], `"unimplemented":"GET /missing"`) || strings.Contains(lines[1], `"unimplemented":"`) {
+		t.Fatalf("log = %s", raw)
+	}
+}

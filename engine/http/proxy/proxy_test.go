@@ -171,3 +171,110 @@ func proxyClient(t *testing.T, p *Proxy) *http.Client {
 		Proxy: http.ProxyURL(proxyURL), TLSClientConfig: &tls.Config{RootCAs: roots, MinVersion: tls.VersionTLS12},
 	}}
 }
+
+func TestProxyForwardsDeclaredIdentityTokensOnly(t *testing.T) {
+	seen := make(chan string, 4)
+	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, request *http.Request) {
+		seen <- request.Header.Get("Authorization")
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	defer backend.Close()
+	p, err := Start(t.TempDir(), []Route{{
+		Host: "slack.com", Target: backend.URL, Token: "synthetic", IdentityPrefixes: []string{"xoxp-fab-"},
+	}}, nil, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = p.Close(context.Background()) })
+	client := proxyClient(t, p)
+	for sent, want := range map[string]string{
+		"Bearer xoxp-fab-daniel":      "Bearer xoxp-fab-daniel", // sandbox identity passes through
+		"Bearer xoxp-production-real": "Bearer synthetic",       // a production token never reaches the resource
+		"Bearer synthetic":            "Bearer synthetic",
+		"":                            "Bearer synthetic",
+	} {
+		request, _ := http.NewRequest(http.MethodPost, "https://slack.com/api/auth.test", nil)
+		if sent != "" {
+			request.Header.Set("Authorization", sent)
+		}
+		response, err := client.Do(request)
+		if err != nil {
+			t.Fatal(err)
+		}
+		response.Body.Close()
+		if got := <-seen; got != want {
+			t.Fatalf("sent %q, resource saw %q, want %q", sent, got, want)
+		}
+	}
+}
+
+// A route that declares a vendor token scheme keeps it, with the service
+// token; an undeclared scheme still becomes Bearer.
+func TestProxyKeepsDeclaredTokenScheme(t *testing.T) {
+	seen := make(chan string, 2)
+	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, request *http.Request) {
+		seen <- request.Header.Get("Authorization")
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	defer backend.Close()
+	p, err := Start(t.TempDir(), []Route{
+		{Host: "desk.zoho.com", Target: backend.URL, Token: "synthetic", TokenSchemes: []string{"Zoho-oauthtoken"}},
+		{Host: "accounts.zoho.com", PathPrefix: "/oauth/v2/token", Token: "synthetic", OAuthToken: true},
+	}, nil, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = p.Close(context.Background()) })
+	client := proxyClient(t, p)
+	for incoming, want := range map[string]string{
+		"Zoho-oauthtoken 1000.production": "Zoho-oauthtoken synthetic",
+		"Bearer 1000.production":          "Bearer synthetic",
+	} {
+		request, _ := http.NewRequest(http.MethodGet, "https://desk.zoho.com/api/v1/myinfo", nil)
+		request.Header.Set("Authorization", incoming)
+		response, err := client.Do(request)
+		if err != nil {
+			t.Fatal(err)
+		}
+		response.Body.Close()
+		if got := <-seen; got != want {
+			t.Errorf("%q reached the resource as %q, want %q", incoming, got, want)
+		}
+	}
+	response, err := client.Post("https://accounts.zoho.com/oauth/v2/token", "application/x-www-form-urlencoded",
+		strings.NewReader("grant_type=refresh_token&refresh_token=1000.refresh&client_id=c&client_secret=s"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _ := io.ReadAll(response.Body)
+	response.Body.Close()
+	if response.StatusCode != http.StatusOK || !strings.Contains(string(body), `"access_token":"synthetic"`) {
+		t.Fatalf("zoho token response = %d %s", response.StatusCode, body)
+	}
+}
+
+func TestProxyAnswersClientCredentialsGrant(t *testing.T) {
+	p, err := Start(t.TempDir(), []Route{
+		{Host: "api.helpscout.net", PathPrefix: "/v2/oauth2/token", Token: "synthetic", OAuthToken: true},
+	}, nil, Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = p.Close(context.Background()) })
+	client := proxyClient(t, p)
+	for body, want := range map[string]int{
+		"grant_type=client_credentials&client_id=app&client_secret=secret": http.StatusOK,
+		"grant_type=client_credentials":                                    http.StatusBadRequest,
+		"grant_type=password&username=a&password=b":                        http.StatusBadRequest,
+	} {
+		response, err := client.Post("https://api.helpscout.net/v2/oauth2/token", "application/x-www-form-urlencoded", strings.NewReader(body))
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, _ := io.ReadAll(response.Body)
+		response.Body.Close()
+		if response.StatusCode != want {
+			t.Errorf("%s = %d %s, want %d", body, response.StatusCode, raw, want)
+		}
+	}
+}

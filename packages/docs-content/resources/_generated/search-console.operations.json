@@ -4,8 +4,28 @@
   "operations": [
     {
       "method": "POST",
+      "path": "/v1/urlInspection/index:inspect",
+      "operationId": "urlInspection.index.inspect"
+    },
+    {
+      "method": "GET",
+      "path": "/webmasters/v3/sites",
+      "operationId": "sites.list"
+    },
+    {
+      "method": "POST",
       "path": "/webmasters/v3/sites/{siteUrl}/searchAnalytics/query",
       "operationId": "searchanalytics.query"
+    },
+    {
+      "method": "GET",
+      "path": "/webmasters/v3/sites/{siteUrl}/sitemaps",
+      "operationId": "sitemaps.list"
+    },
+    {
+      "method": "PUT",
+      "path": "/webmasters/v3/sites/{siteUrl}/sitemaps/{feedpath}",
+      "operationId": "sitemaps.submit"
     }
   ]
 }

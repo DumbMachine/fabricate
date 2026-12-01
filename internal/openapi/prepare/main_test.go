@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"testing"
 )
 
@@ -46,6 +47,9 @@ func TestNormalizeNullableTypes(t *testing.T) {
 		"type": []any{"string", "null"},
 		"properties": map[string]any{
 			"active_until": map[string]any{"type": []any{"string", "null"}},
+			"id":           map[string]any{"type": []any{"integer", "string"}},
+			"tags":         map[string]any{"type": []any{"array"}},
+			"limit":        map[string]any{"type": []any{"string", "integer"}, "default": float64(10), "maximum": float64(100)},
 		},
 	}
 	normalizeNullableTypes(doc)
@@ -55,6 +59,16 @@ func TestNormalizeNullableTypes(t *testing.T) {
 	prop := doc["properties"].(map[string]any)["active_until"].(map[string]any)
 	if prop["type"] != "string" || prop["nullable"] != true {
 		t.Fatalf("prop = %#v", prop)
+	}
+	props := doc["properties"].(map[string]any)
+	if id := props["id"].(map[string]any); id["type"] != "string" || id["nullable"] != nil {
+		t.Fatalf("multi-type id = %#v", id)
+	}
+	if limit := props["limit"].(map[string]any); limit["type"] != "integer" {
+		t.Fatalf("bounded multi-type = %#v", limit)
+	}
+	if tags := props["tags"].(map[string]any); tags["type"] != "array" {
+		t.Fatalf("single-element type = %#v", tags)
 	}
 }
 
@@ -275,5 +289,122 @@ func TestMergeOpenAPIUnionsPaths(t *testing.T) {
 	}
 	if _, ok := schemas["Deal"]; !ok {
 		t.Fatal("deal schema missing")
+	}
+}
+
+func TestDedupeParameterGoNames(t *testing.T) {
+	doc := map[string]any{
+		"components": map[string]any{"parameters": map[string]any{
+			"One":  map[string]any{"name": "role", "in": "query", "schema": map[string]any{"type": "string"}},
+			"Many": map[string]any{"name": "role[]", "in": "query", "schema": map[string]any{"type": "array"}},
+		}},
+		"paths": map[string]any{"/users": map[string]any{"get": map[string]any{
+			"operationId": "ListUsers",
+			"parameters": []any{
+				map[string]any{"$ref": "#/components/parameters/One"},
+				map[string]any{"$ref": "#/components/parameters/Many"},
+				map[string]any{"name": "page_size", "in": "query"},
+				map[string]any{"$ref": "#/components/parameters/One"},
+			},
+		}}},
+	}
+	dedupeParameterGoNames(doc)
+	params := doc["components"].(map[string]any)["parameters"].(map[string]any)
+	if _, ok := params["One"].(map[string]any)["x-go-name"]; ok {
+		t.Fatal("first parameter must keep its default Go name")
+	}
+	if got := params["Many"].(map[string]any)["x-go-name"]; got != "RoleList" {
+		t.Fatalf("role[] x-go-name = %v, want RoleList", got)
+	}
+}
+
+func TestDropUnionQueryParameters(t *testing.T) {
+	doc := map[string]any{
+		"components": map[string]any{"parameters": map[string]any{
+			"Dual": map[string]any{"name": "page", "in": "query", "schema": map[string]any{"oneOf": []any{map[string]any{"type": "integer"}, map[string]any{"type": "object"}}}},
+		}},
+		"paths": map[string]any{"/tickets": map[string]any{"get": map[string]any{
+			"operationId": "ListTickets",
+			"parameters": []any{
+				map[string]any{"$ref": "#/components/parameters/Dual"},
+				map[string]any{"name": "sort_by", "in": "query", "schema": map[string]any{"type": "string"}},
+			},
+		}}},
+	}
+	dropUnionQueryParameters(doc)
+	params := doc["paths"].(map[string]any)["/tickets"].(map[string]any)["get"].(map[string]any)["parameters"].([]any)
+	if len(params) != 1 || params[0].(map[string]any)["name"] != "sort_by" {
+		t.Fatalf("parameters = %v, want only sort_by", params)
+	}
+}
+
+func TestDedupeComponentGoNames(t *testing.T) {
+	doc := map[string]any{"components": map[string]any{"schemas": map[string]any{
+		"contact_json": map[string]any{"type": "object"},
+		"contactjson":  map[string]any{"type": "object"},
+		"Ticket":       map[string]any{"type": "object"},
+	}}}
+	dedupeComponentGoNames(doc)
+	schemas := doc["components"].(map[string]any)["schemas"].(map[string]any)
+	if _, ok := schemas["contact_json"].(map[string]any)["x-go-name"]; ok {
+		t.Fatal("first name must keep its default")
+	}
+	if got := schemas["contactjson"].(map[string]any)["x-go-name"]; got != "Contactjson2" {
+		t.Fatalf("x-go-name = %v", got)
+	}
+	if _, ok := schemas["Ticket"].(map[string]any)["x-go-name"]; ok {
+		t.Fatal("unique names stay untouched")
+	}
+}
+
+func TestMakeResponsesOpaque(t *testing.T) {
+	schema := map[string]any{"type": "object", "properties": map[string]any{"status": map[string]any{"enum": []any{"Open"}}}}
+	doc := map[string]any{
+		"paths": map[string]any{"/tickets": map[string]any{"get": map[string]any{
+			"parameters": []any{map[string]any{"name": "status", "in": "query", "schema": map[string]any{"enum": []any{"Open"}}}},
+			"responses":  map[string]any{"200": map[string]any{"content": map[string]any{"application/json": map[string]any{"schema": schema}}}},
+		}}},
+		"components": map[string]any{"responses": map[string]any{"Err": map[string]any{"content": map[string]any{"application/json": map[string]any{"schema": schema}}}}},
+	}
+	makeResponsesOpaque(doc)
+	op := doc["paths"].(map[string]any)["/tickets"].(map[string]any)["get"].(map[string]any)
+	got := op["responses"].(map[string]any)["200"].(map[string]any)["content"].(map[string]any)["application/json"].(map[string]any)["schema"]
+	if fmt.Sprint(got) != "map[type:object]" {
+		t.Fatalf("operation response schema = %v", got)
+	}
+	comp := doc["components"].(map[string]any)["responses"].(map[string]any)["Err"].(map[string]any)["content"].(map[string]any)["application/json"].(map[string]any)["schema"]
+	if fmt.Sprint(comp) != "map[type:object]" {
+		t.Fatalf("component response schema = %v", comp)
+	}
+	if _, ok := op["parameters"].([]any)[0].(map[string]any)["schema"].(map[string]any)["enum"]; !ok {
+		t.Fatal("parameter schemas must keep validating")
+	}
+}
+
+func TestRepairSchemaValues(t *testing.T) {
+	doc := map[string]any{"properties": map[string]any{
+		"sortBy":    map[string]any{"type": "string", "pattern": `[0-9\P{InBasicLatin}]+`},
+		"ticket":    map[string]any{"type": "string", "pattern": `^[0-9]+$`},
+		"isPrivate": map[string]any{"type": "boolean", "default": "false"},
+		"limit":     map[string]any{"type": "integer", "default": "10"},
+		"include":   map[string]any{"name": "include", "in": "query", "style": "simple"},
+		"threads":   map[string]any{"type": "string", "default": 100},
+	}}
+	repairSchemaValues(doc)
+	props := doc["properties"].(map[string]any)
+	if _, ok := props["sortBy"].(map[string]any)["pattern"]; ok {
+		t.Fatal("uncompilable pattern kept")
+	}
+	if props["ticket"].(map[string]any)["pattern"] != `^[0-9]+$` {
+		t.Fatal("valid pattern dropped")
+	}
+	if props["threads"].(map[string]any)["default"] != "100" {
+		t.Fatalf("numeric default on string = %v", props["threads"])
+	}
+	if props["include"].(map[string]any)["style"] != "form" {
+		t.Fatal("query style simple not repaired")
+	}
+	if props["isPrivate"].(map[string]any)["default"] != false || props["limit"].(map[string]any)["default"] != float64(10) {
+		t.Fatalf("defaults = %v", props)
 	}
 }

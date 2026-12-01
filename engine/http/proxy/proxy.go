@@ -38,6 +38,12 @@ type Route struct {
 	Token      string
 	OAuthToken bool
 	Service    string
+	// IdentityPrefixes lets a client's own bearer token through when it starts
+	// with one of these sandbox prefixes (see httpresource.Descriptor).
+	IdentityPrefixes []string
+	// TokenSchemes are vendor Authorization schemes kept on the way through
+	// (see httpresource.Descriptor.TokenSchemes).
+	TokenSchemes []string
 }
 
 type compiledRoute struct {
@@ -317,7 +323,7 @@ func (p *Proxy) roundTrip(request *http.Request, route *compiledRoute) (*http.Re
 			return nil, err
 		}
 		request.Body = io.NopCloser(bytes.NewReader(body))
-		response, err := oauthResponse(request, route.Token, body)
+		response, err := oauthResponse(request, route.PathPrefix, route.Token, body)
 		if err != nil {
 			return nil, err
 		}
@@ -347,19 +353,66 @@ func (p *Proxy) roundTrip(request *http.Request, route *compiledRoute) (*http.Re
 	stripForwardingHeaders(out.Header)
 	// Never forward a production credential into a local provider API. The
 	// resource only receives the per-environment synthetic token.
-	out.Header.Set("Authorization", "Bearer "+route.Token)
+	if !route.presentsIdentity(request.Header.Get("Authorization")) {
+		out.Header.Set("Authorization", route.syntheticAuthorization(request.Header.Get("Authorization")))
+	}
 	return p.transport.RoundTrip(out)
+}
+
+// syntheticAuthorization replaces the client's credential with the service
+// token, keeping the client's scheme when the upstream requires its own.
+func (r *compiledRoute) syntheticAuthorization(incoming string) string {
+	scheme, _, _ := strings.Cut(strings.TrimSpace(incoming), " ")
+	for _, want := range r.TokenSchemes {
+		if strings.EqualFold(scheme, want) {
+			return want + " " + r.Token
+		}
+	}
+	return "Bearer " + r.Token
+}
+
+// presentsIdentity reports whether the client sent a sandbox identity token
+// the route declares (a bearer token with a declared prefix).
+func (r *compiledRoute) presentsIdentity(authorization string) bool {
+	token, ok := strings.CutPrefix(authorization, "Bearer ")
+	if !ok {
+		return false
+	}
+	for _, prefix := range r.IdentityPrefixes {
+		if prefix != "" && strings.HasPrefix(token, prefix) {
+			return true
+		}
+	}
+	return false
 }
 
 const bodyLimitForLog = 1 << 20
 
-func oauthResponse(request *http.Request, token string, body []byte) (*http.Response, error) {
-	if request.Method != http.MethodPost || request.URL.Path != "/token" {
+// oauthResponse answers a refresh-token or client-credentials grant on the
+// route's token path
+// (Google's /token, Zoho's /oauth/v2/token, Help Scout's /v2/oauth2/token)
+// with the service token.
+func oauthResponse(request *http.Request, path, token string, body []byte) (*http.Response, error) {
+	if path == "" {
+		path = "/token"
+	}
+	if request.Method != http.MethodPost || strings.TrimSuffix(request.URL.Path, "/") != strings.TrimSuffix(path, "/") {
 		return proxyErrorResponse(request, http.StatusNotFound, "OAuth endpoint not found"), nil
 	}
 	values, err := url.ParseQuery(string(body))
-	if err != nil || values.Get("grant_type") != "refresh_token" || strings.TrimSpace(values.Get("refresh_token")) == "" {
-		payload := []byte(`{"error":"invalid_grant","error_description":"Fabricate requires a non-empty refresh_token grant"}`)
+	valid := err == nil
+	switch values.Get("grant_type") {
+	case "refresh_token":
+		valid = valid && strings.TrimSpace(values.Get("refresh_token")) != ""
+	case "client_credentials":
+		// Client id and secret arrive in the form or as basic credentials.
+		_, _, basic := request.BasicAuth()
+		valid = valid && (strings.TrimSpace(values.Get("client_id")) != "" || basic)
+	default:
+		valid = false
+	}
+	if !valid {
+		payload := []byte(`{"error":"invalid_grant","error_description":"Fabricate requires a refresh_token grant with a refresh_token, or a client_credentials grant with a client_id"}`)
 		return bytesResponse(request, http.StatusBadRequest, payload), nil
 	}
 	payload, _ := json.Marshal(map[string]any{"access_token": token, "token_type": "Bearer", "expires_in": 3600})

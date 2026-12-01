@@ -1,0 +1,27 @@
+{
+  "integration": "helpscout",
+  "scenarios": [
+    {
+      "id": "helpscout.acme-inbox.v1",
+      "counts": {
+        "conversations": 3,
+        "customers": 2,
+        "mailboxes": 1,
+        "savedReplies": 1,
+        "tags": 2,
+        "threads": 5,
+        "users": 2
+      }
+    },
+    {
+      "id": "helpscout.minimal.v1",
+      "counts": {
+        "conversations": 0,
+        "customers": 0,
+        "mailboxes": 1,
+        "threads": 0,
+        "users": 1
+      }
+    }
+  ]
+}

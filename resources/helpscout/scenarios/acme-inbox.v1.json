@@ -1,0 +1,164 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "helpscout.acme-inbox.v1",
+  "$resource": "helpscout",
+  "$resourceVersion": "v2",
+  "state": {
+    "currentUserId": 11,
+    "users": [
+      {
+        "id": 11,
+        "firstName": "Val",
+        "lastName": "Ortega",
+        "email": "val@acme.example",
+        "role": "owner"
+      },
+      {
+        "id": 12,
+        "firstName": "Harper",
+        "lastName": "Liu",
+        "email": "harper@acme.example"
+      }
+    ],
+    "mailboxes": [
+      {
+        "id": 21,
+        "name": "Support",
+        "email": "support@acme.example"
+      }
+    ],
+    "customers": [
+      {
+        "id": 31,
+        "firstName": "Dana",
+        "lastName": "Whitfield",
+        "emails": [
+          "dana@northwind.example"
+        ],
+        "organization": "Northwind",
+        "properties": {
+          "plan": "Enterprise"
+        },
+        "createdAt": "2026-11-02T09:00:00Z",
+        "updatedAt": "2026-11-02T09:00:00Z"
+      },
+      {
+        "id": 32,
+        "firstName": "Ben",
+        "lastName": "Okafor",
+        "emails": [
+          "ben@laketech.example"
+        ],
+        "createdAt": "2026-11-02T10:00:00Z",
+        "updatedAt": "2026-11-02T10:00:00Z"
+      }
+    ],
+    "tags": [
+      {
+        "id": 41,
+        "name": "refund"
+      },
+      {
+        "id": 42,
+        "name": "vip"
+      }
+    ],
+    "conversations": [
+      {
+        "id": 101,
+        "number": 1001,
+        "mailboxId": 21,
+        "subject": "Refund for duplicate invoice INV-4812",
+        "status": "active",
+        "type": "email",
+        "customerId": 31,
+        "assigneeId": 11,
+        "tagIds": [
+          41
+        ],
+        "createdAt": "2026-11-20T09:00:00Z",
+        "updatedAt": "2026-11-20T11:00:00Z"
+      },
+      {
+        "id": 102,
+        "number": 1002,
+        "mailboxId": 21,
+        "subject": "SSO login loop",
+        "status": "active",
+        "type": "email",
+        "customerId": 32,
+        "createdAt": "2026-11-21T08:00:00Z",
+        "updatedAt": "2026-11-21T08:00:00Z"
+      },
+      {
+        "id": 103,
+        "number": 1003,
+        "mailboxId": 21,
+        "subject": "Export my data",
+        "status": "closed",
+        "type": "email",
+        "customerId": 32,
+        "assigneeId": 12,
+        "createdAt": "2026-11-05T09:00:00Z",
+        "updatedAt": "2026-11-06T09:00:00Z",
+        "closedAt": "2026-11-06T09:00:00Z"
+      }
+    ],
+    "threads": [
+      {
+        "id": 201,
+        "conversationId": 101,
+        "type": "customer",
+        "body": "We were charged twice for INV-4812.",
+        "authorType": "customer",
+        "authorId": 31,
+        "createdAt": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": 202,
+        "conversationId": 101,
+        "type": "note",
+        "body": "Duplicate confirmed; refund pending finance approval.",
+        "authorType": "user",
+        "authorId": 11,
+        "createdAt": "2026-11-20T11:00:00Z"
+      },
+      {
+        "id": 203,
+        "conversationId": 102,
+        "type": "customer",
+        "body": "Every login loops after the Okta certificate rotation.",
+        "authorType": "customer",
+        "authorId": 32,
+        "createdAt": "2026-11-21T08:00:00Z"
+      },
+      {
+        "id": 204,
+        "conversationId": 103,
+        "type": "customer",
+        "body": "Is there a CSV export?",
+        "authorType": "customer",
+        "authorId": 32,
+        "createdAt": "2026-11-05T09:00:00Z"
+      },
+      {
+        "id": 205,
+        "conversationId": 103,
+        "type": "reply",
+        "body": "Yes: Settings &gt; Data &gt; Export.",
+        "authorType": "user",
+        "authorId": 12,
+        "createdAt": "2026-11-06T09:00:00Z"
+      }
+    ],
+    "savedReplies": [
+      {
+        "id": 301,
+        "mailboxId": 21,
+        "name": "Refund issued",
+        "text": "<p>We've issued your refund; it takes 5-10 business days.</p>"
+      }
+    ]
+  }
+}

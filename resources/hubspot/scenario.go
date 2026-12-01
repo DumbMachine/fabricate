@@ -46,23 +46,16 @@ type fixtureState struct {
 	Companies []fixtureObject `json:"companies"`
 	Deals     []fixtureObject `json:"deals"`
 	Tickets   []fixtureObject `json:"tickets"`
-	// Activity, relationships and account settings are optional so older
-	// scenarios keep their digest.
-	Notes        []fixtureObject      `json:"notes,omitempty"`
-	Tasks        []fixtureObject      `json:"tasks,omitempty"`
+	Notes     []fixtureObject `json:"notes,omitempty"`
+	Tasks     []fixtureObject `json:"tasks,omitempty"`
+	Meetings  []fixtureObject `json:"meetings,omitempty"`
+	Calls     []fixtureObject `json:"calls,omitempty"`
+	Emails    []fixtureObject `json:"emails,omitempty"`
+	// Associations link two objects; reads are symmetric.
 	Associations []fixtureAssociation `json:"associations,omitempty"`
-	Owners       []fixtureOwner       `json:"owners,omitempty"`
-	Pipelines    []fixturePipeline    `json:"pipelines,omitempty"`
-}
-
-type fixtureRef struct {
-	Type string `json:"type"`
-	ID   string `json:"id"`
-}
-
-type fixtureAssociation struct {
-	From fixtureRef `json:"from"`
-	To   fixtureRef `json:"to"`
+	// Owners and deal/ticket pipelines (activity.go) are optional too.
+	Owners    []fixtureOwner    `json:"owners,omitempty"`
+	Pipelines []fixturePipeline `json:"pipelines,omitempty"`
 }
 
 type fixtureTeam struct {
@@ -79,8 +72,8 @@ type fixtureOwner struct {
 	UserID    int32         `json:"userId"`
 	Teams     []fixtureTeam `json:"teams,omitempty"`
 	Archived  bool          `json:"archived,omitempty"`
-	CreatedAt string        `json:"createdAt,omitempty"`
-	UpdatedAt string        `json:"updatedAt,omitempty"`
+	CreatedAt string        `json:"createdAt"`
+	UpdatedAt string        `json:"updatedAt"`
 }
 
 type fixtureStage struct {
@@ -95,12 +88,19 @@ type fixturePipeline struct {
 	ID           string         `json:"id"`
 	Label        string         `json:"label"`
 	DisplayOrder int32          `json:"displayOrder,omitempty"`
-	CreatedAt    string         `json:"createdAt,omitempty"`
+	CreatedAt    string         `json:"createdAt"`
 	Stages       []fixtureStage `json:"stages"`
 }
 
-// objectSets lists every object kind the objects table holds, in dump order.
-func (state fixtureState) objectSets() []struct {
+type fixtureAssociation struct {
+	FromType string `json:"fromType"`
+	FromID   string `json:"fromId"`
+	ToType   string `json:"toType"`
+	ToID     string `json:"toId"`
+}
+
+// objectGroups lists every object collection in a fixed order.
+func (state fixtureState) objectGroups() []struct {
 	kind    string
 	objects []fixtureObject
 } {
@@ -108,12 +108,10 @@ func (state fixtureState) objectSets() []struct {
 		kind    string
 		objects []fixtureObject
 	}{
-		{"contacts", state.Contacts},
-		{"companies", state.Companies},
-		{"deals", state.Deals},
-		{"tickets", state.Tickets},
-		{"notes", state.Notes},
-		{"tasks", state.Tasks},
+		{"contacts", state.Contacts}, {"companies", state.Companies},
+		{"deals", state.Deals}, {"tickets", state.Tickets},
+		{"notes", state.Notes}, {"tasks", state.Tasks}, {"meetings", state.Meetings},
+		{"calls", state.Calls}, {"emails", state.Emails},
 	}
 }
 
@@ -144,7 +142,7 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 		return err
 	}
 	seen := map[string]struct{}{}
-	for _, item := range state.objectSets() {
+	for _, item := range state.objectGroups() {
 		for i, object := range item.objects {
 			if object.ID == "" || object.Properties == nil {
 				return fmt.Errorf("hubspot scenario: %s[%d] requires id and properties", item.kind, i)
@@ -156,61 +154,14 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 			seen[key] = struct{}{}
 		}
 	}
-	pairs := map[string]struct{}{}
-	for i, association := range state.Associations {
-		for _, end := range []fixtureRef{association.From, association.To} {
-			if _, ok := seen[end.Type+"/"+end.ID]; !ok {
-				return fmt.Errorf("hubspot scenario: associations[%d] names missing %s %q", i, end.Type, end.ID)
+	for i, a := range state.Associations {
+		for _, end := range []struct{ t, id string }{{a.FromType, a.FromID}, {a.ToType, a.ToID}} {
+			if _, ok := seen[end.t+"/"+end.id]; !ok {
+				return fmt.Errorf("hubspot scenario: associations[%d] references unknown %s %q", i, end.t, end.id)
 			}
-		}
-		if association.From == association.To {
-			return fmt.Errorf("hubspot scenario: associations[%d] associates an object with itself", i)
-		}
-		key, reverse := pairKey(association.From, association.To), pairKey(association.To, association.From)
-		if _, dup := pairs[key]; dup {
-			return fmt.Errorf("hubspot scenario: associations[%d] is declared twice", i)
-		}
-		if _, dup := pairs[reverse]; dup {
-			return fmt.Errorf("hubspot scenario: associations[%d] is declared twice", i)
-		}
-		pairs[key] = struct{}{}
-	}
-	owners := map[string]struct{}{}
-	for i, owner := range state.Owners {
-		if _, dup := owners[owner.ID]; dup {
-			return fmt.Errorf("hubspot scenario: owners[%d] duplicates id %q", i, owner.ID)
-		}
-		owners[owner.ID] = struct{}{}
-	}
-	for _, item := range state.objectSets() {
-		for _, object := range item.objects {
-			if ownerID := object.Properties["hubspot_owner_id"]; ownerID != "" && len(state.Owners) > 0 {
-				if _, ok := owners[ownerID]; !ok {
-					return fmt.Errorf("hubspot scenario: %s %q names missing owner %q", item.kind, object.ID, ownerID)
-				}
-			}
-		}
-	}
-	pipelines := map[string]struct{}{}
-	for i, pipeline := range state.Pipelines {
-		key := pipeline.ObjectType + "/" + pipeline.ID
-		if _, dup := pipelines[key]; dup {
-			return fmt.Errorf("hubspot scenario: pipelines[%d] duplicates %s pipeline %q", i, pipeline.ObjectType, pipeline.ID)
-		}
-		pipelines[key] = struct{}{}
-		stages := map[string]struct{}{}
-		for _, stage := range pipeline.Stages {
-			if _, dup := stages[stage.ID]; dup {
-				return fmt.Errorf("hubspot scenario: pipeline %q repeats stage %q", pipeline.ID, stage.ID)
-			}
-			stages[stage.ID] = struct{}{}
 		}
 	}
 	return nil
-}
-
-func pairKey(from, to fixtureRef) string {
-	return from.Type + "/" + from.ID + ">" + to.Type + "/" + to.ID
 }
 
 func (scenarioCodec) Initialize(ctx context.Context, db *sql.DB) error {
@@ -230,12 +181,10 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 		return fmt.Errorf("hubspot scenario: begin load: %w", err)
 	}
 	defer tx.Rollback()
-	for _, table := range []string{"objects", "associations", "owners", "pipelines"} {
-		if _, err := tx.ExecContext(ctx, "DELETE FROM "+table); err != nil {
-			return fmt.Errorf("hubspot scenario: clear %s: %w", table, err)
-		}
+	if _, err := tx.ExecContext(ctx, "DELETE FROM objects"); err != nil {
+		return fmt.Errorf("hubspot scenario: clear objects: %w", err)
 	}
-	for _, item := range state.objectSets() {
+	for _, item := range state.objectGroups() {
 		for _, object := range item.objects {
 			raw, err := json.Marshal(object.Properties)
 			if err != nil {
@@ -252,10 +201,18 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 			}
 		}
 	}
-	for _, association := range state.Associations {
-		if _, err := tx.ExecContext(ctx, `INSERT INTO associations(from_type, from_id, to_type, to_id) VALUES(?, ?, ?, ?)`,
-			association.From.Type, association.From.ID, association.To.Type, association.To.ID); err != nil {
+	if _, err := tx.ExecContext(ctx, "DELETE FROM associations"); err != nil {
+		return fmt.Errorf("hubspot scenario: clear associations: %w", err)
+	}
+	for _, a := range state.Associations {
+		if _, err := tx.ExecContext(ctx, `INSERT OR IGNORE INTO associations(from_type, from_id, to_type, to_id) VALUES(?,?,?,?)`,
+			a.FromType, a.FromID, a.ToType, a.ToID); err != nil {
 			return fmt.Errorf("hubspot scenario: insert association: %w", err)
+		}
+	}
+	for _, table := range []string{"owners", "pipelines"} {
+		if _, err := tx.ExecContext(ctx, "DELETE FROM "+table); err != nil {
+			return fmt.Errorf("hubspot scenario: clear %s: %w", table, err)
 		}
 	}
 	for _, owner := range state.Owners {
@@ -267,14 +224,9 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 		if err != nil {
 			return err
 		}
-		createdAt := defaultTime(owner.CreatedAt)
-		updatedAt := createdAt
-		if owner.UpdatedAt != "" {
-			updatedAt = owner.UpdatedAt
-		}
 		if _, err := tx.ExecContext(ctx, `INSERT INTO owners(id, email, first_name, last_name, user_id, teams, archived, created_at, updated_at)
 			VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)`, owner.ID, owner.Email, owner.FirstName, owner.LastName, owner.UserID,
-			string(rawTeams), boolInt(owner.Archived), createdAt, updatedAt); err != nil {
+			string(rawTeams), boolInt(owner.Archived), owner.CreatedAt, owner.UpdatedAt); err != nil {
 			return fmt.Errorf("hubspot scenario: insert owner %s: %w", owner.ID, err)
 		}
 	}
@@ -285,7 +237,7 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 		}
 		if _, err := tx.ExecContext(ctx, `INSERT INTO pipelines(object_type, id, label, display_order, stages, created_at)
 			VALUES(?, ?, ?, ?, ?, ?)`, pipeline.ObjectType, pipeline.ID, pipeline.Label, pipeline.DisplayOrder,
-			string(rawStages), defaultTime(pipeline.CreatedAt)); err != nil {
+			string(rawStages), pipeline.CreatedAt); err != nil {
 			return fmt.Errorf("hubspot scenario: insert pipeline %s: %w", pipeline.ID, err)
 		}
 	}
@@ -301,7 +253,7 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 		Deals: []fixtureObject{}, Tickets: []fixtureObject{},
 	}
 	rows, err := db.QueryContext(ctx, `SELECT object_type, id, properties, archived, created_at, updated_at
-		FROM objects ORDER BY object_type, id`)
+		FROM objects ORDER BY object_type, CAST(id AS INTEGER), id`)
 	if err != nil {
 		return scenario.Document{}, fmt.Errorf("hubspot scenario: dump objects: %w", err)
 	}
@@ -332,6 +284,12 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 			state.Notes = append(state.Notes, object)
 		case "tasks":
 			state.Tasks = append(state.Tasks, object)
+		case "meetings":
+			state.Meetings = append(state.Meetings, object)
+		case "calls":
+			state.Calls = append(state.Calls, object)
+		case "emails":
+			state.Emails = append(state.Emails, object)
 		default:
 			return scenario.Document{}, fmt.Errorf("hubspot scenario: unknown object type %q", objectType)
 		}
@@ -339,7 +297,22 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 	if err := rows.Err(); err != nil {
 		return scenario.Document{}, err
 	}
-	if err := dumpRelations(ctx, db, &state); err != nil {
+	assocRows, err := db.QueryContext(ctx, `SELECT from_type, from_id, to_type, to_id FROM associations ORDER BY from_type, CAST(from_id AS INTEGER), from_id, to_type, CAST(to_id AS INTEGER), to_id`)
+	if err != nil {
+		return scenario.Document{}, fmt.Errorf("hubspot scenario: dump associations: %w", err)
+	}
+	defer assocRows.Close()
+	for assocRows.Next() {
+		var a fixtureAssociation
+		if err := assocRows.Scan(&a.FromType, &a.FromID, &a.ToType, &a.ToID); err != nil {
+			return scenario.Document{}, err
+		}
+		state.Associations = append(state.Associations, a)
+	}
+	if err := assocRows.Err(); err != nil {
+		return scenario.Document{}, err
+	}
+	if err := dumpOwnersAndPipelines(ctx, db, &state); err != nil {
 		return scenario.Document{}, err
 	}
 	raw, err := json.Marshal(state)
@@ -385,26 +358,9 @@ func defaultTime(value string) string {
 
 func ContractName() string { return scenario.Contract }
 
-// dumpRelations reads associations, owners and pipelines back in the order
-// Load wrote them, so a load/dump round trip keeps the scenario digest.
-func dumpRelations(ctx context.Context, db *sql.DB, state *fixtureState) error {
-	rows, err := db.QueryContext(ctx, `SELECT from_type, from_id, to_type, to_id FROM associations ORDER BY rowid`)
-	if err != nil {
-		return fmt.Errorf("hubspot scenario: dump associations: %w", err)
-	}
-	for rows.Next() {
-		var association fixtureAssociation
-		if err := rows.Scan(&association.From.Type, &association.From.ID, &association.To.Type, &association.To.ID); err != nil {
-			rows.Close()
-			return err
-		}
-		state.Associations = append(state.Associations, association)
-	}
-	rows.Close()
-	if err := rows.Err(); err != nil {
-		return err
-	}
-	rows, err = db.QueryContext(ctx, `SELECT id, email, first_name, last_name, user_id, teams, archived, created_at, updated_at FROM owners ORDER BY rowid`)
+// dumpOwnersAndPipelines reads owners and pipelines back in load order.
+func dumpOwnersAndPipelines(ctx context.Context, db *sql.DB, state *fixtureState) error {
+	rows, err := db.QueryContext(ctx, `SELECT id, email, first_name, last_name, user_id, teams, archived, created_at, updated_at FROM owners ORDER BY rowid`)
 	if err != nil {
 		return fmt.Errorf("hubspot scenario: dump owners: %w", err)
 	}

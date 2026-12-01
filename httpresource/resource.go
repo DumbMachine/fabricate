@@ -29,6 +29,23 @@ type Descriptor struct {
 	// ProxyRoutes are claims outside ProviderHosts, such as an OAuth token host.
 	ProxyRoutes []ProxyRoute  `json:"proxy_routes,omitempty"`
 	SDK         SDKDescriptor `json:"sdk"`
+	// Unimplemented is the upstream's answer for a method or path the
+	// resource does not serve. Nil uses DefaultUnimplemented. See
+	// UnimplementedResponse.
+	Unimplemented *UnimplementedResponse `json:"-"`
+	// IdentityTokenPrefixes name sandbox credentials a client may present
+	// itself, such as per-user tokens a scenario defines. Through the proxy,
+	// a bearer token with one of these prefixes reaches the resource as sent,
+	// so a test can act as that identity. Any other Authorization value is
+	// still replaced with the service token. Choose prefixes no production
+	// credential carries (for example "xoxp-fab-").
+	IdentityTokenPrefixes []string `json:"-"`
+	// TokenSchemes are Authorization schemes the upstream requires instead
+	// of Bearer (Zoho: "Zoho-oauthtoken"). Through the proxy, a request sent
+	// with one of these schemes keeps it, carrying the service token, so the
+	// resource can reject a client that uses the wrong scheme. Any other
+	// scheme still becomes "Bearer <service token>".
+	TokenSchemes []string `json:"token_schemes,omitempty"`
 }
 
 type ProxyRoute struct {

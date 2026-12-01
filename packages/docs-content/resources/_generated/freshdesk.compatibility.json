@@ -1,0 +1,44 @@
+{
+  "api": "Freshdesk API v2",
+  "environment": {
+    "label": "Acme Freshdesk",
+    "manifest": "environments/acme-freshdesk.yaml",
+    "messages": 3
+  },
+  "integration": "freshdesk",
+  "modes": {
+    "direct": {
+      "messagesAfter": 1,
+      "messagesBefore": 0,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    },
+    "proxy": {
+      "messagesAfter": 1,
+      "messagesBefore": 0,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    }
+  },
+  "operationLabels": {
+    "read": "Filter tickets and search solutions",
+    "write": "Reply to the SSO ticket",
+    "persistence": "Confirm persistence"
+  },
+  "verification": {
+    "kind": "curl",
+    "label": "HTTP client",
+    "client": "curl@8",
+    "title": "HTTP API verification"
+  },
+  "testedAt": "2026-12-01T18:33:25.826Z",
+  "testedCommit": "bbd05f8379de96ab154e887db0881c05e100bed9"
+}

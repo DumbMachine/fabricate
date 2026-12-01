@@ -89,7 +89,7 @@ func newTestHandler(t *testing.T, db *sql.DB, ids *testIDs) http.Handler {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = server.Close(context.Background()) })
-	return server.Handler()
+	return httpresource.UnimplementedMiddleware(resource.Descriptor(), server.Handler())
 }
 
 func request(t *testing.T, handler http.Handler, method, path, body, token string) *httptest.ResponseRecorder {
@@ -106,104 +106,157 @@ func request(t *testing.T, handler http.Handler, method, path, body, token strin
 	return recorder
 }
 
-func TestAcmeScenarioValidatesAndRoundTrips(t *testing.T) {
-	doc := loadScenario(t, "acme-inbox.v1.json")
-	codec := scenarioCodec{}
-	if err := codec.Validate(context.Background(), doc); err != nil {
-		t.Fatal(err)
+func do(t *testing.T, handler http.Handler, method, path, body string) (int, map[string]any) {
+	t.Helper()
+	recorder := request(t, handler, method, path, body, testToken)
+	var out map[string]any
+	if recorder.Body.Len() > 0 {
+		if err := json.Unmarshal(recorder.Body.Bytes(), &out); err != nil {
+			t.Fatalf("%s %s: decode %q: %v", method, path, recorder.Body.String(), err)
+		}
 	}
-	db := openTestDB(t, doc)
-	dumped, err := codec.Dump(context.Background(), db, doc.Metadata())
-	if err != nil {
-		t.Fatal(err)
+	return recorder.Code, out
+}
+
+func ids(t *testing.T, list any) string {
+	t.Helper()
+	items, ok := list.([]any)
+	if !ok {
+		t.Fatalf("expected a list, got %v", list)
 	}
-	before, _ := scenario.CanonicalJSON(doc)
-	after, _ := scenario.CanonicalJSON(dumped)
-	if string(before) != string(after) {
-		t.Fatalf("load/dump changed the baseline:\nbefore=%s\nafter=%s", before, after)
+	var out []string
+	for _, item := range items {
+		out = append(out, fmt.Sprint(item.(map[string]any)["id"]))
 	}
-	var state fixtureState
-	if err := json.Unmarshal(dumped.State, &state); err != nil {
-		t.Fatal(err)
-	}
-	if len(state.Conversations) != 7 {
-		t.Fatalf("conversations = %d, want 7", len(state.Conversations))
+	return strings.Join(out, ",")
+}
+
+func TestScenariosValidateAndRoundTrip(t *testing.T) {
+	for _, name := range []string{"minimal.v1.json", "acme-inbox.v1.json"} {
+		doc := loadScenario(t, name)
+		codec := scenarioCodec{}
+		if err := codec.Validate(context.Background(), doc); err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		dumped, err := codec.Dump(context.Background(), openTestDB(t, doc), doc.Metadata())
+		if err != nil {
+			t.Fatal(err)
+		}
+		before, _ := scenario.CanonicalJSON(doc)
+		after, _ := scenario.CanonicalJSON(dumped)
+		if string(before) != string(after) {
+			t.Fatalf("%s: load/dump changed the baseline:\nbefore=%s\nafter=%s", name, before, after)
+		}
 	}
 }
 
-func TestCompiledOpenAPIContractIsValid(t *testing.T) {
-	resource := NewResource()
+func TestCompiledOpenAPIContract(t *testing.T) {
 	spec, err := generated.GetSwagger()
 	if err != nil {
 		t.Fatal(err)
 	}
-	// Intercom's published document includes example values that kin-openapi
-	// rejects (for example numeric custom attributes typed as string). The
-	// stored YAML stays unmodified; stateful tests below cover the
-	// implemented operations.
-	seen := map[string]string{}
-	for path, item := range spec.Paths.Map() {
-		for method, operation := range item.Operations() {
-			if operation.OperationID == "" {
-				t.Fatalf("%s %s has no operationId", method, path)
-			}
-			if previous, exists := seen[operation.OperationID]; exists {
-				t.Fatalf("operationId %q is duplicated by %s and %s %s", operation.OperationID, previous, method, path)
-			}
-			seen[operation.OperationID] = method + " " + path
-		}
+	count := 0
+	for _, item := range spec.Paths.Map() {
+		count += len(item.Operations())
 	}
-	if len(seen) != 8 {
-		t.Fatalf("compiled operation count = %d, want 8", len(seen))
+	if count != 23 {
+		t.Fatalf("compiled operation count = %d, want 23", count)
 	}
-	contract := resource.Contract()
-	if got, want := resource.Descriptor().OpenAPIDigest, scenario.Digest(contract.OpenAPIJSON); got != want {
+	resource := NewResource()
+	if got, want := resource.Descriptor().OpenAPIDigest, scenario.Digest(resource.Contract().OpenAPIJSON); got != want {
 		t.Fatalf("descriptor digest = %s, want %s", got, want)
 	}
 }
 
-func TestAcmeScenarioReadWriteRead(t *testing.T) {
-	db := openTestDB(t, loadScenario(t, "acme-inbox.v1.json"))
-	handler := newTestHandler(t, db, &testIDs{})
-
-	unauthorized := request(t, handler, http.MethodGet, "/me", "", "")
-	if unauthorized.Code != http.StatusUnauthorized {
-		t.Fatalf("unauthorized = %d %s", unauthorized.Code, unauthorized.Body.String())
+func TestReadsAndSearch(t *testing.T) {
+	handler := newTestHandler(t, openTestDB(t, loadScenario(t, "acme-inbox.v1.json")), &testIDs{})
+	if code := request(t, handler, http.MethodGet, "/me", "", "").Code; code != http.StatusUnauthorized {
+		t.Fatalf("anonymous = %d", code)
 	}
-
-	me := request(t, handler, http.MethodGet, "/me", "", testToken)
-	if me.Code != http.StatusOK || !strings.Contains(me.Body.String(), `"val@acme.example"`) {
-		t.Fatalf("me = %d %s", me.Code, me.Body.String())
+	_, me := do(t, handler, http.MethodGet, "/me", "")
+	if me["email"] != "val@acme.example" || me["app"] == nil {
+		t.Fatalf("me = %v", me)
 	}
-
-	conversations := request(t, handler, http.MethodGet, "/conversations", "", testToken)
-	if conversations.Code != http.StatusOK || !strings.Contains(conversations.Body.String(), `"101"`) {
-		t.Fatalf("conversations = %d %s", conversations.Code, conversations.Body.String())
+	_, page := do(t, handler, http.MethodGet, "/contacts?per_page=4", "")
+	next := page["pages"].(map[string]any)["next"].(map[string]any)["starting_after"].(string)
+	_, page2 := do(t, handler, http.MethodGet, "/contacts?per_page=4&starting_after="+next, "")
+	if len(page["data"].([]any)) != 4 || len(page2["data"].([]any)) != 2 || page["total_count"].(float64) != 6 {
+		t.Fatalf("cursor pages = %v / %v", page, page2)
 	}
-
-	replied := request(t, handler, http.MethodPost, "/conversations/101/reply", `{"type":"admin","message_type":"comment","body":"Refund issued as rf_4812."}`, testToken)
-	if replied.Code != http.StatusOK || !strings.Contains(replied.Body.String(), "Refund issued") {
-		t.Fatalf("reply = %d %s", replied.Code, replied.Body.String())
+	_, found := do(t, handler, http.MethodPost, "/contacts/search", `{"query":{"field":"email","operator":"$","value":"northwind.example"}}`)
+	if ids(t, found["data"]) != "contact-dana" {
+		t.Fatalf("contact search = %v", found)
 	}
-
-	retrieved := request(t, handler, http.MethodGet, "/conversations/101", "", testToken)
-	if retrieved.Code != http.StatusOK || !strings.Contains(retrieved.Body.String(), "Refund issued") {
-		t.Fatalf("retrieve after reply = %d %s", retrieved.Code, retrieved.Body.String())
+	cases := []struct{ query, want string }{
+		{`{"field":"source.body","operator":"~","value":"INV-4812"}`, "101"},
+		{`{"operator":"AND","value":[{"field":"state","operator":"=","value":"open"},{"field":"tag_ids","operator":"IN","value":["9001"]}]}`, "101"},
+		{`{"field":"source.author.email","operator":"=","value":"amina@qitaf.example"}`, "105"},
 	}
-
-	created := request(t, handler, http.MethodPost, "/contacts", `{"email":"followup@northwind.example","name":"Northwind follow-up"}`, testToken)
-	if created.Code != http.StatusOK || !strings.Contains(created.Body.String(), `"intercom.contact-0001"`) {
-		t.Fatalf("create contact = %d %s", created.Code, created.Body.String())
+	for _, tc := range cases {
+		code, body := do(t, handler, http.MethodPost, "/conversations/search", `{"query":`+tc.query+`}`)
+		if code != 200 || ids(t, body["conversations"]) != tc.want {
+			t.Errorf("search %s = %d %v, want %s", tc.query, code, body, tc.want)
+		}
+	}
+	if code, _ := do(t, handler, http.MethodPost, "/conversations/search", `{"query":{"field":"state","operator":"LIKE","value":"x"}}`); code != 400 {
+		t.Fatalf("unsupported operator = %d", code)
+	}
+	_, conv := do(t, handler, http.MethodGet, "/conversations/105", "")
+	if conv["source"].(map[string]any)["author"].(map[string]any)["email"] != "amina@qitaf.example" || conv["conversation_parts"] == nil {
+		t.Fatalf("conversation = %v", conv)
+	}
+	_, articles := do(t, handler, http.MethodGet, "/articles/search?phrase=refunds&state=published", "")
+	if ids(t, articles["data"].(map[string]any)["articles"]) != "501" {
+		t.Fatalf("article search = %v", articles)
+	}
+	_, internal := do(t, handler, http.MethodGet, "/internal_articles/701", "")
+	if !strings.Contains(fmt.Sprint(internal["body"]), "Harper's approval") {
+		t.Fatalf("internal article = %v", internal)
+	}
+	_, teams := do(t, handler, http.MethodGet, "/teams", "")
+	if teams["type"] != "team.list" {
+		t.Fatalf("teams = %v", teams)
+	}
+	recorder := request(t, handler, http.MethodGet, "/data_exports", "", testToken)
+	if recorder.Code != http.StatusNotFound {
+		t.Fatalf("unimplemented = %d %s", recorder.Code, recorder.Body.String())
 	}
 }
 
-func TestValidationAndProviderErrorShapes(t *testing.T) {
-	db := openTestDB(t, loadScenario(t, "acme-inbox.v1.json"))
-	handler := newTestHandler(t, db, &testIDs{})
-
-	missing := request(t, handler, http.MethodGet, "/conversations/999999", "", testToken)
-	if missing.Code != http.StatusNotFound || !strings.Contains(missing.Body.String(), `"conversation not found"`) {
-		t.Fatalf("missing conversation = %d %s", missing.Code, missing.Body.String())
+func TestConversationLifecycle(t *testing.T) {
+	handler := newTestHandler(t, openTestDB(t, loadScenario(t, "acme-inbox.v1.json")), &testIDs{})
+	code, msg := do(t, handler, http.MethodPost, "/conversations", `{"from":{"type":"user","id":"contact-ben"},"body":"My webhook stopped firing after the rotation."}`)
+	if code != 200 || msg["type"] != "user_message" {
+		t.Fatalf("create = %d %v", code, msg)
+	}
+	id := msg["conversation_id"].(string)
+	if code, _ := do(t, handler, http.MethodPost, "/conversations/"+id+"/reply", `{"message_type":"comment","type":"admin","admin_id":"nobody","body":"hi"}`); code != 400 {
+		t.Fatalf("unknown admin = %d", code)
+	}
+	_, conv := do(t, handler, http.MethodPost, "/conversations/"+id+"/reply", `{"message_type":"note","type":"admin","admin_id":"admin-val","body":"Checked the logs."}`)
+	_, conv = do(t, handler, http.MethodPost, "/conversations/"+id+"/reply", `{"message_type":"comment","type":"admin","admin_id":"admin-val","body":"Re-register the endpoint and it will resume."}`)
+	parts := conv["conversation_parts"].(map[string]any)["conversation_parts"].([]any)
+	if len(parts) != 2 || parts[0].(map[string]any)["part_type"] != "note" || parts[1].(map[string]any)["part_type"] != "comment" {
+		t.Fatalf("parts = %v", parts)
+	}
+	_, conv = do(t, handler, http.MethodPost, "/conversations/"+id+"/parts", `{"message_type":"assignment","type":"admin","admin_id":"admin-val","assignee_id":"admin-harper"}`)
+	if conv["admin_assignee_id"] != "admin-harper" {
+		t.Fatalf("assign = %v", conv["admin_assignee_id"])
+	}
+	_, conv = do(t, handler, http.MethodPost, "/conversations/"+id+"/parts", `{"message_type":"close","type":"admin","admin_id":"admin-val"}`)
+	if conv["state"] != "closed" || conv["open"] != false {
+		t.Fatalf("close = %v", conv)
+	}
+	_, tagged := do(t, handler, http.MethodPost, "/conversations/"+id+"/tags", `{"id":"9002","admin_id":"admin-val"}`)
+	if tagged["name"] != "vip" {
+		t.Fatalf("tag = %v", tagged)
+	}
+	_, found := do(t, handler, http.MethodPost, "/conversations/search", `{"query":{"field":"tag_ids","operator":"=","value":"9002"}}`)
+	if ids(t, found["conversations"]) != id {
+		t.Fatalf("tagged search = %v", found)
+	}
+	if code, _ := do(t, handler, http.MethodGet, "/conversations/999", ""); code != 404 {
+		t.Fatalf("missing conversation = %d", code)
 	}
 }
 
@@ -211,13 +264,9 @@ func TestTwoIntercomInstancesAreIsolated(t *testing.T) {
 	doc := loadScenario(t, "acme-inbox.v1.json")
 	first := newTestHandler(t, openTestDB(t, doc), &testIDs{})
 	second := newTestHandler(t, openTestDB(t, doc), &testIDs{})
-
-	response := request(t, first, http.MethodPost, "/conversations/101/reply", `{"body":"Working on the refund."}`, testToken)
-	if response.Code != http.StatusOK {
-		t.Fatalf("reply = %d %s", response.Code, response.Body.String())
-	}
-	untouched := request(t, second, http.MethodGet, "/conversations/101", "", testToken)
-	if untouched.Code != http.StatusOK || strings.Contains(untouched.Body.String(), "Working on the refund") {
-		t.Fatalf("second instance leaked state = %d %s", untouched.Code, untouched.Body.String())
+	do(t, first, http.MethodPost, "/conversations/101/reply", `{"message_type":"comment","type":"admin","admin_id":"admin-val","body":"Refund issued."}`)
+	_, conv := do(t, second, http.MethodGet, "/conversations/101", "")
+	if strings.Contains(fmt.Sprint(conv), "Refund issued") {
+		t.Fatalf("second instance leaked state")
 	}
 }

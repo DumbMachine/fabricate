@@ -28,6 +28,7 @@ func (*Resource) Descriptor() httpresource.Descriptor {
 		ID: "gmail", DisplayName: "Gmail", Version: "v1", OpenAPIVersion: "3.0.3",
 		OpenAPIDigest: scenario.Digest(raw), ScenarioVersion: 1,
 		ProviderHosts: []string{"gmail.googleapis.com", "www.googleapis.com"},
+		Unimplemented: &httpresource.UnimplementedGoogle,
 		HostPrefixes:  map[string]string{"www.googleapis.com": "/gmail/"},
 		ProxyRoutes: []httpresource.ProxyRoute{{
 			Host: "oauth2.googleapis.com", PathPrefix: "/token", OAuthToken: true,

@@ -49,6 +49,10 @@ type Entry struct {
 	Status      int        `json:"status"`
 	DurationMS  float64    `json:"durationMs"`
 	Error       string     `json:"error,omitempty"`
+	// Unimplemented is "<METHOD> <path>" when the sandbox answered with the
+	// upstream's unknown-operation response because the resource lacks the
+	// operation. It is empty for ordinary responses.
+	Unimplemented string `json:"unimplemented,omitempty"`
 }
 
 type Message struct {
@@ -174,6 +178,7 @@ func (l *Log) Record(service string, request *http.Request, input EntryInput) {
 		Service: service, Host: request.Host, Method: request.Method, Path: request.URL.Path,
 		Query: redactValues(request.URL.Query()), Status: input.Status,
 		DurationMS: float64(time.Since(input.Started).Microseconds()) / 1000, Error: input.Error,
+		Unimplemented: input.ResponseHeaders.Get("X-Fabricate-Unimplemented"),
 		Request: Message{
 			Headers: redactHeaders(request.Header), Body: decodeBody(request.Header.Get("Content-Type"), input.RequestBody),
 			Bytes: input.RequestBytes, Truncated: input.RequestTruncated,

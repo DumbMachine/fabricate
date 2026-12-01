@@ -28,6 +28,8 @@ var (
 	// Ids are Slack-shaped (U0123ABCD) or the legacy v1 form (U-name).
 	userIDPattern      = regexp.MustCompile(`^(U-[a-z0-9-]+|[UW][A-Z0-9]{8,11})$`)
 	channelIDPattern   = regexp.MustCompile(`^(C-[a-z0-9-]+|[CG][A-Z0-9]{8,11})$`)
+	imIDPattern        = regexp.MustCompile(`^D[A-Z0-9]{8,11}$`)
+	userTokenPattern   = regexp.MustCompile(`^xox[bp]-fab-[A-Za-z0-9_-]+$`)
 	teamIDPattern      = regexp.MustCompile(`^(T-[a-z0-9-]+|T[A-Z0-9]{8,11})$`)
 	tsPattern          = regexp.MustCompile(`^[0-9]{10}\.[0-9]{6}$`)
 	channelNamePattern = regexp.MustCompile(`^[a-z0-9-]+$`)
@@ -57,6 +59,7 @@ type fixtureState struct {
 	CurrentUserID string           `json:"currentUserId"`
 	Users         []fixtureUser    `json:"users"`
 	Channels      []fixtureChannel `json:"channels"`
+	Ims           []fixtureIM      `json:"ims,omitempty"`
 	Messages      []fixtureMessage `json:"messages"`
 }
 
@@ -78,6 +81,17 @@ type fixtureUser struct {
 	IsAdmin  bool   `json:"isAdmin"`
 	IsBot    bool   `json:"isBot"`
 	Deleted  bool   `json:"deleted"`
+	// Token is an optional sandbox credential (xoxp-fab-... or xoxb-fab-...)
+	// that authenticates as this user, so a test can post as them.
+	Token string `json:"token,omitempty"`
+}
+
+// fixtureIM is a direct message between two users (or one, a self-DM).
+// Messages in it use its D... id as their channel.
+type fixtureIM struct {
+	ID      string   `json:"id"`
+	Users   []string `json:"users"`
+	Created int      `json:"created"`
 }
 
 type fixtureChannel struct {
@@ -123,6 +137,7 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 	}
 	users := map[string]fixtureUser{}
 	emails := map[string]struct{}{}
+	tokens := map[string]struct{}{}
 	owners := 0
 	for i, user := range state.Users {
 		if !userIDPattern.MatchString(user.ID) || !userNamePattern.MatchString(user.Name) || user.RealName == "" || user.Title == "" || user.Phone == "" {
@@ -136,6 +151,15 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 		}
 		if _, exists := emails[user.Email]; exists {
 			return fmt.Errorf("slack scenario: duplicate email %q", user.Email)
+		}
+		if user.Token != "" {
+			if !userTokenPattern.MatchString(user.Token) {
+				return fmt.Errorf("slack scenario: users[%d].token must look like xoxp-fab-<name>", i)
+			}
+			if _, exists := tokens[user.Token]; exists {
+				return fmt.Errorf("slack scenario: duplicate user token for %q", user.ID)
+			}
+			tokens[user.Token] = struct{}{}
 		}
 		users[user.ID] = user
 		emails[user.Email] = struct{}{}
@@ -176,6 +200,23 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 		}
 		channels[channel.ID] = channel
 		names[channel.Name] = struct{}{}
+	}
+	for i, im := range state.Ims {
+		if !imIDPattern.MatchString(im.ID) || im.Created < 0 || len(im.Users) == 0 || len(im.Users) > 2 {
+			return fmt.Errorf("slack scenario: ims[%d] is incomplete", i)
+		}
+		if _, exists := channels[im.ID]; exists {
+			return fmt.Errorf("slack scenario: duplicate conversation id %q", im.ID)
+		}
+		for _, member := range im.Users {
+			if _, ok := users[member]; !ok {
+				return fmt.Errorf("slack scenario: im %q user %q is unknown", im.ID, member)
+			}
+		}
+		if len(im.Users) == 2 && im.Users[0] == im.Users[1] {
+			return fmt.Errorf("slack scenario: im %q repeats user %q", im.ID, im.Users[0])
+		}
+		channels[im.ID] = fixtureChannel{ID: im.ID}
 	}
 	type messageKey struct{ channel, ts string }
 	seenMessages := map[messageKey]fixtureMessage{}
@@ -246,9 +287,9 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 	}
 	for _, user := range state.Users {
 		if _, err := tx.ExecContext(ctx, `INSERT INTO users
-			(id, name, real_name, email, phone, title, is_owner, is_admin, is_bot, deleted)
-			VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, user.ID, user.Name, user.RealName, user.Email, user.Phone, user.Title,
-			boolInt(user.IsOwner), boolInt(user.IsAdmin), boolInt(user.IsBot), boolInt(user.Deleted)); err != nil {
+			(id, name, real_name, email, phone, title, is_owner, is_admin, is_bot, deleted, token)
+			VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, user.ID, user.Name, user.RealName, user.Email, user.Phone, user.Title,
+			boolInt(user.IsOwner), boolInt(user.IsAdmin), boolInt(user.IsBot), boolInt(user.Deleted), user.Token); err != nil {
 			return fmt.Errorf("slack scenario: insert user %s: %w", user.ID, err)
 		}
 	}
@@ -262,6 +303,18 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 		for _, member := range channel.Members {
 			if _, err := tx.ExecContext(ctx, "INSERT INTO channel_members(channel_id, user_id) VALUES(?, ?)", channel.ID, member); err != nil {
 				return fmt.Errorf("slack scenario: insert member %s of %s: %w", member, channel.ID, err)
+			}
+		}
+	}
+	for _, im := range state.Ims {
+		if _, err := tx.ExecContext(ctx, `INSERT INTO channels
+			(id, name, creator, is_private, is_archived, topic, purpose, created, kind)
+			VALUES(?, ?, ?, 1, 0, '', '', ?, 'im')`, im.ID, im.ID, im.Users[0], im.Created); err != nil {
+			return fmt.Errorf("slack scenario: insert im %s: %w", im.ID, err)
+		}
+		for _, member := range im.Users {
+			if _, err := tx.ExecContext(ctx, "INSERT INTO channel_members(channel_id, user_id) VALUES(?, ?)", im.ID, member); err != nil {
+				return fmt.Errorf("slack scenario: insert member %s of %s: %w", member, im.ID, err)
 			}
 		}
 	}
@@ -285,7 +338,7 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 	if err := db.QueryRowContext(ctx, "SELECT id, name, domain, url FROM team").Scan(&state.Team.ID, &state.Team.Name, &state.Team.Domain, &state.Team.URL); err != nil {
 		return scenario.Document{}, fmt.Errorf("slack scenario: dump team: %w", err)
 	}
-	userRows, err := db.QueryContext(ctx, `SELECT id, name, real_name, email, phone, title, is_owner, is_admin, is_bot, deleted
+	userRows, err := db.QueryContext(ctx, `SELECT id, name, real_name, email, phone, title, is_owner, is_admin, is_bot, deleted, token
 		FROM users ORDER BY id`)
 	if err != nil {
 		return scenario.Document{}, fmt.Errorf("slack scenario: dump users: %w", err)
@@ -294,7 +347,7 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 	for userRows.Next() {
 		var user fixtureUser
 		var owner, admin, bot, deleted int
-		if err := userRows.Scan(&user.ID, &user.Name, &user.RealName, &user.Email, &user.Phone, &user.Title, &owner, &admin, &bot, &deleted); err != nil {
+		if err := userRows.Scan(&user.ID, &user.Name, &user.RealName, &user.Email, &user.Phone, &user.Title, &owner, &admin, &bot, &deleted, &user.Token); err != nil {
 			userRows.Close()
 			return scenario.Document{}, err
 		}
@@ -309,7 +362,7 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 		return scenario.Document{}, err
 	}
 	channelRows, err := db.QueryContext(ctx, `SELECT id, name, creator, is_private, is_archived, topic, purpose, created
-		FROM channels ORDER BY id`)
+		FROM channels WHERE kind='channel' ORDER BY id`)
 	if err != nil {
 		return scenario.Document{}, fmt.Errorf("slack scenario: dump channels: %w", err)
 	}
@@ -348,6 +401,39 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 		if err := members.Err(); err != nil {
 			members.Close()
 			return scenario.Document{}, err
+		}
+		if err := members.Close(); err != nil {
+			return scenario.Document{}, err
+		}
+	}
+	imRows, err := db.QueryContext(ctx, `SELECT id, created FROM channels WHERE kind='im' ORDER BY id`)
+	if err != nil {
+		return scenario.Document{}, fmt.Errorf("slack scenario: dump ims: %w", err)
+	}
+	for imRows.Next() {
+		var im fixtureIM
+		if err := imRows.Scan(&im.ID, &im.Created); err != nil {
+			imRows.Close()
+			return scenario.Document{}, err
+		}
+		state.Ims = append(state.Ims, im)
+	}
+	if err := imRows.Close(); err != nil {
+		return scenario.Document{}, err
+	}
+	for i := range state.Ims {
+		members, err := db.QueryContext(ctx, `SELECT m.user_id FROM channel_members m JOIN channels c ON c.id=m.channel_id
+			WHERE m.channel_id=? ORDER BY (m.user_id = c.creator) DESC, m.user_id`, state.Ims[i].ID)
+		if err != nil {
+			return scenario.Document{}, err
+		}
+		for members.Next() {
+			var member string
+			if err := members.Scan(&member); err != nil {
+				members.Close()
+				return scenario.Document{}, err
+			}
+			state.Ims[i].Users = append(state.Ims[i].Users, member)
 		}
 		if err := members.Close(); err != nil {
 			return scenario.Document{}, err

@@ -1,0 +1,41 @@
+package: generated
+generate:
+  models: true
+  std-http-server: true
+  strict-server: true
+  embedded-spec: true
+output: generated/server.gen.go
+compatibility:
+  preserve-original-operation-id-casing-in-embedded-spec: true
+output-options:
+  include-operation-ids:
+    - ShowCurrentUser
+    - ListTickets
+    - CreateTicket
+    - ShowTicket
+    - UpdateTicket
+    - CountTickets
+    - ListTicketComments
+    - ListSearchResults
+    - CountSearchResults
+    - ListUsers
+    - ShowUser
+    - SearchUsers
+    - ListUserRequestedTickets
+    - ListOrganizations
+    - ShowOrganization
+    - ListMacros
+    - ListActiveMacros
+    - ShowMacro
+    - ListTicketFields
+    - ListResourceTags
+    - PutTagsTicket
+    - SetTagsTicket
+    - ListGroups
+    - ListArticlesNoLocale
+    - ShowArticleNoLocale
+    - ArticleSearch
+    - ListSectionsNoLocale
+    - ListCategoriesNoLocale
+    - ListArticlesBySectionNoLocale
+    - ListArticlesByCategoryNoLocale

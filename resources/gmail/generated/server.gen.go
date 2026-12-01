@@ -65,6 +65,30 @@ func (e Format) Valid() bool {
 	}
 }
 
+// Defines values for GmailUsersDraftsGetParamsFormat.
+const (
+	GmailUsersDraftsGetParamsFormatFull     GmailUsersDraftsGetParamsFormat = "full"
+	GmailUsersDraftsGetParamsFormatMetadata GmailUsersDraftsGetParamsFormat = "metadata"
+	GmailUsersDraftsGetParamsFormatMinimal  GmailUsersDraftsGetParamsFormat = "minimal"
+	GmailUsersDraftsGetParamsFormatRaw      GmailUsersDraftsGetParamsFormat = "raw"
+)
+
+// Valid indicates whether the value is a known member of the GmailUsersDraftsGetParamsFormat enum.
+func (e GmailUsersDraftsGetParamsFormat) Valid() bool {
+	switch e {
+	case GmailUsersDraftsGetParamsFormatFull:
+		return true
+	case GmailUsersDraftsGetParamsFormatMetadata:
+		return true
+	case GmailUsersDraftsGetParamsFormatMinimal:
+		return true
+	case GmailUsersDraftsGetParamsFormatRaw:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GmailUsersMessagesInsertParamsInternalDateSource.
 const (
 	DateHeader   GmailUsersMessagesInsertParamsInternalDateSource = "dateHeader"
@@ -131,6 +155,37 @@ func (e GmailUsersThreadsGetParamsFormat) Valid() bool {
 	}
 }
 
+// Draft defines model for Draft.
+type Draft struct {
+	Id      string  `json:"id"`
+	Message Message `json:"message"`
+}
+
+// DraftInput defines model for DraftInput.
+type DraftInput struct {
+	// Id Draft id. Required by drafts.send.
+	Id *string `json:"id,omitempty"`
+
+	// Message Message part of a draft request. Only raw and threadId are used.
+	Message *DraftMessageInput `json:"message,omitempty"`
+}
+
+// DraftMessageInput Message part of a draft request. Only raw and threadId are used.
+type DraftMessageInput struct {
+	Id       *string   `json:"id,omitempty"`
+	LabelIds *[]string `json:"labelIds,omitempty"`
+
+	// Raw Base64url-encoded RFC 2822 message.
+	Raw      *string `json:"raw,omitempty"`
+	ThreadId *string `json:"threadId,omitempty"`
+}
+
+// DraftRef defines model for DraftRef.
+type DraftRef struct {
+	Id      string     `json:"id"`
+	Message MessageRef `json:"message"`
+}
+
 // ErrorBody defines model for ErrorBody.
 type ErrorBody struct {
 	Code    int           `json:"code"`
@@ -173,6 +228,13 @@ type Label struct {
 
 // LabelType defines model for Label.Type.
 type LabelType string
+
+// ListDraftsResponse defines model for ListDraftsResponse.
+type ListDraftsResponse struct {
+	Drafts             *[]DraftRef `json:"drafts,omitempty"`
+	NextPageToken      *string     `json:"nextPageToken,omitempty"`
+	ResultSizeEstimate int         `json:"resultSizeEstimate"`
+}
 
 // ListLabelsResponse defines model for ListLabelsResponse.
 type ListLabelsResponse struct {
@@ -297,6 +359,24 @@ type UserId = string
 // Error defines model for Error.
 type Error = ErrorEnvelope
 
+// GmailUsersDraftsListParams defines parameters for GmailUsersDraftsList.
+type GmailUsersDraftsListParams struct {
+	IncludeSpamTrash *IncludeSpamTrash `form:"includeSpamTrash,omitempty" json:"includeSpamTrash,omitempty"`
+	MaxResults       *MaxResults       `form:"maxResults,omitempty" json:"maxResults,omitempty"`
+	PageToken        *PageToken        `form:"pageToken,omitempty" json:"pageToken,omitempty"`
+
+	// Q Gmail-style search query supported by the resource.
+	Q *Query `form:"q,omitempty" json:"q,omitempty"`
+}
+
+// GmailUsersDraftsGetParams defines parameters for GmailUsersDraftsGet.
+type GmailUsersDraftsGetParams struct {
+	Format *GmailUsersDraftsGetParamsFormat `form:"format,omitempty" json:"format,omitempty"`
+}
+
+// GmailUsersDraftsGetParamsFormat defines parameters for GmailUsersDraftsGet.
+type GmailUsersDraftsGetParamsFormat string
+
 // GmailUsersMessagesListParams defines parameters for GmailUsersMessagesList.
 type GmailUsersMessagesListParams struct {
 	IncludeSpamTrash *IncludeSpamTrash `form:"includeSpamTrash,omitempty" json:"includeSpamTrash,omitempty"`
@@ -348,6 +428,15 @@ type GmailUsersThreadsGetParams struct {
 // GmailUsersThreadsGetParamsFormat defines parameters for GmailUsersThreadsGet.
 type GmailUsersThreadsGetParamsFormat string
 
+// GmailUsersDraftsCreateJSONRequestBody defines body for GmailUsersDraftsCreate for application/json ContentType.
+type GmailUsersDraftsCreateJSONRequestBody = DraftInput
+
+// GmailUsersDraftsSendJSONRequestBody defines body for GmailUsersDraftsSend for application/json ContentType.
+type GmailUsersDraftsSendJSONRequestBody = DraftInput
+
+// GmailUsersDraftsUpdateJSONRequestBody defines body for GmailUsersDraftsUpdate for application/json ContentType.
+type GmailUsersDraftsUpdateJSONRequestBody = DraftInput
+
 // GmailUsersMessagesInsertJSONRequestBody defines body for GmailUsersMessagesInsert for application/json ContentType.
 type GmailUsersMessagesInsertJSONRequestBody = InsertMessageRequest
 
@@ -359,6 +448,24 @@ type GmailUsersMessagesModifyJSONRequestBody = ModifyMessageRequest
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
+	// GmailUsersDraftsList Lists the drafts in the user's mailbox.
+	// (GET /gmail/v1/users/{userId}/drafts)
+	GmailUsersDraftsList(w http.ResponseWriter, r *http.Request, userId UserId, params GmailUsersDraftsListParams)
+	// GmailUsersDraftsCreate Creates a draft from a base64url RFC 2822 message.
+	// (POST /gmail/v1/users/{userId}/drafts)
+	GmailUsersDraftsCreate(w http.ResponseWriter, r *http.Request, userId UserId)
+	// GmailUsersDraftsSend Sends the draft named by `id`, moving its message into SENT.
+	// (POST /gmail/v1/users/{userId}/drafts/send)
+	GmailUsersDraftsSend(w http.ResponseWriter, r *http.Request, userId UserId)
+	// GmailUsersDraftsDelete Immediately and permanently deletes the specified draft.
+	// (DELETE /gmail/v1/users/{userId}/drafts/{id})
+	GmailUsersDraftsDelete(w http.ResponseWriter, r *http.Request, userId UserId, id Id)
+	// GmailUsersDraftsGet Gets a draft.
+	// (GET /gmail/v1/users/{userId}/drafts/{id})
+	GmailUsersDraftsGet(w http.ResponseWriter, r *http.Request, userId UserId, id Id, params GmailUsersDraftsGetParams)
+	// GmailUsersDraftsUpdate Replaces a draft's content. The draft keeps its id; its message gets a new id.
+	// (PUT /gmail/v1/users/{userId}/drafts/{id})
+	GmailUsersDraftsUpdate(w http.ResponseWriter, r *http.Request, userId UserId, id Id)
 	// GmailUsersLabelsList Lists all labels in the user's mailbox.
 	// (GET /gmail/v1/users/{userId}/labels)
 	GmailUsersLabelsList(w http.ResponseWriter, r *http.Request, userId UserId)
@@ -402,6 +509,260 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// GmailUsersDraftsList operation middleware
+func (siw *ServerInterfaceWrapper) GmailUsersDraftsList(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "userId" -------------
+	var userId UserId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "userId", r.PathValue("userId"), &userId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "userId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GmailUsersDraftsListParams
+
+	// ------------- Optional query parameter "includeSpamTrash" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "includeSpamTrash", r.URL.Query(), &params.IncludeSpamTrash, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "includeSpamTrash"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "includeSpamTrash", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "maxResults" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "maxResults", r.URL.Query(), &params.MaxResults, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "maxResults"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "maxResults", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "pageToken" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "pageToken", r.URL.Query(), &params.PageToken, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "pageToken"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "pageToken", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "q" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "q"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "q", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GmailUsersDraftsList(w, r, userId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GmailUsersDraftsCreate operation middleware
+func (siw *ServerInterfaceWrapper) GmailUsersDraftsCreate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "userId" -------------
+	var userId UserId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "userId", r.PathValue("userId"), &userId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "userId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GmailUsersDraftsCreate(w, r, userId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GmailUsersDraftsSend operation middleware
+func (siw *ServerInterfaceWrapper) GmailUsersDraftsSend(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "userId" -------------
+	var userId UserId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "userId", r.PathValue("userId"), &userId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "userId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GmailUsersDraftsSend(w, r, userId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GmailUsersDraftsDelete operation middleware
+func (siw *ServerInterfaceWrapper) GmailUsersDraftsDelete(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "userId" -------------
+	var userId UserId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "userId", r.PathValue("userId"), &userId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "userId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GmailUsersDraftsDelete(w, r, userId, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GmailUsersDraftsGet operation middleware
+func (siw *ServerInterfaceWrapper) GmailUsersDraftsGet(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "userId" -------------
+	var userId UserId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "userId", r.PathValue("userId"), &userId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "userId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GmailUsersDraftsGetParams
+
+	// ------------- Optional query parameter "format" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "format", r.URL.Query(), &params.Format, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "format"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "format", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GmailUsersDraftsGet(w, r, userId, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GmailUsersDraftsUpdate operation middleware
+func (siw *ServerInterfaceWrapper) GmailUsersDraftsUpdate(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "userId" -------------
+	var userId UserId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "userId", r.PathValue("userId"), &userId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "userId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "id" -------------
+	var id Id
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GmailUsersDraftsUpdate(w, r, userId, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // GmailUsersLabelsList operation middleware
 func (siw *ServerInterfaceWrapper) GmailUsersLabelsList(w http.ResponseWriter, r *http.Request) {
@@ -1073,6 +1434,12 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/gmail/v1/users/{userId}/messages/{id}/modify", wrapper.GmailUsersMessagesModify)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/gmail/v1/users/{userId}/messages/{id}/trash", wrapper.GmailUsersMessagesTrash)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/gmail/v1/users/{userId}/messages/send", wrapper.GmailUsersMessagesSend)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/gmail/v1/users/{userId}/drafts", wrapper.GmailUsersDraftsList)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/gmail/v1/users/{userId}/drafts", wrapper.GmailUsersDraftsCreate)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/gmail/v1/users/{userId}/drafts/{id}", wrapper.GmailUsersDraftsDelete)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/gmail/v1/users/{userId}/drafts/{id}", wrapper.GmailUsersDraftsGet)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/gmail/v1/users/{userId}/drafts/{id}", wrapper.GmailUsersDraftsUpdate)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/gmail/v1/users/{userId}/drafts/send", wrapper.GmailUsersDraftsSend)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/gmail/v1/users/{userId}/threads", wrapper.GmailUsersThreadsList)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/gmail/v1/users/{userId}/threads/{id}", wrapper.GmailUsersThreadsGet)
 
@@ -1080,6 +1447,242 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 }
 
 type ErrorJSONResponse ErrorEnvelope
+
+type GmailUsersDraftsListRequestObject struct {
+	UserId UserId `json:"userId"`
+	Params GmailUsersDraftsListParams
+}
+
+type GmailUsersDraftsListResponseObject interface {
+	VisitGmailUsersDraftsListResponse(w http.ResponseWriter) error
+}
+
+type GmailUsersDraftsList200JSONResponse ListDraftsResponse
+
+func (response GmailUsersDraftsList200JSONResponse) VisitGmailUsersDraftsListResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GmailUsersDraftsListdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GmailUsersDraftsListdefaultJSONResponse) VisitGmailUsersDraftsListResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GmailUsersDraftsCreateRequestObject struct {
+	UserId UserId `json:"userId"`
+	Body   *GmailUsersDraftsCreateJSONRequestBody
+}
+
+type GmailUsersDraftsCreateResponseObject interface {
+	VisitGmailUsersDraftsCreateResponse(w http.ResponseWriter) error
+}
+
+type GmailUsersDraftsCreate200JSONResponse Draft
+
+func (response GmailUsersDraftsCreate200JSONResponse) VisitGmailUsersDraftsCreateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GmailUsersDraftsCreatedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GmailUsersDraftsCreatedefaultJSONResponse) VisitGmailUsersDraftsCreateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GmailUsersDraftsSendRequestObject struct {
+	UserId UserId `json:"userId"`
+	Body   *GmailUsersDraftsSendJSONRequestBody
+}
+
+type GmailUsersDraftsSendResponseObject interface {
+	VisitGmailUsersDraftsSendResponse(w http.ResponseWriter) error
+}
+
+type GmailUsersDraftsSend200JSONResponse Message
+
+func (response GmailUsersDraftsSend200JSONResponse) VisitGmailUsersDraftsSendResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GmailUsersDraftsSenddefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GmailUsersDraftsSenddefaultJSONResponse) VisitGmailUsersDraftsSendResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GmailUsersDraftsDeleteRequestObject struct {
+	UserId UserId `json:"userId"`
+	Id     Id     `json:"id"`
+}
+
+type GmailUsersDraftsDeleteResponseObject interface {
+	VisitGmailUsersDraftsDeleteResponse(w http.ResponseWriter) error
+}
+
+type GmailUsersDraftsDelete204Response struct {
+}
+
+func (response GmailUsersDraftsDelete204Response) VisitGmailUsersDraftsDeleteResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type GmailUsersDraftsDeletedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GmailUsersDraftsDeletedefaultJSONResponse) VisitGmailUsersDraftsDeleteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GmailUsersDraftsGetRequestObject struct {
+	UserId UserId `json:"userId"`
+	Id     Id     `json:"id"`
+	Params GmailUsersDraftsGetParams
+}
+
+type GmailUsersDraftsGetResponseObject interface {
+	VisitGmailUsersDraftsGetResponse(w http.ResponseWriter) error
+}
+
+type GmailUsersDraftsGet200JSONResponse Draft
+
+func (response GmailUsersDraftsGet200JSONResponse) VisitGmailUsersDraftsGetResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GmailUsersDraftsGetdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GmailUsersDraftsGetdefaultJSONResponse) VisitGmailUsersDraftsGetResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GmailUsersDraftsUpdateRequestObject struct {
+	UserId UserId `json:"userId"`
+	Id     Id     `json:"id"`
+	Body   *GmailUsersDraftsUpdateJSONRequestBody
+}
+
+type GmailUsersDraftsUpdateResponseObject interface {
+	VisitGmailUsersDraftsUpdateResponse(w http.ResponseWriter) error
+}
+
+type GmailUsersDraftsUpdate200JSONResponse Draft
+
+func (response GmailUsersDraftsUpdate200JSONResponse) VisitGmailUsersDraftsUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GmailUsersDraftsUpdatedefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response GmailUsersDraftsUpdatedefaultJSONResponse) VisitGmailUsersDraftsUpdateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
 
 type GmailUsersLabelsListRequestObject struct {
 	UserId UserId `json:"userId"`
@@ -1525,6 +2128,24 @@ func (response GmailUsersThreadsGetdefaultJSONResponse) VisitGmailUsersThreadsGe
 
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
+	// GmailUsersDraftsList Lists the drafts in the user's mailbox.
+	// (GET /gmail/v1/users/{userId}/drafts)
+	GmailUsersDraftsList(ctx context.Context, request GmailUsersDraftsListRequestObject) (GmailUsersDraftsListResponseObject, error)
+	// GmailUsersDraftsCreate Creates a draft from a base64url RFC 2822 message.
+	// (POST /gmail/v1/users/{userId}/drafts)
+	GmailUsersDraftsCreate(ctx context.Context, request GmailUsersDraftsCreateRequestObject) (GmailUsersDraftsCreateResponseObject, error)
+	// GmailUsersDraftsSend Sends the draft named by `id`, moving its message into SENT.
+	// (POST /gmail/v1/users/{userId}/drafts/send)
+	GmailUsersDraftsSend(ctx context.Context, request GmailUsersDraftsSendRequestObject) (GmailUsersDraftsSendResponseObject, error)
+	// GmailUsersDraftsDelete Immediately and permanently deletes the specified draft.
+	// (DELETE /gmail/v1/users/{userId}/drafts/{id})
+	GmailUsersDraftsDelete(ctx context.Context, request GmailUsersDraftsDeleteRequestObject) (GmailUsersDraftsDeleteResponseObject, error)
+	// GmailUsersDraftsGet Gets a draft.
+	// (GET /gmail/v1/users/{userId}/drafts/{id})
+	GmailUsersDraftsGet(ctx context.Context, request GmailUsersDraftsGetRequestObject) (GmailUsersDraftsGetResponseObject, error)
+	// GmailUsersDraftsUpdate Replaces a draft's content. The draft keeps its id; its message gets a new id.
+	// (PUT /gmail/v1/users/{userId}/drafts/{id})
+	GmailUsersDraftsUpdate(ctx context.Context, request GmailUsersDraftsUpdateRequestObject) (GmailUsersDraftsUpdateResponseObject, error)
 	// GmailUsersLabelsList Lists all labels in the user's mailbox.
 	// (GET /gmail/v1/users/{userId}/labels)
 	GmailUsersLabelsList(ctx context.Context, request GmailUsersLabelsListRequestObject) (GmailUsersLabelsListResponseObject, error)
@@ -1597,6 +2218,188 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// GmailUsersDraftsList operation middleware
+func (sh *strictHandler) GmailUsersDraftsList(w http.ResponseWriter, r *http.Request, userId UserId, params GmailUsersDraftsListParams) {
+	var request GmailUsersDraftsListRequestObject
+
+	request.UserId = userId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GmailUsersDraftsList(ctx, request.(GmailUsersDraftsListRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GmailUsersDraftsList")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GmailUsersDraftsListResponseObject); ok {
+		if err := validResponse.VisitGmailUsersDraftsListResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GmailUsersDraftsCreate operation middleware
+func (sh *strictHandler) GmailUsersDraftsCreate(w http.ResponseWriter, r *http.Request, userId UserId) {
+	var request GmailUsersDraftsCreateRequestObject
+
+	request.UserId = userId
+
+	var body GmailUsersDraftsCreateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GmailUsersDraftsCreate(ctx, request.(GmailUsersDraftsCreateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GmailUsersDraftsCreate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GmailUsersDraftsCreateResponseObject); ok {
+		if err := validResponse.VisitGmailUsersDraftsCreateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GmailUsersDraftsSend operation middleware
+func (sh *strictHandler) GmailUsersDraftsSend(w http.ResponseWriter, r *http.Request, userId UserId) {
+	var request GmailUsersDraftsSendRequestObject
+
+	request.UserId = userId
+
+	var body GmailUsersDraftsSendJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GmailUsersDraftsSend(ctx, request.(GmailUsersDraftsSendRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GmailUsersDraftsSend")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GmailUsersDraftsSendResponseObject); ok {
+		if err := validResponse.VisitGmailUsersDraftsSendResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GmailUsersDraftsDelete operation middleware
+func (sh *strictHandler) GmailUsersDraftsDelete(w http.ResponseWriter, r *http.Request, userId UserId, id Id) {
+	var request GmailUsersDraftsDeleteRequestObject
+
+	request.UserId = userId
+	request.Id = id
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GmailUsersDraftsDelete(ctx, request.(GmailUsersDraftsDeleteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GmailUsersDraftsDelete")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GmailUsersDraftsDeleteResponseObject); ok {
+		if err := validResponse.VisitGmailUsersDraftsDeleteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GmailUsersDraftsGet operation middleware
+func (sh *strictHandler) GmailUsersDraftsGet(w http.ResponseWriter, r *http.Request, userId UserId, id Id, params GmailUsersDraftsGetParams) {
+	var request GmailUsersDraftsGetRequestObject
+
+	request.UserId = userId
+	request.Id = id
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GmailUsersDraftsGet(ctx, request.(GmailUsersDraftsGetRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GmailUsersDraftsGet")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GmailUsersDraftsGetResponseObject); ok {
+		if err := validResponse.VisitGmailUsersDraftsGetResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GmailUsersDraftsUpdate operation middleware
+func (sh *strictHandler) GmailUsersDraftsUpdate(w http.ResponseWriter, r *http.Request, userId UserId, id Id) {
+	var request GmailUsersDraftsUpdateRequestObject
+
+	request.UserId = userId
+	request.Id = id
+
+	var body GmailUsersDraftsUpdateJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GmailUsersDraftsUpdate(ctx, request.(GmailUsersDraftsUpdateRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GmailUsersDraftsUpdate")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GmailUsersDraftsUpdateResponseObject); ok {
+		if err := validResponse.VisitGmailUsersDraftsUpdateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // GmailUsersLabelsList operation middleware
@@ -1921,47 +2724,54 @@ func (sh *strictHandler) GmailUsersThreadsGet(w http.ResponseWriter, r *http.Req
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"UHL+MP9PAAAA//8=",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

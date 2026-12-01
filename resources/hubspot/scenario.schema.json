@@ -29,21 +29,42 @@
     "tasks": {
       "$ref": "#/$defs/objects"
     },
+    "meetings": {
+      "$ref": "#/$defs/objects"
+    },
+    "calls": {
+      "$ref": "#/$defs/objects"
+    },
+    "emails": {
+      "$ref": "#/$defs/objects"
+    },
     "associations": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "from",
-          "to"
+          "fromType",
+          "fromId",
+          "toType",
+          "toId"
         ],
         "properties": {
-          "from": {
-            "$ref": "#/$defs/objectRef"
+          "fromType": {
+            "type": "string",
+            "minLength": 1
           },
-          "to": {
-            "$ref": "#/$defs/objectRef"
+          "fromId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "toType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "toId": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }
@@ -58,7 +79,9 @@
           "email",
           "firstName",
           "lastName",
-          "userId"
+          "userId",
+          "createdAt",
+          "updatedAt"
         ],
         "properties": {
           "id": {
@@ -121,6 +144,7 @@
           "objectType",
           "id",
           "label",
+          "createdAt",
           "stages"
         ],
         "properties": {
@@ -207,30 +231,6 @@
           "updatedAt": {
             "type": "string"
           }
-        }
-      }
-    },
-    "objectRef": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "type",
-        "id"
-      ],
-      "properties": {
-        "type": {
-          "enum": [
-            "contacts",
-            "companies",
-            "deals",
-            "tickets",
-            "notes",
-            "tasks"
-          ]
-        },
-        "id": {
-          "type": "string",
-          "minLength": 1
         }
       }
     }

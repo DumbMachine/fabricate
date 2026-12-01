@@ -1,7 +1,31 @@
 {
   "integration": "intercom",
-  "api": "Intercom 2.16",
+  "api": "Intercom 2.18",
   "operations": [
+    {
+      "method": "GET",
+      "path": "/admins",
+      "operationId": "listAdmins",
+      "summary": "List all admins"
+    },
+    {
+      "method": "GET",
+      "path": "/articles",
+      "operationId": "listArticles",
+      "summary": "List all articles"
+    },
+    {
+      "method": "GET",
+      "path": "/articles/search",
+      "operationId": "searchArticles",
+      "summary": "Search for articles"
+    },
+    {
+      "method": "GET",
+      "path": "/articles/{article_id}",
+      "operationId": "retrieveArticle",
+      "summary": "Retrieve an article"
+    },
     {
       "method": "GET",
       "path": "/contacts",
@@ -15,6 +39,12 @@
       "summary": "Create contact"
     },
     {
+      "method": "POST",
+      "path": "/contacts/search",
+      "operationId": "SearchContacts",
+      "summary": "Search contacts"
+    },
+    {
       "method": "GET",
       "path": "/contacts/{contact_id}",
       "operationId": "ShowContact",
@@ -23,32 +53,92 @@
     {
       "method": "GET",
       "path": "/conversations",
-      "operationId": "ListConversations",
+      "operationId": "listConversations",
       "summary": "List all conversations"
+    },
+    {
+      "method": "POST",
+      "path": "/conversations",
+      "operationId": "createConversation",
+      "summary": "Creates a conversation"
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/search",
+      "operationId": "searchConversations",
+      "summary": "Search conversations"
     },
     {
       "method": "GET",
       "path": "/conversations/{conversation_id}",
-      "operationId": "RetrieveConversation",
+      "operationId": "retrieveConversation",
       "summary": "Retrieve a conversation"
     },
     {
       "method": "PUT",
       "path": "/conversations/{conversation_id}",
-      "operationId": "UpdateConversation",
+      "operationId": "updateConversation",
       "summary": "Update a conversation"
     },
     {
       "method": "POST",
+      "path": "/conversations/{conversation_id}/parts",
+      "operationId": "manageConversation",
+      "summary": "Manage a conversation"
+    },
+    {
+      "method": "POST",
       "path": "/conversations/{conversation_id}/reply",
-      "operationId": "ReplyConversation",
+      "operationId": "replyConversation",
       "summary": "Reply to a conversation"
+    },
+    {
+      "method": "POST",
+      "path": "/conversations/{conversation_id}/tags",
+      "operationId": "attachTagToConversation",
+      "summary": "Add tag to a conversation"
+    },
+    {
+      "method": "DELETE",
+      "path": "/conversations/{conversation_id}/tags/{tag_id}",
+      "operationId": "detachTagFromConversation",
+      "summary": "Remove tag from a conversation"
+    },
+    {
+      "method": "GET",
+      "path": "/help_center/collections",
+      "operationId": "listAllCollections",
+      "summary": "List all collections"
+    },
+    {
+      "method": "GET",
+      "path": "/internal_articles",
+      "operationId": "listInternalArticles",
+      "summary": "List all articles"
+    },
+    {
+      "method": "GET",
+      "path": "/internal_articles/{internal_article_id}",
+      "operationId": "retrieveInternalArticle",
+      "summary": "Retrieve an internal article"
     },
     {
       "method": "GET",
       "path": "/me",
-      "operationId": "IdentifyAdmin",
+      "operationId": "identifyAdmin",
       "summary": "Identify an admin"
+    },
+    {
+      "method": "GET",
+      "path": "/tags",
+      "operationId": "listTags",
+      "summary": "List all tags"
+    },
+    {
+      "method": "GET",
+      "path": "/teams",
+      "operationId": "listTeams",
+      "summary": "List all teams"
     }
   ]
 }

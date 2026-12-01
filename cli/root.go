@@ -27,6 +27,11 @@ Inspect the available definitions:
   fab resource list
   fab scenario list gmail
 
+Move a running environment's world forward with its timeline:
+
+  fab timeline list nextdim-gtm
+  fab timeline apply nextdim-gtm --day 1
+
 Or open the managed console and start them from the browser:
 
   fab serve`,

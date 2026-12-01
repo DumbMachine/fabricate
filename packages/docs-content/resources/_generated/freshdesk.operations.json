@@ -1,0 +1,138 @@
+{
+  "integration": "freshdesk",
+  "api": "Freshdesk v2",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/v2/agents/me",
+      "operationId": "GetCurrentAgent",
+      "summary": "View the authenticated agent"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/canned_response_folders",
+      "operationId": "ListCannedResponseFolders",
+      "summary": "List canned response folders"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/canned_response_folders/{id}/responses",
+      "operationId": "ListCannedResponses",
+      "summary": "List canned responses in a folder"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/companies/{id}",
+      "operationId": "GetCompany",
+      "summary": "View a company"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/contacts",
+      "operationId": "ListContacts",
+      "summary": "List contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/contacts/{id}",
+      "operationId": "GetContact",
+      "summary": "View a contact"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/groups",
+      "operationId": "ListGroups",
+      "summary": "List groups"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/search/contacts",
+      "operationId": "SearchContacts",
+      "summary": "Filter contacts"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/search/solutions",
+      "operationId": "SearchSolutions",
+      "summary": "Search solution articles"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/search/tickets",
+      "operationId": "SearchTickets",
+      "summary": "Filter tickets"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/solutions/articles/{id}",
+      "operationId": "GetSolutionArticle",
+      "summary": "View a solution article"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/solutions/categories",
+      "operationId": "ListSolutionCategories",
+      "summary": "List solution categories"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/solutions/categories/{id}/folders",
+      "operationId": "ListSolutionFolders",
+      "summary": "List folders in a category"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/solutions/folders/{id}/articles",
+      "operationId": "ListSolutionArticles",
+      "summary": "List articles in a folder"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/ticket_fields",
+      "operationId": "ListTicketFields",
+      "summary": "List ticket fields"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/tickets",
+      "operationId": "ListTickets",
+      "summary": "List tickets"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/tickets",
+      "operationId": "CreateTicket",
+      "summary": "Create a ticket"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/tickets/{id}",
+      "operationId": "GetTicket",
+      "summary": "View a ticket"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v2/tickets/{id}",
+      "operationId": "UpdateTicket",
+      "summary": "Update a ticket"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/tickets/{id}/conversations",
+      "operationId": "ListConversations",
+      "summary": "List conversations of a ticket"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/tickets/{id}/notes",
+      "operationId": "AddNote",
+      "summary": "Create a note"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/tickets/{id}/reply",
+      "operationId": "ReplyTicket",
+      "summary": "Reply to a ticket"
+    }
+  ]
+}

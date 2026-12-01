@@ -10,7 +10,6 @@ CREATE TABLE objects (
 
 CREATE INDEX objects_type ON objects(object_type, id);
 
--- One row per associated pair, as declared or created; reads match either end.
 CREATE TABLE associations (
   from_type TEXT NOT NULL,
   from_id TEXT NOT NULL,

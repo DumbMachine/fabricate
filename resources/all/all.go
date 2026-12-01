@@ -22,6 +22,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/datadog"
 	"github.com/dumbmachine/fabricate/resources/digitalocean"
 	"github.com/dumbmachine/fabricate/resources/docusign"
+	"github.com/dumbmachine/fabricate/resources/freshdesk"
 	"github.com/dumbmachine/fabricate/resources/ga4"
 	"github.com/dumbmachine/fabricate/resources/gainsight"
 	"github.com/dumbmachine/fabricate/resources/github"
@@ -30,6 +31,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/googledrive"
 	"github.com/dumbmachine/fabricate/resources/greenhouse"
 	"github.com/dumbmachine/fabricate/resources/gupshup"
+	"github.com/dumbmachine/fabricate/resources/helpscout"
 	"github.com/dumbmachine/fabricate/resources/highlevel"
 	"github.com/dumbmachine/fabricate/resources/hubspot"
 	"github.com/dumbmachine/fabricate/resources/impact"
@@ -52,7 +54,9 @@ import (
 	"github.com/dumbmachine/fabricate/resources/statuspage"
 	"github.com/dumbmachine/fabricate/resources/stripe"
 	"github.com/dumbmachine/fabricate/resources/vanta"
+	"github.com/dumbmachine/fabricate/resources/zendesk"
 	"github.com/dumbmachine/fabricate/resources/zohobooks"
+	"github.com/dumbmachine/fabricate/resources/zohodesk"
 	"github.com/dumbmachine/fabricate/resources/zohoinventory"
 )
 
@@ -74,6 +78,7 @@ func Registry() *httpresource.Registry {
 		datadog.NewResource(),
 		digitalocean.NewResource(),
 		docusign.NewResource(),
+		freshdesk.NewResource(),
 		ga4.NewResource(),
 		gainsight.NewResource(),
 		github.NewResource(),
@@ -83,6 +88,7 @@ func Registry() *httpresource.Registry {
 		greenhouse.NewResource(),
 		highlevel.NewResource(),
 		gupshup.NewResource(),
+		helpscout.NewResource(),
 		hubspot.NewResource(),
 		impact.NewResource(),
 		intercom.NewResource(),
@@ -108,6 +114,8 @@ func Registry() *httpresource.Registry {
 		vanta.NewResource(),
 		zohobooks.NewResource(),
 		zohoinventory.NewResource(),
+		zendesk.NewResource(),
+		zohodesk.NewResource(),
 	)
 	if err != nil {
 		panic(fmt.Sprintf("official HTTP resource registry: %v", err))

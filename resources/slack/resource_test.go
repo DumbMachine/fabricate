@@ -250,7 +250,7 @@ func TestCompiledOpenAPIContractIsValid(t *testing.T) {
 		"conversations.replies": "GET /api/conversations.replies",
 		"chat.postMessage":      "POST /api/chat.postMessage",
 		"chat.update":           "POST /api/chat.update",
-		"chat.delete":           "POST /api/chat.delete",
+		"chat.delete":           "POST /api/chat.delete", "conversations.open": "POST /api/conversations.open", "users.lookupByEmail": "GET /api/users.lookupByEmail", "users.lookupByEmailPost": "POST /api/users.lookupByEmail",
 	}
 	if len(seen) != len(want) {
 		t.Fatalf("compiled operation count = %d, want %d (%v)", len(seen), len(want), seen)
@@ -275,7 +275,7 @@ func TestCompiledOpenAPIContractIsValid(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ids := scenario.IDs(docs); len(ids) != 3 || ids[0] != "slack.acme-workspace.v1" || ids[1] != "slack.acme-workspace.v2" || ids[2] != "slack.minimal.v1" {
+	if ids := scenario.IDs(docs); len(ids) != 4 || ids[0] != "slack.acme-workspace.v1" || ids[1] != "slack.acme-workspace.v2" || ids[2] != "slack.minimal.v1" || ids[3] != "slack.nextdim-workspace.v1" {
 		t.Fatalf("scenario ids = %v", ids)
 	}
 }

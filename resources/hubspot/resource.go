@@ -28,6 +28,7 @@ func (*Resource) Descriptor() httpresource.Descriptor {
 		ID: "hubspot", DisplayName: "HubSpot", Version: "v3", OpenAPIVersion: "3.0.1",
 		OpenAPIDigest: scenario.Digest(raw), ScenarioVersion: 1,
 		ProviderHosts: []string{"api.hubapi.com"},
+		Unimplemented: &httpresource.UnimplementedHubSpot,
 		SDK:           httpresource.SDKDescriptor{Package: "curl", Language: "http", DirectTest: true, ProxyTest: true},
 	}
 }

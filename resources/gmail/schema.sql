@@ -22,3 +22,11 @@ CREATE TABLE messages (
 
 CREATE INDEX messages_thread_date ON messages(thread_id, internal_date, id);
 CREATE INDEX messages_date ON messages(internal_date DESC, id);
+
+-- A draft is a message labelled DRAFT plus a stable draft id. Updating a draft
+-- keeps its id and gives it a new message, as Gmail does.
+CREATE TABLE drafts (
+  id TEXT PRIMARY KEY,
+  message_id TEXT NOT NULL UNIQUE,
+  FOREIGN KEY (message_id) REFERENCES messages(id)
+);

@@ -1,0 +1,27 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "zendesk.minimal.v1",
+  "$resource": "zendesk",
+  "$resourceVersion": "v2",
+  "state": {
+    "subdomain": "acme",
+    "current_user_id": 1,
+    "organizations": [],
+    "groups": [],
+    "users": [
+      {
+        "id": 1,
+        "name": "Val Ortega",
+        "email": "val@acme.example",
+        "role": "admin",
+        "created_at": "2026-11-01T09:00:00Z",
+        "updated_at": "2026-11-01T09:00:00Z"
+      }
+    ],
+    "ticket_fields": [],
+    "macros": [],
+    "tickets": [],
+    "comments": []
+  }
+}

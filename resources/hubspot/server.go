@@ -23,6 +23,7 @@ const dealsCanonical = "/crm/v3/objects/0-3"
 
 type server struct {
 	db      *sql.DB
+	token   string
 	clock   httpresource.Clock
 	ids     httpresource.IDGenerator
 	handler http.Handler
@@ -45,7 +46,7 @@ func newServer(ctx context.Context, dependencies httpresource.ServerDependencies
 	if err != nil {
 		return nil, fmt.Errorf("hubspot: load OpenAPI: %w", err)
 	}
-	impl := &server{db: dependencies.DB, clock: dependencies.Clock, ids: dependencies.IDs}
+	impl := &server{token: token, db: dependencies.DB, clock: dependencies.Clock, ids: dependencies.IDs}
 	strict := generated.NewStrictHandler(impl, nil)
 	generatedHandler := generated.Handler(strict)
 	validator := nethttpmiddleware.OapiRequestValidatorWithOptions(spec, &nethttpmiddleware.Options{
@@ -62,7 +63,10 @@ func newServer(ctx context.Context, dependencies httpresource.ServerDependencies
 				return nil
 			},
 		},
-		ErrorHandlerWithOpts: func(_ context.Context, err error, w http.ResponseWriter, _ *http.Request, opts nethttpmiddleware.ErrorHandlerOpts) {
+		ErrorHandlerWithOpts: func(_ context.Context, err error, w http.ResponseWriter, r *http.Request, opts nethttpmiddleware.ErrorHandlerOpts) {
+			if httpresource.HandleRouteMiss(err, w, r) {
+				return
+			}
 			status := opts.StatusCode
 			if status == 0 {
 				status = http.StatusBadRequest
@@ -72,6 +76,10 @@ func newServer(ctx context.Context, dependencies httpresource.ServerDependencies
 	})
 	inner := validator(generatedHandler)
 	impl.handler = http.HandlerFunc(func(w http.ResponseWriter, request *http.Request) {
+		if impl.handleExt(w, request) {
+			return
+		}
+		normalizeSearchBody(request)
 		if strings.HasPrefix(request.URL.Path, dealsAlias) {
 			cloned := request.Clone(request.Context())
 			cloned.URL.Path = dealsCanonical + strings.TrimPrefix(request.URL.Path, dealsAlias)
@@ -87,7 +95,7 @@ func (s *server) Handler() http.Handler       { return s.handler }
 func (s *server) Close(context.Context) error { return nil }
 
 func (s *server) Getcrmv3objectscontactsGetPage(ctx context.Context, request generated.Getcrmv3objectscontactsGetPageRequestObject) (generated.Getcrmv3objectscontactsGetPageResponseObject, error) {
-	page, err := s.listPage(ctx, "contacts", request.Params.Archived, request.Params.Properties)
+	page, err := s.listPage(ctx, "contacts", request.Params.Archived, request.Params.Properties, request.Params.Associations, request.Params.Limit, request.Params.After)
 	if err != nil {
 		return nil, err
 	}
@@ -98,6 +106,11 @@ func (s *server) Postcrmv3objectscontactsCreate(ctx context.Context, request gen
 	object, err := s.createObject(ctx, "contacts", propertiesFromCreate(request.Body))
 	if err != nil {
 		return nil, err
+	}
+	if request.Body != nil {
+		if err := s.applyCreateAssociations(ctx, "contacts", object.Id, request.Body.Associations); err != nil {
+			return nil, err
+		}
 	}
 	return generated.Postcrmv3objectscontactsCreate201JSONResponse(object), nil
 }
@@ -118,11 +131,11 @@ func (s *server) Getcrmv3objectscontactsContactIdGetById(ctx context.Context, re
 	if err != nil {
 		return nil, err
 	}
-	out, err := s.withRequestedAssociations(ctx, "contacts", object, request.Params.Associations)
+	ow, err := s.withAssoc(ctx, "contacts", selectProperties(object, request.Params.Properties), request.Params.Associations)
 	if err != nil {
 		return nil, err
 	}
-	return generated.Getcrmv3objectscontactsContactIdGetById200JSONResponse(out), nil
+	return generated.Getcrmv3objectscontactsContactIdGetById200JSONResponse(ow), nil
 }
 
 func (s *server) Patchcrmv3objectscontactsContactIdUpdate(ctx context.Context, request generated.Patchcrmv3objectscontactsContactIdUpdateRequestObject) (generated.Patchcrmv3objectscontactsContactIdUpdateResponseObject, error) {
@@ -137,7 +150,7 @@ func (s *server) Patchcrmv3objectscontactsContactIdUpdate(ctx context.Context, r
 }
 
 func (s *server) Getcrmv3objectscompaniesGetPage(ctx context.Context, request generated.Getcrmv3objectscompaniesGetPageRequestObject) (generated.Getcrmv3objectscompaniesGetPageResponseObject, error) {
-	page, err := s.listPage(ctx, "companies", request.Params.Archived, request.Params.Properties)
+	page, err := s.listPage(ctx, "companies", request.Params.Archived, request.Params.Properties, request.Params.Associations, request.Params.Limit, request.Params.After)
 	if err != nil {
 		return nil, err
 	}
@@ -148,6 +161,11 @@ func (s *server) Postcrmv3objectscompaniesCreate(ctx context.Context, request ge
 	object, err := s.createObject(ctx, "companies", propertiesFromCreate(request.Body))
 	if err != nil {
 		return nil, err
+	}
+	if request.Body != nil {
+		if err := s.applyCreateAssociations(ctx, "companies", object.Id, request.Body.Associations); err != nil {
+			return nil, err
+		}
 	}
 	return generated.Postcrmv3objectscompaniesCreate201JSONResponse(object), nil
 }
@@ -168,11 +186,11 @@ func (s *server) Getcrmv3objectscompaniesCompanyIdGetById(ctx context.Context, r
 	if err != nil {
 		return nil, err
 	}
-	out, err := s.withRequestedAssociations(ctx, "companies", object, request.Params.Associations)
+	ow, err := s.withAssoc(ctx, "companies", selectProperties(object, request.Params.Properties), request.Params.Associations)
 	if err != nil {
 		return nil, err
 	}
-	return generated.Getcrmv3objectscompaniesCompanyIdGetById200JSONResponse(out), nil
+	return generated.Getcrmv3objectscompaniesCompanyIdGetById200JSONResponse(ow), nil
 }
 
 func (s *server) Patchcrmv3objectscompaniesCompanyIdUpdate(ctx context.Context, request generated.Patchcrmv3objectscompaniesCompanyIdUpdateRequestObject) (generated.Patchcrmv3objectscompaniesCompanyIdUpdateResponseObject, error) {
@@ -187,7 +205,7 @@ func (s *server) Patchcrmv3objectscompaniesCompanyIdUpdate(ctx context.Context, 
 }
 
 func (s *server) Getcrmv3objects03GetPage(ctx context.Context, request generated.Getcrmv3objects03GetPageRequestObject) (generated.Getcrmv3objects03GetPageResponseObject, error) {
-	page, err := s.listPage(ctx, "deals", request.Params.Archived, request.Params.Properties)
+	page, err := s.listPage(ctx, "deals", request.Params.Archived, request.Params.Properties, request.Params.Associations, request.Params.Limit, request.Params.After)
 	if err != nil {
 		return nil, err
 	}
@@ -198,6 +216,11 @@ func (s *server) Postcrmv3objects03Create(ctx context.Context, request generated
 	object, err := s.createObject(ctx, "deals", propertiesFromCreate(request.Body))
 	if err != nil {
 		return nil, err
+	}
+	if request.Body != nil {
+		if err := s.applyCreateAssociations(ctx, "deals", object.Id, request.Body.Associations); err != nil {
+			return nil, err
+		}
 	}
 	return generated.Postcrmv3objects03Create201JSONResponse(object), nil
 }
@@ -218,11 +241,11 @@ func (s *server) Getcrmv3objects03DealIdGetById(ctx context.Context, request gen
 	if err != nil {
 		return nil, err
 	}
-	out, err := s.withRequestedAssociations(ctx, "deals", object, request.Params.Associations)
+	ow, err := s.withAssoc(ctx, "deals", selectProperties(object, request.Params.Properties), request.Params.Associations)
 	if err != nil {
 		return nil, err
 	}
-	return generated.Getcrmv3objects03DealIdGetById200JSONResponse(out), nil
+	return generated.Getcrmv3objects03DealIdGetById200JSONResponse(ow), nil
 }
 
 func (s *server) Patchcrmv3objects03DealIdUpdate(ctx context.Context, request generated.Patchcrmv3objects03DealIdUpdateRequestObject) (generated.Patchcrmv3objects03DealIdUpdateResponseObject, error) {
@@ -237,7 +260,7 @@ func (s *server) Patchcrmv3objects03DealIdUpdate(ctx context.Context, request ge
 }
 
 func (s *server) Getcrmv3objectsticketsGetPage(ctx context.Context, request generated.Getcrmv3objectsticketsGetPageRequestObject) (generated.Getcrmv3objectsticketsGetPageResponseObject, error) {
-	page, err := s.listPage(ctx, "tickets", request.Params.Archived, request.Params.Properties)
+	page, err := s.listPage(ctx, "tickets", request.Params.Archived, request.Params.Properties, request.Params.Associations, request.Params.Limit, request.Params.After)
 	if err != nil {
 		return nil, err
 	}
@@ -248,6 +271,11 @@ func (s *server) Postcrmv3objectsticketsCreate(ctx context.Context, request gene
 	object, err := s.createObject(ctx, "tickets", propertiesFromCreate(request.Body))
 	if err != nil {
 		return nil, err
+	}
+	if request.Body != nil {
+		if err := s.applyCreateAssociations(ctx, "tickets", object.Id, request.Body.Associations); err != nil {
+			return nil, err
+		}
 	}
 	return generated.Postcrmv3objectsticketsCreate201JSONResponse(object), nil
 }
@@ -268,11 +296,11 @@ func (s *server) Getcrmv3objectsticketsTicketIdGetById(ctx context.Context, requ
 	if err != nil {
 		return nil, err
 	}
-	out, err := s.withRequestedAssociations(ctx, "tickets", object, request.Params.Associations)
+	ow, err := s.withAssoc(ctx, "tickets", selectProperties(object, request.Params.Properties), request.Params.Associations)
 	if err != nil {
 		return nil, err
 	}
-	return generated.Getcrmv3objectsticketsTicketIdGetById200JSONResponse(out), nil
+	return generated.Getcrmv3objectsticketsTicketIdGetById200JSONResponse(ow), nil
 }
 
 func (s *server) Patchcrmv3objectsticketsTicketIdUpdate(ctx context.Context, request generated.Patchcrmv3objectsticketsTicketIdUpdateRequestObject) (generated.Patchcrmv3objectsticketsTicketIdUpdateResponseObject, error) {
@@ -286,35 +314,72 @@ func (s *server) Patchcrmv3objectsticketsTicketIdUpdate(ctx context.Context, req
 	return generated.Patchcrmv3objectsticketsTicketIdUpdate200JSONResponse(object), nil
 }
 
-func (s *server) listPage(ctx context.Context, objectType string, archived *bool, properties *[]string) (generated.CollectionResponseSimplePublicObjectWithAssociationsForwardPaging, error) {
+func (s *server) listPage(ctx context.Context, objectType string, archived *bool, properties *[]string, associations *[]string, limit *int32, after *string) (generated.CollectionResponseSimplePublicObjectWithAssociationsForwardPaging, error) {
 	objects, err := s.listObjects(ctx, objectType, archivedBool(archived))
 	if err != nil {
 		return generated.CollectionResponseSimplePublicObjectWithAssociationsForwardPaging{}, err
 	}
-	results := make([]generated.SimplePublicObjectWithAssociations, 0, len(objects))
-	for _, object := range objects {
-		results = append(results, withAssociations(selectProperties(object, properties)))
+	lim, cursor := 0, ""
+	if limit != nil {
+		lim = int(*limit)
 	}
-	return generated.CollectionResponseSimplePublicObjectWithAssociationsForwardPaging{Results: results}, nil
+	if after != nil {
+		cursor = *after
+	}
+	slice, next := page(objects, cursor, lim, 10, 100)
+	results := make([]generated.SimplePublicObjectWithAssociations, 0, len(slice))
+	for _, object := range slice {
+		ow, err := s.withAssoc(ctx, objectType, selectProperties(object, properties), associations)
+		if err != nil {
+			return generated.CollectionResponseSimplePublicObjectWithAssociationsForwardPaging{}, err
+		}
+		results = append(results, ow)
+	}
+	resp := generated.CollectionResponseSimplePublicObjectWithAssociationsForwardPaging{Results: results}
+	if next != nil {
+		resp.Paging = &generated.ForwardPaging{Next: next}
+	}
+	return resp, nil
 }
 
 func (s *server) search(ctx context.Context, objectType string, body *generated.PublicObjectSearchRequest) (generated.CollectionResponseWithTotalSimplePublicObject, error) {
+	return s.searchPage(ctx, objectType, body)
+}
+
+func (s *server) searchPage(ctx context.Context, objectType string, body *generated.PublicObjectSearchRequest) (generated.CollectionResponseWithTotalSimplePublicObject, error) {
 	objects, err := s.listObjects(ctx, objectType, false)
 	if err != nil {
 		return generated.CollectionResponseWithTotalSimplePublicObject{}, err
 	}
-	var matched []generated.SimplePublicObject
+	matched := []generated.SimplePublicObject{}
 	for _, object := range objects {
 		if matchesSearch(object, body) {
-			matched = append(matched, selectProperties(object, propertiesFromSearch(body)))
+			matched = append(matched, object)
 		}
 	}
-	return generated.CollectionResponseWithTotalSimplePublicObject{Results: matched, Total: int32(len(matched))}, nil
+	if body != nil {
+		sortObjects(matched, body.Sorts)
+	}
+	total := len(matched)
+	limit, after := 0, ""
+	if body != nil {
+		limit, after = int(body.Limit), body.After
+	}
+	slice, next := page(matched, after, limit, 10, 200)
+	out := make([]generated.SimplePublicObject, 0, len(slice))
+	for _, object := range slice {
+		out = append(out, selectProperties(object, propertiesFromSearch(body)))
+	}
+	resp := generated.CollectionResponseWithTotalSimplePublicObject{Results: out, Total: int32(total)}
+	if next != nil {
+		resp.Paging = &generated.Paging{Next: next}
+	}
+	return resp, nil
 }
 
 func (s *server) listObjects(ctx context.Context, objectType string, archived bool) ([]generated.SimplePublicObject, error) {
 	rows, err := s.db.QueryContext(ctx, `SELECT id, properties, archived, created_at, updated_at
-		FROM objects WHERE object_type=? AND archived=? ORDER BY id`, objectType, boolInt(archived))
+		FROM objects WHERE object_type=? AND archived=? ORDER BY CAST(id AS INTEGER), id`, objectType, boolInt(archived))
 	if err != nil {
 		return nil, err
 	}
@@ -411,7 +476,7 @@ func selectProperties(object generated.SimplePublicObject, names *[]string) gene
 	}
 	filtered := map[string]string{}
 	for _, name := range *names {
-		if value, ok := object.Properties[name]; ok {
+		if value, ok := propertyValue(object, name); ok {
 			filtered[name] = value
 		}
 	}
@@ -449,28 +514,8 @@ func matchesSearch(object generated.SimplePublicObject, body *generated.PublicOb
 
 func matchesFilterGroup(object generated.SimplePublicObject, group generated.FilterGroup) bool {
 	for _, filter := range group.Filters {
-		value := object.Properties[filter.PropertyName]
-		wanted := ""
-		if filter.Value != nil {
-			wanted = *filter.Value
-		}
-		switch filter.Operator {
-		case generated.EQ:
-			if value != wanted {
-				return false
-			}
-		case generated.NEQ:
-			if value == wanted {
-				return false
-			}
-		case generated.CONTAINSTOKEN:
-			if !strings.Contains(strings.ToLower(value), strings.ToLower(wanted)) {
-				return false
-			}
-		default:
-			if value != wanted {
-				return false
-			}
+		if !matchFilter(object, filter) {
+			return false
 		}
 	}
 	return true

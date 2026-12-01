@@ -1,0 +1,31 @@
+package: generated
+generate:
+  models: true
+  std-http-server: true
+  strict-server: true
+  embedded-spec: true
+output: generated/server.gen.go
+output-options:
+  include-operation-ids:
+    - getCurrentAgent
+    - listTickets
+    - createTicket
+    - searchTickets
+    - getTicket
+    - updateTicket
+    - listConversations
+    - replyTicket
+    - addNote
+    - listContacts
+    - getContact
+    - searchContacts
+    - getCompany
+    - listGroups
+    - listTicketFields
+    - searchSolutions
+    - listSolutionCategories
+    - listSolutionFolders
+    - listSolutionArticles
+    - getSolutionArticle
+    - listCannedResponseFolders
+    - listCannedResponses

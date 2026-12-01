@@ -1,0 +1,400 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "slack.nextdim-workspace.v1",
+  "$resource": "slack",
+  "$resourceVersion": "v2",
+  "state": {
+    "team": {
+      "id": "T0NEXTDIM01",
+      "name": "NextDimension",
+      "domain": "nextdim",
+      "url": "https://nextdim.slack.com/"
+    },
+    "currentUserId": "U0MAYA0001",
+    "users": [
+      {
+        "id": "U0CRMBOT01",
+        "name": "crm-bot",
+        "realName": "CRM Bot",
+        "email": "crm-bot@nextdim.io",
+        "phone": "+1-555-0199",
+        "title": "CRM notifications",
+        "isOwner": false,
+        "isAdmin": false,
+        "isBot": true,
+        "deleted": false,
+        "token": "xoxb-fab-crm-bot"
+      },
+      {
+        "id": "U0DANIEL01",
+        "name": "daniel",
+        "realName": "Daniel Whitaker",
+        "email": "daniel@nextdim.io",
+        "phone": "+1-555-0101",
+        "title": "Co-founder and CEO",
+        "isOwner": true,
+        "isAdmin": true,
+        "isBot": false,
+        "deleted": false,
+        "token": "xoxp-fab-daniel"
+      },
+      {
+        "id": "U0MAYA0001",
+        "name": "maya",
+        "realName": "Maya Rao",
+        "email": "maya@nextdim.io",
+        "phone": "+1-555-0142",
+        "title": "Head of Sales and GTM Engineering",
+        "isOwner": false,
+        "isAdmin": true,
+        "isBot": false,
+        "deleted": false,
+        "token": "xoxp-fab-maya"
+      },
+      {
+        "id": "U0PRIYA001",
+        "name": "priya",
+        "realName": "Priya Raman",
+        "email": "priya@nextdim.io",
+        "phone": "+1-555-0118",
+        "title": "Chief Product Officer",
+        "isOwner": false,
+        "isAdmin": true,
+        "isBot": false,
+        "deleted": false,
+        "token": "xoxp-fab-priya"
+      },
+      {
+        "id": "U0TOMAS001",
+        "name": "tomas",
+        "realName": "Tomas Reyes",
+        "email": "tomas@nextdim.io",
+        "phone": "+1-555-0127",
+        "title": "Forward-Deployed Engineer",
+        "isOwner": false,
+        "isAdmin": false,
+        "isBot": false,
+        "deleted": false,
+        "token": "xoxp-fab-tomas"
+      }
+    ],
+    "channels": [
+      {
+        "id": "C0DEALS0001",
+        "name": "deals",
+        "creator": "U0MAYA0001",
+        "isPrivate": false,
+        "isArchived": false,
+        "topic": "Deal updates from the CRM",
+        "purpose": "Closed won and stage changes",
+        "created": 1735000200,
+        "members": [
+          "U0CRMBOT01",
+          "U0DANIEL01",
+          "U0MAYA0001",
+          "U0PRIYA001",
+          "U0TOMAS001"
+        ]
+      },
+      {
+        "id": "C0GENERAL01",
+        "name": "general",
+        "creator": "U0DANIEL01",
+        "isPrivate": false,
+        "isArchived": false,
+        "topic": "Company-wide announcements",
+        "purpose": "Everything NextDimension",
+        "created": 1735000000,
+        "members": [
+          "U0CRMBOT01",
+          "U0DANIEL01",
+          "U0MAYA0001",
+          "U0PRIYA001",
+          "U0TOMAS001"
+        ]
+      },
+      {
+        "id": "C0PILOTS001",
+        "name": "customer-pilots",
+        "creator": "U0TOMAS001",
+        "isPrivate": false,
+        "isArchived": false,
+        "topic": "Pilots and go-lives",
+        "purpose": "Pilot status, configuration, and risks",
+        "created": 1735000300,
+        "members": [
+          "U0CRMBOT01",
+          "U0DANIEL01",
+          "U0MAYA0001",
+          "U0PRIYA001",
+          "U0TOMAS001"
+        ]
+      },
+      {
+        "id": "C0SALES0001",
+        "name": "sales",
+        "creator": "U0DANIEL01",
+        "isPrivate": false,
+        "isArchived": false,
+        "topic": "Pipeline, forecast, and objections",
+        "purpose": "Sales discussion",
+        "created": 1735000100,
+        "members": [
+          "U0CRMBOT01",
+          "U0DANIEL01",
+          "U0MAYA0001",
+          "U0PRIYA001",
+          "U0TOMAS001"
+        ]
+      }
+    ],
+    "messages": [
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Closed won: Pinecrest Gastroenterology - AI + Human Managed Service for $128,000 ARR (12 providers).",
+        "ts": "1768237500.000001",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Closed won: Riverbend GI Partners - AI Receptionist + Recall & Reactivation for $88,500 ARR (9 providers).",
+        "ts": "1770656700.000002",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Closed won: Maple Grove Gastroenterology - AI Receptionist + Insurance Verification for $81,000 ARR (7 providers).",
+        "ts": "1773162300.000003",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Closed won: Willow Creek Digestive - Recall & Reactivation for $36,000 ARR (6 providers).",
+        "ts": "1775581500.000004",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Closed won: Granite State GI - AI Receptionist for $54,000 ARR (8 providers).",
+        "ts": "1778000700.000005",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Closed won: Redwood Gastroenterology - AI Receptionist + Prior Authorization for $129,500 ARR (10 providers).",
+        "ts": "1780506300.000006",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Closed won: Sunbelt GI Consultants - Prior Authorization + Insurance Verification for $136,500 ARR (11 providers).",
+        "ts": "1782752700.000007",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Closed won: Clearwater Dermatology - AI Receptionist for $26,000 ARR (4 providers).",
+        "ts": "1785258300.000008",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Closed won: Kestrel ENT Associates - AI Receptionist + Insurance Verification for $50,500 ARR (5 providers).",
+        "ts": "1787331900.000009",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Closed won: Heartland Physician Network - AI + Human Managed Service for $165,500 ARR (16 providers).",
+        "ts": "1789491900.000010",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Closed won: Bayview Digestive Institute - RCM Managed Service for $92,500 ARR (9 providers).",
+        "ts": "1791565500.000011",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Closed won: Ironwood GI - AI Receptionist + Recall & Reactivation for $69,000 ARR (7 providers).",
+        "ts": "1793293500.000012",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Stage change: Meridian GI Associates - AI + Human Managed Service moved to Contract Sent.",
+        "ts": "1795356000.000029",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0DEALS0001",
+        "user": "U0CRMBOT01",
+        "text": "Stage change: Pinecrest Gastroenterology - Prior Authorization moved to Contract Sent.",
+        "ts": "1795525200.000030",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0GENERAL01",
+        "user": "U0DANIEL01",
+        "text": "Welcome to November. Q4 goal: three new managed-service logos and every pilot converted or cleanly closed.",
+        "ts": "1790517600.000013",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0GENERAL01",
+        "user": "U0DANIEL01",
+        "text": "Happy Thanksgiving to everyone. Company is off tomorrow too. Back Monday.",
+        "ts": "1795702800.000035",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0PILOTS001",
+        "user": "U0TOMAS001",
+        "text": "Oakmont GI and Bluff Point pilots are both live and stable. Oakmont ends Dec 2, Bluff Point Dec 4.",
+        "ts": "1795195200.000018",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0PILOTS001",
+        "user": "U0MAYA0001",
+        "text": "Thanks. I'll get readouts on the calendar. Tessa already hinted that the partners want to convert.",
+        "ts": "1795196100.000019",
+        "threadTs": "1795195200.000018"
+      },
+      {
+        "channel": "C0PILOTS001",
+        "user": "U0TOMAS001",
+        "text": "Cedar Valley: still no line forwarding or EHR scheduling access. Pilot is technically started but we can't configure anything.",
+        "ts": "1795273500.000020",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0PILOTS001",
+        "user": "U0MAYA0001",
+        "text": "Leah's been quiet. I emailed her last week; will try Dr. Hale directly.",
+        "ts": "1795274520.000021",
+        "threadTs": "1795273500.000020"
+      },
+      {
+        "channel": "C0PILOTS001",
+        "user": "U0TOMAS001",
+        "text": "Bluff Point: lunch routing fixed. Calls handled by AI up to 69% this week.",
+        "ts": "1795464600.000022",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0PILOTS001",
+        "user": "U0TOMAS001",
+        "text": "Update on Cedar Valley: Maya's email to Leah bounced per the thread. Might be that Leah left. Do we have another contact there?",
+        "ts": "1795537800.000023",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0DANIEL01",
+        "text": "Maya, can you do a pipeline cleanup pass before the board prep? Stale deals and past-due close dates are going to bite us.",
+        "ts": "1795016400.000014",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0MAYA0001",
+        "text": "On it. I'll triage stale deals this week and move or close what isn't real.",
+        "ts": "1795017300.000015",
+        "threadTs": "1795016400.000014"
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0PRIYA001",
+        "text": "Heard on two calls this week that prior auth is the thing that gets GI admins to take a meeting. Might be worth leading with it in outbound.",
+        "ts": "1795093800.000016",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0MAYA0001",
+        "text": "Agreed. I'll test a prior-auth first subject line on the Dec outbound batch.",
+        "ts": "1795095000.000017",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0PRIYA001",
+        "text": "Pinecrest asked about adding prior auth and it is in the pipeline as an expansion. Want me to join the contract call?",
+        "ts": "1795549500.000024",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0MAYA0001",
+        "text": "Yes please, tentatively Dec 1. I'll send the invite.",
+        "ts": "1795551000.000025",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0DANIEL01",
+        "text": "Where are we with Harbor GI? It was supposed to sign before Thanksgiving.",
+        "ts": "1795623120.000026",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0MAYA0001",
+        "text": "Waiting on their counsel after we agreed to the 12-month cap. I last emailed on Nov 10; will chase after the holiday.",
+        "ts": "1795624800.000027",
+        "threadTs": "1795623120.000026"
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0DANIEL01",
+        "text": "Nov 10 is two weeks ago. Please get on the phone with Elena or Dr. Tull, not email.",
+        "ts": "1795625280.000028",
+        "threadTs": "1795623120.000026"
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0MAYA0001",
+        "text": "FYI a new inbound request just came in from Ridgeline Digestive Partners via the website form, 9 providers, prior auth plus recall. Need to book a walkthrough.",
+        "ts": "1795629900.000031",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0PRIYA001",
+        "text": "Nice, prior auth again. I'll join if you get a time.",
+        "ts": "1795630800.000032",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0PRIYA001",
+        "text": "Summit GI's IT director pinged our support alias about the security packet. Did he get answers on SOC 2 Type II and subprocessors?",
+        "ts": "1795638600.000033",
+        "threadTs": ""
+      },
+      {
+        "channel": "C0SALES0001",
+        "user": "U0MAYA0001",
+        "text": "Not yet, I need to pull those together with Tomas and Daniel. Putting it on tomorrow's list.",
+        "ts": "1795639800.000034",
+        "threadTs": "1795638600.000033"
+      }
+    ]
+  }
+}
