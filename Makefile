@@ -4,7 +4,7 @@
 
 FAB_INSTALL_DIR ?= $(HOME)/bin
 
-MAKE_TARGETS := build install install-dev test vet fmt check generate generate-check e2e conformance docs-examples docs-operations verify clean start landing docs console
+MAKE_TARGETS := build install install-dev test vet fmt check generate generate-check e2e conformance docs-examples docs-operations verify clean start landing docs console sandbox-ui
 
 .PHONY: $(MAKE_TARGETS)
 
@@ -42,6 +42,10 @@ landing docs:
 # Rebuild the managed console and copy it into the files `fab serve` embeds.
 console:
 	pnpm --filter @fabricate/console build
+
+# Rebuild the product screens the console serves at /apps/.
+sandbox-ui:
+	pnpm --filter @fabricate/sandbox-apps build
 
 build:
 	go build -o bin/fab ./cmd/fab

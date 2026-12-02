@@ -85,6 +85,25 @@ jobs:
       - name: Embedded console assets are current
         run: git diff --exit-code -- console/ui apps/console/src/routeTree.gen.ts
 
+  sandbox-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.3.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm --filter @fabricate/sandbox-apps... install --frozen-lockfile
+      - run: pnpm --filter @fabricate/sandbox-ui test
+      - run: pnpm --filter @fabricate/sandbox-ui typecheck
+      - run: pnpm --filter @fabricate/sandbox-apps typecheck
+      - run: pnpm --filter @fabricate/sandbox-apps build
+      - name: Embedded product screens are current
+        run: git diff --exit-code -- sandboxui/ui
+
   e2e:
     runs-on: ubuntu-latest
     needs: check

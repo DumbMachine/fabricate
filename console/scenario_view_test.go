@@ -24,6 +24,9 @@ func TestScenarioViewSummarizesSeedData(t *testing.T) {
 	if !containsHost(minimal.ProviderHosts, "gmail.googleapis.com") {
 		t.Fatalf("hosts: %#v", minimal.ProviderHosts)
 	}
+	if !minimal.Runnable || minimal.AppURL != "" {
+		t.Fatalf("gmail has no product screen: %#v", minimal)
+	}
 	labels := collectionByKey(t, minimal, "labels")
 	messages := collectionByKey(t, minimal, "messages")
 	if labels.Total != 0 || messages.Total != 0 || labels.Shown != 0 || len(labels.Rows) != 0 {
@@ -65,6 +68,18 @@ func TestScenarioViewSummarizesSeedData(t *testing.T) {
 		t.Fatalf("dns cap: %#v columns %d", dns.Total, len(dns.Columns))
 	}
 
+	crm, err := manager.Scenario("zohocrm.acme-pipeline.v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if crm.Runnable || crm.DisplayName != "Zoho CRM" || crm.AppURL != "/apps/zohocrm/zohocrm.acme-pipeline.v1/" {
+		t.Fatalf("crm view: %#v", crm)
+	}
+	leads := collectionByKey(t, crm, "leads")
+	if leads.Total != 5 {
+		t.Fatalf("crm leads: %#v", leads)
+	}
+
 	for _, id := range []string{"gmail.missing.v1", "not-a-scenario", ""} {
 		_, err := manager.Scenario(id)
 		var unknown unknownScenarioError
@@ -104,6 +119,22 @@ func TestScenarioRouteAndResourceIcons(t *testing.T) {
 		if strings.HasSuffix(path, ".svg") && !strings.Contains(body, "<svg") {
 			t.Fatalf("%s is not an svg", path)
 		}
+	}
+
+	desk := get(t, server.URL+"/apps/zohodesk/zohodesk.acme-desk.v1/")
+	deskBody := readBody(t, desk)
+	if desk.StatusCode != http.StatusOK || !strings.Contains(deskBody, `"scenario":"zohodesk.acme-desk.v1"`) || !strings.Contains(deskBody, "/apps/assets/") {
+		t.Fatalf("desk screen status %d: %s", desk.StatusCode, deskBody[:min(180, len(deskBody))])
+	}
+	crmDoc := get(t, server.URL+"/api/scenarios/zohocrm.acme-pipeline.v1/document")
+	crmBody := readBody(t, crmDoc)
+	if crmDoc.StatusCode != http.StatusOK || !strings.Contains(crmBody, "Northwind renewal") {
+		t.Fatalf("crm document status %d: %s", crmDoc.StatusCode, crmBody[:min(180, len(crmBody))])
+	}
+	missingApp := get(t, server.URL+"/apps/gmail/gmail.minimal.v1/")
+	missingApp.Body.Close()
+	if missingApp.StatusCode != http.StatusNotFound {
+		t.Fatalf("gmail screen status %d", missingApp.StatusCode)
 	}
 
 	page := get(t, server.URL+"/environments")

@@ -12,7 +12,8 @@ const agentIndexSummary = "Resources and scenarios this Fabricate console can st
 	"control.close permanently deletes a sandbox this console started. Prefer the standards-based MCP endpoint in mcp.url for typed agent tools. Mounted creation is recoverable with an idempotency key. Project credentials see only their own sandboxes. " +
 	"storeAs is the service name to keep in app config. urlName is the config key for the base URL, and secretName is the config key for the bearer token. " +
 	"When a sandbox is running, services[].url and services[].secret are the values to store under those names. " +
-	"scenarios[].running and environments[].services[].running are the sandbox ids using that scenario."
+	"scenarios[].running and environments[].services[].running are the sandbox ids using that scenario. " +
+	"When scenarios[].app is set, that URL opens the resource's product UI with the scenario populated. Add ?sandbox=<sandbox id>&service=<service name> to show the running service instead of the seeded scenario."
 
 // AgentIndex is the document an agent fetches to onboard this console.
 type AgentMCP struct {
@@ -54,6 +55,7 @@ type AgentScenario struct {
 	URLName     string   `json:"urlName"`
 	SecretName  string   `json:"secretName"`
 	Running     []string `json:"running"`
+	App         string   `json:"app,omitempty"`
 }
 
 // AgentEnvironment is an official environment and the names its services store under.
@@ -140,6 +142,7 @@ type AgentSecret struct {
 }
 
 func buildAgentIndex(deployment Deployment, catalog Catalog, sessions []Session, indexURL string) AgentIndex {
+	base := strings.TrimSuffix(strings.TrimRight(indexURL, "/"), agentIndexPath)
 	resources := make([]AgentResource, 0)
 	resourceIndex := map[string]int{}
 	for _, scenario := range catalog.Scenarios {
@@ -168,6 +171,7 @@ func buildAgentIndex(deployment Deployment, catalog Catalog, sessions []Session,
 			URLName:     prefix + "_URL",
 			SecretName:  prefix + "_TOKEN",
 			Running:     sandboxIDsForScenario(sessions, scenario.Resource, scenario.ID),
+			App:         joinApp(base, scenario.AppURL),
 		})
 	}
 
@@ -199,7 +203,6 @@ func buildAgentIndex(deployment Deployment, catalog Catalog, sessions []Session,
 		})
 	}
 
-	base := strings.TrimSuffix(strings.TrimRight(indexURL, "/"), agentIndexPath)
 	sandboxes := make([]AgentSandbox, 0, len(sessions))
 	for _, session := range sessions {
 		sandboxes = append(sandboxes, sandboxIndex(session, base))
@@ -371,4 +374,11 @@ func sandboxIDsForEnvironmentService(sessions []Session, environmentName, servic
 
 func joinIndexURL(base string) string {
 	return strings.TrimRight(base, "/") + agentIndexPath
+}
+
+func joinApp(base, path string) string {
+	if path == "" {
+		return ""
+	}
+	return strings.TrimRight(base, "/") + path
 }

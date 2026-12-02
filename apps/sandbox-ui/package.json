@@ -1,0 +1,23 @@
+{
+  "name": "@fabricate/sandbox-apps",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --port 4174 --host 127.0.0.1",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fabricate/sandbox-ui": "workspace:*",
+    "@fontsource/lato": "^5.2.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6",
+    "typescript": "^6.0.2",
+    "vite": "^8"
+  }
+}

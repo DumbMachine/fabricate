@@ -5,6 +5,7 @@ import { AgentCopy } from "@/components/agent-copy"
 import { ErrorNote, LoadingLine } from "@/components/feedback"
 import { ResourceIcon } from "@/components/resource-icon"
 import { StartActions } from "@/components/start-actions"
+import { ButtonLink } from "@/components/ui/button"
 import {
   ColumnHeading,
   ConsoleFrame,
@@ -88,16 +89,33 @@ function ScenarioPage() {
       heading={view.name}
       description={`${view.description} ${view.id} · ${view.resourceVersion}. ${
         view.providerHosts.join(", ") || "No production hostnames"
-      }. This is the seeded state a sandbox loads for this scenario.`}
+      }. ${
+        view.runnable === false
+          ? "Open the product to see this scenario. It is not an API sandbox."
+          : "This is the seeded state a sandbox loads for this scenario."
+      }`}
       actions={
         <div className="flex flex-wrap items-end gap-2">
           <AgentCopy brief={scenarioAgentBrief(view, sessions)} />
-          <StartActions
-            pending={pending}
-            actionKey={key}
-            onStart={() => void onStart()}
-            label="Start scenario"
-          />
+          {view.appUrl ? (
+            <ButtonLink
+              href={view.appUrl}
+              target="_blank"
+              rel="noreferrer"
+              variant={view.runnable === false ? "primary" : "outline"}
+              size="md"
+            >
+              Open {view.appName ?? view.displayName}
+            </ButtonLink>
+          ) : null}
+          {view.runnable === false ? null : (
+            <StartActions
+              pending={pending}
+              actionKey={key}
+              onStart={() => void onStart()}
+              label="Start scenario"
+            />
+          )}
         </div>
       }
       tabs={

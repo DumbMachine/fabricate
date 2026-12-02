@@ -15,6 +15,7 @@ import (
 
 	"github.com/dumbmachine/fabricate/environment"
 	"github.com/dumbmachine/fabricate/httpresource"
+	"github.com/dumbmachine/fabricate/sandboxui"
 )
 
 const defaultMaxSessions = 64
@@ -67,6 +68,7 @@ type SessionService struct {
 	URLVariable   string   `json:"urlVariable"`
 	TokenVariable string   `json:"tokenVariable"`
 	ProviderHosts []string `json:"providerHosts"`
+	AppURL        string   `json:"appUrl,omitempty"`
 }
 
 type Variable struct {
@@ -385,6 +387,7 @@ func (s *runningSession) view(registry *httpresource.Registry) Session {
 			URLVariable:   prefix + "_URL",
 			TokenVariable: prefix + "_TOKEN",
 			ProviderHosts: providerHosts(registry, spec.Resource),
+			AppURL:        sandboxui.LivePath(spec.Resource, spec.Scenario, s.id, name),
 		}
 		if service != nil {
 			view.URL = service.URL

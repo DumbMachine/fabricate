@@ -41,11 +41,14 @@ export function scenarioAgentBrief(
       `Description: ${view.description}`,
       `Version: ${view.resourceVersion}`,
       `Production hostnames: ${hosts(view.providerHosts)}`,
+      ...productLine(view.appUrl),
       "",
       "Seed:",
       ...seedLines(view),
       "",
-      startRequest("scenario", view.id),
+      view.runnable === false
+        ? "This scenario opens in the product UI. It cannot be started as an API sandbox."
+        : startRequest("scenario", view.id),
       "",
       runningDetails(sessions, running),
     ]),
@@ -79,7 +82,12 @@ export function resourceAgentBrief(
         `  Description: ${scenario.description}`,
         `  Version: ${scenario.resourceVersion}`,
         `  Production hostnames: ${hosts(scenario.providerHosts)}`,
-        `  ${startRequest("scenario", scenario.id)}`,
+        ...productLine(scenario.appUrl).map((line) => `  ${line}`),
+        `  ${
+          scenario.runnable === false
+            ? "This scenario opens in the product UI. It cannot be started as an API sandbox."
+            : startRequest("scenario", scenario.id)
+        }`,
       ]),
       "",
       runningDetails(sessions, running),
@@ -177,6 +185,7 @@ function serviceDetails(session: Session, service: SessionService): string[] {
     `  URL name: ${service.urlVariable}`,
     `  Secret name: ${service.tokenVariable}`,
     `  Production hostnames: ${hosts(service.providerHosts)}`,
+    ...productLine(service.appUrl).map((line) => `  ${line}`),
   ]
   if (session.proxy) {
     lines.push(
@@ -256,6 +265,11 @@ function seedLines(view: ScenarioView): string[] {
 
 function hosts(values: string[]): string {
   return values.length > 0 ? values.join(", ") : "none"
+}
+
+function productLine(path: string | undefined): string[] {
+  if (!path) return []
+  return [`Product UI: ${apiPath(path)}`]
 }
 
 function apiPath(path: string): string {

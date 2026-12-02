@@ -43,4 +43,16 @@ func TestScenarioNamesAndDescriptions(t *testing.T) {
 	if goods.Name != "Acme Goods" || goods.Description == "" {
 		t.Fatalf("goods: %#v", goods)
 	}
+	crm := byID["zohocrm.acme-pipeline.v1"]
+	if crm.Name != "Acme Pipeline" || crm.DisplayName != "Zoho CRM" || crm.Runnable || crm.AppURL != "/apps/zohocrm/zohocrm.acme-pipeline.v1/" {
+		t.Fatalf("crm: %#v", crm)
+	}
+	empty := byID["zohocrm.minimal.v1"]
+	if empty.Name != "Minimal" || !strings.Contains(empty.Description, "1 users") || !strings.Contains(empty.Description, "val@acme.example") || empty.Runnable {
+		t.Fatalf("crm minimal: %#v", empty)
+	}
+	desk := byID["zohodesk.acme-desk.v1"]
+	if !desk.Runnable || desk.AppName != "Zoho Desk" || desk.AppURL != "/apps/zohodesk/zohodesk.acme-desk.v1/" {
+		t.Fatalf("desk: %#v", desk)
+	}
 }

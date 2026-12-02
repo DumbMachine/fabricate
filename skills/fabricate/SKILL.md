@@ -22,7 +22,10 @@ When a managed console is running (`fab serve`, or `fab run --ui`), fetch
 `GET /.well-known/fabricate` on that console. The document lists resources,
 scenarios, environments, and running sandboxes, and `control` gives the
 requests that start a sandbox, read it, call it, fetch its redacted request
-log, and close it. `POST /api/sessions` with `{"kind":"scenario","id":"<scenario id>"}`
+log, and close it. When a scenario lists `app`, that URL is the resource's
+product screen with the scenario data filled in. A running service can use the
+same screen for its current state by adding `?sandbox=<sandbox id>&service=<service name>`.
+`POST /api/sessions` with `{"kind":"scenario","id":"<scenario id>"}`
 or `{"kind":"environment","id":"<environment name>"}` starts one. Append the
 provider path to the service `url`. Without proxy mode, send
 `Authorization: Bearer` and the service secret. `GET /api/sessions/<id>/logs`

@@ -1,0 +1,29 @@
+import { defineConfig } from "vite"
+import react from "@vitejs/plugin-react"
+
+// One build publishes every resource app under /apps/. Asset URLs are
+// absolute, so a scenario path of any depth can load the same bundle.
+export default defineConfig({
+  base: "/apps/",
+  build: {
+    outDir: "../../sandboxui/ui",
+    emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        zohodesk: "zohodesk/index.html",
+        zohocrm: "zohocrm/index.html",
+      },
+    },
+  },
+  plugins: [react()],
+  server: {
+    port: 4174,
+    strictPort: true,
+    proxy: {
+      "/api": {
+        target: "http://127.0.0.1:4173",
+        changeOrigin: true,
+      },
+    },
+  },
+})

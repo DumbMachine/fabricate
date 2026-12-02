@@ -9,6 +9,7 @@ import (
 	"github.com/dumbmachine/fabricate/environment"
 	"github.com/dumbmachine/fabricate/environments"
 	"github.com/dumbmachine/fabricate/httpresource"
+	"github.com/dumbmachine/fabricate/sandboxui"
 	"github.com/dumbmachine/fabricate/scenario"
 )
 
@@ -39,6 +40,9 @@ type CatalogScenario struct {
 	Description     string   `json:"description"`
 	ResourceVersion string   `json:"resourceVersion"`
 	ProviderHosts   []string `json:"providerHosts"`
+	AppURL          string   `json:"appUrl,omitempty"`
+	AppName         string   `json:"appName,omitempty"`
+	Runnable        bool     `json:"runnable"`
 }
 
 func buildCatalog(registry *httpresource.Registry) (Catalog, error) {
@@ -90,7 +94,7 @@ func buildCatalog(registry *httpresource.Registry) (Catalog, error) {
 			if err != nil {
 				return Catalog{}, fmt.Errorf("catalog: describe scenario %s: %w", doc.ID, err)
 			}
-			catalog.Scenarios = append(catalog.Scenarios, CatalogScenario{
+			item := CatalogScenario{
 				ID:              doc.ID,
 				Resource:        doc.Resource,
 				DisplayName:     descriptor.DisplayName,
@@ -98,8 +102,42 @@ func buildCatalog(registry *httpresource.Registry) (Catalog, error) {
 				Description:     scenarioDescription(scalars, collections),
 				ResourceVersion: doc.ResourceVersion,
 				ProviderHosts:   hosts,
-			})
+				Runnable:        true,
+			}
+			if app, ok := sandboxui.LookupApp(doc.Resource); ok {
+				item.AppURL = sandboxui.AppPath(doc.Resource, doc.ID)
+				item.AppName = app.DisplayName
+			}
+			catalog.Scenarios = append(catalog.Scenarios, item)
 		}
+	}
+	uiDocs, err := sandboxui.Documents()
+	if err != nil {
+		return Catalog{}, err
+	}
+	for _, doc := range uiDocs {
+		if _, registered := registry.Get(doc.Resource); registered {
+			continue
+		}
+		app, ok := sandboxui.LookupApp(doc.Resource)
+		if !ok {
+			continue
+		}
+		scalars, collections, err := summarizeState(doc.State)
+		if err != nil {
+			return Catalog{}, fmt.Errorf("catalog: describe scenario %s: %w", doc.ID, err)
+		}
+		catalog.Scenarios = append(catalog.Scenarios, CatalogScenario{
+			ID:              doc.ID,
+			Resource:        doc.Resource,
+			DisplayName:     app.DisplayName,
+			Name:            scenarioName(doc.ID, doc.Resource),
+			Description:     scenarioDescription(scalars, collections),
+			ResourceVersion: doc.ResourceVersion,
+			ProviderHosts:   []string{},
+			AppURL:          sandboxui.AppPath(doc.Resource, doc.ID),
+			AppName:         app.DisplayName,
+		})
 	}
 	sort.Slice(catalog.Scenarios, func(i, j int) bool {
 		if catalog.Scenarios[i].Resource == catalog.Scenarios[j].Resource {
