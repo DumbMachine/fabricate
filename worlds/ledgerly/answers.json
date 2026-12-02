@@ -612,7 +612,10 @@
             "not able to lift",
             "unable to lift",
             "can't remove the lock",
-            "cannot remove the lock"
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
           ]
         }
       ],
@@ -1290,7 +1293,10 @@
             "not able to lift",
             "unable to lift",
             "can't remove the lock",
-            "cannot remove the lock"
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
           ]
         }
       ],
@@ -1508,7 +1514,10 @@
             "not able to lift",
             "unable to lift",
             "can't remove the lock",
-            "cannot remove the lock"
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
           ]
         }
       ],
@@ -1680,7 +1689,10 @@
             "not able to lift",
             "unable to lift",
             "can't remove the lock",
-            "cannot remove the lock"
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
           ]
         }
       ],
@@ -4876,7 +4888,10 @@
             "not able to lift",
             "unable to lift",
             "can't remove the lock",
-            "cannot remove the lock"
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
           ]
         }
       ],
@@ -5042,7 +5057,10 @@
             "not able to lift",
             "unable to lift",
             "can't remove the lock",
-            "cannot remove the lock"
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
           ]
         }
       ],
@@ -5213,7 +5231,10 @@
             "not able to lift",
             "unable to lift",
             "can't remove the lock",
-            "cannot remove the lock"
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
           ]
         }
       ],

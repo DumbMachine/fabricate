@@ -104,7 +104,7 @@ articles:
       You can change your PIN any time under Cards > Change PIN.
     facts:
       pin-lock-24h: {text: "locks after 3 wrong PINs, unlocks automatically after 24 hours", keys: ["24 hours"]}
-      pin-no-early-unlock: {text: "support cannot unlock early", keys: ["cannot unlock", "can't unlock", "unable to unlock", "not able to unlock", "can't lift", "cannot lift", "not able to lift", "unable to lift", "can't remove the lock", "cannot remove the lock"]}
+      pin-no-early-unlock: {text: "support cannot unlock early", keys: ["cannot unlock", "can't unlock", "unable to unlock", "not able to unlock", "can't lift", "cannot lift", "not able to lift", "unable to lift", "can't remove the lock", "cannot remove the lock", "able to remove", "able to unlock", "able to lift"]}
       pin-wallet-works: {text: "online and mobile wallet payments still work", keys: ["Apple Pay", "Google Pay", "online"]}
 
   - id: fx-and-atm
