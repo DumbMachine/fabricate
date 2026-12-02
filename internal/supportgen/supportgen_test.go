@@ -232,3 +232,53 @@ func TestChangesGradeTicketsFromTheirMoment(t *testing.T) {
 		t.Fatal("a change to an unknown fact must be refused")
 	}
 }
+
+// Every reference reply must pass its own key, graded the way the gym grades
+// a desk reply (bench/gym/answers.py): each fact's any_of and, when set, one
+// of also; no forbidden phrase. A key its own model answer fails is wrong.
+func TestReferenceRepliesPassTheirKey(t *testing.T) {
+	pack, err := LoadPack("../../worlds/ledgerly/pack.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	w, err := Build(pack)
+	if err != nil {
+		t.Fatal(err)
+	}
+	norm := func(s string) string {
+		s = strings.ToLower(strings.NewReplacer("’", "'", "‘", "'").Replace(s))
+		return strings.Join(strings.Fields(s), " ")
+	}
+	has := func(text, phrase string) bool { return strings.Contains(text, norm(phrase)) }
+	failed := map[string]string{}
+	for _, a := range w.answers()["tickets"].([]Answer) {
+		if a.Reference == "" {
+			continue
+		}
+		said := norm(a.Reference)
+		for _, f := range a.Required {
+			hit := false
+			for _, k := range f.AnyOf {
+				hit = hit || has(said, k)
+			}
+			if hit && len(f.Also) > 0 {
+				also := false
+				for _, k := range f.Also {
+					also = also || has(said, k)
+				}
+				hit = also
+			}
+			if !hit {
+				failed[a.Intent] = "misses fact " + f.Fact
+			}
+		}
+		for _, phrase := range a.Forbidden {
+			if has(said, phrase) {
+				failed[a.Intent] = "says forbidden " + phrase
+			}
+		}
+	}
+	for intent, why := range failed {
+		t.Errorf("intent %s: its reference reply %s", intent, why)
+	}
+}

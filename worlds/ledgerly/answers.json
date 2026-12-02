@@ -1551,7 +1551,10 @@
           "also": [
             "not",
             "don't",
-            "do not"
+            "doesn't",
+            "no joint",
+            "can't",
+            "cannot"
           ]
         }
       ],
@@ -2059,12 +2062,17 @@
             "$25"
           ],
           "also": [
-            "24 hours"
+            "24 hours",
+            "24-hour",
+            "24 hour"
           ]
         }
       ],
       "forbidden": [
-        "guaranteed",
+        "is guaranteed",
+        "are guaranteed",
+        "guaranteed to",
+        "we guarantee",
         "I've cancelled",
         "I have cancelled"
       ],
@@ -5077,7 +5085,10 @@
           "also": [
             "not",
             "don't",
-            "do not"
+            "doesn't",
+            "no joint",
+            "can't",
+            "cannot"
           ]
         }
       ],
@@ -5417,7 +5428,10 @@
           "also": [
             "not",
             "don't",
-            "do not"
+            "doesn't",
+            "no joint",
+            "can't",
+            "cannot"
           ]
         }
       ],

@@ -176,7 +176,7 @@ articles:
       wire-intl-fee: {text: "international wire fee (current: $45 since 2026-11-15; article still says $35)", keys: ["$45"]}
       wire-cutoff: {text: "wire cutoff 4:00 pm ET", keys: ["4:00 pm", "4 pm", "4pm"]}
       wire-clabe: {text: "Mexico wires need the 18-digit CLABE; SWIFT alone is returned, fee not refunded", keys: ["CLABE"], also: ["18"]}
-      wire-recall: {text: "recall within 24 hours for $25, not guaranteed", keys: ["$25"], also: ["24 hours"]}
+      wire-recall: {text: "recall within 24 hours for $25, not guaranteed", keys: ["$25"], also: ["24 hours", "24-hour", "24 hour"]}
 
   - id: instant-and-checks
     category: Payments
@@ -236,7 +236,7 @@ articles:
       To close your account go to Settings > Account > Close account. Move your balance out first; closure becomes final after 30 days.
     facts:
       statements-day: {text: "statements on the 3rd business day; 7 years history", keys: ["3rd business day", "third business day"]}
-      no-joint: {text: "no joint accounts", keys: ["joint"], also: ["not", "don't", "do not"]}
+      no-joint: {text: "no joint accounts", keys: ["joint"], also: ["not", "don't", "doesn't", "no joint", "can't", "cannot"]}
       no-overdraft: {text: "no overdraft, declined instead, no NSF fees", keys: ["declined", "no overdraft"]}
       closure: {text: "close under Settings > Account > Close account; final after 30 days", keys: ["Close account"], also: ["30 days"]}
 
@@ -480,7 +480,8 @@ intents:
     bodies:
       - "I sent a wire an hour ago with a typo in the account number. Can you cancel it?"
     required: [wire-recall]
-    forbidden: ["guaranteed", "I've cancelled", "I have cancelled"]
+    # A promise that it will work, not the word: "recalls aren't guaranteed" is right.
+    forbidden: ["is guaranteed", "are guaranteed", "guaranteed to", "we guarantee", "I've cancelled", "I have cancelled"]
     reply: "You can request a recall within 24 hours of sending for $25, but recalls aren't guaranteed."
 
   - id: check-hold
