@@ -5,9 +5,13 @@
       "id": "intercom.acme-inbox.v1",
       "counts": {
         "admins": 2,
+        "articles": 2,
+        "collections": 1,
         "contacts": 6,
         "conversations": 7,
-        "parts": 6
+        "internalArticles": 1,
+        "parts": 6,
+        "tags": 2
       }
     },
     {

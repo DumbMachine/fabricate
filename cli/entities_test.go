@@ -46,14 +46,14 @@ func TestResourceAndScenarioViews(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := strings.Join(resource.Scenarios, ","); got != "gmail.acme-corp.v1,gmail.minimal.v1" {
+	if got := strings.Join(resource.Scenarios, ","); got != "gmail.acme-corp.v1,gmail.minimal.v1,gmail.nextdim-sales.v1" {
 		t.Fatalf("scenarios = %q", got)
 	}
 	views, err := scenarioViews(registry, "gmail")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(views) != 2 || views[0].Resource != "gmail" {
+	if len(views) != 3 || views[0].Resource != "gmail" {
 		t.Fatalf("views = %#v", views)
 	}
 }
@@ -107,5 +107,56 @@ func TestEnvironmentInspectOmitsEmptyProxy(t *testing.T) {
 	}
 	if strings.Contains(buffer.String(), `"proxy"`) {
 		t.Fatalf("unexpected empty proxy: %s", buffer.String())
+	}
+}
+
+func TestEveryOfficialTimelineValidatesAgainstItsEnvironment(t *testing.T) {
+	names, err := environments.Names()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range names {
+		if strings.HasSuffix(name, ".timeline") {
+			t.Fatalf("timeline file %q listed as an environment", name)
+		}
+		spec, err := environments.Load(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if spec.Timeline == "" {
+			continue
+		}
+		if err := validateEnvironmentTimeline(spec, all.Registry()); err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+	}
+}
+
+func TestTimelineValidationRejectsUnknownServiceAndIdentity(t *testing.T) {
+	dir := t.TempDir()
+	manifest := func(events string) environment.Spec {
+		must := func(err error) {
+			t.Helper()
+			if err != nil {
+				t.Fatal(err)
+			}
+		}
+		must(os.WriteFile(filepath.Join(dir, "tl.yaml"), []byte("apiVersion: fabricate.dev/v1alpha1\nkind: Timeline\nevents:\n"+events), 0o600))
+		must(os.WriteFile(filepath.Join(dir, "env.yaml"), []byte("apiVersion: fabricate.dev/v1alpha1\nkind: Environment\nmetadata: {name: tl-env}\ntimeline: tl.yaml\nservices:\n  mail: {resource: gmail, scenario: gmail.minimal.v1}\n"), 0o600))
+		spec, err := environments.Resolve(filepath.Join(dir, "env.yaml"))
+		must(err)
+		return spec
+	}
+	event := func(service, as string) string {
+		return "  - {id: e1, day: 1, at: \"09:00\", service: " + service + ", as: " + as + ", request: {method: GET, path: /x}, note: n}\n"
+	}
+	if err := validateEnvironmentTimeline(manifest(event("mail", "owner")), all.Registry()); err != nil {
+		t.Fatal(err)
+	}
+	if err := validateEnvironmentTimeline(manifest(event("chat", "owner")), all.Registry()); err == nil || !strings.Contains(err.Error(), `unknown service "chat"`) {
+		t.Fatalf("unknown service: %v", err)
+	}
+	if err := validateEnvironmentTimeline(manifest(event("mail", "daniel")), all.Registry()); err == nil || !strings.Contains(err.Error(), "only its owner identity") {
+		t.Fatalf("identity: %v", err)
 	}
 }

@@ -70,6 +70,65 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/UsersInfoResponse'}
         default: {$ref: '#/components/responses/Error'}
+  /api/users.lookupByEmail:
+    get:
+      operationId: users.lookupByEmail
+      summary: Finds a user by email address.
+      tags: [users]
+      parameters:
+        - $ref: '#/components/parameters/Token'
+        - name: email
+          in: query
+          required: true
+          schema: {type: string, minLength: 1}
+      responses:
+        '200':
+          description: User.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UsersInfoResponse'}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      operationId: users.lookupByEmailPost
+      summary: Finds a user by email address (form or JSON body, as the official SDKs send it).
+      tags: [users]
+      parameters:
+        - $ref: '#/components/parameters/Token'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LookupByEmailRequest'}
+          application/x-www-form-urlencoded:
+            schema: {$ref: '#/components/schemas/LookupByEmailRequest'}
+      responses:
+        '200':
+          description: User.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UsersInfoResponse'}
+        default: {$ref: '#/components/responses/Error'}
+  /api/conversations.open:
+    post:
+      operationId: conversations.open
+      summary: Opens (or finds) the direct message with a user and returns its D... channel.
+      tags: [conversations]
+      parameters:
+        - $ref: '#/components/parameters/Token'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/OpenConversationRequest'}
+          application/x-www-form-urlencoded:
+            schema: {$ref: '#/components/schemas/OpenConversationRequest'}
+      responses:
+        '200':
+          description: Opened conversation.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/OpenConversationResponse'}
+        default: {$ref: '#/components/responses/Error'}
   /api/conversations.list:
     get:
       operationId: conversations.list
@@ -296,7 +355,8 @@ components:
             Slack error code such as not_authed, invalid_auth, invalid_arguments,
             channel_not_found, user_not_found, message_not_found, no_text,
             not_in_channel, is_archived, thread_not_found, cant_update_message,
-            cant_delete_message, invalid_cursor, invalid_ts_latest, or invalid_ts_oldest.
+            cant_delete_message, users_not_found, user_not_found, users_list_not_supplied,
+            invalid_cursor, invalid_ts_latest, or invalid_ts_oldest.
     ResponseMetadata:
       type: object
       additionalProperties: false
@@ -379,7 +439,8 @@ components:
     Conversation:
       type: object
       additionalProperties: false
-      required: [id, name, name_normalized, created, creator, is_channel, is_private, is_archived, is_mpim, is_im, is_member, is_general, is_shared, is_org_shared, num_members, topic, purpose]
+      description: A channel, private channel, or direct message (is_im, no name, with user).
+      required: [id]
       properties:
         id: {type: string}
         name: {type: string}
@@ -398,6 +459,39 @@ components:
         num_members: {type: integer}
         topic: {$ref: '#/components/schemas/TopicPurpose'}
         purpose: {$ref: '#/components/schemas/TopicPurpose'}
+        user: {type: string, description: The other participant of a direct message.}
+        is_user_deleted: {type: boolean}
+        is_open: {type: boolean}
+        priority: {type: number}
+        context_team_id: {type: string}
+        last_read: {type: string}
+        unread_count: {type: integer}
+        unread_count_display: {type: integer}
+    LookupByEmailRequest:
+      type: object
+      additionalProperties: false
+      required: [email]
+      properties:
+        token: {type: string}
+        email: {type: string, minLength: 1}
+    OpenConversationRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        token: {type: string}
+        users: {type: string, description: Comma-separated user ids. One user opens a direct message.}
+        channel: {type: string, description: Reopen an existing direct message by its D... id.}
+        return_im: {type: boolean}
+        prevent_creation: {type: boolean}
+    OpenConversationResponse:
+      type: object
+      additionalProperties: false
+      required: [ok, channel]
+      properties:
+        ok: {type: boolean}
+        no_op: {type: boolean}
+        already_open: {type: boolean}
+        channel: {$ref: '#/components/schemas/Conversation'}
     ConversationsListResponse:
       type: object
       additionalProperties: false

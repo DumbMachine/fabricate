@@ -1,0 +1,8 @@
+package zohodesk
+
+// openapi.json is the bundle of the official zoho/zohodesk-oas modules (see
+// UPSTREAM.md). prepare rewrites it to OAS 3.0.3 for oapi-codegen and keeps
+// only the implemented operations; the stored bundle stays unmodified.
+//
+//go:generate go run ../../internal/openapi/prepare -in openapi.json -extend-enum getTickets.sortBy=-dueDate,-createdTime,-recentThread -openapi-version 3.0.3 -strip-examples -opaque-responses -keep-operation-ids getMyInfo -keep-operation-ids getAgents -keep-operation-ids getAgent -keep-operation-ids getDepartments -keep-operation-ids getDepartment -keep-operation-ids getTickets -keep-operation-ids createTicket -keep-operation-ids getTicket -keep-operation-ids updateTicket -keep-operation-ids getTicketsByContact -keep-operation-ids getTicketsByAccount -keep-operation-ids searchTickets -keep-operation-ids searchContacts -keep-operation-ids searchAccounts -keep-operation-ids searchSolutions -keep-operation-ids getThreads -keep-operation-ids getThread -keep-operation-ids sendReply -keep-operation-ids getTicketConversations -keep-operation-ids getLastThreadMessage -keep-operation-ids getTicketComments -keep-operation-ids createTicketComment -keep-operation-ids getTicketComment -keep-operation-ids getContacts -keep-operation-ids getContact -keep-operation-ids createContact -keep-operation-ids getAccounts -keep-operation-ids getAccount -keep-operation-ids getArticles -keep-operation-ids getArticle -keep-operation-ids getTagsByTicket -keep-operation-ids associateTagsToTicket -keep-operation-ids dissociateTagsFromTicket -out generated/openapi.prepared.json
+//go:generate go tool oapi-codegen -config oapi-codegen.yaml generated/openapi.prepared.json

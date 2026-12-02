@@ -14,6 +14,13 @@
         "labels": 0,
         "messages": 0
       }
+    },
+    {
+      "id": "gmail.nextdim-sales.v1",
+      "counts": {
+        "labels": 7,
+        "messages": 85
+      }
     }
   ]
 }

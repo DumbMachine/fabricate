@@ -1,0 +1,33 @@
+{
+  "integration": "zohodesk",
+  "scenarios": [
+    {
+      "id": "zohodesk.acme-desk.v1",
+      "counts": {
+        "accounts": 1,
+        "agents": 2,
+        "articleCategories": 2,
+        "articles": 3,
+        "comments": 1,
+        "contacts": 2,
+        "departments": 2,
+        "threads": 4,
+        "tickets": 3
+      }
+    },
+    {
+      "id": "zohodesk.minimal.v1",
+      "counts": {
+        "accounts": 0,
+        "agents": 1,
+        "articleCategories": 0,
+        "articles": 0,
+        "comments": 0,
+        "contacts": 0,
+        "departments": 1,
+        "threads": 0,
+        "tickets": 0
+      }
+    }
+  ]
+}

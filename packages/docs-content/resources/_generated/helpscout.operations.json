@@ -1,0 +1,96 @@
+{
+  "integration": "helpscout",
+  "api": "Help Scout v2",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/v2/conversations",
+      "operationId": "ListConversations",
+      "summary": "List or search conversations"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/conversations",
+      "operationId": "CreateConversation",
+      "summary": "Create a conversation"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/conversations/{id}",
+      "operationId": "GetConversation",
+      "summary": "Get a conversation"
+    },
+    {
+      "method": "PATCH",
+      "path": "/v2/conversations/{id}",
+      "operationId": "UpdateConversation",
+      "summary": "Update a conversation"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/conversations/{id}/notes",
+      "operationId": "AddNote",
+      "summary": "Create a note"
+    },
+    {
+      "method": "POST",
+      "path": "/v2/conversations/{id}/reply",
+      "operationId": "ReplyConversation",
+      "summary": "Create a reply thread"
+    },
+    {
+      "method": "PUT",
+      "path": "/v2/conversations/{id}/tags",
+      "operationId": "SetConversationTags",
+      "summary": "Update conversation tags"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/conversations/{id}/threads",
+      "operationId": "ListThreads",
+      "summary": "List threads"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/customers",
+      "operationId": "ListCustomers",
+      "summary": "List or search customers"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/customers/{id}",
+      "operationId": "GetCustomer",
+      "summary": "Get a customer"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/mailboxes",
+      "operationId": "ListMailboxes",
+      "summary": "List inboxes"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/mailboxes/{id}/saved-replies",
+      "operationId": "ListSavedReplies",
+      "summary": "List saved replies"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/mailboxes/{id}/saved-replies/{replyId}",
+      "operationId": "GetSavedReply",
+      "summary": "Get a saved reply"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/tags",
+      "operationId": "ListTags",
+      "summary": "List tags"
+    },
+    {
+      "method": "GET",
+      "path": "/v2/users/me",
+      "operationId": "GetCurrentUser",
+      "summary": "Resource owner"
+    }
+  ]
+}

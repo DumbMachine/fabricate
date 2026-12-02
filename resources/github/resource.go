@@ -28,6 +28,7 @@ func (*Resource) Descriptor() httpresource.Descriptor {
 		ID: "github", DisplayName: "GitHub", Version: "2022-11-28", OpenAPIVersion: "3.0.3",
 		OpenAPIDigest: scenario.Digest(raw), ScenarioVersion: 1,
 		ProviderHosts: []string{"api.github.com"},
+		Unimplemented: &httpresource.UnimplementedGitHub,
 		SDK:           httpresource.SDKDescriptor{Package: "curl", Language: "http", DirectTest: true, ProxyTest: true},
 	}
 }

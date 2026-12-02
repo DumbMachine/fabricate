@@ -21,6 +21,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/cloudflare"
 	"github.com/dumbmachine/fabricate/resources/digitalocean"
 	"github.com/dumbmachine/fabricate/resources/docusign"
+	"github.com/dumbmachine/fabricate/resources/freshdesk"
 	"github.com/dumbmachine/fabricate/resources/ga4"
 	"github.com/dumbmachine/fabricate/resources/gainsight"
 	"github.com/dumbmachine/fabricate/resources/github"
@@ -29,6 +30,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/googledrive"
 	"github.com/dumbmachine/fabricate/resources/greenhouse"
 	"github.com/dumbmachine/fabricate/resources/gupshup"
+	"github.com/dumbmachine/fabricate/resources/helpscout"
 	"github.com/dumbmachine/fabricate/resources/hubspot"
 	"github.com/dumbmachine/fabricate/resources/impact"
 	"github.com/dumbmachine/fabricate/resources/intercom"
@@ -50,7 +52,9 @@ import (
 	"github.com/dumbmachine/fabricate/resources/statuspage"
 	"github.com/dumbmachine/fabricate/resources/stripe"
 	"github.com/dumbmachine/fabricate/resources/vanta"
+	"github.com/dumbmachine/fabricate/resources/zendesk"
 	"github.com/dumbmachine/fabricate/resources/zohobooks"
+	"github.com/dumbmachine/fabricate/resources/zohodesk"
 	"github.com/dumbmachine/fabricate/resources/zohoinventory"
 )
 
@@ -71,6 +75,7 @@ func Registry() *httpresource.Registry {
 		cloudflare.NewResource(),
 		digitalocean.NewResource(),
 		docusign.NewResource(),
+		freshdesk.NewResource(),
 		ga4.NewResource(),
 		gainsight.NewResource(),
 		github.NewResource(),
@@ -79,6 +84,7 @@ func Registry() *httpresource.Registry {
 		googledrive.NewResource(),
 		greenhouse.NewResource(),
 		gupshup.NewResource(),
+		helpscout.NewResource(),
 		hubspot.NewResource(),
 		impact.NewResource(),
 		intercom.NewResource(),
@@ -104,6 +110,8 @@ func Registry() *httpresource.Registry {
 		vanta.NewResource(),
 		zohobooks.NewResource(),
 		zohoinventory.NewResource(),
+		zendesk.NewResource(),
+		zohodesk.NewResource(),
 	)
 	if err != nil {
 		panic(fmt.Sprintf("official HTTP resource registry: %v", err))

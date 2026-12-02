@@ -1,0 +1,33 @@
+{
+  "integration": "freshdesk",
+  "scenarios": [
+    {
+      "id": "freshdesk.acme-desk.v1",
+      "counts": {
+        "agents": 2,
+        "canned_response_folders": 1,
+        "canned_responses": 1,
+        "companies": 1,
+        "contacts": 2,
+        "conversations": 2,
+        "groups": 2,
+        "solution_articles": 3,
+        "solution_categories": 2,
+        "solution_folders": 2,
+        "ticket_fields": 1,
+        "tickets": 3
+      }
+    },
+    {
+      "id": "freshdesk.minimal.v1",
+      "counts": {
+        "agents": 1,
+        "companies": 0,
+        "contacts": 0,
+        "conversations": 0,
+        "groups": 0,
+        "tickets": 0
+      }
+    }
+  ]
+}

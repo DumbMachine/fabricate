@@ -4,7 +4,7 @@ import "testing"
 
 func TestRegistryContainsOfficialResources(t *testing.T) {
 	registry := Registry()
-	want := []string{"airbyte", "asana", "attio", "bamboohr", "canny", "carta", "chargebee", "close", "cloudflare", "digitalocean", "docusign", "ga4", "gainsight", "github", "gmail", "googlecalendar", "googledrive", "greenhouse", "gupshup", "hubspot", "impact", "instagram", "intercom", "ironclad", "jsm", "linkedin", "mailchimp", "mailgun", "meta-ads", "okta", "outreach", "pipedrive", "razorpay", "redshift", "resend", "search-console", "sendgrid", "serp", "shiprocket", "shopify", "slack", "statuspage", "stripe", "vanta", "wordpress", "x", "zohobooks", "zohoinventory"}
+	want := []string{"airbyte", "asana", "attio", "bamboohr", "canny", "carta", "chargebee", "close", "cloudflare", "digitalocean", "docusign", "freshdesk", "ga4", "gainsight", "github", "gmail", "googlecalendar", "googledrive", "greenhouse", "gupshup", "helpscout", "hubspot", "impact", "instagram", "intercom", "ironclad", "jsm", "linkedin", "mailchimp", "mailgun", "meta-ads", "okta", "outreach", "pipedrive", "razorpay", "redshift", "resend", "search-console", "sendgrid", "serp", "shiprocket", "shopify", "slack", "statuspage", "stripe", "vanta", "wordpress", "x", "zendesk", "zohobooks", "zohodesk", "zohoinventory"}
 	for _, id := range want {
 		if _, ok := registry.Get(id); !ok {
 			t.Fatalf("%s is not registered", id)

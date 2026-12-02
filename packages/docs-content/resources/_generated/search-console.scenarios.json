@@ -2,6 +2,15 @@
   "integration": "search-console",
   "scenarios": [
     {
+      "id": "search-console.acme-site.v1",
+      "counts": {
+        "inspections": 4,
+        "rows": 4,
+        "sitemaps": 2,
+        "sites": 3
+      }
+    },
+    {
       "id": "search-console.fitfoodie.v1",
       "counts": {
         "rows": 12

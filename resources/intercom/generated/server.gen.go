@@ -61,183 +61,99 @@ func (e AdminReplyConversationRequestType) Valid() bool {
 	}
 }
 
-// Defines values for AiAgentLastAnswerType.
+// Defines values for AssignConversationRequestMessageType.
 const (
-	AiAgentLastAnswerTypeAiAnswer     AiAgentLastAnswerType = "ai_answer"
-	AiAgentLastAnswerTypeCustomAnswer AiAgentLastAnswerType = "custom_answer"
-	AiAgentLastAnswerTypeLessThannil  AiAgentLastAnswerType = "<nil>"
+	Assignment AssignConversationRequestMessageType = "assignment"
 )
 
-// Valid indicates whether the value is a known member of the AiAgentLastAnswerType enum.
-func (e AiAgentLastAnswerType) Valid() bool {
+// Valid indicates whether the value is a known member of the AssignConversationRequestMessageType enum.
+func (e AssignConversationRequestMessageType) Valid() bool {
 	switch e {
-	case AiAgentLastAnswerTypeAiAnswer:
-		return true
-	case AiAgentLastAnswerTypeCustomAnswer:
-		return true
-	case AiAgentLastAnswerTypeLessThannil:
+	case Assignment:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for AiAgentResolutionState.
+// Defines values for AssignConversationRequestType.
 const (
-	AiAgentResolutionStateAssumedResolution   AiAgentResolutionState = "assumed_resolution"
-	AiAgentResolutionStateConfirmedResolution AiAgentResolutionState = "confirmed_resolution"
-	AiAgentResolutionStateEscalated           AiAgentResolutionState = "escalated"
-	AiAgentResolutionStateLessThannil         AiAgentResolutionState = "<nil>"
-	AiAgentResolutionStateNegativeFeedback    AiAgentResolutionState = "negative_feedback"
-	AiAgentResolutionStateProcedureHandoff    AiAgentResolutionState = "procedure_handoff"
+	AssignConversationRequestTypeAdmin AssignConversationRequestType = "admin"
+	AssignConversationRequestTypeTeam  AssignConversationRequestType = "team"
 )
 
-// Valid indicates whether the value is a known member of the AiAgentResolutionState enum.
-func (e AiAgentResolutionState) Valid() bool {
+// Valid indicates whether the value is a known member of the AssignConversationRequestType enum.
+func (e AssignConversationRequestType) Valid() bool {
 	switch e {
-	case AiAgentResolutionStateAssumedResolution:
+	case AssignConversationRequestTypeAdmin:
 		return true
-	case AiAgentResolutionStateConfirmedResolution:
-		return true
-	case AiAgentResolutionStateEscalated:
-		return true
-	case AiAgentResolutionStateLessThannil:
-		return true
-	case AiAgentResolutionStateNegativeFeedback:
-		return true
-	case AiAgentResolutionStateProcedureHandoff:
+	case AssignConversationRequestTypeTeam:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for AiAgentSourceType.
+// Defines values for BotReplyConversationRequestMessageType.
 const (
-	EssentialsPlanSetup AiAgentSourceType = "essentials_plan_setup"
-	FinPreview          AiAgentSourceType = "fin_preview"
-	Profile             AiAgentSourceType = "profile"
-	Workflow            AiAgentSourceType = "workflow"
-	WorkflowPreview     AiAgentSourceType = "workflow_preview"
+	BotReplyConversationRequestMessageTypeComment    BotReplyConversationRequestMessageType = "comment"
+	BotReplyConversationRequestMessageTypeNote       BotReplyConversationRequestMessageType = "note"
+	BotReplyConversationRequestMessageTypeQuickReply BotReplyConversationRequestMessageType = "quick_reply"
 )
 
-// Valid indicates whether the value is a known member of the AiAgentSourceType enum.
-func (e AiAgentSourceType) Valid() bool {
+// Valid indicates whether the value is a known member of the BotReplyConversationRequestMessageType enum.
+func (e BotReplyConversationRequestMessageType) Valid() bool {
 	switch e {
-	case EssentialsPlanSetup:
+	case BotReplyConversationRequestMessageTypeComment:
 		return true
-	case FinPreview:
+	case BotReplyConversationRequestMessageTypeNote:
 		return true
-	case Profile:
-		return true
-	case Workflow:
-		return true
-	case WorkflowPreview:
+	case BotReplyConversationRequestMessageTypeQuickReply:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for CompanyNotesType.
+// Defines values for BotReplyConversationRequestType.
 const (
-	NoteList CompanyNotesType = "note.list"
+	Bot BotReplyConversationRequestType = "bot"
 )
 
-// Valid indicates whether the value is a known member of the CompanyNotesType enum.
-func (e CompanyNotesType) Valid() bool {
+// Valid indicates whether the value is a known member of the BotReplyConversationRequestType enum.
+func (e BotReplyConversationRequestType) Valid() bool {
 	switch e {
-	case NoteList:
+	case Bot:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for CompanySegmentsType.
+// Defines values for CloseConversationRequestMessageType.
 const (
-	SegmentList CompanySegmentsType = "segment.list"
+	Close CloseConversationRequestMessageType = "close"
 )
 
-// Valid indicates whether the value is a known member of the CompanySegmentsType enum.
-func (e CompanySegmentsType) Valid() bool {
+// Valid indicates whether the value is a known member of the CloseConversationRequestMessageType enum.
+func (e CloseConversationRequestMessageType) Valid() bool {
 	switch e {
-	case SegmentList:
+	case Close:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for CompanyTagsType.
+// Defines values for CloseConversationRequestType.
 const (
-	CompanyTagsTypeTagList CompanyTagsType = "tag.list"
+	CloseConversationRequestTypeAdmin CloseConversationRequestType = "admin"
 )
 
-// Valid indicates whether the value is a known member of the CompanyTagsType enum.
-func (e CompanyTagsType) Valid() bool {
+// Valid indicates whether the value is a known member of the CloseConversationRequestType enum.
+func (e CloseConversationRequestType) Valid() bool {
 	switch e {
-	case CompanyTagsTypeTagList:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CompanyType.
-const (
-	CompanyTypeCompany CompanyType = "company"
-)
-
-// Valid indicates whether the value is a known member of the CompanyType enum.
-func (e CompanyType) Valid() bool {
-	switch e {
-	case CompanyTypeCompany:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CompanyDataType.
-const (
-	CompanyDataTypeCompany CompanyDataType = "company"
-)
-
-// Valid indicates whether the value is a known member of the CompanyDataType enum.
-func (e CompanyDataType) Valid() bool {
-	switch e {
-	case CompanyDataTypeCompany:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ContactListType.
-const (
-	ContactListTypeList ContactListType = "list"
-)
-
-// Valid indicates whether the value is a known member of the ContactListType enum.
-func (e ContactListType) Valid() bool {
-	switch e {
-	case ContactListTypeList:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ContactReferenceType.
-const (
-	ContactReferenceTypeContact ContactReferenceType = "contact"
-)
-
-// Valid indicates whether the value is a known member of the ContactReferenceType enum.
-func (e ContactReferenceType) Valid() bool {
-	switch e {
-	case ContactReferenceTypeContact:
+	case CloseConversationRequestTypeAdmin:
 		return true
 	default:
 		return false
@@ -364,255 +280,36 @@ func (e ContactReplyUserIdRequestType) Valid() bool {
 	}
 }
 
-// Defines values for ContentSourceContentType.
+// Defines values for ContactSearchRequestSortOrder.
 const (
-	Article                 ContentSourceContentType = "article"
-	ContentSnippet          ContentSourceContentType = "content_snippet"
-	ExternalContent         ContentSourceContentType = "external_content"
-	File                    ContentSourceContentType = "file"
-	WorkflowConnectorAction ContentSourceContentType = "workflow_connector_action"
+	ContactSearchRequestSortOrderAscending  ContactSearchRequestSortOrder = "ascending"
+	ContactSearchRequestSortOrderDescending ContactSearchRequestSortOrder = "descending"
 )
 
-// Valid indicates whether the value is a known member of the ContentSourceContentType enum.
-func (e ContentSourceContentType) Valid() bool {
+// Valid indicates whether the value is a known member of the ContactSearchRequestSortOrder enum.
+func (e ContactSearchRequestSortOrder) Valid() bool {
 	switch e {
-	case Article:
+	case ContactSearchRequestSortOrderAscending:
 		return true
-	case ContentSnippet:
-		return true
-	case ExternalContent:
-		return true
-	case File:
-		return true
-	case WorkflowConnectorAction:
+	case ContactSearchRequestSortOrderDescending:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for ContentSourcesListType.
+// Defines values for CreateConversationRequestFromType.
 const (
-	ContentSourceList ContentSourcesListType = "content_source.list"
+	CreateConversationRequestFromTypeLead CreateConversationRequestFromType = "lead"
+	CreateConversationRequestFromTypeUser CreateConversationRequestFromType = "user"
 )
 
-// Valid indicates whether the value is a known member of the ContentSourcesListType enum.
-func (e ContentSourcesListType) Valid() bool {
+// Valid indicates whether the value is a known member of the CreateConversationRequestFromType enum.
+func (e CreateConversationRequestFromType) Valid() bool {
 	switch e {
-	case ContentSourceList:
+	case CreateConversationRequestFromTypeLead:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ConversationPriority.
-const (
-	ConversationPriorityHigh   ConversationPriority = "high"
-	ConversationPriorityLow    ConversationPriority = "low"
-	ConversationPriorityMedium ConversationPriority = "medium"
-	ConversationPriorityNone   ConversationPriority = "none"
-	ConversationPriorityUrgent ConversationPriority = "urgent"
-)
-
-// Valid indicates whether the value is a known member of the ConversationPriority enum.
-func (e ConversationPriority) Valid() bool {
-	switch e {
-	case ConversationPriorityHigh:
-		return true
-	case ConversationPriorityLow:
-		return true
-	case ConversationPriorityMedium:
-		return true
-	case ConversationPriorityNone:
-		return true
-	case ConversationPriorityUrgent:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ConversationState.
-const (
-	ConversationStateClosed  ConversationState = "closed"
-	ConversationStateOpen    ConversationState = "open"
-	ConversationStateSnoozed ConversationState = "snoozed"
-)
-
-// Valid indicates whether the value is a known member of the ConversationState enum.
-func (e ConversationState) Valid() bool {
-	switch e {
-	case ConversationStateClosed:
-		return true
-	case ConversationStateOpen:
-		return true
-	case ConversationStateSnoozed:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ConversationContactsType.
-const (
-	ConversationContactsTypeContactList ConversationContactsType = "contact.list"
-)
-
-// Valid indicates whether the value is a known member of the ConversationContactsType enum.
-func (e ConversationContactsType) Valid() bool {
-	switch e {
-	case ConversationContactsTypeContactList:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ConversationListType.
-const (
-	ConversationListTypeConversationList ConversationListType = "conversation.list"
-)
-
-// Valid indicates whether the value is a known member of the ConversationListType enum.
-func (e ConversationListType) Valid() bool {
-	switch e {
-	case ConversationListTypeConversationList:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ConversationListItemPriority.
-const (
-	ConversationListItemPriorityHigh   ConversationListItemPriority = "high"
-	ConversationListItemPriorityLow    ConversationListItemPriority = "low"
-	ConversationListItemPriorityMedium ConversationListItemPriority = "medium"
-	ConversationListItemPriorityNone   ConversationListItemPriority = "none"
-	ConversationListItemPriorityUrgent ConversationListItemPriority = "urgent"
-)
-
-// Valid indicates whether the value is a known member of the ConversationListItemPriority enum.
-func (e ConversationListItemPriority) Valid() bool {
-	switch e {
-	case ConversationListItemPriorityHigh:
-		return true
-	case ConversationListItemPriorityLow:
-		return true
-	case ConversationListItemPriorityMedium:
-		return true
-	case ConversationListItemPriorityNone:
-		return true
-	case ConversationListItemPriorityUrgent:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ConversationListItemState.
-const (
-	ConversationListItemStateClosed  ConversationListItemState = "closed"
-	ConversationListItemStateOpen    ConversationListItemState = "open"
-	ConversationListItemStateSnoozed ConversationListItemState = "snoozed"
-)
-
-// Valid indicates whether the value is a known member of the ConversationListItemState enum.
-func (e ConversationListItemState) Valid() bool {
-	switch e {
-	case ConversationListItemStateClosed:
-		return true
-	case ConversationListItemStateOpen:
-		return true
-	case ConversationListItemStateSnoozed:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ConversationPartState.
-const (
-	ConversationPartStateClosed  ConversationPartState = "closed"
-	ConversationPartStateOpen    ConversationPartState = "open"
-	ConversationPartStateSnoozed ConversationPartState = "snoozed"
-)
-
-// Valid indicates whether the value is a known member of the ConversationPartState enum.
-func (e ConversationPartState) Valid() bool {
-	switch e {
-	case ConversationPartStateClosed:
-		return true
-	case ConversationPartStateOpen:
-		return true
-	case ConversationPartStateSnoozed:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ConversationPartsType.
-const (
-	ConversationPartList ConversationPartsType = "conversation_part.list"
-)
-
-// Valid indicates whether the value is a known member of the ConversationPartsType enum.
-func (e ConversationPartsType) Valid() bool {
-	switch e {
-	case ConversationPartList:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ConversationScorecardReviewedTeammateType.
-const (
-	ConversationScorecardReviewedTeammateTypeAdmin ConversationScorecardReviewedTeammateType = "admin"
-	ConversationScorecardReviewedTeammateTypeAi    ConversationScorecardReviewedTeammateType = "ai"
-)
-
-// Valid indicates whether the value is a known member of the ConversationScorecardReviewedTeammateType enum.
-func (e ConversationScorecardReviewedTeammateType) Valid() bool {
-	switch e {
-	case ConversationScorecardReviewedTeammateTypeAdmin:
-		return true
-	case ConversationScorecardReviewedTeammateTypeAi:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CursorPagesType.
-const (
-	Pages CursorPagesType = "pages"
-)
-
-// Valid indicates whether the value is a known member of the CursorPagesType enum.
-func (e CursorPagesType) Valid() bool {
-	switch e {
-	case Pages:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CustomActionFinishedActionResult.
-const (
-	Failed  CustomActionFinishedActionResult = "failed"
-	Success CustomActionFinishedActionResult = "success"
-)
-
-// Valid indicates whether the value is a known member of the CustomActionFinishedActionResult enum.
-func (e CustomActionFinishedActionResult) Valid() bool {
-	switch e {
-	case Failed:
-		return true
-	case Success:
+	case CreateConversationRequestFromTypeUser:
 		return true
 	default:
 		return false
@@ -635,6 +332,8 @@ const (
 	N214 IntercomVersion = "2.14"
 	N215 IntercomVersion = "2.15"
 	N216 IntercomVersion = "2.16"
+	N217 IntercomVersion = "2.17"
+	N218 IntercomVersion = "2.18"
 	N22  IntercomVersion = "2.2"
 	N23  IntercomVersion = "2.3"
 	N24  IntercomVersion = "2.4"
@@ -676,6 +375,10 @@ func (e IntercomVersion) Valid() bool {
 		return true
 	case N216:
 		return true
+	case N217:
+		return true
+	case N218:
+		return true
 	case N22:
 		return true
 	case N23:
@@ -691,81 +394,6 @@ func (e IntercomVersion) Valid() bool {
 	case N28:
 		return true
 	case N29:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for LinkedObjectCategory.
-const (
-	LinkedObjectCategoryBackOffice  LinkedObjectCategory = "Back-office"
-	LinkedObjectCategoryCustomer    LinkedObjectCategory = "Customer"
-	LinkedObjectCategoryLessThannil LinkedObjectCategory = "<nil>"
-	LinkedObjectCategoryTracker     LinkedObjectCategory = "Tracker"
-)
-
-// Valid indicates whether the value is a known member of the LinkedObjectCategory enum.
-func (e LinkedObjectCategory) Valid() bool {
-	switch e {
-	case LinkedObjectCategoryBackOffice:
-		return true
-	case LinkedObjectCategoryCustomer:
-		return true
-	case LinkedObjectCategoryLessThannil:
-		return true
-	case LinkedObjectCategoryTracker:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for LinkedObjectType.
-const (
-	LinkedObjectTypeConversation LinkedObjectType = "conversation"
-	LinkedObjectTypeTicket       LinkedObjectType = "ticket"
-)
-
-// Valid indicates whether the value is a known member of the LinkedObjectType enum.
-func (e LinkedObjectType) Valid() bool {
-	switch e {
-	case LinkedObjectTypeConversation:
-		return true
-	case LinkedObjectTypeTicket:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for LinkedObjectListType.
-const (
-	LinkedObjectListTypeList LinkedObjectListType = "list"
-)
-
-// Valid indicates whether the value is a known member of the LinkedObjectListType enum.
-func (e LinkedObjectListType) Valid() bool {
-	switch e {
-	case LinkedObjectListTypeList:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for MergeHistoryItemSourceContactRole.
-const (
-	MergeHistoryItemSourceContactRoleLead MergeHistoryItemSourceContactRole = "lead"
-	MergeHistoryItemSourceContactRoleUser MergeHistoryItemSourceContactRole = "user"
-)
-
-// Valid indicates whether the value is a known member of the MergeHistoryItemSourceContactRole enum.
-func (e MergeHistoryItemSourceContactRole) Valid() bool {
-	switch e {
-	case MergeHistoryItemSourceContactRoleLead:
-		return true
-	case MergeHistoryItemSourceContactRoleUser:
 		return true
 	default:
 		return false
@@ -790,60 +418,33 @@ func (e MultipleFilterSearchRequestOperator) Valid() bool {
 	}
 }
 
-// Defines values for SalesAgentOutcome.
+// Defines values for OpenConversationRequestMessageType.
 const (
-	Disqualified       SalesAgentOutcome = "disqualified"
-	EscalatedToSupport SalesAgentOutcome = "escalated_to_support"
-	ProductDiscovery   SalesAgentOutcome = "product_discovery"
-	Qualified          SalesAgentOutcome = "qualified"
-	Spam               SalesAgentOutcome = "spam"
+	Open OpenConversationRequestMessageType = "open"
 )
 
-// Valid indicates whether the value is a known member of the SalesAgentOutcome enum.
-func (e SalesAgentOutcome) Valid() bool {
+// Valid indicates whether the value is a known member of the OpenConversationRequestMessageType enum.
+func (e OpenConversationRequestMessageType) Valid() bool {
 	switch e {
-	case Disqualified:
-		return true
-	case EscalatedToSupport:
-		return true
-	case ProductDiscovery:
-		return true
-	case Qualified:
-		return true
-	case Spam:
+	case Open:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for SegmentPersonType.
+// Defines values for SearchRequestSortOrder.
 const (
-	SegmentPersonTypeContact SegmentPersonType = "contact"
-	SegmentPersonTypeUser    SegmentPersonType = "user"
+	SearchRequestSortOrderAscending  SearchRequestSortOrder = "ascending"
+	SearchRequestSortOrderDescending SearchRequestSortOrder = "descending"
 )
 
-// Valid indicates whether the value is a known member of the SegmentPersonType enum.
-func (e SegmentPersonType) Valid() bool {
+// Valid indicates whether the value is a known member of the SearchRequestSortOrder enum.
+func (e SearchRequestSortOrder) Valid() bool {
 	switch e {
-	case SegmentPersonTypeContact:
+	case SearchRequestSortOrderAscending:
 		return true
-	case SegmentPersonTypeUser:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SegmentType.
-const (
-	SegmentTypeSegment SegmentType = "segment"
-)
-
-// Valid indicates whether the value is a known member of the SegmentType enum.
-func (e SegmentType) Valid() bool {
-	switch e {
-	case SegmentTypeSegment:
+	case SearchRequestSortOrderDescending:
 		return true
 	default:
 		return false
@@ -898,148 +499,67 @@ func (e SingleFilterSearchRequestOperator) Valid() bool {
 	}
 }
 
-// Defines values for SlaAppliedSlaStatus.
+// Defines values for SnoozeConversationRequestMessageType.
 const (
-	Active    SlaAppliedSlaStatus = "active"
-	Cancelled SlaAppliedSlaStatus = "cancelled"
-	Hit       SlaAppliedSlaStatus = "hit"
-	Missed    SlaAppliedSlaStatus = "missed"
+	Snoozed SnoozeConversationRequestMessageType = "snoozed"
 )
 
-// Valid indicates whether the value is a known member of the SlaAppliedSlaStatus enum.
-func (e SlaAppliedSlaStatus) Valid() bool {
+// Valid indicates whether the value is a known member of the SnoozeConversationRequestMessageType enum.
+func (e SnoozeConversationRequestMessageType) Valid() bool {
 	switch e {
-	case Active:
-		return true
-	case Cancelled:
-		return true
-	case Hit:
-		return true
-	case Missed:
+	case Snoozed:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for TagsType.
+// Defines values for SearchArticlesParamsState.
 const (
-	TagsTypeTagList TagsType = "tag.list"
+	All       SearchArticlesParamsState = "all"
+	Draft     SearchArticlesParamsState = "draft"
+	Published SearchArticlesParamsState = "published"
 )
 
-// Valid indicates whether the value is a known member of the TagsType enum.
-func (e TagsType) Valid() bool {
+// Valid indicates whether the value is a known member of the SearchArticlesParamsState enum.
+func (e SearchArticlesParamsState) Valid() bool {
 	switch e {
-	case TagsTypeTagList:
+	case All:
+		return true
+	case Draft:
+		return true
+	case Published:
 		return true
 	default:
 		return false
 	}
 }
 
-// AddressableList A list used to access other resources from a parent model.
-type AddressableList struct {
-	// Id The id of the addressable object
-	//
-	// Example: 123
-	Id *string `json:"id,omitempty"`
+// Defines values for ListTagsParamsTaggableType.
+const (
+	ListTagsParamsTaggableTypeCompany ListTagsParamsTaggableType = "company"
+	ListTagsParamsTaggableTypeUser    ListTagsParamsTaggableType = "user"
+)
 
-	// Type The addressable object type
-	//
-	// Example: note
-	Type *string `json:"type,omitempty"`
-
-	// Url Url to get more company resources for this contact
-	//
-	// Example: /contacts/5ba682d23d7cf92bef87bfd4/notes
-	Url *string `json:"url,omitempty"`
-}
-
-// Admin Admins are teammate accounts that have access to a workspace.
-type Admin struct {
-	// Avatar Image for the associated team or teammate
-	//
-	// Example: https://picsum.photos/200/300
-	Avatar *string `json:"avatar,omitempty"`
-
-	// AwayModeEnabled Identifies if this admin is currently set in away mode.
-	//
-	// Example: false
-	AwayModeEnabled *bool `json:"away_mode_enabled,omitempty"`
-
-	// AwayModeReassign Identifies if this admin is set to automatically reassign new conversations to the apps default inbox.
-	//
-	// Example: false
-	AwayModeReassign *bool `json:"away_mode_reassign,omitempty"`
-
-	// AwayStatusReasonId The unique identifier of the away status reason
-	//
-	// Example: 12345
-	AwayStatusReasonId *int `json:"away_status_reason_id,omitempty"`
-
-	// Email The email of the admin.
-	//
-	// Example: jdoe@example.com
-	Email *string `json:"email,omitempty"`
-
-	// HasInboxSeat Identifies if this admin has a paid inbox seat to restrict/allow features that require them.
-	//
-	// Example: true
-	HasInboxSeat *bool `json:"has_inbox_seat,omitempty"`
-
-	// Id The id representing the admin.
-	//
-	// Example: 1295
-	Id *string `json:"id,omitempty"`
-
-	// JobTitle The job title of the admin.
-	//
-	// Example: Associate
-	JobTitle *string `json:"job_title,omitempty"`
-
-	// Name The name of the admin.
-	//
-	// Example: Joe Example
-	Name *string `json:"name,omitempty"`
-
-	// Role The role assigned to this admin. Only present if the admin has a role assigned.
-	Role *struct {
-		// Id The id of the role.
-		//
-		// Example: 1
-		Id *string `json:"id,omitempty"`
-
-		// Name The name of the role.
-		//
-		// Example: Support Agent
-		Name *string `json:"name,omitempty"`
-
-		// Type String representing the object's type. Always has the value `role`.
-		//
-		// Example: role
-		Type *string `json:"type,omitempty"`
-	} `json:"role,omitempty"`
-
-	// TeamIds This object represents the avatar associated with the admin.
-	//
-	// Example: [814865]
-	TeamIds *[]int `json:"team_ids,omitempty"`
-
-	// TeamPriorityLevel Admin priority levels for teams
-	TeamPriorityLevel *TeamPriorityLevel `json:"team_priority_level,omitempty"`
-
-	// Type String representing the object's type. Always has the value `admin`.
-	//
-	// Example: admin
-	Type *string `json:"type,omitempty"`
+// Valid indicates whether the value is a known member of the ListTagsParamsTaggableType enum.
+func (e ListTagsParamsTaggableType) Valid() bool {
+	switch e {
+	case ListTagsParamsTaggableTypeCompany:
+		return true
+	case ListTagsParamsTaggableTypeUser:
+		return true
+	default:
+		return false
+	}
 }
 
 // AdminReplyConversationRequest Payload of the request to reply on behalf of an admin
 type AdminReplyConversationRequest struct {
 	// AdminId The id of the admin who is authoring the comment.
-	//
-	// Example: 3156780
 	AdminId string `json:"admin_id"`
+
+	// AssigneeId The `id` of the admin or team to assign the conversation to with this reply.
+	AssigneeId *string `json:"assignee_id,omitempty"`
 
 	// AttachmentFiles A list of files that will be added as attachments. You can include up to 10 files
 	AttachmentFiles *[]ConversationAttachmentFiles `json:"attachment_files,omitempty"`
@@ -1048,749 +568,116 @@ type AdminReplyConversationRequest struct {
 	AttachmentUrls *[]string `json:"attachment_urls,omitempty"`
 
 	// Body The text body of the reply. Notes accept some HTML formatting. Must be present for comment and note message types.
-	//
-	// Example: Hello there!
 	Body *string `json:"body,omitempty"`
 
 	// CreatedAt The time the reply was created. If not provided, the current time will be used.
-	//
-	// Example: 1590000000
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// MessageType Example: comment
+	CreatedAt   *int                                     `json:"created_at,omitempty"`
 	MessageType AdminReplyConversationRequestMessageType `json:"message_type"`
 
 	// ReplyOptions The quick reply options to display to the end user. Must be present for quick_reply message types.
 	ReplyOptions *[]QuickReplyOption `json:"reply_options,omitempty"`
 
 	// SkipNotifications Option to disable notifications when replying to a conversation.
-	//
-	// Example: true
 	SkipNotifications *bool `json:"skip_notifications,omitempty"`
 
-	// Type Example: admin
-	Type AdminReplyConversationRequestType `json:"type"`
+	// SkipReopen When true, a reply that assigns the conversation (a `comment` with `assignee_id`) doesn't reopen or unsnooze it. A plain `comment` still reopens a closed conversation. Available from API version 2.17.
+	SkipReopen *bool                             `json:"skip_reopen,omitempty"`
+	Type       AdminReplyConversationRequestType `json:"type"`
 }
 
-// AdminReplyConversationRequestMessageType Example: comment
+// AdminReplyConversationRequestMessageType defines model for AdminReplyConversationRequest.MessageType.
 type AdminReplyConversationRequestMessageType string
 
-// AdminReplyConversationRequestType Example: admin
+// AdminReplyConversationRequestType defines model for AdminReplyConversationRequest.Type.
 type AdminReplyConversationRequestType string
 
-// AdminWithApp Admins are the teammate accounts that have access to a workspace
-type AdminWithApp struct {
-	// App App is a workspace on Intercom
-	App *App `json:"app,omitempty"`
+// AssignConversationRequest Payload of the request to assign a conversation
+type AssignConversationRequest struct {
+	// AdminId The id of the admin who is performing the action.
+	AdminId string `json:"admin_id"`
 
-	// Avatar This object represents the avatar associated with the admin.
-	Avatar *struct {
-		// ImageUrl This object represents the avatar associated with the admin.
-		//
-		// Example: https://example.com/avatar.png
-		ImageUrl *string `json:"image_url,omitempty"`
+	// AssigneeId The `id` of the `admin` or `team` which will be assigned the conversation. A conversation can be assigned both an admin and a team.\nSet `0` if you want this assign to no admin or team (ie. Unassigned).
+	AssigneeId string `json:"assignee_id"`
 
-		// Type This is a string that identifies the type of the object. It will always have the value `avatar`.
-		//
-		// Example: avatar
-		Type *string `json:"type,omitempty"`
-	} `json:"avatar,omitempty"`
+	// Body Optionally you can send a response in the conversation when it is assigned.
+	Body        *string                              `json:"body,omitempty"`
+	MessageType AssignConversationRequestMessageType `json:"message_type"`
 
-	// AwayModeEnabled Identifies if this admin is currently set in away mode.
-	//
-	// Example: false
-	AwayModeEnabled *bool `json:"away_mode_enabled,omitempty"`
+	// SkipNotifications Option to disable notifications when assigning a conversation. Available from API version 2.15.
+	SkipNotifications *bool `json:"skip_notifications,omitempty"`
 
-	// AwayModeReassign Identifies if this admin is set to automatically reassign new conversations to the apps default inbox.
-	//
-	// Example: false
-	AwayModeReassign *bool `json:"away_mode_reassign,omitempty"`
-
-	// Email The email of the admin.
-	//
-	// Example: jdoe@example.com
-	Email *string `json:"email,omitempty"`
-
-	// EmailVerified Identifies if this admin's email is verified.
-	//
-	// Example: true
-	EmailVerified *bool `json:"email_verified,omitempty"`
-
-	// HasInboxSeat Identifies if this admin has a paid inbox seat to restrict/allow features that require them.
-	//
-	// Example: true
-	HasInboxSeat *bool `json:"has_inbox_seat,omitempty"`
-
-	// Id The id representing the admin.
-	//
-	// Example: 1295
-	Id *string `json:"id,omitempty"`
-
-	// JobTitle The job title of the admin.
-	//
-	// Example: Associate
-	JobTitle *string `json:"job_title,omitempty"`
-
-	// Name The name of the admin.
-	//
-	// Example: Joe Example
-	Name *string `json:"name,omitempty"`
-
-	// TeamIds This is a list of ids of the teams that this admin is part of.
-	//
-	// Example: [814865]
-	TeamIds *[]int `json:"team_ids,omitempty"`
-
-	// Type String representing the object's type. Always has the value `admin`.
-	//
-	// Example: admin
-	Type *string `json:"type,omitempty"`
+	// SkipReopen When true, assigning a closed conversation leaves it closed instead of reopening it. No reopen event is recorded, so the conversation keeps its original close timestamp and the assignment does not count as a new closure in reporting.
+	SkipReopen *bool                         `json:"skip_reopen,omitempty"`
+	Type       AssignConversationRequestType `json:"type"`
 }
 
-// AiAgent Data related to AI Agent involvement in the conversation.
-type AiAgent struct {
-	ContentSources *ContentSourcesList `json:"content_sources,omitempty"`
+// AssignConversationRequestMessageType defines model for AssignConversationRequest.MessageType.
+type AssignConversationRequestMessageType string
 
-	// CreatedAt The time when the AI agent rating was created.
-	//
-	// Example: 1663597260
-	CreatedAt *int `json:"created_at,omitempty"`
+// AssignConversationRequestType defines model for AssignConversationRequest.Type.
+type AssignConversationRequestType string
 
-	// LastAnswerType The type of the last answer delivered by AI Agent. If no answer was delivered then this will return `null`
-	//
-	// Example: ai_answer
-	LastAnswerType *AiAgentLastAnswerType `json:"last_answer_type,omitempty"`
+// BotReplyConversationRequest Payload of the request to reply on behalf of a bot
+type BotReplyConversationRequest struct {
+	// AttachmentUrls A list of image URLs that will be added as attachments. You can include up to 10 URLs.
+	AttachmentUrls *[]string `json:"attachment_urls,omitempty"`
 
-	// Rating The customer satisfaction rating given to AI Agent, from 1-5.
-	//
-	// Example: 4
-	Rating *int `json:"rating,omitempty"`
-
-	// RatingRemark The customer satisfaction rating remark given to AI Agent.
-	//
-	// Example: Very helpful!
-	RatingRemark *string `json:"rating_remark,omitempty"`
-
-	// ResolutionState The resolution state of AI Agent. If no AI or custom answer has been delivered then this will return `null`.
-	//
-	// Example: assumed_resolution
-	ResolutionState *AiAgentResolutionState `json:"resolution_state,omitempty"`
-
-	// SourceTitle The title of the source that triggered AI Agent involvement in the conversation. If this is `essentials_plan_setup` then it will return `null`.
-	//
-	// Example: My AI Workflow
-	SourceTitle *string `json:"source_title,omitempty"`
-
-	// SourceType The type of the source that triggered AI Agent involvement in the conversation.
-	//
-	// Example: workflow
-	SourceType *AiAgentSourceType `json:"source_type,omitempty"`
-
-	// UpdatedAt The time when the AI agent rating was last updated.
-	//
-	// Example: 1663597260
-	UpdatedAt *int `json:"updated_at,omitempty"`
-}
-
-// AiAgentLastAnswerType The type of the last answer delivered by AI Agent. If no answer was delivered then this will return `null`
-//
-// Example: ai_answer
-type AiAgentLastAnswerType string
-
-// AiAgentResolutionState The resolution state of AI Agent. If no AI or custom answer has been delivered then this will return `null`.
-//
-// Example: assumed_resolution
-type AiAgentResolutionState string
-
-// AiAgentSourceType The type of the source that triggered AI Agent involvement in the conversation.
-//
-// Example: workflow
-type AiAgentSourceType string
-
-// App App is a workspace on Intercom
-type App struct {
-	// CreatedAt When the app was created.
-	//
-	// Example: 1671465577
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// IdCode The id of the app.
-	//
-	// Example: xyz789
-	IdCode *string `json:"id_code,omitempty"`
-
-	// IdentityVerification Whether or not the app uses identity verification.
-	//
-	// Example: false
-	IdentityVerification *bool `json:"identity_verification,omitempty"`
-
-	// Name The name of the app.
-	//
-	// Example: ACME
-	Name *string `json:"name,omitempty"`
-
-	// Region The Intercom region the app is located in.
-	//
-	// Example: US
-	Region *string `json:"region,omitempty"`
-
-	// Timezone The timezone of the region where the app is located.
-	//
-	// Example: America/Los_Angeles
-	Timezone *string `json:"timezone,omitempty"`
-
-	// Type Example: app
-	Type *string `json:"type,omitempty"`
-}
-
-// Company Companies allow you to represent organizations using your product. Each company will have its own description and be associated with contacts. You can fetch, create, update and list companies.
-type Company struct {
-	// AppId The Intercom defined code of the workspace the company is associated to.
-	//
-	// Example: ecahpwf5
-	AppId *string `json:"app_id,omitempty"`
-
-	// CompanyId The company id you have defined for the company.
-	//
-	// Example: 6
-	CompanyId *string `json:"company_id,omitempty"`
-
-	// CreatedAt The time the company was added in Intercom.
-	//
-	// Example: 1663597223
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// CustomAttributes The custom attributes you have set on the company.
-	//
-	// Example: {"monthly_spend":155.5,"paid_subscriber":true,"team_mates":9}
-	CustomAttributes *map[string]string `json:"custom_attributes,omitempty"`
-
-	// Id The Intercom defined id representing the company.
-	//
-	// Example: 531ee472cce572a6ec000006
-	Id *string `json:"id,omitempty"`
-
-	// Industry The industry that the company operates in.
-	//
-	// Example: Software
-	Industry *string `json:"industry,omitempty"`
-
-	// LastRequestAt The time the company last recorded making a request.
-	//
-	// Example: 1663597223
-	LastRequestAt *int `json:"last_request_at,omitempty"`
-
-	// MonthlySpend How much revenue the company generates for your business.
-	//
-	// Example: 100
-	MonthlySpend *int `json:"monthly_spend,omitempty"`
-
-	// Name The name of the company.
-	//
-	// Example: Blue Sun
-	Name *string `json:"name,omitempty"`
-
-	// Notes The list of notes associated with the company
-	Notes *struct {
-		Notes *[]CompanyNote `json:"notes,omitempty"`
-
-		// Type The type of the object
-		Type *CompanyNotesType `json:"type,omitempty"`
-	} `json:"notes,omitempty"`
-	Plan *struct {
-		// Id The id of the plan
-		//
-		// Example: 269315
-		Id *string `json:"id,omitempty"`
-
-		// Name The name of the plan
-		//
-		// Example: Pro
-		Name *string `json:"name,omitempty"`
-
-		// Type Value is always "plan"
-		//
-		// Example: plan
-		Type *string `json:"type,omitempty"`
-	} `json:"plan,omitempty"`
-
-	// RemoteCreatedAt The time the company was created by you.
-	//
-	// Example: 1663597223
-	RemoteCreatedAt *int `json:"remote_created_at,omitempty"`
-
-	// Segments The list of segments associated with the company
-	Segments *struct {
-		Segments *[]Segment `json:"segments,omitempty"`
-
-		// Type The type of the object
-		Type *CompanySegmentsType `json:"type,omitempty"`
-	} `json:"segments,omitempty"`
-
-	// SessionCount How many sessions the company has recorded.
-	//
-	// Example: 100
-	SessionCount *int `json:"session_count,omitempty"`
-
-	// Size The number of employees in the company.
-	//
-	// Example: 100
-	Size *int `json:"size,omitempty"`
-
-	// Tags The list of tags associated with the company
-	Tags *struct {
-		Tags *[]TagBasic `json:"tags,omitempty"`
-
-		// Type The type of the object
-		Type *CompanyTagsType `json:"type,omitempty"`
-	} `json:"tags,omitempty"`
-
-	// Type Value is `company`
-	//
-	// Example: company
-	Type *CompanyType `json:"type,omitempty"`
-
-	// UpdatedAt The last time the company was updated.
-	//
-	// Example: 1663597223
-	UpdatedAt *int `json:"updated_at,omitempty"`
-
-	// UserCount The number of users in the company.
-	//
-	// Example: 100
-	UserCount *int `json:"user_count,omitempty"`
-
-	// Website The URL for the company website.
-	//
-	// Example: https://www.intercom.com
-	Website *string `json:"website,omitempty"`
-}
-
-// CompanyNotesType The type of the object
-type CompanyNotesType string
-
-// CompanySegmentsType The type of the object
-type CompanySegmentsType string
-
-// CompanyTagsType The type of the object
-type CompanyTagsType string
-
-// CompanyType Value is `company`
-//
-// Example: company
-type CompanyType string
-
-// CompanyData An object containing data about the companies that a contact is associated with.
-type CompanyData struct {
-	// Id The unique identifier for the company which is given by Intercom.
-	//
-	// Example: 5ba682d23d7cf92bef87bfd4
-	Id *string `json:"id,omitempty"`
-
-	// Type The type of the object. Always company.
-	//
-	// Example: company
-	Type *CompanyDataType `json:"type,omitempty"`
-
-	// Url The relative URL of the company.
-	//
-	// Example: /companies/5ba682d23d7cf92bef87bfd4
-	Url *string `json:"url,omitempty"`
-}
-
-// CompanyDataType The type of the object. Always company.
-//
-// Example: company
-type CompanyDataType string
-
-// CompanyNote Notes allow you to annotate and comment on companies.
-type CompanyNote struct {
-	// Author Admins are teammate accounts that have access to a workspace.
-	Author *Admin `json:"author,omitempty"`
-
-	// Body The body text of the note.
-	//
-	// Example: <p>Text for the note.</p>
+	// Body The text body of the reply. Must be present for comment and note message types.
 	Body *string `json:"body,omitempty"`
 
-	// Company Represents the company that the note was created about.
-	Company *struct {
-		// Id The id of the company.
-		//
-		// Example: 6329bd9ffe4e2e91dac76188
-		Id *string `json:"id,omitempty"`
+	// BotId The id of the bot that is authoring the reply. A bot that doesn't exist returns a `404` error.
+	BotId string `json:"bot_id"`
 
-		// Type String representing the object's type. Always has the value `company`.
-		//
-		// Example: company
-		Type *string `json:"type,omitempty"`
-	} `json:"company,omitempty"`
+	// CreatedAt The time the reply was created. If not provided, the current time will be used.
+	CreatedAt   *int                                   `json:"created_at,omitempty"`
+	MessageType BotReplyConversationRequestMessageType `json:"message_type"`
 
-	// CreatedAt The time the note was created.
-	//
-	// Example: 1674589321
-	CreatedAt *int `json:"created_at,omitempty"`
+	// ReplyOptions The quick reply options to display to the end user. Must be present for quick_reply message types.
+	ReplyOptions *[]QuickReplyOption `json:"reply_options,omitempty"`
 
-	// Id The id of the note.
-	//
-	// Example: 17495962
-	Id *string `json:"id,omitempty"`
-
-	// Type String representing the object's type. Always has the value `note`.
-	//
-	// Example: note
-	Type *string `json:"type,omitempty"`
+	// SkipNotifications Option to disable notifications when replying to a conversation. Available from API version 2.15.
+	SkipNotifications *bool                           `json:"skip_notifications,omitempty"`
+	Type              BotReplyConversationRequestType `json:"type"`
 }
 
-// Contact Contacts represent your leads and users in Intercom.
-type Contact struct {
-	// AndroidAppName The name of the Android app which the contact is using.
-	//
-	// Example: Intercom
-	AndroidAppName *string `json:"android_app_name,omitempty"`
+// BotReplyConversationRequestMessageType defines model for BotReplyConversationRequest.MessageType.
+type BotReplyConversationRequestMessageType string
 
-	// AndroidAppVersion The version of the Android app which the contact is using.
-	//
-	// Example: 5.0.0
-	AndroidAppVersion *string `json:"android_app_version,omitempty"`
+// BotReplyConversationRequestType defines model for BotReplyConversationRequest.Type.
+type BotReplyConversationRequestType string
 
-	// AndroidDevice The Android device which the contact is using.
-	//
-	// Example: Pixel 3
-	AndroidDevice *string `json:"android_device,omitempty"`
+// CloseConversationRequest Payload of the request to close a conversation
+type CloseConversationRequest struct {
+	// AdminId The id of the admin who is performing the action.
+	AdminId string `json:"admin_id"`
 
-	// AndroidLastSeenAt (Unix timestamp in seconds) The time when the contact was last seen on an Android device.
-	//
-	// Example: 1571672154
-	AndroidLastSeenAt *int `json:"android_last_seen_at,omitempty"`
+	// AssigneeId The `id` of the `admin` or `team` to assign the conversation to when it is closed. Set `0` to unassign it, which clears both the teammate and the team assignee.
+	AssigneeId *string `json:"assignee_id,omitempty"`
 
-	// AndroidOsVersion The version of the Android OS which the contact is using.
-	//
-	// Example: 10
-	AndroidOsVersion *string `json:"android_os_version,omitempty"`
+	// Body Optionally you can leave a message in the conversation to provide additional context to the user and other teammates.
+	Body        *string                             `json:"body,omitempty"`
+	MessageType CloseConversationRequestMessageType `json:"message_type"`
 
-	// AndroidSdkVersion The version of the Android SDK which the contact is using.
-	//
-	// Example: 28
-	AndroidSdkVersion *string `json:"android_sdk_version,omitempty"`
-	Avatar            *struct {
-		// ImageUrl An image URL containing the avatar of a contact.
-		//
-		// Example: https://example.org/128Wash.jpg
-		ImageUrl *string `json:"image_url,omitempty"`
-
-		// Type The type of object
-		//
-		// Example: avatar
-		Type *string `json:"type,omitempty"`
-	} `json:"avatar,omitempty"`
-
-	// Browser The name of the browser which the contact is using.
-	//
-	// Example: Chrome
-	Browser *string `json:"browser,omitempty"`
-
-	// BrowserLanguage The language set by the browser which the contact is using.
-	//
-	// Example: en-US
-	BrowserLanguage *string `json:"browser_language,omitempty"`
-
-	// BrowserVersion The version of the browser which the contact is using.
-	//
-	// Example: 80.0.3987.132
-	BrowserVersion *string `json:"browser_version,omitempty"`
-
-	// Companies An object with metadata about companies attached to a contact . Up to 10 will be displayed here. Use the url to get more.
-	Companies *ContactCompanies `json:"companies,omitempty"`
-
-	// CreatedAt (Unix timestamp in seconds) The time when the contact was created.
-	//
-	// Example: 1571672154
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// CustomAttributes The custom attributes which are set for the contact.
-	CustomAttributes *map[string]interface{} `json:"custom_attributes,omitempty"`
-
-	// Email The contact's email.
-	//
-	// Example: joe@example.com
-	Email *string `json:"email,omitempty"`
-
-	// EmailDomain The contact's email domain.
-	//
-	// Example: example.com
-	EmailDomain *string `json:"email_domain,omitempty"`
-
-	// ExternalId The unique identifier for the contact which is provided by the Client.
-	//
-	// Example: f3b87a2e09d514c6c2e79b9a
-	ExternalId *string `json:"external_id,omitempty"`
-
-	// HasHardBounced Whether the contact has had an email sent to them hard bounce.
-	//
-	// Example: true
-	HasHardBounced *bool `json:"has_hard_bounced,omitempty"`
-
-	// Id The unique identifier for the contact which is given by Intercom.
-	//
-	// Example: 5ba682d23d7cf92bef87bfd4
-	Id *string `json:"id,omitempty"`
-
-	// IosAppName The name of the iOS app which the contact is using.
-	//
-	// Example: Intercom
-	IosAppName *string `json:"ios_app_name,omitempty"`
-
-	// IosAppVersion The version of the iOS app which the contact is using.
-	//
-	// Example: 5.0.0
-	IosAppVersion *string `json:"ios_app_version,omitempty"`
-
-	// IosDevice The iOS device which the contact is using.
-	//
-	// Example: iPhone 11
-	IosDevice *string `json:"ios_device,omitempty"`
-
-	// IosLastSeenAt (Unix timestamp in seconds) The last time the contact used the iOS app.
-	//
-	// Example: 1571672154
-	IosLastSeenAt *int `json:"ios_last_seen_at,omitempty"`
-
-	// IosOsVersion The version of iOS which the contact is using.
-	//
-	// Example: 13.3.1
-	IosOsVersion *string `json:"ios_os_version,omitempty"`
-
-	// IosSdkVersion The version of the iOS SDK which the contact is using.
-	//
-	// Example: 13.3.1
-	IosSdkVersion *string `json:"ios_sdk_version,omitempty"`
-
-	// LanguageOverride A preferred language setting for the contact, used by the Intercom Messenger even if their browser settings change.
-	//
-	// Example: en
-	LanguageOverride *string `json:"language_override,omitempty"`
-
-	// LastContactedAt (Unix timestamp in seconds) The time when the contact was last messaged.
-	//
-	// Example: 1571672154
-	LastContactedAt *int `json:"last_contacted_at,omitempty"`
-
-	// LastEmailClickedAt (Unix timestamp in seconds) The time when the contact last clicked a link in an email.
-	//
-	// Example: 1571672154
-	LastEmailClickedAt *int `json:"last_email_clicked_at,omitempty"`
-
-	// LastEmailOpenedAt (Unix timestamp in seconds) The time when the contact last opened an email.
-	//
-	// Example: 1571672154
-	LastEmailOpenedAt *int `json:"last_email_opened_at,omitempty"`
-
-	// LastRepliedAt (Unix timestamp in seconds) The time when the contact last messaged in.
-	//
-	// Example: 1571672154
-	LastRepliedAt *int `json:"last_replied_at,omitempty"`
-
-	// LastSeenAt (Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).
-	//
-	// Example: 1571672154
-	LastSeenAt *int `json:"last_seen_at,omitempty"`
-
-	// Location An object containing location meta data about a Intercom contact.
-	Location *ContactLocation `json:"location,omitempty"`
-
-	// MarkedEmailAsSpam Whether the contact has marked an email sent to them as spam.
-	//
-	// Example: true
-	MarkedEmailAsSpam *bool `json:"marked_email_as_spam,omitempty"`
-
-	// MergeHistory A list of contacts that were merged into this contact. Only included in the response when `include_merge_history=true` is passed as a query parameter. Only available for contacts with a `user` role.
-	MergeHistory *[]MergeHistoryItem `json:"merge_history,omitempty"`
-
-	// Name The contacts name.
-	//
-	// Example: John Doe
-	Name *string `json:"name,omitempty"`
-
-	// Notes An object containing notes meta data about the notes that a contact has. Up to 10 will be displayed here. Use the url to get more.
-	Notes *ContactNotes `json:"notes,omitempty"`
-
-	// Os The operating system which the contact is using.
-	//
-	// Example: Mac OS X
-	Os *string `json:"os,omitempty"`
-
-	// OwnerId The id of an admin that has been assigned account ownership of the contact.
-	//
-	// Example: 321
-	OwnerId *string `json:"owner_id,omitempty"`
-
-	// Phone The contacts phone.
-	//
-	// Example: +1123456789
-	Phone *string `json:"phone,omitempty"`
-
-	// Role The role of the contact.
-	//
-	// Example: user
-	Role *string `json:"role,omitempty"`
-
-	// SignedUpAt (Unix timestamp in seconds) The time specified for when a contact signed up.
-	//
-	// Example: 1571672154
-	SignedUpAt *int `json:"signed_up_at,omitempty"`
-
-	// SocialProfiles An object containing social profiles that a contact has.
-	SocialProfiles *ContactSocialProfiles `json:"social_profiles,omitempty"`
-
-	// Tags An object containing tags meta data about the tags that a contact has. Up to 10 will be displayed here. Use the url to get more.
-	Tags *ContactTags `json:"tags,omitempty"`
-
-	// Type The type of object.
-	//
-	// Example: contact
-	Type *string `json:"type,omitempty"`
-
-	// UnsubscribedFromEmails Whether the contact is unsubscribed from emails.
-	//
-	// Example: true
-	UnsubscribedFromEmails *bool `json:"unsubscribed_from_emails,omitempty"`
-
-	// UpdatedAt (Unix timestamp in seconds) The time when the contact was last updated.
-	//
-	// Example: 1571672154
-	UpdatedAt *int `json:"updated_at,omitempty"`
-
-	// WorkspaceId The id of the workspace which the contact belongs to.
-	//
-	// Example: ecahpwf5
-	WorkspaceId *string `json:"workspace_id,omitempty"`
+	// SkipNotifications Option to disable notifications when closing a conversation. Available from API version 2.15.
+	SkipNotifications *bool                        `json:"skip_notifications,omitempty"`
+	Type              CloseConversationRequestType `json:"type"`
 }
 
-// ContactCompanies An object with metadata about companies attached to a contact . Up to 10 will be displayed here. Use the url to get more.
-type ContactCompanies struct {
-	// Data An array of company data objects attached to the contact.
-	Data *[]CompanyData `json:"data,omitempty"`
+// CloseConversationRequestMessageType defines model for CloseConversationRequest.MessageType.
+type CloseConversationRequestMessageType string
 
-	// HasMore Whether there's more Addressable Objects to be viewed. If true, use the url to view all
-	//
-	// Example: true
-	HasMore *bool `json:"has_more,omitempty"`
-
-	// TotalCount Integer representing the total number of companies attached to this contact
-	//
-	// Example: 100
-	TotalCount *int `json:"total_count,omitempty"`
-
-	// Url Url to get more company resources for this contact
-	//
-	// Example: /contacts/5ba682d23d7cf92bef87bfd4/companies
-	Url *string `json:"url,omitempty"`
-}
-
-// ContactList Contacts are your users in Intercom.
-type ContactList struct {
-	// Data The list of contact objects
-	Data *[]Contact `json:"data,omitempty"`
-
-	// Pages Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data.
-	// A "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return the data in small chunks or "pages" as needed.
-	Pages *CursorPages `json:"pages,omitempty"`
-
-	// TotalCount A count of the total number of objects.
-	//
-	// Example: 100
-	TotalCount *int `json:"total_count,omitempty"`
-
-	// Type Always list
-	//
-	// Example: list
-	Type *ContactListType `json:"type,omitempty"`
-}
-
-// ContactListType Always list
-//
-// Example: list
-type ContactListType string
-
-// ContactLocation An object containing location meta data about a Intercom contact.
-type ContactLocation struct {
-	// City The city that the contact is located in
-	//
-	// Example: Dublin
-	City *string `json:"city,omitempty"`
-
-	// Country The country that the contact is located in
-	//
-	// Example: Ireland
-	Country *string `json:"country,omitempty"`
-
-	// Region The overal region that the contact is located in
-	//
-	// Example: Dublin
-	Region *string `json:"region,omitempty"`
-
-	// Type Always location
-	//
-	// Example: location
-	Type *string `json:"type,omitempty"`
-}
-
-// ContactNotes An object containing notes meta data about the notes that a contact has. Up to 10 will be displayed here. Use the url to get more.
-type ContactNotes struct {
-	// Data This object represents the notes attached to a contact.
-	Data *[]AddressableList `json:"data,omitempty"`
-
-	// HasMore Whether there's more Addressable Objects to be viewed. If true, use the url to view all
-	//
-	// Example: true
-	HasMore *bool `json:"has_more,omitempty"`
-
-	// TotalCount Int representing the total number of companyies attached to this contact
-	//
-	// Example: 100
-	TotalCount *int `json:"total_count,omitempty"`
-
-	// Url Url to get more company resources for this contact
-	//
-	// Example: /contacts/5ba682d23d7cf92bef87bfd4/notes
-	Url *string `json:"url,omitempty"`
-}
-
-// ContactReference reference to contact object
-type ContactReference struct {
-	// ExternalId The unique identifier for the contact which is provided by the Client.
-	//
-	// Example: 70
-	ExternalId *string `json:"external_id,omitempty"`
-
-	// Id The unique identifier for the contact which is given by Intercom.
-	//
-	// Example: 5ba682d23d7cf92bef87bfd4
-	Id *string `json:"id,omitempty"`
-
-	// Type always contact
-	//
-	// Example: contact
-	Type *ContactReferenceType `json:"type,omitempty"`
-}
-
-// ContactReferenceType always contact
-//
-// Example: contact
-type ContactReferenceType string
+// CloseConversationRequestType defines model for CloseConversationRequest.Type.
+type CloseConversationRequestType string
 
 // ContactReplyBaseRequest defines model for contact_reply_base_request.
 type ContactReplyBaseRequest struct {
 	// AttachmentUrls A list of image URLs that will be added as attachments. You can include up to 10 URLs.
 	AttachmentUrls *[]string `json:"attachment_urls,omitempty"`
 
-	// Body The text body of the comment.
-	Body string `json:"body"`
+	// Body The text body of the comment. Required unless the reply includes attachments. Always required when replying to a ticket.
+	Body *string `json:"body,omitempty"`
 
 	// CreatedAt The time the reply was created. If not provided, the current time will be used.
-	//
-	// Example: 1590000000
 	CreatedAt   *int                               `json:"created_at,omitempty"`
 	MessageType ContactReplyBaseRequestMessageType `json:"message_type"`
 
@@ -1824,12 +711,10 @@ type ContactReplyEmailRequest struct {
 	// AttachmentUrls A list of image URLs that will be added as attachments. You can include up to 10 URLs.
 	AttachmentUrls *[]string `json:"attachment_urls,omitempty"`
 
-	// Body The text body of the comment.
-	Body string `json:"body"`
+	// Body The text body of the comment. Required unless the reply includes attachments. Always required when replying to a ticket.
+	Body *string `json:"body,omitempty"`
 
 	// CreatedAt The time the reply was created. If not provided, the current time will be used.
-	//
-	// Example: 1590000000
 	CreatedAt *int `json:"created_at,omitempty"`
 
 	// Email The email you have defined for the user.
@@ -1861,12 +746,10 @@ type ContactReplyIntercomUserIdRequest struct {
 	// AttachmentUrls A list of image URLs that will be added as attachments. You can include up to 10 URLs.
 	AttachmentUrls *[]string `json:"attachment_urls,omitempty"`
 
-	// Body The text body of the comment.
-	Body string `json:"body"`
+	// Body The text body of the comment. Required unless the reply includes attachments. Always required when replying to a ticket.
+	Body *string `json:"body,omitempty"`
 
 	// CreatedAt The time the reply was created. If not provided, the current time will be used.
-	//
-	// Example: 1590000000
 	CreatedAt *int `json:"created_at,omitempty"`
 
 	// IntercomUserId The identifier for the contact as given by Intercom.
@@ -1898,12 +781,10 @@ type ContactReplyUserIdRequest struct {
 	// AttachmentUrls A list of image URLs that will be added as attachments. You can include up to 10 URLs.
 	AttachmentUrls *[]string `json:"attachment_urls,omitempty"`
 
-	// Body The text body of the comment.
-	Body string `json:"body"`
+	// Body The text body of the comment. Required unless the reply includes attachments. Always required when replying to a ticket.
+	Body *string `json:"body,omitempty"`
 
 	// CreatedAt The time the reply was created. If not provided, the current time will be used.
-	//
-	// Example: 1590000000
 	CreatedAt   *int                                 `json:"created_at,omitempty"`
 	MessageType ContactReplyUserIdRequestMessageType `json:"message_type"`
 
@@ -1927,1146 +808,90 @@ type ContactReplyUserIdRequestMessageType string
 // ContactReplyUserIdRequestType defines model for ContactReplyUserIdRequest.Type.
 type ContactReplyUserIdRequestType string
 
-// ContactSocialProfiles An object containing social profiles that a contact has.
-type ContactSocialProfiles struct {
-	// Data A list of social profiles objects associated with the contact.
-	Data *[]SocialProfile `json:"data,omitempty"`
+// ContactSearchRequest Search for contacts using Intercom's Search API.
+type ContactSearchRequest struct {
+	Pagination *StartingAfterPaging       `json:"pagination,omitempty"`
+	Query      ContactSearchRequest_Query `json:"query"`
+
+	// Sort An optional object to sort the results by.
+	Sort *struct {
+		// Field The field to sort the results on.
+		Field *string `json:"field,omitempty"`
+
+		// Order The order to sort the results in. Defaults to `descending` when omitted. Values other than `ascending` or `descending` return a `400` error with code `invalid_sort_order`.
+		Order *ContactSearchRequestSortOrder `json:"order,omitempty"`
+	} `json:"sort,omitempty"`
 }
 
-// ContactTags An object containing tags meta data about the tags that a contact has. Up to 10 will be displayed here. Use the url to get more.
-type ContactTags struct {
-	// Data This object represents the tags attached to a contact.
-	Data *[]AddressableList `json:"data,omitempty"`
-
-	// HasMore Whether there's more Addressable Objects to be viewed. If true, use the url to view all
-	//
-	// Example: true
-	HasMore *bool `json:"has_more,omitempty"`
-
-	// TotalCount Int representing the total number of tags attached to this contact
-	//
-	// Example: 100
-	TotalCount *int `json:"total_count,omitempty"`
-
-	// Url url to get more tag resources for this contact
-	//
-	// Example: /contacts/5ba682d23d7cf92bef87bfd4/tags
-	Url *string `json:"url,omitempty"`
+// ContactSearchRequest_Query defines model for ContactSearchRequest.Query.
+type ContactSearchRequest_Query struct {
+	union json.RawMessage
 }
 
-// ContentSource The content source used by AI Agent in the conversation.
-type ContentSource struct {
-	// ContentType The type of the content source.
-	//
-	// Example: content_snippet
-	ContentType *ContentSourceContentType `json:"content_type,omitempty"`
-
-	// Locale The ISO 639 language code of the content source.
-	//
-	// Example: en
-	Locale *string `json:"locale,omitempty"`
-
-	// Title The title of the content source.
-	//
-	// Example: My internal content snippet
-	Title *string `json:"title,omitempty"`
-
-	// Url The internal URL linking to the content source for teammates.
-	//
-	// Example: /fin-ai-agent/content?content=content_snippet&id=3234924
-	Url *string `json:"url,omitempty"`
-}
-
-// ContentSourceContentType The type of the content source.
-//
-// Example: content_snippet
-type ContentSourceContentType string
-
-// ContentSourcesList defines model for content_sources_list.
-type ContentSourcesList struct {
-	// ContentSources The content sources used by AI Agent in the conversation.
-	ContentSources *[]ContentSource `json:"content_sources,omitempty"`
-
-	// TotalCount The total number of content sources used by AI Agent in the conversation.
-	//
-	// Example: 1
-	TotalCount *int `json:"total_count,omitempty"`
-
-	// Type Example: content_source.list
-	Type *ContentSourcesListType `json:"type,omitempty"`
-}
-
-// ContentSourcesListType Example: content_source.list
-type ContentSourcesListType string
-
-// Conversation Conversations are how you can communicate with users in Intercom. They are created when a contact replies to an outbound message, or when one admin directly sends a message to a single contact.
-type Conversation struct {
-	// AdminAssigneeId The id of the admin assigned to the conversation. If it's not assigned to an admin it will return 0.
-	//
-	// Example: 0
-	AdminAssigneeId *int `json:"admin_assignee_id,omitempty"`
-
-	// AiAgent Data related to AI Agent involvement in the conversation.
-	AiAgent *AiAgent `json:"ai_agent,omitempty"`
-
-	// AiAgentParticipated Indicates whether the AI Agent participated in the conversation.
-	//
-	// Example: true
-	AiAgentParticipated *bool `json:"ai_agent_participated,omitempty"`
-
-	// Channel The channel through which the conversation was initiated and its current channel.
-	Channel *ConversationChannel `json:"channel,omitempty"`
-
-	// Company Companies allow you to represent organizations using your product. Each company will have its own description and be associated with contacts. You can fetch, create, update and list companies.
-	Company *Company `json:"company,omitempty"`
-
-	// Contacts The list of contacts (users or leads) involved in this conversation. This will only contain one customer unless more were added via the group conversation feature.
-	Contacts *ConversationContacts `json:"contacts,omitempty"`
-
-	// ConversationParts A list of Conversation Part objects for each part message in the conversation. This is only returned when Retrieving a Conversation, and ignored when Listing all Conversations. There is a limit of 500 parts.
-	ConversationParts *ConversationParts `json:"conversation_parts,omitempty"`
-
-	// ConversationRating The Conversation Rating object which contains information on the rating and/or remark added by a Contact and the Admin assigned to the conversation.
-	ConversationRating *ConversationRating `json:"conversation_rating,omitempty"`
-
-	// CreatedAt The time the conversation was created.
-	//
-	// Example: 1663597223
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// CustomAttributes An object containing the different custom attributes associated to the conversation as key-value pairs. For relationship attributes the value will be a list of custom object instance models. System-defined attributes such as "CX Score rating" and "CX Score explanation" may also be included.
-	//
-	// Example: {"CX Score explanation":"The conversation was resolved quickly and the customer expressed satisfaction with the outcome.","CX Score rating":4,"end_date_timestamp":1677923174,"monthly_spend":155.5,"paid_subscriber":true,"start_date_iso8601":"2023-03-04T09:46:14Z","team_mates":9}
-	CustomAttributes *CustomAttributes `json:"custom_attributes,omitempty"`
-
-	// ExternalReferences References linking this conversation to records in an external helpdesk or CRM system. Populated for Fin Standalone workspaces synced from an external platform; an empty array otherwise. Sorted alphabetically by `type` and capped at 20 entries.
-	//
-	// Example: [{"id":"3633338","type":"zendesk_ticket"},{"id":"abc-def-uuid","type":"zendesk_sunshine_conversation"}]
-	ExternalReferences *[]ConversationExternalReference `json:"external_references,omitempty"`
-
-	// FirstContactReply An object containing information on the first users message. For a contact initiated message this will represent the users original message.
-	FirstContactReply *ConversationFirstContactReply `json:"first_contact_reply,omitempty"`
-
-	// Id The id representing the conversation.
-	//
-	// Example: 1295
-	Id *string `json:"id,omitempty"`
-
-	// LinkedObjects An object containing metadata about linked conversations and linked tickets. Up to 1000 can be returned.
-	LinkedObjects *LinkedObjectList `json:"linked_objects,omitempty"`
-
-	// MonitorEvaluations QA monitor evaluations that flagged this conversation. Only included when `include_monitors=true` is passed as a query parameter.
-	MonitorEvaluations *[]ConversationMonitorEvaluation `json:"monitor_evaluations,omitempty"`
-
-	// Open Indicates whether a conversation is open (true) or closed (false).
-	//
-	// Example: true
-	Open *bool `json:"open,omitempty"`
-
-	// Priority The priority level of the conversation. Returns one of none, low, medium, high, or urgent.
-	//
-	// Example: high
-	Priority *ConversationPriority `json:"priority,omitempty"`
-
-	// Read Indicates whether a conversation has been read.
-	//
-	// Example: true
-	Read *bool `json:"read,omitempty"`
-
-	// SalesAgent Data related to Sales Agent involvement in the conversation.
-	SalesAgent *SalesAgent `json:"sales_agent,omitempty"`
-
-	// SalesAgentParticipated Indicates whether the Sales Agent participated in the conversation.
-	//
-	// Example: false
-	SalesAgentParticipated *bool `json:"sales_agent_participated,omitempty"`
-
-	// Scorecards QA scorecard results for this conversation. Only included when `include_scorecards=true` is passed as a query parameter.
-	Scorecards *[]ConversationScorecard `json:"scorecards,omitempty"`
-
-	// SlaApplied The SLA Applied object contains the details for which SLA has been applied to this conversation.
-	// Important: if there are any canceled sla_events for the conversation - meaning an SLA has been manually removed from a conversation, the sla_status will always be returned as null.
-	SlaApplied *SlaApplied `json:"sla_applied,omitempty"`
-
-	// SnoozedUntil If set this is the time in the future when this conversation will be marked as open. i.e. it will be in a snoozed state until this time. i.e. it will be in a snoozed state until this time.
-	//
-	// Example: 1663597260
-	SnoozedUntil *int `json:"snoozed_until,omitempty"`
-
-	// Source The type of the conversation part that started this conversation. Can be Contact, Admin, Campaign, Automated or Operator initiated.
-	Source *ConversationSource `json:"source,omitempty"`
-
-	// State Can be set to "open", "closed" or "snoozed".
-	//
-	// Example: open
-	State *ConversationState `json:"state,omitempty"`
-
-	// Statistics A Statistics object containing all information required for reporting, with timestamps and calculated metrics.
-	Statistics *ConversationStatistics `json:"statistics,omitempty"`
-
-	// Tags A list of tags objects associated with a conversation
-	Tags *Tags `json:"tags,omitempty"`
-
-	// TeamAssigneeId The id of the team assigned to the conversation. If it's not assigned to a team it will return 0.
-	//
-	// Example: 5017691
-	TeamAssigneeId *int `json:"team_assignee_id,omitempty"`
-
-	// Teammates The list of teammates who participated in the conversation (wrote at least one conversation part).
-	Teammates *ConversationTeammates `json:"teammates,omitempty"`
-
-	// Title The title given to the conversation.
-	//
-	// Example: Conversation Title
-	Title *string `json:"title,omitempty"`
-
-	// Type Always conversation.
-	//
-	// Example: conversation
-	Type *string `json:"type,omitempty"`
-
-	// UpdatedAt The last time the conversation was updated.
-	//
-	// Example: 1663597260
-	UpdatedAt *int `json:"updated_at,omitempty"`
-
-	// WaitingSince The last time a Contact responded to an Admin. In other words, the time a customer started waiting for a response. Set to null if last reply is from an Admin.
-	//
-	// Example: 1663597260
-	WaitingSince *int `json:"waiting_since,omitempty"`
-}
-
-// ConversationPriority The priority level of the conversation. Returns one of none, low, medium, high, or urgent.
-//
-// Example: high
-type ConversationPriority string
-
-// ConversationState Can be set to "open", "closed" or "snoozed".
-//
-// Example: open
-type ConversationState string
+// ContactSearchRequestSortOrder The order to sort the results in. Defaults to `descending` when omitted. Values other than `ascending` or `descending` return a `400` error with code `invalid_sort_order`.
+type ContactSearchRequestSortOrder string
 
 // ConversationAttachmentFiles Properties of the attachment files in a conversation part
 type ConversationAttachmentFiles struct {
 	// ContentType The content type of the file
-	//
-	// Example: application/json
 	ContentType *string `json:"content_type,omitempty"`
 
 	// Data The base64 encoded file data.
-	//
-	// Example: ewogICJ0ZXN0IjogMQp9
 	Data *string `json:"data,omitempty"`
 
 	// Name The name of the file.
-	//
-	// Example: test.json
 	Name *string `json:"name,omitempty"`
-}
-
-// ConversationAttributeUpdatedByAdmin Contains details about Custom Data Attributes (CDAs) that were modified by an admin (operator) for conversation part type <code>conversation_attribute_updated_by_admin</code>.
-type ConversationAttributeUpdatedByAdmin struct {
-	Attribute *struct {
-		// Name Name of the CDA updated
-		//
-		// Example: jira_issue_key
-		Name *string `json:"name,omitempty"`
-	} `json:"attribute,omitempty"`
-	Value *struct {
-		// Name Current value of the CDA updated
-		//
-		// Example: PROJ-007
-		Name *string `json:"name,omitempty"`
-
-		// Previous Previous value of the CDA
-		//
-		// Example: PROJ-006
-		Previous *string `json:"previous,omitempty"`
-	} `json:"value,omitempty"`
-}
-
-// ConversationAttributeUpdatedByUser Contains details about Custom Data Attributes (CDAs) that were modified by a user for conversation part type <code>conversation_attribute_updated_by_user</code>.
-type ConversationAttributeUpdatedByUser struct {
-	Attribute *struct {
-		// Name Name of the CDA updated
-		//
-		// Example: Priority
-		Name *string `json:"name,omitempty"`
-	} `json:"attribute,omitempty"`
-	Value *struct {
-		// Name Current value of the CDA updated
-		//
-		// Example: High
-		Name *string `json:"name,omitempty"`
-
-		// Previous Previous value of the CDA (null for older events)
-		//
-		// Example: Medium
-		Previous *string `json:"previous,omitempty"`
-	} `json:"value,omitempty"`
-}
-
-// ConversationAttributeUpdatedByWorkflow Contains details about the workflow that was triggered and any Custom Data Attributes (CDAs) that were modified during the workflow execution for conversation part type <code>conversation_attribute_updated_by_workflow</code>.
-type ConversationAttributeUpdatedByWorkflow struct {
-	Attribute *struct {
-		// Name Name of the CDA updated
-		//
-		// Example: flight_category
-		Name *string `json:"name,omitempty"`
-	} `json:"attribute,omitempty"`
-	Value *struct {
-		// Name Value of the CDA updated
-		//
-		// Example: vip_status
-		Name *string `json:"name,omitempty"`
-	} `json:"value,omitempty"`
-	Workflow *struct {
-		// Name Name of the workflow
-		//
-		// Example: Workflow 1
-		Name *string `json:"name,omitempty"`
-	} `json:"workflow,omitempty"`
-}
-
-// ConversationChannel The channel through which a conversation was originally initiated and its current channel.
-type ConversationChannel struct {
-	// Current The current channel of the conversation. May differ from `initial` if the conversation was migrated between channels. Returns `null` if channel data is unavailable.
-	//
-	// Example: messenger
-	Current *string `json:"current,omitempty"`
-
-	// Initial The channel through which the conversation was originally initiated. Possible values include `messenger`, `zendesk_sunshine`, `zendesk_ticket`, `twitter`, `email`. Returns `null` if channel data is unavailable.
-	//
-	// Example: messenger
-	Initial *string `json:"initial,omitempty"`
-}
-
-// ConversationContacts The list of contacts (users or leads) involved in this conversation. This will only contain one customer unless more were added via the group conversation feature.
-type ConversationContacts struct {
-	// Contacts The list of contacts (users or leads) involved in this conversation. This will only contain one customer unless more were added via the group conversation feature.
-	Contacts *[]ContactReference `json:"contacts,omitempty"`
-
-	// Type Example: contact.list
-	Type *ConversationContactsType `json:"type,omitempty"`
-}
-
-// ConversationContactsType Example: contact.list
-type ConversationContactsType string
-
-// ConversationExternalReference A reference linking a conversation to a record in an external helpdesk or CRM system, surfaced for Fin Standalone workspaces.
-type ConversationExternalReference struct {
-	// Id The identifier of the record in the external system. Always serialized as a string, since some external IDs exceed 32-bit integer range.
-	//
-	// Example: 3633338
-	Id *string `json:"id,omitempty"`
-
-	// Type The type of external system the reference points to. Possible values include `zendesk_ticket`, `zendesk_sunshine_conversation`, `salesforce_case`, `salesforce_in_app_message_conversation`, `freshdesk_ticket`, `freshchat_conversation`, `hubspot_conversation`, `custom_helpdesk_conversation`, `api_conversation`.
-	//
-	// Example: zendesk_ticket
-	Type *string `json:"type,omitempty"`
-}
-
-// ConversationFirstContactReply An object containing information on the first users message. For a contact initiated message this will represent the users original message.
-type ConversationFirstContactReply struct {
-	// CreatedAt Example: 1663597223
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// Type Example: conversation
-	Type *string `json:"type,omitempty"`
-
-	// Url Example: https://developers.intercom.com/
-	Url *string `json:"url,omitempty"`
-}
-
-// ConversationList Conversations are how you can communicate with users in Intercom. They are created when a contact replies to an outbound message, or when one admin directly sends a message to a single contact.
-type ConversationList struct {
-	// Conversations The list of conversation objects
-	Conversations *[]ConversationListItem `json:"conversations,omitempty"`
-
-	// Pages Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data.
-	// A "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return the data in small chunks or "pages" as needed.
-	Pages *CursorPages `json:"pages,omitempty"`
-
-	// TotalCount A count of the total number of objects.
-	//
-	// Example: 12345
-	TotalCount *int `json:"total_count,omitempty"`
-
-	// Type Always conversation.list
-	//
-	// Example: conversation.list
-	Type *ConversationListType `json:"type,omitempty"`
-}
-
-// ConversationListType Always conversation.list
-//
-// Example: conversation.list
-type ConversationListType string
-
-// ConversationListItem The data returned about your conversations when you list or search them.
-type ConversationListItem struct {
-	// AdminAssigneeId The id of the admin assigned to the conversation. If it's not assigned to an admin it will return 0.
-	//
-	// Example: 0
-	AdminAssigneeId *int `json:"admin_assignee_id,omitempty"`
-
-	// AiAgent Data related to AI Agent involvement in the conversation.
-	AiAgent *AiAgent `json:"ai_agent,omitempty"`
-
-	// AiAgentParticipated Indicates whether the AI Agent participated in the conversation.
-	//
-	// Example: true
-	AiAgentParticipated *bool `json:"ai_agent_participated,omitempty"`
-
-	// Channel The channel through which the conversation was initiated and its current channel.
-	Channel *ConversationChannel `json:"channel,omitempty"`
-
-	// Company Companies allow you to represent organizations using your product. Each company will have its own description and be associated with contacts. You can fetch, create, update and list companies.
-	Company *Company `json:"company,omitempty"`
-
-	// Contacts The list of contacts (users or leads) involved in this conversation. This will only contain one customer unless more were added via the group conversation feature.
-	Contacts *ConversationContacts `json:"contacts,omitempty"`
-
-	// ConversationRating The Conversation Rating object which contains information on the rating and/or remark added by a Contact and the Admin assigned to the conversation.
-	ConversationRating *ConversationRating `json:"conversation_rating,omitempty"`
-
-	// CreatedAt The time the conversation was created.
-	//
-	// Example: 1663597223
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// CustomAttributes An object containing the different custom attributes associated to the conversation as key-value pairs. For relationship attributes the value will be a list of custom object instance models. System-defined attributes such as "CX Score rating" and "CX Score explanation" may also be included.
-	//
-	// Example: {"CX Score explanation":"The conversation was resolved quickly and the customer expressed satisfaction with the outcome.","CX Score rating":4,"end_date_timestamp":1677923174,"monthly_spend":155.5,"paid_subscriber":true,"start_date_iso8601":"2023-03-04T09:46:14Z","team_mates":9}
-	CustomAttributes *CustomAttributes `json:"custom_attributes,omitempty"`
-
-	// ExternalReferences References linking this conversation to records in an external helpdesk or CRM system. Populated for Fin Standalone workspaces synced from an external platform; an empty array otherwise. Sorted alphabetically by `type` and capped at 20 entries.
-	//
-	// Example: [{"id":"3633338","type":"zendesk_ticket"},{"id":"abc-def-uuid","type":"zendesk_sunshine_conversation"}]
-	ExternalReferences *[]ConversationExternalReference `json:"external_references,omitempty"`
-
-	// FirstContactReply An object containing information on the first users message. For a contact initiated message this will represent the users original message.
-	FirstContactReply *ConversationFirstContactReply `json:"first_contact_reply,omitempty"`
-
-	// Id The id representing the conversation.
-	//
-	// Example: 1295
-	Id *string `json:"id,omitempty"`
-
-	// LinkedObjects An object containing metadata about linked conversations and linked tickets. Up to 1000 can be returned.
-	LinkedObjects *LinkedObjectList `json:"linked_objects,omitempty"`
-
-	// MonitorEvaluations QA monitor evaluations that flagged this conversation. Only included when `include_monitors=true` is passed as a query parameter.
-	MonitorEvaluations *[]ConversationMonitorEvaluation `json:"monitor_evaluations,omitempty"`
-
-	// Open Indicates whether a conversation is open (true) or closed (false).
-	//
-	// Example: true
-	Open *bool `json:"open,omitempty"`
-
-	// Priority The priority level of the conversation. Returns one of none, low, medium, high, or urgent.
-	//
-	// Example: high
-	Priority *ConversationListItemPriority `json:"priority,omitempty"`
-
-	// Read Indicates whether a conversation has been read.
-	//
-	// Example: true
-	Read *bool `json:"read,omitempty"`
-
-	// SalesAgent Data related to Sales Agent involvement in the conversation.
-	SalesAgent *SalesAgent `json:"sales_agent,omitempty"`
-
-	// SalesAgentParticipated Indicates whether the Sales Agent participated in the conversation.
-	//
-	// Example: false
-	SalesAgentParticipated *bool `json:"sales_agent_participated,omitempty"`
-
-	// Scorecards QA scorecard results for this conversation. Only included when `include_scorecards=true` is passed as a query parameter.
-	Scorecards *[]ConversationScorecard `json:"scorecards,omitempty"`
-
-	// SlaApplied The SLA Applied object contains the details for which SLA has been applied to this conversation.
-	// Important: if there are any canceled sla_events for the conversation - meaning an SLA has been manually removed from a conversation, the sla_status will always be returned as null.
-	SlaApplied *SlaApplied `json:"sla_applied,omitempty"`
-
-	// SnoozedUntil If set this is the time in the future when this conversation will be marked as open. i.e. it will be in a snoozed state until this time. i.e. it will be in a snoozed state until this time.
-	//
-	// Example: 1663597260
-	SnoozedUntil *int `json:"snoozed_until,omitempty"`
-
-	// Source The type of the conversation part that started this conversation. Can be Contact, Admin, Campaign, Automated or Operator initiated.
-	Source *ConversationSource `json:"source,omitempty"`
-
-	// State Can be set to "open", "closed" or "snoozed".
-	//
-	// Example: open
-	State *ConversationListItemState `json:"state,omitempty"`
-
-	// Statistics A Statistics object containing all information required for reporting, with timestamps and calculated metrics.
-	Statistics *ConversationStatistics `json:"statistics,omitempty"`
-
-	// Tags A list of tags objects associated with a conversation
-	Tags *Tags `json:"tags,omitempty"`
-
-	// TeamAssigneeId The id of the team assigned to the conversation. If it's not assigned to a team it will return 0.
-	//
-	// Example: 5017691
-	TeamAssigneeId *int `json:"team_assignee_id,omitempty"`
-
-	// Teammates The list of teammates who participated in the conversation (wrote at least one conversation part).
-	Teammates *ConversationTeammates `json:"teammates,omitempty"`
-
-	// Title The title given to the conversation.
-	//
-	// Example: Conversation Title
-	Title *string `json:"title,omitempty"`
-
-	// Type Always conversation.
-	//
-	// Example: conversation
-	Type *string `json:"type,omitempty"`
-
-	// UpdatedAt The last time the conversation was updated.
-	//
-	// Example: 1663597260
-	UpdatedAt *int `json:"updated_at,omitempty"`
-
-	// WaitingSince The last time a Contact responded to an Admin. In other words, the time a customer started waiting for a response. Set to null if last reply is from an Admin.
-	//
-	// Example: 1663597260
-	WaitingSince *int `json:"waiting_since,omitempty"`
-}
-
-// ConversationListItemPriority The priority level of the conversation. Returns one of none, low, medium, high, or urgent.
-//
-// Example: high
-type ConversationListItemPriority string
-
-// ConversationListItemState Can be set to "open", "closed" or "snoozed".
-//
-// Example: open
-type ConversationListItemState string
-
-// ConversationMonitorEvaluation A QA monitor evaluation that flagged this conversation. Returned in the `monitor_evaluations` array on conversation responses when `include_monitors=true` is passed.
-type ConversationMonitorEvaluation struct {
-	// EvaluatedAt The time the monitor evaluated this conversation. Null in the rare case the underlying record's timestamp is not yet set.
-	//
-	// Example: 1719493065
-	EvaluatedAt *int `json:"evaluated_at,omitempty"`
-
-	// Explanation The reasoning provided by the monitor for its result. May be null if no reasoning was generated.
-	//
-	// Example: The customer mentioned wanting a refund without resolution.
-	Explanation *string `json:"explanation,omitempty"`
-
-	// MonitorId The unique identifier of the monitor that produced this evaluation.
-	//
-	// Example: 12345
-	MonitorId *string `json:"monitor_id,omitempty"`
-
-	// MonitorName The name of the monitor at the time of evaluation. Null if the monitor has since been deleted.
-	//
-	// Example: Customer complaint handling
-	MonitorName *string `json:"monitor_name,omitempty"`
-
-	// MonitorType The type of the monitor. Null if the monitor has since been deleted.
-	//
-	// Example: prompt
-	MonitorType *string `json:"monitor_type,omitempty"`
-
-	// Result The evaluation outcome reported by the monitor.
-	//
-	// Example: flagged
-	Result *string `json:"result,omitempty"`
-}
-
-// ConversationPart A Conversation Part represents a message in the conversation.
-type ConversationPart struct {
-	// AppPackageCode The app package code if this part was created via API. null if the part was not created via API.
-	//
-	// Example: test-integration
-	AppPackageCode *string `json:"app_package_code,omitempty"`
-
-	// AssignedTo reference to another object
-	AssignedTo *Reference `json:"assigned_to,omitempty"`
-
-	// Attachments A list of attachments for the part.
-	Attachments *[]PartAttachment `json:"attachments,omitempty"`
-
-	// Author The object who initiated the conversation, which can be a Contact, Admin or Team. Bots and campaigns send messages on behalf of Admins or Teams. For Twitter, this will be blank.
-	Author *ConversationPartAuthor `json:"author,omitempty"`
-
-	// Body The message body, which may contain HTML. For Twitter, this will show a generic message regarding why the body is obscured. In webhook payloads for API version 2.15+, this field returns plain text.
-	//
-	// Example: <p>Okay!</p>
-	Body *string `json:"body,omitempty"`
-
-	// CreatedAt The time the conversation part was created.
-	//
-	// Example: 1663597223
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// EmailMessageMetadata Contains metadata if the message was sent as an email
-	EmailMessageMetadata *EmailMessageMetadata `json:"email_message_metadata,omitempty"`
-	EventDetails         *EventDetails         `json:"event_details,omitempty"`
-
-	// ExternalId The external id of the conversation part
-	//
-	// Example: abcd1234
-	ExternalId *string `json:"external_id,omitempty"`
-
-	// Id The id representing the conversation part.
-	//
-	// Example: 3
-	Id *string `json:"id,omitempty"`
-
-	// Metadata Metadata for a conversation part
-	Metadata *ConversationPartMetadata `json:"metadata,omitempty"`
-
-	// NotifiedAt The time the user was notified with the conversation part.
-	//
-	// Example: 1663597260
-	NotifiedAt *int `json:"notified_at,omitempty"`
-
-	// PartType The type of conversation part.
-	//
-	// Example: comment
-	PartType *string `json:"part_type,omitempty"`
-
-	// Redacted Whether or not the conversation part has been redacted.
-	//
-	// Example: false
-	Redacted *bool `json:"redacted,omitempty"`
-
-	// State Indicates the current state of conversation when the conversation part was created.
-	//
-	// Example: open
-	State *ConversationPartState `json:"state,omitempty"`
-
-	// Tags A list of tags objects associated with the conversation part.
-	Tags *[]TagBasic `json:"tags,omitempty"`
-
-	// Type Always conversation_part
-	//
-	// Example: conversation_part
-	Type *string `json:"type,omitempty"`
-
-	// UpdatedAt The last time the conversation part was updated.
-	//
-	// Example: 1663597260
-	UpdatedAt *int `json:"updated_at,omitempty"`
-}
-
-// ConversationPartState Indicates the current state of conversation when the conversation part was created.
-//
-// Example: open
-type ConversationPartState string
-
-// ConversationPartAuthor The object who initiated the conversation, which can be a Contact, Admin or Team. Bots and campaigns send messages on behalf of Admins or Teams. For Twitter, this will be blank.
-type ConversationPartAuthor struct {
-	// Email The email of the author
-	//
-	// Example: operator+abcd1234@intercom.io
-	Email *openapi_types.Email `json:"email,omitempty"`
-
-	// FromAiAgent If this conversation part was sent by the AI Agent
-	//
-	// Example: true
-	FromAiAgent *bool `json:"from_ai_agent,omitempty"`
-
-	// Id The id of the author
-	//
-	// Example: 274
-	Id *string `json:"id,omitempty"`
-
-	// IsAiAnswer If this conversation part body was generated by the AI Agent
-	//
-	// Example: false
-	IsAiAnswer *bool `json:"is_ai_answer,omitempty"`
-
-	// Name The name of the author
-	//
-	// Example: Operator
-	Name *string `json:"name,omitempty"`
-
-	// Type The type of the author
-	//
-	// Example: admin
-	Type *string `json:"type,omitempty"`
-}
-
-// ConversationPartMetadata Metadata for a conversation part
-type ConversationPartMetadata struct {
-	// QuickReplyOptions The quick reply options sent by the Admin or bot, presented in this conversation part.
-	QuickReplyOptions *[]struct {
-		// Text The text to display in this quick reply option.
-		Text string `json:"text"`
-
-		// Translations The translations for the quick reply option.
-		//
-		// Example: {"en":"Hello","fr":"Bonjour"}
-		Translations *map[string]interface{} `json:"translations,omitempty"`
-
-		// Uuid A unique identifier for this quick reply option. This value will be available within the metadata of the comment conversation part that is created when a user clicks on this reply option.
-		Uuid openapi_types.UUID `json:"uuid"`
-	} `json:"quick_reply_options,omitempty"`
-
-	// QuickReplyUuid The unique identifier for the quick reply option that was clicked by the end user.
-	//
-	// Example: 123e4567-e89b-12d3-a456-426614174000
-	QuickReplyUuid *openapi_types.UUID `json:"quick_reply_uuid,omitempty"`
-}
-
-// ConversationParts A list of Conversation Part objects for each part message in the conversation. This is only returned when Retrieving a Conversation, and ignored when Listing all Conversations. There is a limit of 500 parts.
-type ConversationParts struct {
-	// ConversationParts A list of Conversation Part objects for each part message in the conversation. This is only returned when Retrieving a Conversation, and ignored when Listing all Conversations. There is a limit of 500 parts.
-	ConversationParts *[]ConversationPart `json:"conversation_parts,omitempty"`
-
-	// TotalCount Example: 1
-	TotalCount *int `json:"total_count,omitempty"`
-
-	// Type Example: conversation_part.list
-	Type *ConversationPartsType `json:"type,omitempty"`
-}
-
-// ConversationPartsType Example: conversation_part.list
-type ConversationPartsType string
-
-// ConversationRating The Conversation Rating object which contains information on the rating and/or remark added by a Contact and the Admin assigned to the conversation.
-type ConversationRating struct {
-	// Contact reference to contact object
-	Contact *ContactReference `json:"contact,omitempty"`
-
-	// CreatedAt The time the rating was requested in the conversation being rated.
-	//
-	// Example: 1671028894
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// Rating The rating, between 1 and 5, for the conversation.
-	//
-	// Example: 5
-	Rating *int `json:"rating,omitempty"`
-
-	// Remark An optional field to add a remark to correspond to the number rating
-	//
-	// Example:
-	Remark *string `json:"remark,omitempty"`
-
-	// Teammate reference to another object
-	Teammate *Reference `json:"teammate,omitempty"`
-
-	// UpdatedAt The time the rating was last updated.
-	//
-	// Example: 1671028894
-	UpdatedAt *int `json:"updated_at,omitempty"`
-}
-
-// ConversationResponseTime Details of first response time of assigned team in seconds.
-type ConversationResponseTime struct {
-	// ResponseTime First response time of assigned team in seconds.
-	//
-	// Example: 2310
-	ResponseTime *int `json:"response_time,omitempty"`
-
-	// TeamId Id of the assigned team.
-	//
-	// Example: 100
-	TeamId *int `json:"team_id,omitempty"`
-
-	// TeamName Name of the assigned Team, null if team does not exist, Unassigned if no team is assigned.
-	//
-	// Example: Team One
-	TeamName *string `json:"team_name,omitempty"`
-}
-
-// ConversationScorecard A QA scorecard result for this conversation. Returned in the `scorecards` array on conversation responses when `include_scorecards=true` is passed.
-type ConversationScorecard struct {
-	// AiScore The numeric score produced by AI evaluation, if applicable. Null when not AI-scored.
-	//
-	// Example: 0.9
-	AiScore *float32 `json:"ai_score,omitempty"`
-
-	// EvaluatedAt The time the scorecard was last evaluated. Null in the rare case the underlying record's timestamp is not yet set.
-	//
-	// Example: 1719493065
-	EvaluatedAt *int `json:"evaluated_at,omitempty"`
-
-	// Evaluators Per-evaluator results within this scorecard.
-	Evaluators *[]ConversationScorecardEvaluator `json:"evaluators,omitempty"`
-
-	// Name The name of the scorecard.
-	//
-	// Example: Standard QA Review
-	Name *string `json:"name,omitempty"`
-
-	// Passed Whether the conversation passed the scorecard. Null when the scorecard has not been scored.
-	//
-	// Example: true
-	Passed *bool `json:"passed,omitempty"`
-
-	// ReviewedTeammate The teammate (or AI agent) whose handling of the conversation was reviewed by this scorecard.
-	ReviewedTeammate *ConversationScorecardReviewedTeammate `json:"reviewed_teammate,omitempty"`
-
-	// Score The numeric score for the scorecard. Null when the scorecard has not been scored.
-	//
-	// Example: 0.85
-	Score *float32 `json:"score,omitempty"`
-
-	// ScorecardId The unique identifier of the scorecard definition.
-	//
-	// Example: 67890
-	ScorecardId *string `json:"scorecard_id,omitempty"`
-
-	// ScorecardType The type of scorecard.
-	//
-	// Example: human
-	ScorecardType *string `json:"scorecard_type,omitempty"`
-
-	// ScorecardVersionId The unique identifier of the specific scorecard version that produced this result.
-	//
-	// Example: 67891
-	ScorecardVersionId *string `json:"scorecard_version_id,omitempty"`
-}
-
-// ConversationScorecardEvaluator A single evaluator within a scorecard, including its result for this conversation.
-type ConversationScorecardEvaluator struct {
-	// EvaluatorId The unique identifier of the evaluator (criterion) within the scorecard.
-	//
-	// Example: 54321
-	EvaluatorId *string `json:"evaluator_id,omitempty"`
-
-	// Result The evaluator's result for this conversation. Null if the evaluator was not scored.
-	Result *ConversationScorecardEvaluatorResult `json:"result,omitempty"`
-}
-
-// ConversationScorecardEvaluatorResult The outcome of a single evaluator within a scorecard.
-type ConversationScorecardEvaluatorResult struct {
-	// OtherText Free-text entered by the reviewer to supplement or stand in for the structured `reason_ids` — typically captured when the reviewer selects an "Other" option or adds a custom note. Null when not provided.
-	//
-	// Example: Agent acknowledged the issue but missed the follow-up question about billing.
-	OtherText *string `json:"other_text,omitempty"`
-
-	// ReasonIds Identifiers for structured reasons assigned to the result, if any.
-	//
-	// Example: ["101","102"]
-	ReasonIds *[]string `json:"reason_ids,omitempty"`
-
-	// Reasoning A free-text explanation of the result.
-	//
-	// Example: The agent acknowledged the issue and resolved it within the same response.
-	Reasoning *string `json:"reasoning,omitempty"`
-
-	// Source The origin of the result (for example, `ai` or `human`).
-	//
-	// Example: ai
-	Source *string `json:"source,omitempty"`
-
-	// Value The evaluator's selected value (typically a label such as `pass`, `fail`, or a category identifier).
-	//
-	// Example: pass
-	Value *string `json:"value,omitempty"`
-}
-
-// ConversationScorecardReviewedTeammate The teammate (or AI agent) whose handling of the conversation was reviewed by this scorecard.
-type ConversationScorecardReviewedTeammate struct {
-	// AdminId The id of the admin who was reviewed. Present only when `type` is `admin`.
-	//
-	// Example: 991267715
-	AdminId *string `json:"admin_id,omitempty"`
-
-	// Type The kind of reviewee. `ai` if the conversation was handled by Fin or scored without a specific teammate; `admin` if a specific teammate was reviewed.
-	//
-	// Example: admin
-	Type *ConversationScorecardReviewedTeammateType `json:"type,omitempty"`
-}
-
-// ConversationScorecardReviewedTeammateType The kind of reviewee. `ai` if the conversation was handled by Fin or scored without a specific teammate; `admin` if a specific teammate was reviewed.
-//
-// Example: admin
-type ConversationScorecardReviewedTeammateType string
-
-// ConversationSource The type of the conversation part that started this conversation. Can be Contact, Admin, Campaign, Automated or Operator initiated.
-type ConversationSource struct {
-	// Attachments A list of attachments for the part.
-	Attachments *[]PartAttachment `json:"attachments,omitempty"`
-
-	// Author The author who started the conversation. Can be a Contact, Admin, or Bot.
-	Author *ConversationSourceAuthor `json:"author,omitempty"`
-
-	// Body The message body, which may contain HTML. For Twitter, this will show a generic message regarding why the body is obscured. In webhook payloads for API version 2.15+, this field returns plain text.
-	//
-	// Example: <p>Hey there!</p>
-	Body *string `json:"body,omitempty"`
-
-	// DeliveredAs How the conversation was initiated.
-	//
-	// Example: operator_initiated
-	DeliveredAs *string `json:"delivered_as,omitempty"`
-
-	// EmailMessageMetadata Contains metadata if the message was sent as an email
-	EmailMessageMetadata *SourceEmailMessageMetadata `json:"email_message_metadata,omitempty"`
-
-	// Id The id of the source message.
-	//
-	// Example: 3
-	Id *string `json:"id,omitempty"`
-
-	// Recipients The recipients of the source message. Only present for email conversations.
-	Recipients *[]struct {
-		// DropReason The reason this recipient was dropped, if applicable.
-		DropReason *string `json:"drop_reason,omitempty"`
-
-		// Email The recipient email address.
-		//
-		// Example: user@example.com
-		Email *openapi_types.Email `json:"email,omitempty"`
-
-		// Type The recipient type. One of `to`, `cc`, or `bcc`.
-		//
-		// Example: to
-		Type *string `json:"type,omitempty"`
-	} `json:"recipients,omitempty"`
-
-	// Redacted Whether or not the source message has been redacted. Only applicable for contact initiated messages.
-	//
-	// Example: false
-	Redacted *bool `json:"redacted,omitempty"`
-
-	// ReplyTo The Reply-To header addresses of the source message, where a reply will be routed. Can differ from the sender's From address. Only present for email conversations.
-	ReplyTo *[]struct {
-		// Email The Reply-To email address.
-		//
-		// Example: replies@example.com
-		Email *openapi_types.Email `json:"email,omitempty"`
-
-		// Name The display name associated with the Reply-To address.
-		//
-		// Example: Support Team
-		Name *string `json:"name,omitempty"`
-	} `json:"reply_to,omitempty"`
-
-	// Subject Optional. The message subject. For Twitter, this will show a generic message regarding why the subject is obscured. In webhook payloads for API version 2.15+, this field returns plain text.
-	//
-	// Example:
-	Subject *string `json:"subject,omitempty"`
-
-	// Type The origin of this conversation.
-	//
-	// Example: email
-	Type *string `json:"type,omitempty"`
-
-	// Url The URL where the conversation was started. For Twitter, Email, and Bots, this will be blank.
-	Url *string `json:"url,omitempty"`
-}
-
-// ConversationSourceAuthor The author who started the conversation. Can be a Contact, Admin, or Bot.
-type ConversationSourceAuthor struct {
-	// Email The email of the author.
-	//
-	// Example: jane.doe@example.com
-	Email *openapi_types.Email `json:"email,omitempty"`
-
-	// Id The id of the author.
-	//
-	// Example: 274
-	Id *string `json:"id,omitempty"`
-
-	// Name The name of the author.
-	//
-	// Example: Jane Doe
-	Name *string `json:"name,omitempty"`
-
-	// Type The type of the author.
-	//
-	// Example: admin
-	Type *string `json:"type,omitempty"`
-}
-
-// ConversationStatistics A Statistics object containing all information required for reporting, with timestamps and calculated metrics.
-type ConversationStatistics struct {
-	// AdjustedHandlingTime Adjusted handling time for conversation in seconds. This is the active handling time excluding idle periods when teammates are not actively working on the conversation.
-	//
-	// Example: 1800
-	AdjustedHandlingTime *int `json:"adjusted_handling_time,omitempty"`
-
-	// AssignedTeamFirstResponseTime An array of conversation response time objects
-	AssignedTeamFirstResponseTime *[]ConversationResponseTime `json:"assigned_team_first_response_time,omitempty"`
-
-	// AssignedTeamFirstResponseTimeInOfficeHours An array of conversation response time objects within office hours
-	AssignedTeamFirstResponseTimeInOfficeHours *[]ConversationResponseTime `json:"assigned_team_first_response_time_in_office_hours,omitempty"`
-
-	// CountAssignments Number of assignments after first_contact_reply_at.
-	//
-	// Example: 1
-	CountAssignments *int `json:"count_assignments,omitempty"`
-
-	// CountConversationParts Total number of conversation parts.
-	//
-	// Example: 1
-	CountConversationParts *int `json:"count_conversation_parts,omitempty"`
-
-	// CountReopens Number of reopens after first_contact_reply_at.
-	//
-	// Example: 1
-	CountReopens *int `json:"count_reopens,omitempty"`
-
-	// FirstAdminReplyAt Time of first admin reply after first_contact_reply_at.
-	//
-	// Example: 1663597233
-	FirstAdminReplyAt *int `json:"first_admin_reply_at,omitempty"`
-
-	// FirstAssignmentAt Time of first assignment after first_contact_reply_at.
-	//
-	// Example: 1663597233
-	FirstAssignmentAt *int `json:"first_assignment_at,omitempty"`
-
-	// FirstCloseAt Time of first close after first_contact_reply_at.
-	//
-	// Example: 1663597233
-	FirstCloseAt *int `json:"first_close_at,omitempty"`
-
-	// FirstContactReplyAt Time of first text conversation part from a contact.
-	//
-	// Example: 1663597233
-	FirstContactReplyAt *int `json:"first_contact_reply_at,omitempty"`
-
-	// HandlingTime Time from conversation assignment to conversation close in seconds.
-	//
-	// Example: 2310
-	HandlingTime *int `json:"handling_time,omitempty"`
-
-	// LastAdminReplyAt Time of the last conversation part from an admin.
-	//
-	// Example: 1663597233
-	LastAdminReplyAt *int `json:"last_admin_reply_at,omitempty"`
-
-	// LastAssignmentAdminReplyAt Time of first admin reply since most recent assignment.
-	//
-	// Example: 1663597233
-	LastAssignmentAdminReplyAt *int `json:"last_assignment_admin_reply_at,omitempty"`
-
-	// LastAssignmentAt Time of last assignment after first_contact_reply_at.
-	//
-	// Example: 1663597233
-	LastAssignmentAt *int `json:"last_assignment_at,omitempty"`
-
-	// LastCloseAt Time of the last conversation close.
-	//
-	// Example: 1663597233
-	LastCloseAt *int `json:"last_close_at,omitempty"`
-
-	// LastClosedById The last admin who closed the conversation. Returns a reference to an Admin object.
-	//
-	// Example: c3po
-	LastClosedById *string `json:"last_closed_by_id,omitempty"`
-
-	// LastContactReplyAt Time of the last conversation part from a contact.
-	//
-	// Example: 1663597233
-	LastContactReplyAt *int `json:"last_contact_reply_at,omitempty"`
-
-	// MedianTimeToReply Median based on all admin replies after a contact reply. Subtracts out of business hours. In seconds.
-	//
-	// Example: 2310
-	MedianTimeToReply *int `json:"median_time_to_reply,omitempty"`
-
-	// TimeToAdminReply Duration until first admin reply. Subtracts out of business hours. In seconds.
-	//
-	// Example: 2310
-	TimeToAdminReply *int `json:"time_to_admin_reply,omitempty"`
-
-	// TimeToAssignment Duration until last assignment before first admin reply. In seconds.
-	//
-	// Example: 2310
-	TimeToAssignment *int `json:"time_to_assignment,omitempty"`
-
-	// TimeToFirstClose Duration until conversation was closed first time. Subtracts out of business hours. In seconds.
-	//
-	// Example: 2310
-	TimeToFirstClose *int `json:"time_to_first_close,omitempty"`
-
-	// TimeToLastClose Duration until conversation was closed last time. Subtracts out of business hours. In seconds.
-	//
-	// Example: 2310
-	TimeToLastClose *int `json:"time_to_last_close,omitempty"`
-
-	// Type Example: conversation_statistics
-	Type *string `json:"type,omitempty"`
-}
-
-// ConversationTeammates The list of teammates who participated in the conversation (wrote at least one conversation part).
-type ConversationTeammates struct {
-	// Teammates The list of teammates who participated in the conversation (wrote at least one conversation part).
-	Teammates *[]Reference `json:"teammates,omitempty"`
-
-	// Type The type of the object - `admin.list`.
-	//
-	// Example: admin.list
-	Type *string `json:"type,omitempty"`
 }
 
 // CreateContactRequest Payload to create a contact
 type CreateContactRequest struct {
 	// Avatar An image URL containing the avatar of a contact
-	//
-	// Example: https://www.example.com/avatar_image.jpg
 	Avatar *string `json:"avatar,omitempty"`
 
 	// CustomAttributes The custom attributes which are set for the contact
-	//
-	// Example: {"monthly_spend":155.5,"paid_subscriber":true,"team_mates":1}
 	CustomAttributes *map[string]interface{} `json:"custom_attributes,omitempty"`
 
 	// Email The contacts email
-	//
-	// Example: jdoe@example.com
 	Email *string `json:"email,omitempty"`
 
-	// EmailVerified Whether the contact's email address has been verified. Set to true to indicate you have verified the contact owns this email address, or false to mark it as unverified. Must be supplied together with an email in the same request; sending it without an email returns a 400.
+	// EmailVerified Whether the contact has proved they own this email address, for example through a confirmation link or one-time code you sent. Send it together with `email`. `email_verified` without `email` is rejected.
 	//
-	// Example: true
+	// Changing a contact's email resets it to not verified. Intercom reuses leads with a verified email when an inbound email, conversation or ticket matches the address.
 	EmailVerified *bool `json:"email_verified,omitempty"`
 
 	// ExternalId A unique identifier for the contact which is given to Intercom
-	//
-	// Example: 625e90fc55ab113b6d92175f
 	ExternalId *string `json:"external_id,omitempty"`
 
+	// LanguageOverride A preferred language setting for the contact, used by the Intercom Messenger even if their browser settings change.
+	LanguageOverride *string `json:"language_override,omitempty"`
+
 	// LastSeenAt (Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).
-	//
-	// Example: 1571672154
 	LastSeenAt *int `json:"last_seen_at,omitempty"`
 
 	// Name The contacts name
-	//
-	// Example: John Doe
 	Name *string `json:"name,omitempty"`
 
 	// OwnerId The id of an admin that has been assigned account ownership of the contact
-	//
-	// Example: 321
 	OwnerId *string `json:"owner_id,omitempty"`
 
 	// Phone The contacts phone
-	//
-	// Example: +353871234567
 	Phone *string `json:"phone,omitempty"`
 
-	// Role The role of the contact.
-	//
-	// Example: user
+	// Role The role of the contact. `lead` creates a lead; any other value creates a user.
 	Role *string `json:"role,omitempty"`
 
 	// SignedUpAt (Unix timestamp in seconds) The time specified for when a contact signed up.
-	//
-	// Example: 1571672154
 	SignedUpAt *int `json:"signed_up_at,omitempty"`
 
+	// SmsConsent Whether the contact has consented to receive SMS messages.
+	SmsConsent *bool `json:"sms_consent,omitempty"`
+
 	// UnsubscribedFromEmails Whether the contact is unsubscribed from emails
-	//
-	// Example: true
 	UnsubscribedFromEmails *bool `json:"unsubscribed_from_emails,omitempty"`
-	union                  json.RawMessage
+
+	// UnsubscribedFromSms Whether the contact is unsubscribed from SMS messages.
+	UnsubscribedFromSms *bool `json:"unsubscribed_from_sms,omitempty"`
+	union               json.RawMessage
 }
 
 // CreateContactRequest0 defines model for CreateContactRequest.0.
@@ -3078,131 +903,114 @@ type CreateContactRequest1 = interface{}
 // CreateContactRequest2 defines model for CreateContactRequest.2.
 type CreateContactRequest2 = interface{}
 
-// CursorPages Cursor-based pagination is a technique used in the Intercom API to navigate through large amounts of data.
-// A "cursor" or pointer is used to keep track of the current position in the result set, allowing the API to return the data in small chunks or "pages" as needed.
-type CursorPages struct {
-	Next *StartingAfterPaging `json:"next,omitempty"`
+// CreateConversationRequest Conversations are how you can communicate with users in Intercom. They are created when a contact replies to an outbound message, or when one admin directly sends a message to a single contact.
+type CreateConversationRequest struct {
+	// AttachmentUrls A list of image URLs that will be added as attachments. You can include up to 10 URLs.
+	AttachmentUrls *[]string `json:"attachment_urls,omitempty"`
 
-	// Page The current page
-	//
-	// Example: 1
-	Page *int `json:"page,omitempty"`
+	// Body The content of the message. HTML is not supported.
+	Body string `json:"body"`
 
-	// PerPage Number of results per page
-	//
-	// Example: 2
-	PerPage *int `json:"per_page,omitempty"`
+	// BrandId The unique identifier of the brand to associate with this conversation.
+	BrandId *string `json:"brand_id,omitempty"`
 
-	// TotalPages Total number of pages
-	//
-	// Example: 13
-	TotalPages *int `json:"total_pages,omitempty"`
+	// CreatedAt The time the conversation was created as a UTC Unix timestamp. If not provided, the current time will be used. This field is only recommneded for migrating past conversations from another source into Intercom.
+	CreatedAt *int `json:"created_at,omitempty"`
+	From      struct {
+		// Email The contact's email. Matches a user or a lead, depending on `type`. Used only when `user_id` isn't sent. If several leads share the email and it's the only identifier sent, the request fails with `multiple_users`; use `id` instead.
+		Email *string `json:"email,omitempty"`
 
-	// Type the type of object `pages`.
-	//
-	// Example: pages
-	Type *CursorPagesType `json:"type,omitempty"`
+		// Id The identifier for the contact which is given by Intercom. Provide one of `id`, `user_id` or `email`. If you send more than one, `id` is used first, then `user_id`.
+		Id *string `json:"id,omitempty"`
+
+		// Type The role associated to the contact - user or lead.
+		Type CreateConversationRequestFromType `json:"type"`
+
+		// UserId The external identifier you gave the user. Matches users only; for a lead, use `id` or `email`.
+		UserId *string `json:"user_id,omitempty"`
+	} `json:"from"`
+
+	// Subject The title of the email. Only applicable if the message type is email.
+	Subject *string `json:"subject,omitempty"`
 }
 
-// CursorPagesType the type of object `pages`.
-//
-// Example: pages
-type CursorPagesType string
+// CreateConversationRequestFromType The role associated to the contact - user or lead.
+type CreateConversationRequestFromType string
 
-// CustomActionFinished Contains details about final status of the completed action for conversation part type <code>custom_action_finished</code>.
-type CustomActionFinished struct {
-	Action *struct {
-		// Name Name of the action
-		//
-		// Example: Jira Create Issue
-		Name *string `json:"name,omitempty"`
+// CustomAttributesRequest The custom attributes which are set on this object, as key-value pairs. For relationship attributes the value should be a list of custom object instance models. Only attributes a caller may set should be sent here — attributes Intercom generates are returned in responses only.
+type CustomAttributesRequest map[string]CustomAttributesRequest_AdditionalProperties
 
-		// Result Status of the action
-		//
-		// Example: success
-		Result *CustomActionFinishedActionResult `json:"result,omitempty"`
-	} `json:"action,omitempty"`
-}
+// CustomAttributesRequest0 defines model for CustomAttributesRequest.0.
+type CustomAttributesRequest0 = string
 
-// CustomActionFinishedActionResult Status of the action
-//
-// Example: success
-type CustomActionFinishedActionResult string
+// CustomAttributesRequest1 defines model for CustomAttributesRequest.1.
+type CustomAttributesRequest1 = int
 
-// CustomActionStarted Contains details about name of the action that was initiated for conversation part type <code>custom_action_started</code>.
-type CustomActionStarted struct {
-	Action *struct {
-		// Name Name of the action
-		//
-		// Example: Jira Create Issue
-		Name *string `json:"name,omitempty"`
-	} `json:"action,omitempty"`
-}
+// CustomAttributesRequest2 defines model for CustomAttributesRequest.2.
+type CustomAttributesRequest2 = float32
 
-// CustomAttributes An object containing the different custom attributes associated to the conversation as key-value pairs. For relationship attributes the value will be a list of custom object instance models. System-defined attributes such as "CX Score rating" and "CX Score explanation" may also be included.
-//
-// Example: {"CX Score explanation":"The conversation was resolved quickly and the customer expressed satisfaction with the outcome.","CX Score rating":4,"end_date_timestamp":1677923174,"monthly_spend":155.5,"paid_subscriber":true,"start_date_iso8601":"2023-03-04T09:46:14Z","team_mates":9}
-type CustomAttributes map[string]CustomAttributes_AdditionalProperties
+// CustomAttributesRequest3 defines model for CustomAttributesRequest.3.
+type CustomAttributesRequest3 = bool
 
-// CustomAttributes0 defines model for CustomAttributes.0.
-type CustomAttributes0 = string
-
-// CustomAttributes1 defines model for CustomAttributes.1.
-type CustomAttributes1 = int
-
-// CustomAttributes_AdditionalProperties defines model for custom_attributes.AdditionalProperties.
-type CustomAttributes_AdditionalProperties struct {
+// CustomAttributesRequest_AdditionalProperties defines model for custom_attributes_request.AdditionalProperties.
+type CustomAttributesRequest_AdditionalProperties struct {
 	union json.RawMessage
 }
 
 // CustomObjectInstance A Custom Object Instance represents an instance of a custom object type. This allows you to create and set custom attributes to store data about your customers that is not already captured by Intercom. The parent object includes recommended default attributes and you can add your own custom attributes.
 type CustomObjectInstance struct {
 	// CreatedAt The time the attribute was created as a UTC Unix timestamp
-	//
-	// Example: 1671028894
 	CreatedAt *int `json:"created_at,omitempty"`
 
 	// CustomAttributes The custom attributes you have set on the custom object instance.
-	CustomAttributes *map[string]string `json:"custom_attributes,omitempty"`
+	//
+	// Each value is returned with the type of the attribute it is set on: a string, integer, number or boolean, or `null` when the attribute is unset. A list attribute returns the label of the selected option. A reference attribute returns an object holding the referenced records, under `contacts` for a contact reference, `conversations` for a conversation reference, or `instances` for a reference to another custom object type.
+	CustomAttributes *map[string]CustomObjectInstance_CustomAttributes_AdditionalProperties `json:"custom_attributes,omitempty"`
 
 	// ExternalCreatedAt The time when the Custom Object instance was created in the external system it originated from.
-	//
-	// Example: 1571672154
 	ExternalCreatedAt *int `json:"external_created_at,omitempty"`
 
 	// ExternalId The id you have defined for the custom object instance.
-	//
-	// Example: 0001d1c1e65a7a19e9f59ae2
 	ExternalId *string `json:"external_id,omitempty"`
 
 	// ExternalUpdatedAt The time when the Custom Object instance was last updated in the external system it originated from.
-	//
-	// Example: 1571672154
 	ExternalUpdatedAt *int `json:"external_updated_at,omitempty"`
 
 	// Id The Intercom defined id representing the custom object instance.
-	//
-	// Example: 16032025
 	Id *string `json:"id,omitempty"`
 
 	// Type The identifier of the custom object type that defines the structure of the custom object instance.
-	//
-	// Example: Order
 	Type *string `json:"type,omitempty"`
 
 	// UpdatedAt The time the attribute was last updated as a UTC Unix timestamp
-	//
-	// Example: 1671028894
 	UpdatedAt *int `json:"updated_at,omitempty"`
+}
+
+// CustomObjectInstanceCustomAttributes0 defines model for CustomObjectInstance.CustomAttributes.0.
+type CustomObjectInstanceCustomAttributes0 = string
+
+// CustomObjectInstanceCustomAttributes1 defines model for CustomObjectInstance.CustomAttributes.1.
+type CustomObjectInstanceCustomAttributes1 = int
+
+// CustomObjectInstanceCustomAttributes2 defines model for CustomObjectInstance.CustomAttributes.2.
+type CustomObjectInstanceCustomAttributes2 = float32
+
+// CustomObjectInstanceCustomAttributes3 defines model for CustomObjectInstance.CustomAttributes.3.
+type CustomObjectInstanceCustomAttributes3 = bool
+
+// CustomObjectInstanceCustomAttributes4 defines model for CustomObjectInstance.CustomAttributes.4.
+type CustomObjectInstanceCustomAttributes4 = map[string]interface{}
+
+// CustomObjectInstance_CustomAttributes_AdditionalProperties defines model for custom_object_instance.custom_attributes.AdditionalProperties.
+type CustomObjectInstance_CustomAttributes_AdditionalProperties struct {
+	union json.RawMessage
 }
 
 // CustomObjectInstanceList The list of associated custom object instances for a given reference attribute on the parent object.
 type CustomObjectInstanceList struct {
 	// Instances The list of associated custom object instances for a given reference attribute on the parent object.
 	Instances *[]*CustomObjectInstance `json:"instances,omitempty"`
-
-	// Type Example: order.list
-	Type *string `json:"type,omitempty"`
+	Type      *string                  `json:"type,omitempty"`
 }
 
 // Datetime defines model for datetime.
@@ -3216,173 +1024,17 @@ type Datetime0 = time.Time
 // Datetime1 A date and time as UNIX timestamp notation.
 type Datetime1 = int
 
-// EmailAddressHeader Contains data for an email address header for a conversation part that was sent as an email.
-type EmailAddressHeader struct {
-	// EmailAddress The email address
-	//
-	// Example: jdoe@example.com
-	EmailAddress *string `json:"email_address,omitempty"`
-
-	// Name The name associated with the email address
-	//
-	// Example: Joe Example
-	Name *string `json:"name,omitempty"`
-
-	// Type The type of email address header
-	//
-	// Example: from
-	Type *string `json:"type,omitempty"`
-}
-
-// EmailMessageMetadata Contains metadata if the message was sent as an email
-type EmailMessageMetadata struct {
-	// EmailAddressHeaders A list of an email address headers.
-	EmailAddressHeaders *[]EmailAddressHeader `json:"email_address_headers,omitempty"`
-
-	// MessageId The unique identifier for the email message as specified in the Message-ID header
-	//
-	// Example: <CADKw7xrXzqSn8v3mP8K8Q8yZ6K8Q8yZ6@mail.gmail.com>
-	MessageId *string `json:"message_id,omitempty"`
-
-	// Subject The subject of the email
-	//
-	// Example: Question about my order
-	Subject *string `json:"subject,omitempty"`
-}
-
-// Error The API will return an Error List for a failed request, which will contain one or more Error objects.
-type Error struct {
-	// Errors An array of one or more error objects
-	Errors []struct {
-		// Code A string indicating the kind of error, used to further qualify the HTTP response code
-		//
-		// Example: unauthorized
-		Code string `json:"code"`
-
-		// Field Optional. Used to identify a particular field or query parameter that was in error.
-		//
-		// Example: email
-		Field *string `json:"field,omitempty"`
-
-		// Message Optional. Human readable description of the error.
-		//
-		// Example: Access Token Invalid
-		Message *string `json:"message,omitempty"`
-	} `json:"errors"`
-
-	// RequestId Example: f93ecfa8-d08a-4325-8694-89aeb89c8f85
-	RequestId *openapi_types.UUID `json:"request_id,omitempty"`
-
-	// Type The type is error.list
-	//
-	// Example: error.list
-	Type string `json:"type"`
-}
-
-// EventDetails defines model for event_details.
-type EventDetails struct {
-	union json.RawMessage
-}
-
-// IntercomVersion Intercom API version.</br>By default, it's equal to the version set in the app package.
-//
-// Example: 2.16
+// IntercomVersion Intercom API version.</br>If you omit the header, the API uses the version set in your app package, and 1.0 if none is set.
 type IntercomVersion string
-
-// LinkedObject A linked conversation or ticket.
-type LinkedObject struct {
-	// Category Category of the Linked Ticket Object.
-	//
-	// Example: Customer
-	Category *LinkedObjectCategory `json:"category,omitempty"`
-
-	// Id The ID of the linked object
-	//
-	// Example: 7583
-	Id *string `json:"id,omitempty"`
-
-	// Type ticket or conversation
-	//
-	// Example: ticket
-	Type *LinkedObjectType `json:"type,omitempty"`
-}
-
-// LinkedObjectCategory Category of the Linked Ticket Object.
-//
-// Example: Customer
-type LinkedObjectCategory string
-
-// LinkedObjectType ticket or conversation
-//
-// Example: ticket
-type LinkedObjectType string
-
-// LinkedObjectList An object containing metadata about linked conversations and linked tickets. Up to 1000 can be returned.
-type LinkedObjectList struct {
-	// Data An array containing the linked conversations and linked tickets.
-	Data *[]LinkedObject `json:"data,omitempty"`
-
-	// HasMore Whether or not there are more linked objects than returned.
-	//
-	// Example: false
-	HasMore *bool `json:"has_more,omitempty"`
-
-	// TotalCount The total number of linked objects.
-	//
-	// Example: 100
-	TotalCount *int `json:"total_count,omitempty"`
-
-	// Type Always list.
-	//
-	// Example: list
-	Type *LinkedObjectListType `json:"type,omitempty"`
-}
-
-// LinkedObjectListType Always list.
-//
-// Example: list
-type LinkedObjectListType string
-
-// MergeHistoryItem A record of a contact that was merged into another contact.
-type MergeHistoryItem struct {
-	// MergedAt (Unix timestamp in seconds) The time when the merge occurred.
-	//
-	// Example: 1571672154
-	MergedAt *int `json:"merged_at,omitempty"`
-
-	// SourceContactId The Intercom ID of the contact that was merged into this contact.
-	//
-	// Example: 5ba682d23d7cf92bef87bfd3
-	SourceContactId *string `json:"source_contact_id,omitempty"`
-
-	// SourceContactRole The role of the contact that was merged in.
-	//
-	// Example: lead
-	SourceContactRole *MergeHistoryItemSourceContactRole `json:"source_contact_role,omitempty"`
-
-	// Type The type of object.
-	//
-	// Example: merge_history
-	Type *string `json:"type,omitempty"`
-}
-
-// MergeHistoryItemSourceContactRole The role of the contact that was merged in.
-//
-// Example: lead
-type MergeHistoryItemSourceContactRole string
 
 // MultipleFilterSearchRequest Search using Intercoms Search APIs with more than one filter.
 type MultipleFilterSearchRequest struct {
 	// Operator An operator to allow boolean inspection between multiple fields.
-	//
-	// Example: AND
 	Operator *MultipleFilterSearchRequestOperator `json:"operator,omitempty"`
 	Value    *MultipleFilterSearchRequest_Value   `json:"value,omitempty"`
 }
 
 // MultipleFilterSearchRequestOperator An operator to allow boolean inspection between multiple fields.
-//
-// Example: AND
 type MultipleFilterSearchRequestOperator string
 
 // MultipleFilterSearchRequestValue0 Add mutiple filters.
@@ -3396,63 +1048,38 @@ type MultipleFilterSearchRequest_Value struct {
 	union json.RawMessage
 }
 
-// OperatorWorkflowEvent Contains details about name of the workflow for conversation part type <code>operator_workflow_event</code>.
-type OperatorWorkflowEvent struct {
-	Event *struct {
-		// Result Result of the workflow event
-		//
-		// Example: Finsihed waiting
-		Result *string `json:"result,omitempty"`
+// OpenConversationRequest Payload of the request to open a conversation
+type OpenConversationRequest struct {
+	// AdminId The id of the admin who is performing the action.
+	AdminId string `json:"admin_id"`
 
-		// Type Type of the workflow event initiated
-		//
-		// Example: wait_finished
-		Type *string `json:"type,omitempty"`
-	} `json:"event,omitempty"`
-	Workflow *struct {
-		// Name The name of the workflow
-		//
-		// Example: Custom Bot 1
-		Name *string `json:"name,omitempty"`
-	} `json:"workflow,omitempty"`
+	// AssigneeId The `id` of the `admin` or `team` to assign the conversation to when it is opened. Set `0` to unassign it, which clears both the teammate and the team assignee.
+	AssigneeId  *string                            `json:"assignee_id,omitempty"`
+	MessageType OpenConversationRequestMessageType `json:"message_type"`
+
+	// SkipNotifications Option to disable notifications when opening a conversation. Available from API version 2.15.
+	SkipNotifications *bool `json:"skip_notifications,omitempty"`
 }
 
-// PartAttachment The file attached to a part
-type PartAttachment struct {
-	// ContentType The content type of the attachment
-	//
-	// Example: image/png
-	ContentType *string `json:"content_type,omitempty"`
+// OpenConversationRequestMessageType defines model for OpenConversationRequest.MessageType.
+type OpenConversationRequestMessageType string
 
-	// Filesize The size of the attachment
-	//
-	// Example: 100
-	Filesize *int `json:"filesize,omitempty"`
+// Predicate A condition used to filter contacts in an audience. An attribute predicate compares one attribute. A logical predicate has a `type` of `and`, `or` or `not` and groups other predicates instead.
+type Predicate struct {
+	// Attribute The attribute to filter on. Required on an attribute predicate.
+	Attribute *string `json:"attribute,omitempty"`
 
-	// Height The height of the attachment
-	//
-	// Example: 100
-	Height *int `json:"height,omitempty"`
+	// Comparison The comparison operator. Required on an attribute predicate.
+	Comparison *string `json:"comparison,omitempty"`
 
-	// Name The name of the attachment
-	//
-	// Example: example.png
-	Name *string `json:"name,omitempty"`
+	// Predicates The predicates grouped by a logical predicate. Only used when `type` is `and`, `or` or `not`.
+	Predicates *[]Predicate `json:"predicates,omitempty"`
 
-	// Type The type of attachment
-	//
-	// Example: upload
+	// Type The type of the attribute, or `and`, `or` or `not` on a logical predicate.
 	Type *string `json:"type,omitempty"`
 
-	// Url The URL of the attachment
-	//
-	// Example: https://picsum.photos/200/300
-	Url *string `json:"url,omitempty"`
-
-	// Width The width of the attachment
-	//
-	// Example: 100
-	Width *int `json:"width,omitempty"`
+	// Value The value to compare against. The accepted value depends on the attribute and the comparison, and can be a string, a number, a boolean, an array or `null`.
+	Value interface{} `json:"value,omitempty"`
 }
 
 // QuickReplyOption defines model for quick_reply_option.
@@ -3464,96 +1091,37 @@ type QuickReplyOption struct {
 	Uuid openapi_types.UUID `json:"uuid"`
 }
 
-// Reference reference to another object
-type Reference struct {
-	// Id Example: 1a2b3c
-	Id *string `json:"id,omitempty"`
-
-	// Type Example: contact
-	Type *string `json:"type,omitempty"`
-}
-
 // ReplyConversationRequest defines model for reply_conversation_request.
 type ReplyConversationRequest struct {
 	union json.RawMessage
 }
 
-// SalesAgent Data related to Sales Agent involvement in the conversation.
-type SalesAgent struct {
-	// CollectedData A flat key-value map of memory fields collected by the sales agent during the conversation.
-	//
-	// Example: {"company.name":"Acme Inc","email":"user@example.com"}
-	CollectedData *map[string]string `json:"collected_data,omitempty"`
+// SearchRequest Search using Intercoms Search APIs.
+type SearchRequest struct {
+	Pagination *StartingAfterPaging `json:"pagination,omitempty"`
+	Query      SearchRequest_Query  `json:"query"`
 
-	// Outcome The fixed outcome of the sales agent interaction, used for billing and tracking.
-	//
-	// Example: qualified
-	Outcome *SalesAgentOutcome `json:"outcome,omitempty"`
+	// Sort How to sort the results. Without it, the endpoint's default order is used.
+	Sort *struct {
+		// Field The field to sort by, one of the searchable fields listed for the endpoint. Some fields can't be sorted; the endpoint's Sorting section says which. A missing `field`, or one that isn't searchable, returns a `400` error with the code `invalid_field`.
+		Field string `json:"field"`
 
-	// RoutingOutcome The identifier of the user-defined routing outcome selected by the sales agent.
-	//
-	// Example: enterprise_sales
-	RoutingOutcome *string `json:"routing_outcome,omitempty"`
+		// Order The sort order.
+		Order *SearchRequestSortOrder `json:"order,omitempty"`
+	} `json:"sort,omitempty"`
 }
 
-// SalesAgentOutcome The fixed outcome of the sales agent interaction, used for billing and tracking.
-//
-// Example: qualified
-type SalesAgentOutcome string
-
-// Segment A segment is a group of your contacts defined by the rules that you set.
-type Segment struct {
-	// Count The number of items in the user segment. It's returned when `include_count=true` is included in the request.
-	//
-	// Example: 3
-	Count *int `json:"count,omitempty"`
-
-	// CreatedAt The time the segment was created.
-	//
-	// Example: 1394621988
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// Id The unique identifier representing the segment.
-	//
-	// Example: 56203d253cba154d39010062
-	Id *string `json:"id,omitempty"`
-
-	// Name The name of the segment.
-	//
-	// Example: Active
-	Name *string `json:"name,omitempty"`
-
-	// PersonType Type of the contact: contact (lead) or user.
-	//
-	// Example: contact
-	PersonType *SegmentPersonType `json:"person_type,omitempty"`
-
-	// Type The type of object.
-	//
-	// Example: segment
-	Type *SegmentType `json:"type,omitempty"`
-
-	// UpdatedAt The time the segment was updated.
-	//
-	// Example: 1394622004
-	UpdatedAt *int `json:"updated_at,omitempty"`
+// SearchRequest_Query defines model for SearchRequest.Query.
+type SearchRequest_Query struct {
+	union json.RawMessage
 }
 
-// SegmentPersonType Type of the contact: contact (lead) or user.
-//
-// Example: contact
-type SegmentPersonType string
-
-// SegmentType The type of object.
-//
-// Example: segment
-type SegmentType string
+// SearchRequestSortOrder The sort order.
+type SearchRequestSortOrder string
 
 // SingleFilterSearchRequest Search using Intercoms Search APIs with a single filter.
 type SingleFilterSearchRequest struct {
 	// Field The accepted field that you want to search on.
-	//
-	// Example: created_at
 	Field *string `json:"field,omitempty"`
 
 	// Operator The accepted operators you can use to define how you want to search for the value. Operator support depends on the field's data type. The breakdown below is for Contacts search; the other search endpoints that share this schema accept a different set per field:
@@ -3561,14 +1129,11 @@ type SingleFilterSearchRequest struct {
 	// - `tag_id`: `=` and `!=` only. Every other operator returns an error.
 	// - `boolean` fields: `=`, `!=`, `IN`, `NIN`
 	// - `integer` fields: `=`, `!=`, `IN`, `NIN`, `<`, `>`, `<=`, `>=`
-	// - `date` fields (all standard timestamp attributes and date custom attributes): `=`, `<`, `>` only. `!=`, `<=`, `>=`, `IN`, and `NIN` are not supported and return an error.
-	//
-	// Example: >
+	// - `datetime` fields (standard contact timestamps such as `created_at` and `last_seen_at`): `=`, `!=`, `<`, `>`, `<=`, `>=`. Filtering is on the exact second, in UTC.
+	// - `date` fields (Date custom attributes): `=`, `<`, `>` only. `!=`, `<=`, and `>=` are not supported and return an error. Values are truncated to a whole UTC day.
 	Operator *SingleFilterSearchRequestOperator `json:"operator,omitempty"`
 
 	// Value The value that you want to search on.
-	//
-	// Example: 73732934
 	Value *SingleFilterSearchRequest_Value `json:"value,omitempty"`
 }
 
@@ -3577,9 +1142,8 @@ type SingleFilterSearchRequest struct {
 // - `tag_id`: `=` and `!=` only. Every other operator returns an error.
 // - `boolean` fields: `=`, `!=`, `IN`, `NIN`
 // - `integer` fields: `=`, `!=`, `IN`, `NIN`, `<`, `>`, `<=`, `>=`
-// - `date` fields (all standard timestamp attributes and date custom attributes): `=`, `<`, `>` only. `!=`, `<=`, `>=`, `IN`, and `NIN` are not supported and return an error.
-//
-// Example: >
+// - `datetime` fields (standard contact timestamps such as `created_at` and `last_seen_at`): `=`, `!=`, `<`, `>`, `<=`, `>=`. Filtering is on the exact second, in UTC.
+// - `date` fields (Date custom attributes): `=`, `<`, `>` only. `!=`, `<=`, and `>=` are not supported and return an error. Values are truncated to a whole UTC day.
 type SingleFilterSearchRequestOperator string
 
 // SingleFilterSearchRequestValue0 defines model for SingleFilterSearchRequest.Value.0.
@@ -3606,200 +1170,108 @@ type SingleFilterSearchRequest_Value_3_Item struct {
 }
 
 // SingleFilterSearchRequest_Value The value that you want to search on.
-//
-// Example: 73732934
 type SingleFilterSearchRequest_Value struct {
 	union json.RawMessage
 }
 
-// SlaApplied The SLA Applied object contains the details for which SLA has been applied to this conversation.
-// Important: if there are any canceled sla_events for the conversation - meaning an SLA has been manually removed from a conversation, the sla_status will always be returned as null.
-type SlaApplied struct {
-	// SlaName The name of the SLA as given by the teammate when it was created.
-	//
-	// Example:
-	SlaName *string `json:"sla_name,omitempty"`
+// SnoozeConversationRequest Payload of the request to snooze a conversation
+type SnoozeConversationRequest struct {
+	// AdminId The id of the admin who is performing the action.
+	AdminId     string                               `json:"admin_id"`
+	MessageType SnoozeConversationRequestMessageType `json:"message_type"`
 
-	// SlaStatus SLA statuses:
-	//             - `hit`: If there’s at least one hit event in the underlying sla_events table, and no “missed” or “canceled” events for the conversation.
-	//             - `missed`: If there are any missed sla_events for the conversation and no canceled events. If there’s even a single missed sla event, the status will always be missed. A missed status is not applied when the SLA expires, only the next time a teammate replies.
-	//             - `active`: An SLA has been applied to a conversation, but has not yet been fulfilled. SLA status is active only if there are no “hit, “missed”, or “canceled” events.
-	//
-	// Example: hit
-	SlaStatus *SlaAppliedSlaStatus `json:"sla_status,omitempty"`
-
-	// Type object type
-	//
-	// Example: conversation_sla_summary
-	Type *string `json:"type,omitempty"`
+	// SnoozedUntil The time you want the conversation to reopen.
+	SnoozedUntil int `json:"snoozed_until"`
 }
 
-// SlaAppliedSlaStatus SLA statuses:
-//   - `hit`: If there’s at least one hit event in the underlying sla_events table, and no “missed” or “canceled” events for the conversation.
-//   - `missed`: If there are any missed sla_events for the conversation and no canceled events. If there’s even a single missed sla event, the status will always be missed. A missed status is not applied when the SLA expires, only the next time a teammate replies.
-//   - `active`: An SLA has been applied to a conversation, but has not yet been fulfilled. SLA status is active only if there are no “hit, “missed”, or “canceled” events.
-//
-// Example: hit
-type SlaAppliedSlaStatus string
-
-// SocialProfile A Social Profile allows you to label your contacts, companies, and conversations and list them using that Social Profile.
-type SocialProfile struct {
-	// Name The name of the Social media profile
-	//
-	// Example: Facebook
-	Name *string `json:"name,omitempty"`
-
-	// Type value is "social_profile"
-	//
-	// Example: social_profile
-	Type *string `json:"type,omitempty"`
-
-	// Url The name of the Social media profile
-	//
-	// Example: http://twitter.com/th1sland
-	Url *string `json:"url,omitempty"`
-}
-
-// SourceEmailMessageMetadata Contains metadata if the message was sent as an email
-type SourceEmailMessageMetadata struct {
-	// EmailAddressHeaders A list of an email address headers.
-	EmailAddressHeaders *[]EmailAddressHeader `json:"email_address_headers,omitempty"`
-
-	// History The HTML content of any quoted or forwarded email history from the initial inbound message
-	//
-	// Example: <div><span>On Jan 28, wrote:</span><blockquote>Previous thread</blockquote></div>
-	History *string `json:"history,omitempty"`
-
-	// MessageId The unique identifier for the email message as specified in the Message-ID header
-	//
-	// Example: <CADKw7xrXzqSn8v3mP8K8Q8yZ6K8Q8yZ6@mail.gmail.com>
-	MessageId *string `json:"message_id,omitempty"`
-
-	// Subject The subject of the email
-	//
-	// Example: Question about my order
-	Subject *string `json:"subject,omitempty"`
-}
+// SnoozeConversationRequestMessageType defines model for SnoozeConversationRequest.MessageType.
+type SnoozeConversationRequestMessageType string
 
 // StartingAfterPaging defines model for starting_after_paging.
 type StartingAfterPaging struct {
 	// PerPage The number of results to fetch per page.
-	//
-	// Example: 2
 	PerPage *int `json:"per_page,omitempty"`
 
 	// StartingAfter The cursor to use in the next request to get the next page of results.
-	//
-	// Example: your-cursor-from-response
 	StartingAfter *string `json:"starting_after,omitempty"`
-}
-
-// Tag A tag allows you to label your contacts, companies, and conversations and list them using that tag.
-type Tag struct {
-	// AppliedAt The time when the tag was applied to the object. Only present when the tag is returned as part of a tagging operation on a contact, conversation, or ticket.
-	//
-	// Example: 1663597223
-	AppliedAt *int `json:"applied_at,omitempty"`
-
-	// AppliedBy The admin who applied the tag. Only present when the tag is returned as part of a tagging operation on a contact, conversation, or ticket.
-	AppliedBy *Reference `json:"applied_by,omitempty"`
-
-	// Id The id of the tag
-	//
-	// Example: 123456
-	Id *string `json:"id,omitempty"`
-
-	// Name The name of the tag
-	//
-	// Example: Test tag
-	Name *string `json:"name,omitempty"`
-
-	// Type value is "tag"
-	//
-	// Example: tag
-	Type *string `json:"type,omitempty"`
-}
-
-// TagBasic A tag allows you to label your contacts, companies, and conversations and list them using that tag.
-type TagBasic struct {
-	// Id The id of the tag
-	//
-	// Example: 123456
-	Id *string `json:"id,omitempty"`
-
-	// Name The name of the tag
-	//
-	// Example: Test tag
-	Name *string `json:"name,omitempty"`
-
-	// Type value is "tag"
-	//
-	// Example: tag
-	Type *string `json:"type,omitempty"`
-}
-
-// Tags A list of tags objects associated with a conversation
-type Tags struct {
-	// Tags A list of tags objects associated with the conversation.
-	Tags *[]Tag `json:"tags,omitempty"`
-
-	// Type The type of the object
-	//
-	// Example: tag.list
-	Type *TagsType `json:"type,omitempty"`
-}
-
-// TagsType The type of the object
-//
-// Example: tag.list
-type TagsType string
-
-// TeamPriorityLevel Admin priority levels for teams
-type TeamPriorityLevel struct {
-	// PrimaryTeamIds The primary team ids for the team
-	//
-	// Example: [814865]
-	PrimaryTeamIds *[]int `json:"primary_team_ids,omitempty"`
-
-	// SecondaryTeamIds The secondary team ids for the team
-	//
-	// Example: [493881]
-	SecondaryTeamIds *[]int `json:"secondary_team_ids,omitempty"`
 }
 
 // UpdateConversationRequest Payload of the request to update a conversation
 type UpdateConversationRequest struct {
 	// CompanyId The ID of the company that the conversation is associated with. The unique identifier for the company which is given by Intercom. Set to nil to remove company.
-	//
-	// Example: 5f4d3c1c-7b1b-4d7d-a97e-6095715c6632
 	CompanyId *string `json:"company_id,omitempty"`
 
-	// CustomAttributes An object containing the different custom attributes associated to the conversation as key-value pairs. For relationship attributes the value will be a list of custom object instance models. System-defined attributes such as "CX Score rating" and "CX Score explanation" may also be included.
-	//
-	// Example: {"CX Score explanation":"The conversation was resolved quickly and the customer expressed satisfaction with the outcome.","CX Score rating":4,"end_date_timestamp":1677923174,"monthly_spend":155.5,"paid_subscriber":true,"start_date_iso8601":"2023-03-04T09:46:14Z","team_mates":9}
-	CustomAttributes *CustomAttributes `json:"custom_attributes,omitempty"`
+	// CustomAttributes The custom attributes which are set on this object, as key-value pairs. For relationship attributes the value should be a list of custom object instance models. Only attributes a caller may set should be sent here — attributes Intercom generates are returned in responses only.
+	CustomAttributes *CustomAttributesRequest `json:"custom_attributes,omitempty"`
 
 	// Read Mark a conversation as read within Intercom.
-	//
-	// Example: true
 	Read *bool `json:"read,omitempty"`
 
 	// Title The title given to the conversation
-	//
-	// Example: Conversation Title
 	Title *string `json:"title,omitempty"`
+}
+
+// ListAdminsParams defines parameters for ListAdmins.
+type ListAdminsParams struct {
+	// DisplayAvatar If set to true, the response will include the admin's avatar object containing the image URL. Defaults to false.
+	DisplayAvatar   *bool            `form:"display_avatar,omitempty" json:"display_avatar,omitempty"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// ListArticlesParams defines parameters for ListArticles.
+type ListArticlesParams struct {
+	// Page The page of results to fetch. Defaults to the first page.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage The number of results to return per page. Defaults to 25. Maximum is 250.
+	PerPage         *int             `form:"per_page,omitempty" json:"per_page,omitempty"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// SearchArticlesParams defines parameters for SearchArticles.
+type SearchArticlesParams struct {
+	// Phrase The phrase within your articles to search for. Maximum length is 500 characters.
+	Phrase *string `form:"phrase,omitempty" json:"phrase,omitempty"`
+
+	// State The state of the Articles returned. One of `published`, `draft` or `all`. Defaults to `published`.
+	State *SearchArticlesParamsState `form:"state,omitempty" json:"state,omitempty"`
+
+	// HelpCenterId The ID of the Help Center to search in.
+	HelpCenterId *int `form:"help_center_id,omitempty" json:"help_center_id,omitempty"`
+
+	// Highlight Return a highlighted version of the matching content within your articles. Refer to the response schema for more details.
+	Highlight *bool `form:"highlight,omitempty" json:"highlight,omitempty"`
+
+	// Page The page of results to fetch. Defaults to the first page.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage The number of results to return per page. Defaults to 10.
+	PerPage         *int             `form:"per_page,omitempty" json:"per_page,omitempty"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// SearchArticlesParamsState defines parameters for SearchArticles.
+type SearchArticlesParamsState string
+
+// RetrieveArticleParams defines parameters for RetrieveArticle.
+type RetrieveArticleParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
 // ListContactsParams defines parameters for ListContacts.
 type ListContactsParams struct {
-	// IncludeMergeHistory Pass `true` to include a `merge_history` array on each contact in the response. Only returned for contacts with a `user` role.
-	IncludeMergeHistory *bool            `form:"include_merge_history,omitempty" json:"include_merge_history,omitempty"`
-	IntercomVersion     *IntercomVersion `json:"Intercom-Version,omitempty"`
-}
+	// IncludeMergeHistory Pass `true` to include a `merge_history` array on each contact in the response. Returned for contacts of any role, with at most the 10 most recent merges.
+	IncludeMergeHistory *bool `form:"include_merge_history,omitempty" json:"include_merge_history,omitempty"`
 
-// CreateContactJSONBody defines parameters for CreateContact.
-type CreateContactJSONBody struct {
-	union json.RawMessage
+	// EscapeIdentity By default, `name` and `email` values in the response, including nested ones such as social profile names, are HTML-escaped (for example, `&` is returned as `&amp;`). Custom attributes and tags are never escaped. Pass `false` to return them unescaped.
+	EscapeIdentity *bool `form:"escape_identity,omitempty" json:"escape_identity,omitempty"`
+
+	// PerPage The number of results per page. Defaults to `10`, with a maximum of `150`; larger values are treated as `150`. Only the leading digits are read, so `1.5` is treated as `1`. A value that doesn't start with a positive integer, such as `0` or `abc`, returns a `400` error with code `invalid_per_page`.
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+
+	// StartingAfter The cursor value from `pages.next.starting_after` in a previous response. An empty value is ignored. A value that isn't a valid cursor returns a `400` error with code `client_error`.
+	StartingAfter   *string          `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
 // CreateContactParams defines parameters for CreateContact.
@@ -3807,11 +1279,24 @@ type CreateContactParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
+// SearchContactsParams defines parameters for SearchContacts.
+type SearchContactsParams struct {
+	// IncludeMergeHistory Pass `true` in the query string to include a `merge_history` array on each contact in the response; a JSON boolean in the request body is ignored. Returned for contacts of any role, with at most the 10 most recent merges.
+	IncludeMergeHistory *bool `form:"include_merge_history,omitempty" json:"include_merge_history,omitempty"`
+
+	// EscapeIdentity By default, `name` and `email` values in the response, including nested ones such as social profile names, are HTML-escaped (for example, `&` is returned as `&amp;`). Custom attributes and tags are never escaped. Pass `false` to return them unescaped.
+	EscapeIdentity  *bool            `form:"escape_identity,omitempty" json:"escape_identity,omitempty"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
 // ShowContactParams defines parameters for ShowContact.
 type ShowContactParams struct {
-	// IncludeMergeHistory Pass `true` to include the contact's merge history in the response. Only returned for contacts with a `user` role.
-	IncludeMergeHistory *bool            `form:"include_merge_history,omitempty" json:"include_merge_history,omitempty"`
-	IntercomVersion     *IntercomVersion `json:"Intercom-Version,omitempty"`
+	// IncludeMergeHistory Pass `true` to include the contact's merge history in the response. Returned for contacts of any role, with at most the 10 most recent merges.
+	IncludeMergeHistory *bool `form:"include_merge_history,omitempty" json:"include_merge_history,omitempty"`
+
+	// EscapeIdentity By default, `name` and `email` values in the response, including nested ones such as social profile names, are HTML-escaped (for example, `&` is returned as `&amp;`). Custom attributes and tags are never escaped. Pass `false` to return them unescaped.
+	EscapeIdentity  *bool            `form:"escape_identity,omitempty" json:"escape_identity,omitempty"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
 // ListConversationsParams defines parameters for ListConversations.
@@ -3820,24 +1305,82 @@ type ListConversationsParams struct {
 	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
 
 	// StartingAfter String used to get the next page of conversations.
-	StartingAfter   *string          `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+	StartingAfter *string `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+
+	// IncludeMonitors If set to true, the response will include a `monitor_evaluations` array on each conversation with the latest QA monitor evaluation for each monitor that has evaluated it.
+	IncludeMonitors *bool `form:"include_monitors,omitempty" json:"include_monitors,omitempty"`
+
+	// IncludeScorecards If set to true, the response will include a `scorecards` array on each conversation with any QA scorecard results.
+	IncludeScorecards *bool            `form:"include_scorecards,omitempty" json:"include_scorecards,omitempty"`
+	IntercomVersion   *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// CreateConversationParams defines parameters for CreateConversation.
+type CreateConversationParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// SearchConversationsParams defines parameters for SearchConversations.
+type SearchConversationsParams struct {
+	// IncludeMonitors If set to true, the response will include a `monitor_evaluations` array on each conversation with the latest QA monitor evaluation for each monitor that has evaluated it.
+	IncludeMonitors *bool `form:"include_monitors,omitempty" json:"include_monitors,omitempty"`
+
+	// IncludeScorecards If set to true, the response will include a `scorecards` array on each conversation with any QA scorecard results.
+	IncludeScorecards *bool            `form:"include_scorecards,omitempty" json:"include_scorecards,omitempty"`
+	IntercomVersion   *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
 // RetrieveConversationParams defines parameters for RetrieveConversation.
 type RetrieveConversationParams struct {
-	// DisplayAs Set to plaintext to retrieve conversation messages in plain text. This affects both the body and subject fields. Inline links are rendered as `label (url)`, preserving the link URL alongside the visible text.
+	// DisplayAs Set to plaintext to retrieve conversation messages in plain text. This affects both the body and subject fields. Inline links are rendered as `label (url)`, preserving the link URL alongside the visible text. Line breaks inside a paragraph are rendered as newlines.
 	DisplayAs *string `form:"display_as,omitempty" json:"display_as,omitempty"`
 
 	// IncludeTranslations If set to true, conversation parts will be translated to the detected language of the conversation.
-	IncludeTranslations *bool            `form:"include_translations,omitempty" json:"include_translations,omitempty"`
-	IntercomVersion     *IntercomVersion `json:"Intercom-Version,omitempty"`
+	IncludeTranslations *bool `form:"include_translations,omitempty" json:"include_translations,omitempty"`
+
+	// IncludeEmailHistory If set to true, the source of the conversation will include the email history, for conversations started by email.
+	IncludeEmailHistory *bool `form:"include_email_history,omitempty" json:"include_email_history,omitempty"`
+
+	// PartsCreatedAfter Only include conversation parts created at or after this time, as a Unix timestamp in seconds.
+	PartsCreatedAfter *int `form:"parts_created_after,omitempty" json:"parts_created_after,omitempty"`
+
+	// PartsCreatedBefore Only include conversation parts created at or before this time, as a Unix timestamp in seconds.
+	PartsCreatedBefore *int `form:"parts_created_before,omitempty" json:"parts_created_before,omitempty"`
+
+	// IncludeMonitors If set to true, the response will include a `monitor_evaluations` array with the latest QA monitor evaluation for each monitor that has evaluated this conversation.
+	IncludeMonitors *bool `form:"include_monitors,omitempty" json:"include_monitors,omitempty"`
+
+	// IncludeScorecards If set to true, the response will include a `scorecards` array with any QA scorecard results for this conversation.
+	IncludeScorecards *bool `form:"include_scorecards,omitempty" json:"include_scorecards,omitempty"`
+
+	// IncludePartTypes A comma-separated list of conversation part types to return, such as `assignment`, `note` or `snoozed`. Cannot be combined with `exclude_part_types`.
+	IncludePartTypes *[]string `form:"include_part_types,omitempty" json:"include_part_types,omitempty"`
+
+	// ExcludePartTypes A comma-separated list of conversation part types to leave out, such as `assignment`, `note` or `snoozed`. Cannot be combined with `include_part_types`.
+	ExcludePartTypes *[]string `form:"exclude_part_types,omitempty" json:"exclude_part_types,omitempty"`
+
+	// Page The page of conversation parts to return. When sent, parts are paginated oldest first, so page 1 holds the oldest parts. A page past the end returns an empty list.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage The number of conversation parts per page, between 1 and 500. Only used when `page` is sent.
+	PerPage         *int             `form:"per_page,omitempty" json:"per_page,omitempty"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
 // UpdateConversationParams defines parameters for UpdateConversation.
 type UpdateConversationParams struct {
-	// DisplayAs Set to plaintext to retrieve conversation messages in plain text. This affects both the body and subject fields. Inline links are rendered as `label (url)`, preserving the link URL alongside the visible text.
+	// DisplayAs Set to plaintext to retrieve conversation messages in plain text. This affects both the body and subject fields. Inline links are rendered as `label (url)`, preserving the link URL alongside the visible text. Line breaks inside a paragraph are rendered as newlines.
 	DisplayAs       *string          `form:"display_as,omitempty" json:"display_as,omitempty"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// ManageConversationJSONBody defines parameters for ManageConversation.
+type ManageConversationJSONBody struct {
+	union json.RawMessage
+}
+
+// ManageConversationParams defines parameters for ManageConversation.
+type ManageConversationParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
@@ -3846,19 +1389,123 @@ type ReplyConversationParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
+// AttachTagToConversationJSONBody defines parameters for AttachTagToConversation.
+type AttachTagToConversationJSONBody struct {
+	// AdminId The unique identifier for the admin which is given by Intercom.
+	AdminId string `json:"admin_id"`
+
+	// Id The unique identifier for the tag which is given by Intercom
+	Id string `json:"id"`
+}
+
+// AttachTagToConversationParams defines parameters for AttachTagToConversation.
+type AttachTagToConversationParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// DetachTagFromConversationJSONBody defines parameters for DetachTagFromConversation.
+type DetachTagFromConversationJSONBody struct {
+	// AdminId The unique identifier for the admin which is given by Intercom.
+	AdminId string `json:"admin_id"`
+}
+
+// DetachTagFromConversationParams defines parameters for DetachTagFromConversation.
+type DetachTagFromConversationParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// ListAllCollectionsParams defines parameters for ListAllCollections.
+type ListAllCollectionsParams struct {
+	// Page The page of results to fetch. Defaults to the first page.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage The number of results to return per page. Defaults to 20. Maximum is 250.
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+
+	// HelpCenterId Only return collections that belong to this Help Center.
+	HelpCenterId    *int             `form:"help_center_id,omitempty" json:"help_center_id,omitempty"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// ListInternalArticlesParams defines parameters for ListInternalArticles.
+type ListInternalArticlesParams struct {
+	// Page The page of results to fetch. Defaults to 1.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PerPage The number of results to return per page. Defaults to 50.
+	PerPage         *int             `form:"per_page,omitempty" json:"per_page,omitempty"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// RetrieveInternalArticleParams defines parameters for RetrieveInternalArticle.
+type RetrieveInternalArticleParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
 // IdentifyAdminParams defines parameters for IdentifyAdmin.
 type IdentifyAdminParams struct {
 	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
 }
 
+// ListTagsParams defines parameters for ListTags.
+type ListTagsParams struct {
+	// Id The unique identifier of a tag. When set, a single tag object is returned instead of a list.
+	Id *string `form:"id,omitempty" json:"id,omitempty"`
+
+	// TaggableType Set to `user` or `company` to list the tags applied to one contact or company instead of the whole workspace. Identify it with `taggable_id`, `user_id`, `email`, `company_id` or `name`.
+	TaggableType *ListTagsParamsTaggableType `form:"taggable_type,omitempty" json:"taggable_type,omitempty"`
+
+	// TaggableId The Intercom id of the contact or company whose tags you want, used with `taggable_type`.
+	TaggableId *string `form:"taggable_id,omitempty" json:"taggable_id,omitempty"`
+
+	// UserId The external id of the contact whose tags you want, used with `taggable_type=user`.
+	UserId *string `form:"user_id,omitempty" json:"user_id,omitempty"`
+
+	// Email The email address of the contact whose tags you want, used with `taggable_type=user`.
+	Email *string `form:"email,omitempty" json:"email,omitempty"`
+
+	// CompanyId The external id of the company whose tags you want, used with `taggable_type=company`.
+	CompanyId *string `form:"company_id,omitempty" json:"company_id,omitempty"`
+
+	// Name The name of the company whose tags you want, used with `taggable_type=company`.
+	Name            *string          `form:"name,omitempty" json:"name,omitempty"`
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
+// ListTagsParamsTaggableType defines parameters for ListTags.
+type ListTagsParamsTaggableType string
+
+// ListTeamsParams defines parameters for ListTeams.
+type ListTeamsParams struct {
+	IntercomVersion *IntercomVersion `json:"Intercom-Version,omitempty"`
+}
+
 // CreateContactJSONRequestBody defines body for CreateContact for application/json ContentType.
-type CreateContactJSONRequestBody CreateContactJSONBody
+type CreateContactJSONRequestBody = CreateContactRequest
+
+// SearchContactsJSONRequestBody defines body for SearchContacts for application/json ContentType.
+type SearchContactsJSONRequestBody = ContactSearchRequest
+
+// CreateConversationJSONRequestBody defines body for CreateConversation for application/json ContentType.
+type CreateConversationJSONRequestBody = CreateConversationRequest
+
+// SearchConversationsJSONRequestBody defines body for SearchConversations for application/json ContentType.
+type SearchConversationsJSONRequestBody = SearchRequest
 
 // UpdateConversationJSONRequestBody defines body for UpdateConversation for application/json ContentType.
 type UpdateConversationJSONRequestBody = UpdateConversationRequest
 
+// ManageConversationJSONRequestBody defines body for ManageConversation for application/json ContentType.
+type ManageConversationJSONRequestBody ManageConversationJSONBody
+
 // ReplyConversationJSONRequestBody defines body for ReplyConversation for application/json ContentType.
 type ReplyConversationJSONRequestBody = ReplyConversationRequest
+
+// AttachTagToConversationJSONRequestBody defines body for AttachTagToConversation for application/json ContentType.
+type AttachTagToConversationJSONRequestBody AttachTagToConversationJSONBody
+
+// DetachTagFromConversationJSONRequestBody defines body for DetachTagFromConversation for application/json ContentType.
+type DetachTagFromConversationJSONRequestBody DetachTagFromConversationJSONBody
 
 // AsContactReplyIntercomUserIdRequest returns the union data inside the ContactReplyConversationRequest as a ContactReplyIntercomUserIdRequest
 func (t ContactReplyConversationRequest) AsContactReplyIntercomUserIdRequest() (ContactReplyIntercomUserIdRequest, error) {
@@ -3944,6 +1591,68 @@ func (t ContactReplyConversationRequest) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ContactReplyConversationRequest) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSingleFilterSearchRequest returns the union data inside the ContactSearchRequest_Query as a SingleFilterSearchRequest
+func (t ContactSearchRequest_Query) AsSingleFilterSearchRequest() (SingleFilterSearchRequest, error) {
+	var body SingleFilterSearchRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSingleFilterSearchRequest overwrites any union data inside the ContactSearchRequest_Query as the provided SingleFilterSearchRequest
+func (t *ContactSearchRequest_Query) FromSingleFilterSearchRequest(v SingleFilterSearchRequest) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSingleFilterSearchRequest performs a merge with any union data inside the ContactSearchRequest_Query, using the provided SingleFilterSearchRequest
+func (t *ContactSearchRequest_Query) MergeSingleFilterSearchRequest(v SingleFilterSearchRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMultipleFilterSearchRequest returns the union data inside the ContactSearchRequest_Query as a MultipleFilterSearchRequest
+func (t ContactSearchRequest_Query) AsMultipleFilterSearchRequest() (MultipleFilterSearchRequest, error) {
+	var body MultipleFilterSearchRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMultipleFilterSearchRequest overwrites any union data inside the ContactSearchRequest_Query as the provided MultipleFilterSearchRequest
+func (t *ContactSearchRequest_Query) FromMultipleFilterSearchRequest(v MultipleFilterSearchRequest) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMultipleFilterSearchRequest performs a merge with any union data inside the ContactSearchRequest_Query, using the provided MultipleFilterSearchRequest
+func (t *ContactSearchRequest_Query) MergeMultipleFilterSearchRequest(v MultipleFilterSearchRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ContactSearchRequest_Query) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ContactSearchRequest_Query) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -4074,6 +1783,13 @@ func (t CreateContactRequest) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if t.LanguageOverride != nil {
+		object["language_override"], err = json.Marshal(t.LanguageOverride)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'language_override': %w", err)
+		}
+	}
+
 	if t.LastSeenAt != nil {
 		object["last_seen_at"], err = json.Marshal(t.LastSeenAt)
 		if err != nil {
@@ -4116,10 +1832,24 @@ func (t CreateContactRequest) MarshalJSON() ([]byte, error) {
 		}
 	}
 
+	if t.SmsConsent != nil {
+		object["sms_consent"], err = json.Marshal(t.SmsConsent)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'sms_consent': %w", err)
+		}
+	}
+
 	if t.UnsubscribedFromEmails != nil {
 		object["unsubscribed_from_emails"], err = json.Marshal(t.UnsubscribedFromEmails)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'unsubscribed_from_emails': %w", err)
+		}
+	}
+
+	if t.UnsubscribedFromSms != nil {
+		object["unsubscribed_from_sms"], err = json.Marshal(t.UnsubscribedFromSms)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'unsubscribed_from_sms': %w", err)
 		}
 	}
 	b, err = json.Marshal(object)
@@ -4172,6 +1902,13 @@ func (t *CreateContactRequest) UnmarshalJSON(b []byte) error {
 		}
 	}
 
+	if raw, found := object["language_override"]; found {
+		err = json.Unmarshal(raw, &t.LanguageOverride)
+		if err != nil {
+			return fmt.Errorf("error reading 'language_override': %w", err)
+		}
+	}
+
 	if raw, found := object["last_seen_at"]; found {
 		err = json.Unmarshal(raw, &t.LastSeenAt)
 		if err != nil {
@@ -4214,6 +1951,13 @@ func (t *CreateContactRequest) UnmarshalJSON(b []byte) error {
 		}
 	}
 
+	if raw, found := object["sms_consent"]; found {
+		err = json.Unmarshal(raw, &t.SmsConsent)
+		if err != nil {
+			return fmt.Errorf("error reading 'sms_consent': %w", err)
+		}
+	}
+
 	if raw, found := object["unsubscribed_from_emails"]; found {
 		err = json.Unmarshal(raw, &t.UnsubscribedFromEmails)
 		if err != nil {
@@ -4221,25 +1965,32 @@ func (t *CreateContactRequest) UnmarshalJSON(b []byte) error {
 		}
 	}
 
+	if raw, found := object["unsubscribed_from_sms"]; found {
+		err = json.Unmarshal(raw, &t.UnsubscribedFromSms)
+		if err != nil {
+			return fmt.Errorf("error reading 'unsubscribed_from_sms': %w", err)
+		}
+	}
+
 	return err
 }
 
-// AsCustomAttributes0 returns the union data inside the CustomAttributes_AdditionalProperties as a CustomAttributes0
-func (t CustomAttributes_AdditionalProperties) AsCustomAttributes0() (CustomAttributes0, error) {
-	var body CustomAttributes0
+// AsCustomAttributesRequest0 returns the union data inside the CustomAttributesRequest_AdditionalProperties as a CustomAttributesRequest0
+func (t CustomAttributesRequest_AdditionalProperties) AsCustomAttributesRequest0() (CustomAttributesRequest0, error) {
+	var body CustomAttributesRequest0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCustomAttributes0 overwrites any union data inside the CustomAttributes_AdditionalProperties as the provided CustomAttributes0
-func (t *CustomAttributes_AdditionalProperties) FromCustomAttributes0(v CustomAttributes0) error {
+// FromCustomAttributesRequest0 overwrites any union data inside the CustomAttributesRequest_AdditionalProperties as the provided CustomAttributesRequest0
+func (t *CustomAttributesRequest_AdditionalProperties) FromCustomAttributesRequest0(v CustomAttributesRequest0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCustomAttributes0 performs a merge with any union data inside the CustomAttributes_AdditionalProperties, using the provided CustomAttributes0
-func (t *CustomAttributes_AdditionalProperties) MergeCustomAttributes0(v CustomAttributes0) error {
+// MergeCustomAttributesRequest0 performs a merge with any union data inside the CustomAttributesRequest_AdditionalProperties, using the provided CustomAttributesRequest0
+func (t *CustomAttributesRequest_AdditionalProperties) MergeCustomAttributesRequest0(v CustomAttributesRequest0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4250,22 +2001,22 @@ func (t *CustomAttributes_AdditionalProperties) MergeCustomAttributes0(v CustomA
 	return err
 }
 
-// AsCustomAttributes1 returns the union data inside the CustomAttributes_AdditionalProperties as a CustomAttributes1
-func (t CustomAttributes_AdditionalProperties) AsCustomAttributes1() (CustomAttributes1, error) {
-	var body CustomAttributes1
+// AsCustomAttributesRequest1 returns the union data inside the CustomAttributesRequest_AdditionalProperties as a CustomAttributesRequest1
+func (t CustomAttributesRequest_AdditionalProperties) AsCustomAttributesRequest1() (CustomAttributesRequest1, error) {
+	var body CustomAttributesRequest1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCustomAttributes1 overwrites any union data inside the CustomAttributes_AdditionalProperties as the provided CustomAttributes1
-func (t *CustomAttributes_AdditionalProperties) FromCustomAttributes1(v CustomAttributes1) error {
+// FromCustomAttributesRequest1 overwrites any union data inside the CustomAttributesRequest_AdditionalProperties as the provided CustomAttributesRequest1
+func (t *CustomAttributesRequest_AdditionalProperties) FromCustomAttributesRequest1(v CustomAttributesRequest1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCustomAttributes1 performs a merge with any union data inside the CustomAttributes_AdditionalProperties, using the provided CustomAttributes1
-func (t *CustomAttributes_AdditionalProperties) MergeCustomAttributes1(v CustomAttributes1) error {
+// MergeCustomAttributesRequest1 performs a merge with any union data inside the CustomAttributesRequest_AdditionalProperties, using the provided CustomAttributesRequest1
+func (t *CustomAttributesRequest_AdditionalProperties) MergeCustomAttributesRequest1(v CustomAttributesRequest1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4276,22 +2027,74 @@ func (t *CustomAttributes_AdditionalProperties) MergeCustomAttributes1(v CustomA
 	return err
 }
 
-// AsDatetime returns the union data inside the CustomAttributes_AdditionalProperties as a Datetime
-func (t CustomAttributes_AdditionalProperties) AsDatetime() (Datetime, error) {
+// AsCustomAttributesRequest2 returns the union data inside the CustomAttributesRequest_AdditionalProperties as a CustomAttributesRequest2
+func (t CustomAttributesRequest_AdditionalProperties) AsCustomAttributesRequest2() (CustomAttributesRequest2, error) {
+	var body CustomAttributesRequest2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCustomAttributesRequest2 overwrites any union data inside the CustomAttributesRequest_AdditionalProperties as the provided CustomAttributesRequest2
+func (t *CustomAttributesRequest_AdditionalProperties) FromCustomAttributesRequest2(v CustomAttributesRequest2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCustomAttributesRequest2 performs a merge with any union data inside the CustomAttributesRequest_AdditionalProperties, using the provided CustomAttributesRequest2
+func (t *CustomAttributesRequest_AdditionalProperties) MergeCustomAttributesRequest2(v CustomAttributesRequest2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCustomAttributesRequest3 returns the union data inside the CustomAttributesRequest_AdditionalProperties as a CustomAttributesRequest3
+func (t CustomAttributesRequest_AdditionalProperties) AsCustomAttributesRequest3() (CustomAttributesRequest3, error) {
+	var body CustomAttributesRequest3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCustomAttributesRequest3 overwrites any union data inside the CustomAttributesRequest_AdditionalProperties as the provided CustomAttributesRequest3
+func (t *CustomAttributesRequest_AdditionalProperties) FromCustomAttributesRequest3(v CustomAttributesRequest3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCustomAttributesRequest3 performs a merge with any union data inside the CustomAttributesRequest_AdditionalProperties, using the provided CustomAttributesRequest3
+func (t *CustomAttributesRequest_AdditionalProperties) MergeCustomAttributesRequest3(v CustomAttributesRequest3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDatetime returns the union data inside the CustomAttributesRequest_AdditionalProperties as a Datetime
+func (t CustomAttributesRequest_AdditionalProperties) AsDatetime() (Datetime, error) {
 	var body Datetime
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDatetime overwrites any union data inside the CustomAttributes_AdditionalProperties as the provided Datetime
-func (t *CustomAttributes_AdditionalProperties) FromDatetime(v Datetime) error {
+// FromDatetime overwrites any union data inside the CustomAttributesRequest_AdditionalProperties as the provided Datetime
+func (t *CustomAttributesRequest_AdditionalProperties) FromDatetime(v Datetime) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDatetime performs a merge with any union data inside the CustomAttributes_AdditionalProperties, using the provided Datetime
-func (t *CustomAttributes_AdditionalProperties) MergeDatetime(v Datetime) error {
+// MergeDatetime performs a merge with any union data inside the CustomAttributesRequest_AdditionalProperties, using the provided Datetime
+func (t *CustomAttributesRequest_AdditionalProperties) MergeDatetime(v Datetime) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4302,22 +2105,22 @@ func (t *CustomAttributes_AdditionalProperties) MergeDatetime(v Datetime) error 
 	return err
 }
 
-// AsCustomObjectInstanceList returns the union data inside the CustomAttributes_AdditionalProperties as a CustomObjectInstanceList
-func (t CustomAttributes_AdditionalProperties) AsCustomObjectInstanceList() (CustomObjectInstanceList, error) {
+// AsCustomObjectInstanceList returns the union data inside the CustomAttributesRequest_AdditionalProperties as a CustomObjectInstanceList
+func (t CustomAttributesRequest_AdditionalProperties) AsCustomObjectInstanceList() (CustomObjectInstanceList, error) {
 	var body CustomObjectInstanceList
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCustomObjectInstanceList overwrites any union data inside the CustomAttributes_AdditionalProperties as the provided CustomObjectInstanceList
-func (t *CustomAttributes_AdditionalProperties) FromCustomObjectInstanceList(v CustomObjectInstanceList) error {
+// FromCustomObjectInstanceList overwrites any union data inside the CustomAttributesRequest_AdditionalProperties as the provided CustomObjectInstanceList
+func (t *CustomAttributesRequest_AdditionalProperties) FromCustomObjectInstanceList(v CustomObjectInstanceList) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCustomObjectInstanceList performs a merge with any union data inside the CustomAttributes_AdditionalProperties, using the provided CustomObjectInstanceList
-func (t *CustomAttributes_AdditionalProperties) MergeCustomObjectInstanceList(v CustomObjectInstanceList) error {
+// MergeCustomObjectInstanceList performs a merge with any union data inside the CustomAttributesRequest_AdditionalProperties, using the provided CustomObjectInstanceList
+func (t *CustomAttributesRequest_AdditionalProperties) MergeCustomObjectInstanceList(v CustomObjectInstanceList) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4328,12 +2131,152 @@ func (t *CustomAttributes_AdditionalProperties) MergeCustomObjectInstanceList(v 
 	return err
 }
 
-func (t CustomAttributes_AdditionalProperties) MarshalJSON() ([]byte, error) {
+func (t CustomAttributesRequest_AdditionalProperties) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CustomAttributes_AdditionalProperties) UnmarshalJSON(b []byte) error {
+func (t *CustomAttributesRequest_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCustomObjectInstanceCustomAttributes0 returns the union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties as a CustomObjectInstanceCustomAttributes0
+func (t CustomObjectInstance_CustomAttributes_AdditionalProperties) AsCustomObjectInstanceCustomAttributes0() (CustomObjectInstanceCustomAttributes0, error) {
+	var body CustomObjectInstanceCustomAttributes0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCustomObjectInstanceCustomAttributes0 overwrites any union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties as the provided CustomObjectInstanceCustomAttributes0
+func (t *CustomObjectInstance_CustomAttributes_AdditionalProperties) FromCustomObjectInstanceCustomAttributes0(v CustomObjectInstanceCustomAttributes0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCustomObjectInstanceCustomAttributes0 performs a merge with any union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties, using the provided CustomObjectInstanceCustomAttributes0
+func (t *CustomObjectInstance_CustomAttributes_AdditionalProperties) MergeCustomObjectInstanceCustomAttributes0(v CustomObjectInstanceCustomAttributes0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCustomObjectInstanceCustomAttributes1 returns the union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties as a CustomObjectInstanceCustomAttributes1
+func (t CustomObjectInstance_CustomAttributes_AdditionalProperties) AsCustomObjectInstanceCustomAttributes1() (CustomObjectInstanceCustomAttributes1, error) {
+	var body CustomObjectInstanceCustomAttributes1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCustomObjectInstanceCustomAttributes1 overwrites any union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties as the provided CustomObjectInstanceCustomAttributes1
+func (t *CustomObjectInstance_CustomAttributes_AdditionalProperties) FromCustomObjectInstanceCustomAttributes1(v CustomObjectInstanceCustomAttributes1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCustomObjectInstanceCustomAttributes1 performs a merge with any union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties, using the provided CustomObjectInstanceCustomAttributes1
+func (t *CustomObjectInstance_CustomAttributes_AdditionalProperties) MergeCustomObjectInstanceCustomAttributes1(v CustomObjectInstanceCustomAttributes1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCustomObjectInstanceCustomAttributes2 returns the union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties as a CustomObjectInstanceCustomAttributes2
+func (t CustomObjectInstance_CustomAttributes_AdditionalProperties) AsCustomObjectInstanceCustomAttributes2() (CustomObjectInstanceCustomAttributes2, error) {
+	var body CustomObjectInstanceCustomAttributes2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCustomObjectInstanceCustomAttributes2 overwrites any union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties as the provided CustomObjectInstanceCustomAttributes2
+func (t *CustomObjectInstance_CustomAttributes_AdditionalProperties) FromCustomObjectInstanceCustomAttributes2(v CustomObjectInstanceCustomAttributes2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCustomObjectInstanceCustomAttributes2 performs a merge with any union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties, using the provided CustomObjectInstanceCustomAttributes2
+func (t *CustomObjectInstance_CustomAttributes_AdditionalProperties) MergeCustomObjectInstanceCustomAttributes2(v CustomObjectInstanceCustomAttributes2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCustomObjectInstanceCustomAttributes3 returns the union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties as a CustomObjectInstanceCustomAttributes3
+func (t CustomObjectInstance_CustomAttributes_AdditionalProperties) AsCustomObjectInstanceCustomAttributes3() (CustomObjectInstanceCustomAttributes3, error) {
+	var body CustomObjectInstanceCustomAttributes3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCustomObjectInstanceCustomAttributes3 overwrites any union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties as the provided CustomObjectInstanceCustomAttributes3
+func (t *CustomObjectInstance_CustomAttributes_AdditionalProperties) FromCustomObjectInstanceCustomAttributes3(v CustomObjectInstanceCustomAttributes3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCustomObjectInstanceCustomAttributes3 performs a merge with any union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties, using the provided CustomObjectInstanceCustomAttributes3
+func (t *CustomObjectInstance_CustomAttributes_AdditionalProperties) MergeCustomObjectInstanceCustomAttributes3(v CustomObjectInstanceCustomAttributes3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCustomObjectInstanceCustomAttributes4 returns the union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties as a CustomObjectInstanceCustomAttributes4
+func (t CustomObjectInstance_CustomAttributes_AdditionalProperties) AsCustomObjectInstanceCustomAttributes4() (CustomObjectInstanceCustomAttributes4, error) {
+	var body CustomObjectInstanceCustomAttributes4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCustomObjectInstanceCustomAttributes4 overwrites any union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties as the provided CustomObjectInstanceCustomAttributes4
+func (t *CustomObjectInstance_CustomAttributes_AdditionalProperties) FromCustomObjectInstanceCustomAttributes4(v CustomObjectInstanceCustomAttributes4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCustomObjectInstanceCustomAttributes4 performs a merge with any union data inside the CustomObjectInstance_CustomAttributes_AdditionalProperties, using the provided CustomObjectInstanceCustomAttributes4
+func (t *CustomObjectInstance_CustomAttributes_AdditionalProperties) MergeCustomObjectInstanceCustomAttributes4(v CustomObjectInstanceCustomAttributes4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CustomObjectInstance_CustomAttributes_AdditionalProperties) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CustomObjectInstance_CustomAttributes_AdditionalProperties) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -4396,172 +2339,6 @@ func (t Datetime) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Datetime) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsConversationAttributeUpdatedByWorkflow returns the union data inside the EventDetails as a ConversationAttributeUpdatedByWorkflow
-func (t EventDetails) AsConversationAttributeUpdatedByWorkflow() (ConversationAttributeUpdatedByWorkflow, error) {
-	var body ConversationAttributeUpdatedByWorkflow
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromConversationAttributeUpdatedByWorkflow overwrites any union data inside the EventDetails as the provided ConversationAttributeUpdatedByWorkflow
-func (t *EventDetails) FromConversationAttributeUpdatedByWorkflow(v ConversationAttributeUpdatedByWorkflow) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeConversationAttributeUpdatedByWorkflow performs a merge with any union data inside the EventDetails, using the provided ConversationAttributeUpdatedByWorkflow
-func (t *EventDetails) MergeConversationAttributeUpdatedByWorkflow(v ConversationAttributeUpdatedByWorkflow) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsConversationAttributeUpdatedByAdmin returns the union data inside the EventDetails as a ConversationAttributeUpdatedByAdmin
-func (t EventDetails) AsConversationAttributeUpdatedByAdmin() (ConversationAttributeUpdatedByAdmin, error) {
-	var body ConversationAttributeUpdatedByAdmin
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromConversationAttributeUpdatedByAdmin overwrites any union data inside the EventDetails as the provided ConversationAttributeUpdatedByAdmin
-func (t *EventDetails) FromConversationAttributeUpdatedByAdmin(v ConversationAttributeUpdatedByAdmin) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeConversationAttributeUpdatedByAdmin performs a merge with any union data inside the EventDetails, using the provided ConversationAttributeUpdatedByAdmin
-func (t *EventDetails) MergeConversationAttributeUpdatedByAdmin(v ConversationAttributeUpdatedByAdmin) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsConversationAttributeUpdatedByUser returns the union data inside the EventDetails as a ConversationAttributeUpdatedByUser
-func (t EventDetails) AsConversationAttributeUpdatedByUser() (ConversationAttributeUpdatedByUser, error) {
-	var body ConversationAttributeUpdatedByUser
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromConversationAttributeUpdatedByUser overwrites any union data inside the EventDetails as the provided ConversationAttributeUpdatedByUser
-func (t *EventDetails) FromConversationAttributeUpdatedByUser(v ConversationAttributeUpdatedByUser) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeConversationAttributeUpdatedByUser performs a merge with any union data inside the EventDetails, using the provided ConversationAttributeUpdatedByUser
-func (t *EventDetails) MergeConversationAttributeUpdatedByUser(v ConversationAttributeUpdatedByUser) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCustomActionStarted returns the union data inside the EventDetails as a CustomActionStarted
-func (t EventDetails) AsCustomActionStarted() (CustomActionStarted, error) {
-	var body CustomActionStarted
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCustomActionStarted overwrites any union data inside the EventDetails as the provided CustomActionStarted
-func (t *EventDetails) FromCustomActionStarted(v CustomActionStarted) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCustomActionStarted performs a merge with any union data inside the EventDetails, using the provided CustomActionStarted
-func (t *EventDetails) MergeCustomActionStarted(v CustomActionStarted) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCustomActionFinished returns the union data inside the EventDetails as a CustomActionFinished
-func (t EventDetails) AsCustomActionFinished() (CustomActionFinished, error) {
-	var body CustomActionFinished
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCustomActionFinished overwrites any union data inside the EventDetails as the provided CustomActionFinished
-func (t *EventDetails) FromCustomActionFinished(v CustomActionFinished) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCustomActionFinished performs a merge with any union data inside the EventDetails, using the provided CustomActionFinished
-func (t *EventDetails) MergeCustomActionFinished(v CustomActionFinished) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsOperatorWorkflowEvent returns the union data inside the EventDetails as a OperatorWorkflowEvent
-func (t EventDetails) AsOperatorWorkflowEvent() (OperatorWorkflowEvent, error) {
-	var body OperatorWorkflowEvent
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromOperatorWorkflowEvent overwrites any union data inside the EventDetails as the provided OperatorWorkflowEvent
-func (t *EventDetails) FromOperatorWorkflowEvent(v OperatorWorkflowEvent) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeOperatorWorkflowEvent performs a merge with any union data inside the EventDetails, using the provided OperatorWorkflowEvent
-func (t *EventDetails) MergeOperatorWorkflowEvent(v OperatorWorkflowEvent) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t EventDetails) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *EventDetails) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -4680,12 +2457,100 @@ func (t *ReplyConversationRequest) MergeAdminReplyConversationRequest(v AdminRep
 	return err
 }
 
+// AsBotReplyConversationRequest returns the union data inside the ReplyConversationRequest as a BotReplyConversationRequest
+func (t ReplyConversationRequest) AsBotReplyConversationRequest() (BotReplyConversationRequest, error) {
+	var body BotReplyConversationRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBotReplyConversationRequest overwrites any union data inside the ReplyConversationRequest as the provided BotReplyConversationRequest
+func (t *ReplyConversationRequest) FromBotReplyConversationRequest(v BotReplyConversationRequest) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBotReplyConversationRequest performs a merge with any union data inside the ReplyConversationRequest, using the provided BotReplyConversationRequest
+func (t *ReplyConversationRequest) MergeBotReplyConversationRequest(v BotReplyConversationRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t ReplyConversationRequest) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
 func (t *ReplyConversationRequest) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSingleFilterSearchRequest returns the union data inside the SearchRequest_Query as a SingleFilterSearchRequest
+func (t SearchRequest_Query) AsSingleFilterSearchRequest() (SingleFilterSearchRequest, error) {
+	var body SingleFilterSearchRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSingleFilterSearchRequest overwrites any union data inside the SearchRequest_Query as the provided SingleFilterSearchRequest
+func (t *SearchRequest_Query) FromSingleFilterSearchRequest(v SingleFilterSearchRequest) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSingleFilterSearchRequest performs a merge with any union data inside the SearchRequest_Query, using the provided SingleFilterSearchRequest
+func (t *SearchRequest_Query) MergeSingleFilterSearchRequest(v SingleFilterSearchRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMultipleFilterSearchRequest returns the union data inside the SearchRequest_Query as a MultipleFilterSearchRequest
+func (t SearchRequest_Query) AsMultipleFilterSearchRequest() (MultipleFilterSearchRequest, error) {
+	var body MultipleFilterSearchRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMultipleFilterSearchRequest overwrites any union data inside the SearchRequest_Query as the provided MultipleFilterSearchRequest
+func (t *SearchRequest_Query) FromMultipleFilterSearchRequest(v MultipleFilterSearchRequest) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMultipleFilterSearchRequest performs a merge with any union data inside the SearchRequest_Query, using the provided MultipleFilterSearchRequest
+func (t *SearchRequest_Query) MergeMultipleFilterSearchRequest(v MultipleFilterSearchRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t SearchRequest_Query) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *SearchRequest_Query) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -4866,22 +2731,22 @@ func (t *SingleFilterSearchRequest_Value) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsCreateContactRequest returns the union data inside the CreateContactJSONBody as a CreateContactRequest
-func (t CreateContactJSONBody) AsCreateContactRequest() (CreateContactRequest, error) {
-	var body CreateContactRequest
+// AsCloseConversationRequest returns the union data inside the ManageConversationJSONBody as a CloseConversationRequest
+func (t ManageConversationJSONBody) AsCloseConversationRequest() (CloseConversationRequest, error) {
+	var body CloseConversationRequest
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCreateContactRequest overwrites any union data inside the CreateContactJSONBody as the provided CreateContactRequest
-func (t *CreateContactJSONBody) FromCreateContactRequest(v CreateContactRequest) error {
+// FromCloseConversationRequest overwrites any union data inside the ManageConversationJSONBody as the provided CloseConversationRequest
+func (t *ManageConversationJSONBody) FromCloseConversationRequest(v CloseConversationRequest) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCreateContactRequest performs a merge with any union data inside the CreateContactJSONBody, using the provided CreateContactRequest
-func (t *CreateContactJSONBody) MergeCreateContactRequest(v CreateContactRequest) error {
+// MergeCloseConversationRequest performs a merge with any union data inside the ManageConversationJSONBody, using the provided CloseConversationRequest
+func (t *ManageConversationJSONBody) MergeCloseConversationRequest(v CloseConversationRequest) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4892,42 +2757,165 @@ func (t *CreateContactJSONBody) MergeCreateContactRequest(v CreateContactRequest
 	return err
 }
 
-func (t CreateContactJSONBody) MarshalJSON() ([]byte, error) {
+// AsSnoozeConversationRequest returns the union data inside the ManageConversationJSONBody as a SnoozeConversationRequest
+func (t ManageConversationJSONBody) AsSnoozeConversationRequest() (SnoozeConversationRequest, error) {
+	var body SnoozeConversationRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSnoozeConversationRequest overwrites any union data inside the ManageConversationJSONBody as the provided SnoozeConversationRequest
+func (t *ManageConversationJSONBody) FromSnoozeConversationRequest(v SnoozeConversationRequest) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSnoozeConversationRequest performs a merge with any union data inside the ManageConversationJSONBody, using the provided SnoozeConversationRequest
+func (t *ManageConversationJSONBody) MergeSnoozeConversationRequest(v SnoozeConversationRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsOpenConversationRequest returns the union data inside the ManageConversationJSONBody as a OpenConversationRequest
+func (t ManageConversationJSONBody) AsOpenConversationRequest() (OpenConversationRequest, error) {
+	var body OpenConversationRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOpenConversationRequest overwrites any union data inside the ManageConversationJSONBody as the provided OpenConversationRequest
+func (t *ManageConversationJSONBody) FromOpenConversationRequest(v OpenConversationRequest) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOpenConversationRequest performs a merge with any union data inside the ManageConversationJSONBody, using the provided OpenConversationRequest
+func (t *ManageConversationJSONBody) MergeOpenConversationRequest(v OpenConversationRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAssignConversationRequest returns the union data inside the ManageConversationJSONBody as a AssignConversationRequest
+func (t ManageConversationJSONBody) AsAssignConversationRequest() (AssignConversationRequest, error) {
+	var body AssignConversationRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAssignConversationRequest overwrites any union data inside the ManageConversationJSONBody as the provided AssignConversationRequest
+func (t *ManageConversationJSONBody) FromAssignConversationRequest(v AssignConversationRequest) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAssignConversationRequest performs a merge with any union data inside the ManageConversationJSONBody, using the provided AssignConversationRequest
+func (t *ManageConversationJSONBody) MergeAssignConversationRequest(v AssignConversationRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ManageConversationJSONBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CreateContactJSONBody) UnmarshalJSON(b []byte) error {
+func (t *ManageConversationJSONBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
+	// ListAdmins List all admins
+	// (GET /admins)
+	ListAdmins(w http.ResponseWriter, r *http.Request, params ListAdminsParams)
+	// ListArticles List all articles
+	// (GET /articles)
+	ListArticles(w http.ResponseWriter, r *http.Request, params ListArticlesParams)
+	// SearchArticles Search for articles
+	// (GET /articles/search)
+	SearchArticles(w http.ResponseWriter, r *http.Request, params SearchArticlesParams)
+	// RetrieveArticle Retrieve an article
+	// (GET /articles/{article_id})
+	RetrieveArticle(w http.ResponseWriter, r *http.Request, articleId int, params RetrieveArticleParams)
 	// ListContacts List all contacts
 	// (GET /contacts)
 	ListContacts(w http.ResponseWriter, r *http.Request, params ListContactsParams)
 	// CreateContact Create contact
 	// (POST /contacts)
 	CreateContact(w http.ResponseWriter, r *http.Request, params CreateContactParams)
+	// SearchContacts Search contacts
+	// (POST /contacts/search)
+	SearchContacts(w http.ResponseWriter, r *http.Request, params SearchContactsParams)
 	// ShowContact Get a contact
 	// (GET /contacts/{contact_id})
 	ShowContact(w http.ResponseWriter, r *http.Request, contactId string, params ShowContactParams)
 	// ListConversations List all conversations
 	// (GET /conversations)
 	ListConversations(w http.ResponseWriter, r *http.Request, params ListConversationsParams)
+	// CreateConversation Creates a conversation
+	// (POST /conversations)
+	CreateConversation(w http.ResponseWriter, r *http.Request, params CreateConversationParams)
+	// SearchConversations Search conversations
+	// (POST /conversations/search)
+	SearchConversations(w http.ResponseWriter, r *http.Request, params SearchConversationsParams)
 	// RetrieveConversation Retrieve a conversation
 	// (GET /conversations/{conversation_id})
 	RetrieveConversation(w http.ResponseWriter, r *http.Request, conversationId int, params RetrieveConversationParams)
 	// UpdateConversation Update a conversation
 	// (PUT /conversations/{conversation_id})
 	UpdateConversation(w http.ResponseWriter, r *http.Request, conversationId int, params UpdateConversationParams)
+	// ManageConversation Manage a conversation
+	// (POST /conversations/{conversation_id}/parts)
+	ManageConversation(w http.ResponseWriter, r *http.Request, conversationId string, params ManageConversationParams)
 	// ReplyConversation Reply to a conversation
 	// (POST /conversations/{conversation_id}/reply)
 	ReplyConversation(w http.ResponseWriter, r *http.Request, conversationId string, params ReplyConversationParams)
+	// AttachTagToConversation Add tag to a conversation
+	// (POST /conversations/{conversation_id}/tags)
+	AttachTagToConversation(w http.ResponseWriter, r *http.Request, conversationId string, params AttachTagToConversationParams)
+	// DetachTagFromConversation Remove tag from a conversation
+	// (DELETE /conversations/{conversation_id}/tags/{tag_id})
+	DetachTagFromConversation(w http.ResponseWriter, r *http.Request, conversationId string, tagId string, params DetachTagFromConversationParams)
+	// ListAllCollections List all collections
+	// (GET /help_center/collections)
+	ListAllCollections(w http.ResponseWriter, r *http.Request, params ListAllCollectionsParams)
+	// ListInternalArticles List all articles
+	// (GET /internal_articles)
+	ListInternalArticles(w http.ResponseWriter, r *http.Request, params ListInternalArticlesParams)
+	// RetrieveInternalArticle Retrieve an internal article
+	// (GET /internal_articles/{internal_article_id})
+	RetrieveInternalArticle(w http.ResponseWriter, r *http.Request, internalArticleId int, params RetrieveInternalArticleParams)
 	// IdentifyAdmin Identify an admin
 	// (GET /me)
 	IdentifyAdmin(w http.ResponseWriter, r *http.Request, params IdentifyAdminParams)
+	// ListTags List all tags
+	// (GET /tags)
+	ListTags(w http.ResponseWriter, r *http.Request, params ListTagsParams)
+	// ListTeams List all teams
+	// (GET /teams)
+	ListTeams(w http.ResponseWriter, r *http.Request, params ListTeamsParams)
 }
 
 // ServerInterfaceWrapper converts contexts to parameters.
@@ -4938,6 +2926,296 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// ListAdmins operation middleware
+func (siw *ServerInterfaceWrapper) ListAdmins(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListAdminsParams
+
+	// ------------- Optional query parameter "display_avatar" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "display_avatar", r.URL.Query(), &params.DisplayAvatar, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "display_avatar"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "display_avatar", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListAdmins(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListArticles operation middleware
+func (siw *ServerInterfaceWrapper) ListArticles(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListArticlesParams
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListArticles(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SearchArticles operation middleware
+func (siw *ServerInterfaceWrapper) SearchArticles(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SearchArticlesParams
+
+	// ------------- Optional query parameter "phrase" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "phrase", r.URL.Query(), &params.Phrase, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "phrase"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "phrase", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "state" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "state", r.URL.Query(), &params.State, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "state"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "state", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "help_center_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "help_center_id", r.URL.Query(), &params.HelpCenterId, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "help_center_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "help_center_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "highlight" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "highlight", r.URL.Query(), &params.Highlight, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "highlight"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "highlight", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SearchArticles(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RetrieveArticle operation middleware
+func (siw *ServerInterfaceWrapper) RetrieveArticle(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "article_id" -------------
+	var articleId int
+
+	err = runtime.BindStyledParameterWithOptions("simple", "article_id", r.PathValue("article_id"), &articleId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "article_id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params RetrieveArticleParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RetrieveArticle(w, r, articleId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // ListContacts operation middleware
 func (siw *ServerInterfaceWrapper) ListContacts(w http.ResponseWriter, r *http.Request) {
@@ -4957,6 +3235,45 @@ func (siw *ServerInterfaceWrapper) ListContacts(w http.ResponseWriter, r *http.R
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_merge_history"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_merge_history", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "escape_identity" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "escape_identity", r.URL.Query(), &params.EscapeIdentity, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "escape_identity"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "escape_identity", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "starting_after" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "starting_after", r.URL.Query(), &params.StartingAfter, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "starting_after"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "starting_after", Err: err})
 		}
 		return
 	}
@@ -5034,6 +3351,73 @@ func (siw *ServerInterfaceWrapper) CreateContact(w http.ResponseWriter, r *http.
 	handler.ServeHTTP(w, r)
 }
 
+// SearchContacts operation middleware
+func (siw *ServerInterfaceWrapper) SearchContacts(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SearchContactsParams
+
+	// ------------- Optional query parameter "include_merge_history" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_merge_history", r.URL.Query(), &params.IncludeMergeHistory, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_merge_history"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_merge_history", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "escape_identity" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "escape_identity", r.URL.Query(), &params.EscapeIdentity, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "escape_identity"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "escape_identity", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SearchContacts(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ShowContact operation middleware
 func (siw *ServerInterfaceWrapper) ShowContact(w http.ResponseWriter, r *http.Request) {
 
@@ -5061,6 +3445,19 @@ func (siw *ServerInterfaceWrapper) ShowContact(w http.ResponseWriter, r *http.Re
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_merge_history"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_merge_history", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "escape_identity" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "escape_identity", r.URL.Query(), &params.EscapeIdentity, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "escape_identity"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "escape_identity", Err: err})
 		}
 		return
 	}
@@ -5132,6 +3529,32 @@ func (siw *ServerInterfaceWrapper) ListConversations(w http.ResponseWriter, r *h
 		return
 	}
 
+	// ------------- Optional query parameter "include_monitors" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_monitors", r.URL.Query(), &params.IncludeMonitors, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_monitors"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_monitors", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_scorecards" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_scorecards", r.URL.Query(), &params.IncludeScorecards, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_scorecards"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_scorecards", Err: err})
+		}
+		return
+	}
+
 	headers := r.Header
 
 	// ------------- Optional header parameter "Intercom-Version" -------------
@@ -5155,6 +3578,114 @@ func (siw *ServerInterfaceWrapper) ListConversations(w http.ResponseWriter, r *h
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListConversations(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateConversation operation middleware
+func (siw *ServerInterfaceWrapper) CreateConversation(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateConversationParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateConversation(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SearchConversations operation middleware
+func (siw *ServerInterfaceWrapper) SearchConversations(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SearchConversationsParams
+
+	// ------------- Optional query parameter "include_monitors" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_monitors", r.URL.Query(), &params.IncludeMonitors, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_monitors"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_monitors", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_scorecards" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_scorecards", r.URL.Query(), &params.IncludeScorecards, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_scorecards"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_scorecards", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SearchConversations(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -5204,6 +3735,123 @@ func (siw *ServerInterfaceWrapper) RetrieveConversation(w http.ResponseWriter, r
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_translations"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_translations", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_email_history" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_email_history", r.URL.Query(), &params.IncludeEmailHistory, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_email_history"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_email_history", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "parts_created_after" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "parts_created_after", r.URL.Query(), &params.PartsCreatedAfter, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "parts_created_after"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "parts_created_after", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "parts_created_before" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "parts_created_before", r.URL.Query(), &params.PartsCreatedBefore, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "parts_created_before"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "parts_created_before", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_monitors" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_monitors", r.URL.Query(), &params.IncludeMonitors, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_monitors"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_monitors", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_scorecards" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "include_scorecards", r.URL.Query(), &params.IncludeScorecards, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_scorecards"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_scorecards", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "include_part_types" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "include_part_types", r.URL.Query(), &params.IncludePartTypes, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "include_part_types"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "include_part_types", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "exclude_part_types" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", false, false, "exclude_part_types", r.URL.Query(), &params.ExcludePartTypes, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "exclude_part_types"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "exclude_part_types", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
 		}
 		return
 	}
@@ -5303,6 +3951,56 @@ func (siw *ServerInterfaceWrapper) UpdateConversation(w http.ResponseWriter, r *
 	handler.ServeHTTP(w, r)
 }
 
+// ManageConversation operation middleware
+func (siw *ServerInterfaceWrapper) ManageConversation(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "conversation_id" -------------
+	var conversationId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "conversation_id", r.PathValue("conversation_id"), &conversationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "conversation_id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ManageConversationParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ManageConversation(w, r, conversationId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ReplyConversation operation middleware
 func (siw *ServerInterfaceWrapper) ReplyConversation(w http.ResponseWriter, r *http.Request) {
 
@@ -5353,6 +4051,312 @@ func (siw *ServerInterfaceWrapper) ReplyConversation(w http.ResponseWriter, r *h
 	handler.ServeHTTP(w, r)
 }
 
+// AttachTagToConversation operation middleware
+func (siw *ServerInterfaceWrapper) AttachTagToConversation(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "conversation_id" -------------
+	var conversationId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "conversation_id", r.PathValue("conversation_id"), &conversationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "conversation_id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params AttachTagToConversationParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.AttachTagToConversation(w, r, conversationId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DetachTagFromConversation operation middleware
+func (siw *ServerInterfaceWrapper) DetachTagFromConversation(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "conversation_id" -------------
+	var conversationId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "conversation_id", r.PathValue("conversation_id"), &conversationId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "conversation_id", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "tag_id" -------------
+	var tagId string
+
+	err = runtime.BindStyledParameterWithOptions("simple", "tag_id", r.PathValue("tag_id"), &tagId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "tag_id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DetachTagFromConversationParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DetachTagFromConversation(w, r, conversationId, tagId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListAllCollections operation middleware
+func (siw *ServerInterfaceWrapper) ListAllCollections(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListAllCollectionsParams
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "help_center_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "help_center_id", r.URL.Query(), &params.HelpCenterId, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "help_center_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "help_center_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListAllCollections(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListInternalArticles operation middleware
+func (siw *ServerInterfaceWrapper) ListInternalArticles(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListInternalArticlesParams
+
+	// ------------- Optional query parameter "page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "page", r.URL.Query(), &params.Page, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "page", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "per_page" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "per_page", r.URL.Query(), &params.PerPage, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "per_page"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "per_page", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListInternalArticles(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RetrieveInternalArticle operation middleware
+func (siw *ServerInterfaceWrapper) RetrieveInternalArticle(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "internal_article_id" -------------
+	var internalArticleId int
+
+	err = runtime.BindStyledParameterWithOptions("simple", "internal_article_id", r.PathValue("internal_article_id"), &internalArticleId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "internal_article_id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params RetrieveInternalArticleParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RetrieveInternalArticle(w, r, internalArticleId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // IdentifyAdmin operation middleware
 func (siw *ServerInterfaceWrapper) IdentifyAdmin(w http.ResponseWriter, r *http.Request) {
 
@@ -5385,6 +4389,179 @@ func (siw *ServerInterfaceWrapper) IdentifyAdmin(w http.ResponseWriter, r *http.
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.IdentifyAdmin(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListTags operation middleware
+func (siw *ServerInterfaceWrapper) ListTags(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListTagsParams
+
+	// ------------- Optional query parameter "id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "id", r.URL.Query(), &params.Id, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "taggable_type" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "taggable_type", r.URL.Query(), &params.TaggableType, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "taggable_type"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "taggable_type", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "taggable_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "taggable_id", r.URL.Query(), &params.TaggableId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "taggable_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "taggable_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "user_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "user_id", r.URL.Query(), &params.UserId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "user_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "user_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "email" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "email", r.URL.Query(), &params.Email, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "email"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "email", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "company_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "company_id", r.URL.Query(), &params.CompanyId, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "company_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "company_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "name" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "name", r.URL.Query(), &params.Name, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "name"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "name", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListTags(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListTeams operation middleware
+func (siw *ServerInterfaceWrapper) ListTeams(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListTeamsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Intercom-Version" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Intercom-Version")]; found {
+		var IntercomVersion IntercomVersion
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Intercom-Version", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Intercom-Version", valueList[0], &IntercomVersion, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Intercom-Version", Err: err})
+			return
+		}
+
+		params.IntercomVersion = &IntercomVersion
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListTeams(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -5514,16 +4691,218 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 		ErrorHandlerFunc:   options.ErrorHandlerFunc,
 	}
 
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/admins", wrapper.ListAdmins)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/articles", wrapper.ListArticles)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/articles/search", wrapper.SearchArticles)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/articles/{article_id}", wrapper.RetrieveArticle)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/contacts", wrapper.ListContacts)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/contacts", wrapper.CreateContact)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/contacts/search", wrapper.SearchContacts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/contacts/{contact_id}", wrapper.ShowContact)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/conversations", wrapper.ListConversations)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/conversations", wrapper.CreateConversation)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/conversations/search", wrapper.SearchConversations)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/conversations/{conversation_id}", wrapper.RetrieveConversation)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/conversations/{conversation_id}", wrapper.UpdateConversation)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/conversations/{conversation_id}/parts", wrapper.ManageConversation)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/conversations/{conversation_id}/reply", wrapper.ReplyConversation)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/conversations/{conversation_id}/tags", wrapper.AttachTagToConversation)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/conversations/{conversation_id}/tags/{tag_id}", wrapper.DetachTagFromConversation)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/help_center/collections", wrapper.ListAllCollections)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/internal_articles", wrapper.ListInternalArticles)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/internal_articles/{internal_article_id}", wrapper.RetrieveInternalArticle)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/me", wrapper.IdentifyAdmin)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/tags", wrapper.ListTags)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/teams", wrapper.ListTeams)
 
 	return m
+}
+
+type ListAdminsRequestObject struct {
+	Params ListAdminsParams
+}
+
+type ListAdminsResponseObject interface {
+	VisitListAdminsResponse(w http.ResponseWriter) error
+}
+
+type ListAdmins200JSONResponse map[string]interface{}
+
+func (response ListAdmins200JSONResponse) VisitListAdminsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAdmins401JSONResponse map[string]interface{}
+
+func (response ListAdmins401JSONResponse) VisitListAdminsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListArticlesRequestObject struct {
+	Params ListArticlesParams
+}
+
+type ListArticlesResponseObject interface {
+	VisitListArticlesResponse(w http.ResponseWriter) error
+}
+
+type ListArticles200JSONResponse map[string]interface{}
+
+func (response ListArticles200JSONResponse) VisitListArticlesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListArticles400JSONResponse map[string]interface{}
+
+func (response ListArticles400JSONResponse) VisitListArticlesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListArticles401JSONResponse map[string]interface{}
+
+func (response ListArticles401JSONResponse) VisitListArticlesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchArticlesRequestObject struct {
+	Params SearchArticlesParams
+}
+
+type SearchArticlesResponseObject interface {
+	VisitSearchArticlesResponse(w http.ResponseWriter) error
+}
+
+type SearchArticles200JSONResponse map[string]interface{}
+
+func (response SearchArticles200JSONResponse) VisitSearchArticlesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchArticles400JSONResponse map[string]interface{}
+
+func (response SearchArticles400JSONResponse) VisitSearchArticlesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchArticles401JSONResponse map[string]interface{}
+
+func (response SearchArticles401JSONResponse) VisitSearchArticlesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetrieveArticleRequestObject struct {
+	ArticleId int `json:"article_id"`
+	Params    RetrieveArticleParams
+}
+
+type RetrieveArticleResponseObject interface {
+	VisitRetrieveArticleResponse(w http.ResponseWriter) error
+}
+
+type RetrieveArticle200JSONResponse map[string]interface{}
+
+func (response RetrieveArticle200JSONResponse) VisitRetrieveArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetrieveArticle401JSONResponse map[string]interface{}
+
+func (response RetrieveArticle401JSONResponse) VisitRetrieveArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetrieveArticle404JSONResponse map[string]interface{}
+
+func (response RetrieveArticle404JSONResponse) VisitRetrieveArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
 }
 
 type ListContactsRequestObject struct {
@@ -5534,7 +4913,7 @@ type ListContactsResponseObject interface {
 	VisitListContactsResponse(w http.ResponseWriter) error
 }
 
-type ListContacts200JSONResponse ContactList
+type ListContacts200JSONResponse map[string]interface{}
 
 func (response ListContacts200JSONResponse) VisitListContactsResponse(w http.ResponseWriter) error {
 
@@ -5548,7 +4927,21 @@ func (response ListContacts200JSONResponse) VisitListContactsResponse(w http.Res
 	return err
 }
 
-type ListContacts401JSONResponse Error
+type ListContacts400JSONResponse map[string]interface{}
+
+func (response ListContacts400JSONResponse) VisitListContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContacts401JSONResponse map[string]interface{}
 
 func (response ListContacts401JSONResponse) VisitListContactsResponse(w http.ResponseWriter) error {
 
@@ -5571,234 +4964,7 @@ type CreateContactResponseObject interface {
 	VisitCreateContactResponse(w http.ResponseWriter) error
 }
 
-type CreateContact200JSONResponse struct {
-	// AndroidAppName The name of the Android app which the contact is using.
-	//
-	// Example: Intercom
-	AndroidAppName *string `json:"android_app_name,omitempty"`
-
-	// AndroidAppVersion The version of the Android app which the contact is using.
-	//
-	// Example: 5.0.0
-	AndroidAppVersion *string `json:"android_app_version,omitempty"`
-
-	// AndroidDevice The Android device which the contact is using.
-	//
-	// Example: Pixel 3
-	AndroidDevice *string `json:"android_device,omitempty"`
-
-	// AndroidLastSeenAt (Unix timestamp in seconds) The time when the contact was last seen on an Android device.
-	//
-	// Example: 1571672154
-	AndroidLastSeenAt *int `json:"android_last_seen_at,omitempty"`
-
-	// AndroidOsVersion The version of the Android OS which the contact is using.
-	//
-	// Example: 10
-	AndroidOsVersion *string `json:"android_os_version,omitempty"`
-
-	// AndroidSdkVersion The version of the Android SDK which the contact is using.
-	//
-	// Example: 28
-	AndroidSdkVersion *string `json:"android_sdk_version,omitempty"`
-	Avatar            *struct {
-		// ImageUrl An image URL containing the avatar of a contact.
-		//
-		// Example: https://example.org/128Wash.jpg
-		ImageUrl *string `json:"image_url,omitempty"`
-
-		// Type The type of object
-		//
-		// Example: avatar
-		Type *string `json:"type,omitempty"`
-	} `json:"avatar,omitempty"`
-
-	// Browser The name of the browser which the contact is using.
-	//
-	// Example: Chrome
-	Browser *string `json:"browser,omitempty"`
-
-	// BrowserLanguage The language set by the browser which the contact is using.
-	//
-	// Example: en-US
-	BrowserLanguage *string `json:"browser_language,omitempty"`
-
-	// BrowserVersion The version of the browser which the contact is using.
-	//
-	// Example: 80.0.3987.132
-	BrowserVersion *string `json:"browser_version,omitempty"`
-
-	// Companies An object with metadata about companies attached to a contact . Up to 10 will be displayed here. Use the url to get more.
-	Companies *ContactCompanies `json:"companies,omitempty"`
-
-	// CreatedAt (Unix timestamp in seconds) The time when the contact was created.
-	//
-	// Example: 1571672154
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// CustomAttributes The custom attributes which are set for the contact.
-	CustomAttributes *map[string]interface{} `json:"custom_attributes,omitempty"`
-
-	// Email The contact's email.
-	//
-	// Example: joe@example.com
-	Email *string `json:"email,omitempty"`
-
-	// EmailDomain The contact's email domain.
-	//
-	// Example: example.com
-	EmailDomain *string `json:"email_domain,omitempty"`
-
-	// EnabledPushMessaging If the user has enabled push messaging.
-	//
-	// Example: true
-	EnabledPushMessaging *bool `json:"enabled_push_messaging,omitempty"`
-
-	// ExternalId The unique identifier for the contact which is provided by the Client.
-	//
-	// Example: f3b87a2e09d514c6c2e79b9a
-	ExternalId *string `json:"external_id,omitempty"`
-
-	// HasHardBounced Whether the contact has had an email sent to them hard bounce.
-	//
-	// Example: true
-	HasHardBounced *bool `json:"has_hard_bounced,omitempty"`
-
-	// Id The unique identifier for the contact which is given by Intercom.
-	//
-	// Example: 5ba682d23d7cf92bef87bfd4
-	Id *string `json:"id,omitempty"`
-
-	// IosAppName The name of the iOS app which the contact is using.
-	//
-	// Example: Intercom
-	IosAppName *string `json:"ios_app_name,omitempty"`
-
-	// IosAppVersion The version of the iOS app which the contact is using.
-	//
-	// Example: 5.0.0
-	IosAppVersion *string `json:"ios_app_version,omitempty"`
-
-	// IosDevice The iOS device which the contact is using.
-	//
-	// Example: iPhone 11
-	IosDevice *string `json:"ios_device,omitempty"`
-
-	// IosLastSeenAt (Unix timestamp in seconds) The last time the contact used the iOS app.
-	//
-	// Example: 1571672154
-	IosLastSeenAt *int `json:"ios_last_seen_at,omitempty"`
-
-	// IosOsVersion The version of iOS which the contact is using.
-	//
-	// Example: 13.3.1
-	IosOsVersion *string `json:"ios_os_version,omitempty"`
-
-	// IosSdkVersion The version of the iOS SDK which the contact is using.
-	//
-	// Example: 13.3.1
-	IosSdkVersion *string `json:"ios_sdk_version,omitempty"`
-
-	// LanguageOverride A preferred language setting for the contact, used by the Intercom Messenger even if their browser settings change.
-	//
-	// Example: en
-	LanguageOverride *string `json:"language_override,omitempty"`
-
-	// LastContactedAt (Unix timestamp in seconds) The time when the contact was last messaged.
-	//
-	// Example: 1571672154
-	LastContactedAt *int `json:"last_contacted_at,omitempty"`
-
-	// LastEmailClickedAt (Unix timestamp in seconds) The time when the contact last clicked a link in an email.
-	//
-	// Example: 1571672154
-	LastEmailClickedAt *int `json:"last_email_clicked_at,omitempty"`
-
-	// LastEmailOpenedAt (Unix timestamp in seconds) The time when the contact last opened an email.
-	//
-	// Example: 1571672154
-	LastEmailOpenedAt *int `json:"last_email_opened_at,omitempty"`
-
-	// LastRepliedAt (Unix timestamp in seconds) The time when the contact last messaged in.
-	//
-	// Example: 1571672154
-	LastRepliedAt *int `json:"last_replied_at,omitempty"`
-
-	// LastSeenAt (Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).
-	//
-	// Example: 1571672154
-	LastSeenAt *int `json:"last_seen_at,omitempty"`
-
-	// Location An object containing location meta data about a Intercom contact.
-	Location *ContactLocation `json:"location,omitempty"`
-
-	// MarkedEmailAsSpam Whether the contact has marked an email sent to them as spam.
-	//
-	// Example: true
-	MarkedEmailAsSpam *bool `json:"marked_email_as_spam,omitempty"`
-
-	// MergeHistory A list of contacts that were merged into this contact. Only included in the response when `include_merge_history=true` is passed as a query parameter. Only available for contacts with a `user` role.
-	MergeHistory *[]MergeHistoryItem `json:"merge_history,omitempty"`
-
-	// Name The contacts name.
-	//
-	// Example: John Doe
-	Name *string `json:"name,omitempty"`
-
-	// Notes An object containing notes meta data about the notes that a contact has. Up to 10 will be displayed here. Use the url to get more.
-	Notes *ContactNotes `json:"notes,omitempty"`
-
-	// Os The operating system which the contact is using.
-	//
-	// Example: Mac OS X
-	Os *string `json:"os,omitempty"`
-
-	// OwnerId The id of an admin that has been assigned account ownership of the contact.
-	//
-	// Example: 321
-	OwnerId *string `json:"owner_id,omitempty"`
-
-	// Phone The contacts phone.
-	//
-	// Example: +1123456789
-	Phone *string `json:"phone,omitempty"`
-
-	// Role The role of the contact.
-	//
-	// Example: user
-	Role *string `json:"role,omitempty"`
-
-	// SignedUpAt (Unix timestamp in seconds) The time specified for when a contact signed up.
-	//
-	// Example: 1571672154
-	SignedUpAt *int `json:"signed_up_at,omitempty"`
-
-	// SocialProfiles An object containing social profiles that a contact has.
-	SocialProfiles *ContactSocialProfiles `json:"social_profiles,omitempty"`
-
-	// Tags An object containing tags meta data about the tags that a contact has. Up to 10 will be displayed here. Use the url to get more.
-	Tags *ContactTags `json:"tags,omitempty"`
-
-	// Type The type of object.
-	//
-	// Example: contact
-	Type *string `json:"type,omitempty"`
-
-	// UnsubscribedFromEmails Whether the contact is unsubscribed from emails.
-	//
-	// Example: true
-	UnsubscribedFromEmails *bool `json:"unsubscribed_from_emails,omitempty"`
-
-	// UpdatedAt (Unix timestamp in seconds) The time when the contact was last updated.
-	//
-	// Example: 1571672154
-	UpdatedAt *int `json:"updated_at,omitempty"`
-
-	// WorkspaceId The id of the workspace which the contact belongs to.
-	//
-	// Example: ecahpwf5
-	WorkspaceId *string `json:"workspace_id,omitempty"`
-}
+type CreateContact200JSONResponse map[string]interface{}
 
 func (response CreateContact200JSONResponse) VisitCreateContactResponse(w http.ResponseWriter) error {
 
@@ -5812,7 +4978,21 @@ func (response CreateContact200JSONResponse) VisitCreateContactResponse(w http.R
 	return err
 }
 
-type CreateContact401JSONResponse Error
+type CreateContact400JSONResponse map[string]interface{}
+
+func (response CreateContact400JSONResponse) VisitCreateContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContact401JSONResponse map[string]interface{}
 
 func (response CreateContact401JSONResponse) VisitCreateContactResponse(w http.ResponseWriter) error {
 
@@ -5826,6 +5006,99 @@ func (response CreateContact401JSONResponse) VisitCreateContactResponse(w http.R
 	return err
 }
 
+type CreateContact409JSONResponse map[string]interface{}
+
+func (response CreateContact409JSONResponse) VisitCreateContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContact422JSONResponse map[string]interface{}
+
+func (response CreateContact422JSONResponse) VisitCreateContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchContactsRequestObject struct {
+	Params SearchContactsParams
+	Body   *SearchContactsJSONRequestBody
+}
+
+type SearchContactsResponseObject interface {
+	VisitSearchContactsResponse(w http.ResponseWriter) error
+}
+
+type SearchContacts200JSONResponse map[string]interface{}
+
+func (response SearchContacts200JSONResponse) VisitSearchContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchContacts400JSONResponse map[string]interface{}
+
+func (response SearchContacts400JSONResponse) VisitSearchContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchContacts401JSONResponse map[string]interface{}
+
+func (response SearchContacts401JSONResponse) VisitSearchContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchContacts422JSONResponse map[string]interface{}
+
+func (response SearchContacts422JSONResponse) VisitSearchContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ShowContactRequestObject struct {
 	ContactId string `json:"contact_id"`
 	Params    ShowContactParams
@@ -5835,234 +5108,7 @@ type ShowContactResponseObject interface {
 	VisitShowContactResponse(w http.ResponseWriter) error
 }
 
-type ShowContact200JSONResponse struct {
-	// AndroidAppName The name of the Android app which the contact is using.
-	//
-	// Example: Intercom
-	AndroidAppName *string `json:"android_app_name,omitempty"`
-
-	// AndroidAppVersion The version of the Android app which the contact is using.
-	//
-	// Example: 5.0.0
-	AndroidAppVersion *string `json:"android_app_version,omitempty"`
-
-	// AndroidDevice The Android device which the contact is using.
-	//
-	// Example: Pixel 3
-	AndroidDevice *string `json:"android_device,omitempty"`
-
-	// AndroidLastSeenAt (Unix timestamp in seconds) The time when the contact was last seen on an Android device.
-	//
-	// Example: 1571672154
-	AndroidLastSeenAt *int `json:"android_last_seen_at,omitempty"`
-
-	// AndroidOsVersion The version of the Android OS which the contact is using.
-	//
-	// Example: 10
-	AndroidOsVersion *string `json:"android_os_version,omitempty"`
-
-	// AndroidSdkVersion The version of the Android SDK which the contact is using.
-	//
-	// Example: 28
-	AndroidSdkVersion *string `json:"android_sdk_version,omitempty"`
-	Avatar            *struct {
-		// ImageUrl An image URL containing the avatar of a contact.
-		//
-		// Example: https://example.org/128Wash.jpg
-		ImageUrl *string `json:"image_url,omitempty"`
-
-		// Type The type of object
-		//
-		// Example: avatar
-		Type *string `json:"type,omitempty"`
-	} `json:"avatar,omitempty"`
-
-	// Browser The name of the browser which the contact is using.
-	//
-	// Example: Chrome
-	Browser *string `json:"browser,omitempty"`
-
-	// BrowserLanguage The language set by the browser which the contact is using.
-	//
-	// Example: en-US
-	BrowserLanguage *string `json:"browser_language,omitempty"`
-
-	// BrowserVersion The version of the browser which the contact is using.
-	//
-	// Example: 80.0.3987.132
-	BrowserVersion *string `json:"browser_version,omitempty"`
-
-	// Companies An object with metadata about companies attached to a contact . Up to 10 will be displayed here. Use the url to get more.
-	Companies *ContactCompanies `json:"companies,omitempty"`
-
-	// CreatedAt (Unix timestamp in seconds) The time when the contact was created.
-	//
-	// Example: 1571672154
-	CreatedAt *int `json:"created_at,omitempty"`
-
-	// CustomAttributes The custom attributes which are set for the contact.
-	CustomAttributes *map[string]interface{} `json:"custom_attributes,omitempty"`
-
-	// Email The contact's email.
-	//
-	// Example: joe@example.com
-	Email *string `json:"email,omitempty"`
-
-	// EmailDomain The contact's email domain.
-	//
-	// Example: example.com
-	EmailDomain *string `json:"email_domain,omitempty"`
-
-	// EnabledPushMessaging If the user has enabled push messaging.
-	//
-	// Example: true
-	EnabledPushMessaging *bool `json:"enabled_push_messaging,omitempty"`
-
-	// ExternalId The unique identifier for the contact which is provided by the Client.
-	//
-	// Example: f3b87a2e09d514c6c2e79b9a
-	ExternalId *string `json:"external_id,omitempty"`
-
-	// HasHardBounced Whether the contact has had an email sent to them hard bounce.
-	//
-	// Example: true
-	HasHardBounced *bool `json:"has_hard_bounced,omitempty"`
-
-	// Id The unique identifier for the contact which is given by Intercom.
-	//
-	// Example: 5ba682d23d7cf92bef87bfd4
-	Id *string `json:"id,omitempty"`
-
-	// IosAppName The name of the iOS app which the contact is using.
-	//
-	// Example: Intercom
-	IosAppName *string `json:"ios_app_name,omitempty"`
-
-	// IosAppVersion The version of the iOS app which the contact is using.
-	//
-	// Example: 5.0.0
-	IosAppVersion *string `json:"ios_app_version,omitempty"`
-
-	// IosDevice The iOS device which the contact is using.
-	//
-	// Example: iPhone 11
-	IosDevice *string `json:"ios_device,omitempty"`
-
-	// IosLastSeenAt (Unix timestamp in seconds) The last time the contact used the iOS app.
-	//
-	// Example: 1571672154
-	IosLastSeenAt *int `json:"ios_last_seen_at,omitempty"`
-
-	// IosOsVersion The version of iOS which the contact is using.
-	//
-	// Example: 13.3.1
-	IosOsVersion *string `json:"ios_os_version,omitempty"`
-
-	// IosSdkVersion The version of the iOS SDK which the contact is using.
-	//
-	// Example: 13.3.1
-	IosSdkVersion *string `json:"ios_sdk_version,omitempty"`
-
-	// LanguageOverride A preferred language setting for the contact, used by the Intercom Messenger even if their browser settings change.
-	//
-	// Example: en
-	LanguageOverride *string `json:"language_override,omitempty"`
-
-	// LastContactedAt (Unix timestamp in seconds) The time when the contact was last messaged.
-	//
-	// Example: 1571672154
-	LastContactedAt *int `json:"last_contacted_at,omitempty"`
-
-	// LastEmailClickedAt (Unix timestamp in seconds) The time when the contact last clicked a link in an email.
-	//
-	// Example: 1571672154
-	LastEmailClickedAt *int `json:"last_email_clicked_at,omitempty"`
-
-	// LastEmailOpenedAt (Unix timestamp in seconds) The time when the contact last opened an email.
-	//
-	// Example: 1571672154
-	LastEmailOpenedAt *int `json:"last_email_opened_at,omitempty"`
-
-	// LastRepliedAt (Unix timestamp in seconds) The time when the contact last messaged in.
-	//
-	// Example: 1571672154
-	LastRepliedAt *int `json:"last_replied_at,omitempty"`
-
-	// LastSeenAt (Unix timestamp in seconds) The time when the contact was last seen (either where the Intercom Messenger was installed or when specified manually).
-	//
-	// Example: 1571672154
-	LastSeenAt *int `json:"last_seen_at,omitempty"`
-
-	// Location An object containing location meta data about a Intercom contact.
-	Location *ContactLocation `json:"location,omitempty"`
-
-	// MarkedEmailAsSpam Whether the contact has marked an email sent to them as spam.
-	//
-	// Example: true
-	MarkedEmailAsSpam *bool `json:"marked_email_as_spam,omitempty"`
-
-	// MergeHistory A list of contacts that were merged into this contact. Only included in the response when `include_merge_history=true` is passed as a query parameter. Only available for contacts with a `user` role.
-	MergeHistory *[]MergeHistoryItem `json:"merge_history,omitempty"`
-
-	// Name The contacts name.
-	//
-	// Example: John Doe
-	Name *string `json:"name,omitempty"`
-
-	// Notes An object containing notes meta data about the notes that a contact has. Up to 10 will be displayed here. Use the url to get more.
-	Notes *ContactNotes `json:"notes,omitempty"`
-
-	// Os The operating system which the contact is using.
-	//
-	// Example: Mac OS X
-	Os *string `json:"os,omitempty"`
-
-	// OwnerId The id of an admin that has been assigned account ownership of the contact.
-	//
-	// Example: 321
-	OwnerId *string `json:"owner_id,omitempty"`
-
-	// Phone The contacts phone.
-	//
-	// Example: +1123456789
-	Phone *string `json:"phone,omitempty"`
-
-	// Role The role of the contact.
-	//
-	// Example: user
-	Role *string `json:"role,omitempty"`
-
-	// SignedUpAt (Unix timestamp in seconds) The time specified for when a contact signed up.
-	//
-	// Example: 1571672154
-	SignedUpAt *int `json:"signed_up_at,omitempty"`
-
-	// SocialProfiles An object containing social profiles that a contact has.
-	SocialProfiles *ContactSocialProfiles `json:"social_profiles,omitempty"`
-
-	// Tags An object containing tags meta data about the tags that a contact has. Up to 10 will be displayed here. Use the url to get more.
-	Tags *ContactTags `json:"tags,omitempty"`
-
-	// Type The type of object.
-	//
-	// Example: contact
-	Type *string `json:"type,omitempty"`
-
-	// UnsubscribedFromEmails Whether the contact is unsubscribed from emails.
-	//
-	// Example: true
-	UnsubscribedFromEmails *bool `json:"unsubscribed_from_emails,omitempty"`
-
-	// UpdatedAt (Unix timestamp in seconds) The time when the contact was last updated.
-	//
-	// Example: 1571672154
-	UpdatedAt *int `json:"updated_at,omitempty"`
-
-	// WorkspaceId The id of the workspace which the contact belongs to.
-	//
-	// Example: ecahpwf5
-	WorkspaceId *string `json:"workspace_id,omitempty"`
-}
+type ShowContact200JSONResponse map[string]interface{}
 
 func (response ShowContact200JSONResponse) VisitShowContactResponse(w http.ResponseWriter) error {
 
@@ -6076,7 +5122,7 @@ func (response ShowContact200JSONResponse) VisitShowContactResponse(w http.Respo
 	return err
 }
 
-type ShowContact401JSONResponse Error
+type ShowContact401JSONResponse map[string]interface{}
 
 func (response ShowContact401JSONResponse) VisitShowContactResponse(w http.ResponseWriter) error {
 
@@ -6090,12 +5136,26 @@ func (response ShowContact401JSONResponse) VisitShowContactResponse(w http.Respo
 	return err
 }
 
+type ShowContact404JSONResponse map[string]interface{}
+
+func (response ShowContact404JSONResponse) VisitShowContactResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ShowContact410ResponseHeaders struct {
 	Link *string
 }
 
 type ShowContact410JSONResponse struct {
-	Body    Error
+	Body    map[string]interface{}
 	Headers ShowContact410ResponseHeaders
 }
 
@@ -6122,7 +5182,7 @@ type ListConversationsResponseObject interface {
 	VisitListConversationsResponse(w http.ResponseWriter) error
 }
 
-type ListConversations200JSONResponse ConversationList
+type ListConversations200JSONResponse map[string]interface{}
 
 func (response ListConversations200JSONResponse) VisitListConversationsResponse(w http.ResponseWriter) error {
 
@@ -6136,7 +5196,21 @@ func (response ListConversations200JSONResponse) VisitListConversationsResponse(
 	return err
 }
 
-type ListConversations401JSONResponse Error
+type ListConversations400JSONResponse map[string]interface{}
+
+func (response ListConversations400JSONResponse) VisitListConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListConversations401JSONResponse map[string]interface{}
 
 func (response ListConversations401JSONResponse) VisitListConversationsResponse(w http.ResponseWriter) error {
 
@@ -6150,7 +5224,7 @@ func (response ListConversations401JSONResponse) VisitListConversationsResponse(
 	return err
 }
 
-type ListConversations403JSONResponse Error
+type ListConversations403JSONResponse map[string]interface{}
 
 func (response ListConversations403JSONResponse) VisitListConversationsResponse(w http.ResponseWriter) error {
 
@@ -6164,6 +5238,150 @@ func (response ListConversations403JSONResponse) VisitListConversationsResponse(
 	return err
 }
 
+type CreateConversationRequestObject struct {
+	Params CreateConversationParams
+	Body   *CreateConversationJSONRequestBody
+}
+
+type CreateConversationResponseObject interface {
+	VisitCreateConversationResponse(w http.ResponseWriter) error
+}
+
+type CreateConversation200JSONResponse map[string]interface{}
+
+func (response CreateConversation200JSONResponse) VisitCreateConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversation400JSONResponse map[string]interface{}
+
+func (response CreateConversation400JSONResponse) VisitCreateConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversation401JSONResponse map[string]interface{}
+
+func (response CreateConversation401JSONResponse) VisitCreateConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversation403JSONResponse map[string]interface{}
+
+func (response CreateConversation403JSONResponse) VisitCreateConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversation404JSONResponse map[string]interface{}
+
+func (response CreateConversation404JSONResponse) VisitCreateConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversation422JSONResponse map[string]interface{}
+
+func (response CreateConversation422JSONResponse) VisitCreateConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchConversationsRequestObject struct {
+	Params SearchConversationsParams
+	Body   *SearchConversationsJSONRequestBody
+}
+
+type SearchConversationsResponseObject interface {
+	VisitSearchConversationsResponse(w http.ResponseWriter) error
+}
+
+type SearchConversations200JSONResponse map[string]interface{}
+
+func (response SearchConversations200JSONResponse) VisitSearchConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchConversations400JSONResponse map[string]interface{}
+
+func (response SearchConversations400JSONResponse) VisitSearchConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SearchConversations401JSONResponse map[string]interface{}
+
+func (response SearchConversations401JSONResponse) VisitSearchConversationsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type RetrieveConversationRequestObject struct {
 	ConversationId int `json:"conversation_id"`
 	Params         RetrieveConversationParams
@@ -6173,7 +5391,7 @@ type RetrieveConversationResponseObject interface {
 	VisitRetrieveConversationResponse(w http.ResponseWriter) error
 }
 
-type RetrieveConversation200JSONResponse Conversation
+type RetrieveConversation200JSONResponse map[string]interface{}
 
 func (response RetrieveConversation200JSONResponse) VisitRetrieveConversationResponse(w http.ResponseWriter) error {
 
@@ -6187,7 +5405,7 @@ func (response RetrieveConversation200JSONResponse) VisitRetrieveConversationRes
 	return err
 }
 
-type RetrieveConversation401JSONResponse Error
+type RetrieveConversation401JSONResponse map[string]interface{}
 
 func (response RetrieveConversation401JSONResponse) VisitRetrieveConversationResponse(w http.ResponseWriter) error {
 
@@ -6201,7 +5419,7 @@ func (response RetrieveConversation401JSONResponse) VisitRetrieveConversationRes
 	return err
 }
 
-type RetrieveConversation403JSONResponse Error
+type RetrieveConversation403JSONResponse map[string]interface{}
 
 func (response RetrieveConversation403JSONResponse) VisitRetrieveConversationResponse(w http.ResponseWriter) error {
 
@@ -6215,7 +5433,7 @@ func (response RetrieveConversation403JSONResponse) VisitRetrieveConversationRes
 	return err
 }
 
-type RetrieveConversation404JSONResponse Error
+type RetrieveConversation404JSONResponse map[string]interface{}
 
 func (response RetrieveConversation404JSONResponse) VisitRetrieveConversationResponse(w http.ResponseWriter) error {
 
@@ -6225,6 +5443,20 @@ func (response RetrieveConversation404JSONResponse) VisitRetrieveConversationRes
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetrieveConversation422JSONResponse map[string]interface{}
+
+func (response RetrieveConversation422JSONResponse) VisitRetrieveConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -6239,7 +5471,7 @@ type UpdateConversationResponseObject interface {
 	VisitUpdateConversationResponse(w http.ResponseWriter) error
 }
 
-type UpdateConversation200JSONResponse Conversation
+type UpdateConversation200JSONResponse map[string]interface{}
 
 func (response UpdateConversation200JSONResponse) VisitUpdateConversationResponse(w http.ResponseWriter) error {
 
@@ -6253,7 +5485,21 @@ func (response UpdateConversation200JSONResponse) VisitUpdateConversationRespons
 	return err
 }
 
-type UpdateConversation401JSONResponse Error
+type UpdateConversation400JSONResponse map[string]interface{}
+
+func (response UpdateConversation400JSONResponse) VisitUpdateConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateConversation401JSONResponse map[string]interface{}
 
 func (response UpdateConversation401JSONResponse) VisitUpdateConversationResponse(w http.ResponseWriter) error {
 
@@ -6267,7 +5513,7 @@ func (response UpdateConversation401JSONResponse) VisitUpdateConversationRespons
 	return err
 }
 
-type UpdateConversation403JSONResponse Error
+type UpdateConversation403JSONResponse map[string]interface{}
 
 func (response UpdateConversation403JSONResponse) VisitUpdateConversationResponse(w http.ResponseWriter) error {
 
@@ -6281,7 +5527,7 @@ func (response UpdateConversation403JSONResponse) VisitUpdateConversationRespons
 	return err
 }
 
-type UpdateConversation404JSONResponse Error
+type UpdateConversation404JSONResponse map[string]interface{}
 
 func (response UpdateConversation404JSONResponse) VisitUpdateConversationResponse(w http.ResponseWriter) error {
 
@@ -6291,6 +5537,100 @@ func (response UpdateConversation404JSONResponse) VisitUpdateConversationRespons
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ManageConversationRequestObject struct {
+	ConversationId string `json:"conversation_id"`
+	Params         ManageConversationParams
+	Body           *ManageConversationJSONRequestBody
+}
+
+type ManageConversationResponseObject interface {
+	VisitManageConversationResponse(w http.ResponseWriter) error
+}
+
+type ManageConversation200JSONResponse map[string]interface{}
+
+func (response ManageConversation200JSONResponse) VisitManageConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ManageConversation400JSONResponse map[string]interface{}
+
+func (response ManageConversation400JSONResponse) VisitManageConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ManageConversation401JSONResponse map[string]interface{}
+
+func (response ManageConversation401JSONResponse) VisitManageConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ManageConversation403JSONResponse map[string]interface{}
+
+func (response ManageConversation403JSONResponse) VisitManageConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ManageConversation404JSONResponse map[string]interface{}
+
+func (response ManageConversation404JSONResponse) VisitManageConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ManageConversation422JSONResponse map[string]interface{}
+
+func (response ManageConversation422JSONResponse) VisitManageConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -6305,7 +5645,7 @@ type ReplyConversationResponseObject interface {
 	VisitReplyConversationResponse(w http.ResponseWriter) error
 }
 
-type ReplyConversation200JSONResponse Conversation
+type ReplyConversation200JSONResponse map[string]interface{}
 
 func (response ReplyConversation200JSONResponse) VisitReplyConversationResponse(w http.ResponseWriter) error {
 
@@ -6319,7 +5659,21 @@ func (response ReplyConversation200JSONResponse) VisitReplyConversationResponse(
 	return err
 }
 
-type ReplyConversation401JSONResponse Error
+type ReplyConversation400JSONResponse map[string]interface{}
+
+func (response ReplyConversation400JSONResponse) VisitReplyConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplyConversation401JSONResponse map[string]interface{}
 
 func (response ReplyConversation401JSONResponse) VisitReplyConversationResponse(w http.ResponseWriter) error {
 
@@ -6333,7 +5687,7 @@ func (response ReplyConversation401JSONResponse) VisitReplyConversationResponse(
 	return err
 }
 
-type ReplyConversation403JSONResponse Error
+type ReplyConversation403JSONResponse map[string]interface{}
 
 func (response ReplyConversation403JSONResponse) VisitReplyConversationResponse(w http.ResponseWriter) error {
 
@@ -6347,7 +5701,7 @@ func (response ReplyConversation403JSONResponse) VisitReplyConversationResponse(
 	return err
 }
 
-type ReplyConversation404JSONResponse Error
+type ReplyConversation404JSONResponse map[string]interface{}
 
 func (response ReplyConversation404JSONResponse) VisitReplyConversationResponse(w http.ResponseWriter) error {
 
@@ -6361,6 +5715,276 @@ func (response ReplyConversation404JSONResponse) VisitReplyConversationResponse(
 	return err
 }
 
+type ReplyConversation422JSONResponse map[string]interface{}
+
+func (response ReplyConversation422JSONResponse) VisitReplyConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AttachTagToConversationRequestObject struct {
+	ConversationId string `json:"conversation_id"`
+	Params         AttachTagToConversationParams
+	Body           *AttachTagToConversationJSONRequestBody
+}
+
+type AttachTagToConversationResponseObject interface {
+	VisitAttachTagToConversationResponse(w http.ResponseWriter) error
+}
+
+type AttachTagToConversation200JSONResponse map[string]interface{}
+
+func (response AttachTagToConversation200JSONResponse) VisitAttachTagToConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AttachTagToConversation401JSONResponse map[string]interface{}
+
+func (response AttachTagToConversation401JSONResponse) VisitAttachTagToConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type AttachTagToConversation404JSONResponse map[string]interface{}
+
+func (response AttachTagToConversation404JSONResponse) VisitAttachTagToConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DetachTagFromConversationRequestObject struct {
+	ConversationId string `json:"conversation_id"`
+	TagId          string `json:"tag_id"`
+	Params         DetachTagFromConversationParams
+	Body           *DetachTagFromConversationJSONRequestBody
+}
+
+type DetachTagFromConversationResponseObject interface {
+	VisitDetachTagFromConversationResponse(w http.ResponseWriter) error
+}
+
+type DetachTagFromConversation200JSONResponse map[string]interface{}
+
+func (response DetachTagFromConversation200JSONResponse) VisitDetachTagFromConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DetachTagFromConversation401JSONResponse map[string]interface{}
+
+func (response DetachTagFromConversation401JSONResponse) VisitDetachTagFromConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DetachTagFromConversation404JSONResponse map[string]interface{}
+
+func (response DetachTagFromConversation404JSONResponse) VisitDetachTagFromConversationResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAllCollectionsRequestObject struct {
+	Params ListAllCollectionsParams
+}
+
+type ListAllCollectionsResponseObject interface {
+	VisitListAllCollectionsResponse(w http.ResponseWriter) error
+}
+
+type ListAllCollections200JSONResponse map[string]interface{}
+
+func (response ListAllCollections200JSONResponse) VisitListAllCollectionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAllCollections400JSONResponse map[string]interface{}
+
+func (response ListAllCollections400JSONResponse) VisitListAllCollectionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListAllCollections401JSONResponse map[string]interface{}
+
+func (response ListAllCollections401JSONResponse) VisitListAllCollectionsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListInternalArticlesRequestObject struct {
+	Params ListInternalArticlesParams
+}
+
+type ListInternalArticlesResponseObject interface {
+	VisitListInternalArticlesResponse(w http.ResponseWriter) error
+}
+
+type ListInternalArticles200JSONResponse map[string]interface{}
+
+func (response ListInternalArticles200JSONResponse) VisitListInternalArticlesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListInternalArticles401JSONResponse map[string]interface{}
+
+func (response ListInternalArticles401JSONResponse) VisitListInternalArticlesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetrieveInternalArticleRequestObject struct {
+	InternalArticleId int `json:"internal_article_id"`
+	Params            RetrieveInternalArticleParams
+}
+
+type RetrieveInternalArticleResponseObject interface {
+	VisitRetrieveInternalArticleResponse(w http.ResponseWriter) error
+}
+
+type RetrieveInternalArticle200JSONResponse map[string]interface{}
+
+func (response RetrieveInternalArticle200JSONResponse) VisitRetrieveInternalArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetrieveInternalArticle401JSONResponse map[string]interface{}
+
+func (response RetrieveInternalArticle401JSONResponse) VisitRetrieveInternalArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetrieveInternalArticle404JSONResponse map[string]interface{}
+
+func (response RetrieveInternalArticle404JSONResponse) VisitRetrieveInternalArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetrieveInternalArticle422JSONResponse map[string]interface{}
+
+func (response RetrieveInternalArticle422JSONResponse) VisitRetrieveInternalArticleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type IdentifyAdminRequestObject struct {
 	Params IdentifyAdminParams
 }
@@ -6369,7 +5993,7 @@ type IdentifyAdminResponseObject interface {
 	VisitIdentifyAdminResponse(w http.ResponseWriter) error
 }
 
-type IdentifyAdmin200JSONResponse AdminWithApp
+type IdentifyAdmin200JSONResponse map[string]interface{}
 
 func (response IdentifyAdmin200JSONResponse) VisitIdentifyAdminResponse(w http.ResponseWriter) error {
 
@@ -6383,32 +6007,191 @@ func (response IdentifyAdmin200JSONResponse) VisitIdentifyAdminResponse(w http.R
 	return err
 }
 
+type IdentifyAdmin401JSONResponse map[string]interface{}
+
+func (response IdentifyAdmin401JSONResponse) VisitIdentifyAdminResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type IdentifyAdmin404JSONResponse map[string]interface{}
+
+func (response IdentifyAdmin404JSONResponse) VisitIdentifyAdminResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListTagsRequestObject struct {
+	Params ListTagsParams
+}
+
+type ListTagsResponseObject interface {
+	VisitListTagsResponse(w http.ResponseWriter) error
+}
+
+type ListTags200JSONResponse map[string]interface{}
+
+func (response ListTags200JSONResponse) VisitListTagsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListTags401JSONResponse map[string]interface{}
+
+func (response ListTags401JSONResponse) VisitListTagsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListTags404JSONResponse map[string]interface{}
+
+func (response ListTags404JSONResponse) VisitListTagsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListTeamsRequestObject struct {
+	Params ListTeamsParams
+}
+
+type ListTeamsResponseObject interface {
+	VisitListTeamsResponse(w http.ResponseWriter) error
+}
+
+type ListTeams200JSONResponse map[string]interface{}
+
+func (response ListTeams200JSONResponse) VisitListTeamsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListTeams401JSONResponse map[string]interface{}
+
+func (response ListTeams401JSONResponse) VisitListTeamsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
+	// ListAdmins List all admins
+	// (GET /admins)
+	ListAdmins(ctx context.Context, request ListAdminsRequestObject) (ListAdminsResponseObject, error)
+	// ListArticles List all articles
+	// (GET /articles)
+	ListArticles(ctx context.Context, request ListArticlesRequestObject) (ListArticlesResponseObject, error)
+	// SearchArticles Search for articles
+	// (GET /articles/search)
+	SearchArticles(ctx context.Context, request SearchArticlesRequestObject) (SearchArticlesResponseObject, error)
+	// RetrieveArticle Retrieve an article
+	// (GET /articles/{article_id})
+	RetrieveArticle(ctx context.Context, request RetrieveArticleRequestObject) (RetrieveArticleResponseObject, error)
 	// ListContacts List all contacts
 	// (GET /contacts)
 	ListContacts(ctx context.Context, request ListContactsRequestObject) (ListContactsResponseObject, error)
 	// CreateContact Create contact
 	// (POST /contacts)
 	CreateContact(ctx context.Context, request CreateContactRequestObject) (CreateContactResponseObject, error)
+	// SearchContacts Search contacts
+	// (POST /contacts/search)
+	SearchContacts(ctx context.Context, request SearchContactsRequestObject) (SearchContactsResponseObject, error)
 	// ShowContact Get a contact
 	// (GET /contacts/{contact_id})
 	ShowContact(ctx context.Context, request ShowContactRequestObject) (ShowContactResponseObject, error)
 	// ListConversations List all conversations
 	// (GET /conversations)
 	ListConversations(ctx context.Context, request ListConversationsRequestObject) (ListConversationsResponseObject, error)
+	// CreateConversation Creates a conversation
+	// (POST /conversations)
+	CreateConversation(ctx context.Context, request CreateConversationRequestObject) (CreateConversationResponseObject, error)
+	// SearchConversations Search conversations
+	// (POST /conversations/search)
+	SearchConversations(ctx context.Context, request SearchConversationsRequestObject) (SearchConversationsResponseObject, error)
 	// RetrieveConversation Retrieve a conversation
 	// (GET /conversations/{conversation_id})
 	RetrieveConversation(ctx context.Context, request RetrieveConversationRequestObject) (RetrieveConversationResponseObject, error)
 	// UpdateConversation Update a conversation
 	// (PUT /conversations/{conversation_id})
 	UpdateConversation(ctx context.Context, request UpdateConversationRequestObject) (UpdateConversationResponseObject, error)
+	// ManageConversation Manage a conversation
+	// (POST /conversations/{conversation_id}/parts)
+	ManageConversation(ctx context.Context, request ManageConversationRequestObject) (ManageConversationResponseObject, error)
 	// ReplyConversation Reply to a conversation
 	// (POST /conversations/{conversation_id}/reply)
 	ReplyConversation(ctx context.Context, request ReplyConversationRequestObject) (ReplyConversationResponseObject, error)
+	// AttachTagToConversation Add tag to a conversation
+	// (POST /conversations/{conversation_id}/tags)
+	AttachTagToConversation(ctx context.Context, request AttachTagToConversationRequestObject) (AttachTagToConversationResponseObject, error)
+	// DetachTagFromConversation Remove tag from a conversation
+	// (DELETE /conversations/{conversation_id}/tags/{tag_id})
+	DetachTagFromConversation(ctx context.Context, request DetachTagFromConversationRequestObject) (DetachTagFromConversationResponseObject, error)
+	// ListAllCollections List all collections
+	// (GET /help_center/collections)
+	ListAllCollections(ctx context.Context, request ListAllCollectionsRequestObject) (ListAllCollectionsResponseObject, error)
+	// ListInternalArticles List all articles
+	// (GET /internal_articles)
+	ListInternalArticles(ctx context.Context, request ListInternalArticlesRequestObject) (ListInternalArticlesResponseObject, error)
+	// RetrieveInternalArticle Retrieve an internal article
+	// (GET /internal_articles/{internal_article_id})
+	RetrieveInternalArticle(ctx context.Context, request RetrieveInternalArticleRequestObject) (RetrieveInternalArticleResponseObject, error)
 	// IdentifyAdmin Identify an admin
 	// (GET /me)
 	IdentifyAdmin(ctx context.Context, request IdentifyAdminRequestObject) (IdentifyAdminResponseObject, error)
+	// ListTags List all tags
+	// (GET /tags)
+	ListTags(ctx context.Context, request ListTagsRequestObject) (ListTagsResponseObject, error)
+	// ListTeams List all teams
+	// (GET /teams)
+	ListTeams(ctx context.Context, request ListTeamsRequestObject) (ListTeamsResponseObject, error)
 }
 
 type StrictHandlerFunc func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error)
@@ -6448,6 +6231,111 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// ListAdmins operation middleware
+func (sh *strictHandler) ListAdmins(w http.ResponseWriter, r *http.Request, params ListAdminsParams) {
+	var request ListAdminsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListAdmins(ctx, request.(ListAdminsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListAdmins")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListAdminsResponseObject); ok {
+		if err := validResponse.VisitListAdminsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListArticles operation middleware
+func (sh *strictHandler) ListArticles(w http.ResponseWriter, r *http.Request, params ListArticlesParams) {
+	var request ListArticlesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListArticles(ctx, request.(ListArticlesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListArticles")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListArticlesResponseObject); ok {
+		if err := validResponse.VisitListArticlesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SearchArticles operation middleware
+func (sh *strictHandler) SearchArticles(w http.ResponseWriter, r *http.Request, params SearchArticlesParams) {
+	var request SearchArticlesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SearchArticles(ctx, request.(SearchArticlesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SearchArticles")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SearchArticlesResponseObject); ok {
+		if err := validResponse.VisitSearchArticlesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RetrieveArticle operation middleware
+func (sh *strictHandler) RetrieveArticle(w http.ResponseWriter, r *http.Request, articleId int, params RetrieveArticleParams) {
+	var request RetrieveArticleRequestObject
+
+	request.ArticleId = articleId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RetrieveArticle(ctx, request.(RetrieveArticleRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RetrieveArticle")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RetrieveArticleResponseObject); ok {
+		if err := validResponse.VisitRetrieveArticleResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // ListContacts operation middleware
@@ -6512,6 +6400,42 @@ func (sh *strictHandler) CreateContact(w http.ResponseWriter, r *http.Request, p
 	}
 }
 
+// SearchContacts operation middleware
+func (sh *strictHandler) SearchContacts(w http.ResponseWriter, r *http.Request, params SearchContactsParams) {
+	var request SearchContactsRequestObject
+
+	request.Params = params
+
+	var body SearchContactsJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SearchContacts(ctx, request.(SearchContactsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SearchContacts")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SearchContactsResponseObject); ok {
+		if err := validResponse.VisitSearchContactsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ShowContact operation middleware
 func (sh *strictHandler) ShowContact(w http.ResponseWriter, r *http.Request, contactId string, params ShowContactParams) {
 	var request ShowContactRequestObject
@@ -6558,6 +6482,78 @@ func (sh *strictHandler) ListConversations(w http.ResponseWriter, r *http.Reques
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListConversationsResponseObject); ok {
 		if err := validResponse.VisitListConversationsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateConversation operation middleware
+func (sh *strictHandler) CreateConversation(w http.ResponseWriter, r *http.Request, params CreateConversationParams) {
+	var request CreateConversationRequestObject
+
+	request.Params = params
+
+	var body CreateConversationJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateConversation(ctx, request.(CreateConversationRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateConversation")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateConversationResponseObject); ok {
+		if err := validResponse.VisitCreateConversationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SearchConversations operation middleware
+func (sh *strictHandler) SearchConversations(w http.ResponseWriter, r *http.Request, params SearchConversationsParams) {
+	var request SearchConversationsRequestObject
+
+	request.Params = params
+
+	var body SearchConversationsJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SearchConversations(ctx, request.(SearchConversationsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SearchConversations")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SearchConversationsResponseObject); ok {
+		if err := validResponse.VisitSearchConversationsResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -6629,6 +6625,43 @@ func (sh *strictHandler) UpdateConversation(w http.ResponseWriter, r *http.Reque
 	}
 }
 
+// ManageConversation operation middleware
+func (sh *strictHandler) ManageConversation(w http.ResponseWriter, r *http.Request, conversationId string, params ManageConversationParams) {
+	var request ManageConversationRequestObject
+
+	request.ConversationId = conversationId
+	request.Params = params
+
+	var body ManageConversationJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ManageConversation(ctx, request.(ManageConversationRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ManageConversation")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ManageConversationResponseObject); ok {
+		if err := validResponse.VisitManageConversationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ReplyConversation operation middleware
 func (sh *strictHandler) ReplyConversation(w http.ResponseWriter, r *http.Request, conversationId string, params ReplyConversationParams) {
 	var request ReplyConversationRequestObject
@@ -6666,6 +6699,160 @@ func (sh *strictHandler) ReplyConversation(w http.ResponseWriter, r *http.Reques
 	}
 }
 
+// AttachTagToConversation operation middleware
+func (sh *strictHandler) AttachTagToConversation(w http.ResponseWriter, r *http.Request, conversationId string, params AttachTagToConversationParams) {
+	var request AttachTagToConversationRequestObject
+
+	request.ConversationId = conversationId
+	request.Params = params
+
+	var body AttachTagToConversationJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.AttachTagToConversation(ctx, request.(AttachTagToConversationRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "AttachTagToConversation")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(AttachTagToConversationResponseObject); ok {
+		if err := validResponse.VisitAttachTagToConversationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DetachTagFromConversation operation middleware
+func (sh *strictHandler) DetachTagFromConversation(w http.ResponseWriter, r *http.Request, conversationId string, tagId string, params DetachTagFromConversationParams) {
+	var request DetachTagFromConversationRequestObject
+
+	request.ConversationId = conversationId
+	request.TagId = tagId
+	request.Params = params
+
+	var body DetachTagFromConversationJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DetachTagFromConversation(ctx, request.(DetachTagFromConversationRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DetachTagFromConversation")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DetachTagFromConversationResponseObject); ok {
+		if err := validResponse.VisitDetachTagFromConversationResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListAllCollections operation middleware
+func (sh *strictHandler) ListAllCollections(w http.ResponseWriter, r *http.Request, params ListAllCollectionsParams) {
+	var request ListAllCollectionsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListAllCollections(ctx, request.(ListAllCollectionsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListAllCollections")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListAllCollectionsResponseObject); ok {
+		if err := validResponse.VisitListAllCollectionsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListInternalArticles operation middleware
+func (sh *strictHandler) ListInternalArticles(w http.ResponseWriter, r *http.Request, params ListInternalArticlesParams) {
+	var request ListInternalArticlesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListInternalArticles(ctx, request.(ListInternalArticlesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListInternalArticles")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListInternalArticlesResponseObject); ok {
+		if err := validResponse.VisitListInternalArticlesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RetrieveInternalArticle operation middleware
+func (sh *strictHandler) RetrieveInternalArticle(w http.ResponseWriter, r *http.Request, internalArticleId int, params RetrieveInternalArticleParams) {
+	var request RetrieveInternalArticleRequestObject
+
+	request.InternalArticleId = internalArticleId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RetrieveInternalArticle(ctx, request.(RetrieveInternalArticleRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RetrieveInternalArticle")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RetrieveInternalArticleResponseObject); ok {
+		if err := validResponse.VisitRetrieveInternalArticleResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // IdentifyAdmin operation middleware
 func (sh *strictHandler) IdentifyAdmin(w http.ResponseWriter, r *http.Request, params IdentifyAdminParams) {
 	var request IdentifyAdminRequestObject
@@ -6692,439 +6879,375 @@ func (sh *strictHandler) IdentifyAdmin(w http.ResponseWriter, r *http.Request, p
 	}
 }
 
+// ListTags operation middleware
+func (sh *strictHandler) ListTags(w http.ResponseWriter, r *http.Request, params ListTagsParams) {
+	var request ListTagsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListTags(ctx, request.(ListTagsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListTags")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListTagsResponseObject); ok {
+		if err := validResponse.VisitListTagsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListTeams operation middleware
+func (sh *strictHandler) ListTeams(w http.ResponseWriter, r *http.Request, params ListTeamsParams) {
+	var request ListTeamsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListTeams(ctx, request.(ListTeamsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListTeams")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListTeamsResponseObject); ok {
+		if err := validResponse.VisitListTeamsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // Base64 encoded, compressed with deflate, json marshaled OpenAPI spec.
 // Stored as a slice of fixed-width chunks rather than one concatenated
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
-	"v17/BQAA//8=",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

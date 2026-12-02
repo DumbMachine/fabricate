@@ -1,0 +1,44 @@
+package: generated
+generate:
+  models: true
+  std-http-server: true
+  strict-server: true
+  embedded-spec: true
+output: generated/server.gen.go
+compatibility:
+  preserve-original-operation-id-casing-in-embedded-spec: true
+output-options:
+  include-operation-ids:
+    - getMyInfo
+    - getAgents
+    - getAgent
+    - getDepartments
+    - getDepartment
+    - getTickets
+    - createTicket
+    - getTicket
+    - updateTicket
+    - getTicketsByContact
+    - getTicketsByAccount
+    - searchTickets
+    - searchContacts
+    - searchAccounts
+    - searchSolutions
+    - getThreads
+    - getThread
+    - sendReply
+    - getTicketConversations
+    - getLastThreadMessage
+    - getTicketComments
+    - createTicketComment
+    - getTicketComment
+    - getContacts
+    - getContact
+    - createContact
+    - getAccounts
+    - getAccount
+    - getArticles
+    - getArticle
+    - getTagsByTicket
+    - associateTagsToTicket
+    - dissociateTagsFromTicket

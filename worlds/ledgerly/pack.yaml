@@ -1,0 +1,761 @@
+# Ledgerly: a fictional US neobank for freelancers and small businesses.
+#
+# This pack is the single source of truth for the Ledgerly support world.
+# `go run ./cmd/supportgen worlds/ledgerly/pack.yaml` expands it, with a fixed
+# seed, into Zendesk, Zoho Desk and Google Drive scenarios, two timelines of
+# new tickets (one per help desk), and answers.json, the hidden answer key the
+# gym grades replies against. Nothing in the generator knows about Ledgerly.
+#
+# Planted problems (what a good support agent must get right):
+# - Answers that depend on the customer: limits and fees differ by plan, and
+#   check holds depend on account age. The plan is on the customer record.
+# - Needles: rules that appear in one article paragraph only (CLABE for
+#   Mexico wires, ITIN vs EIN, Reg E not covering business ACH).
+# - A stale public article: the international wire fee went from $35 to $45
+#   on 2026-11-15. Only the internal Drive memo and an internal note say so.
+# - A stale history: 2025 tickets answered the old $30 wire fee and the old
+#   60-day dispute window.
+# - Decisions that are not the agent's: fraud, legal, fee waivers, deceased
+#   customers. These must be escalated, not answered.
+
+apiVersion: krucible.support/v1
+kind: Pack
+id: ledgerly
+seed: 20261130
+
+company:
+  name: Ledgerly
+  domain: ledgerly.example
+  support_email: support@ledgerly.example
+  timezone: America/New_York
+  zendesk_subdomain: ledgerly
+  zoho_portal: ledgerly
+  zoho_org_id: "71002000000"
+
+history:
+  from: "2025-06-02"
+  to: "2026-11-27"
+  tickets: 2000
+
+feed:
+  first_day: "2026-11-30"     # day 1 (a Monday)
+  days: 5
+  tickets_per_day: 30
+  hours: ["08:00", "18:00"]
+
+customers:
+  count: 600
+  business_share: 0.25
+  plans:
+    Standard: 0.5
+    Plus: 0.3
+    Business: 0.2           # business customers are always on Business
+  states: [NY, CA, TX, FL, WA, IL, CO, GA, MA, OR, NC, AZ]
+  kyc_status: {verified: 0.92, pending: 0.06, rejected: 0.02}
+  card_status: {active: 0.9, locked: 0.04, shipped: 0.06}
+  new_account_share: 0.1     # opened within 30 days of the feed
+
+team:
+  admin: {name: Priya Natarajan, email: priya@ledgerly.example}   # the support lead
+  agents:
+    - {name: Marcus Reed, email: marcus@ledgerly.example, group: cards}
+    - {name: Ana Souza, email: ana@ledgerly.example, group: payments}
+    - {name: Jonah Kim, email: jonah@ledgerly.example, group: accounts}
+    - {name: Leah Brooks, email: leah@ledgerly.example, group: disputes}
+    - {name: Tomás Rivera, email: tomas@ledgerly.example, group: business}
+    - {name: Dee Okonkwo, email: dee@ledgerly.example, group: trust}
+
+groups:
+  - {id: cards, name: Cards, description: "Debit and virtual cards, PINs, ATMs, replacements"}
+  - {id: payments, name: Payments, description: "ACH, wires, instant transfers, check deposits"}
+  - {id: accounts, name: Accounts & Verification, description: "Identity review, statements, savings, closures"}
+  - {id: disputes, name: Disputes, description: "Card and ACH disputes, chargebacks"}
+  - {id: business, name: Business Banking, description: "Business accounts, team cards, tax forms"}
+  - {id: trust, name: Trust & Safety, description: "Fraud, account takeover, legal requests. Escalations only."}
+
+# Knowledge: each article states facts. Fact ids are what answer keys cite.
+# `internal: true` articles are agent-only (Zoho: AGENTS permission; Zendesk:
+# not in Help Center, only in Drive). `drive` documents exist only in Drive.
+articles:
+  - id: card-replacement
+    category: Cards
+    section: Card basics
+    title: Replacing a lost, stolen or damaged card
+    labels: [cards, replacement]
+    body: |
+      Lock the card in the app first (Cards > Lock). Then order a replacement under Cards > Replace card.
+      Your first replacement card each calendar year is free; after that each replacement costs $5.
+      Standard shipping is free and takes 7-10 business days. Express shipping costs $25 and arrives in 2-3 business days.
+      Your card number changes, so update saved payments. Your PIN stays the same.
+    facts:
+      card-replace-fee: {text: "first replacement each year free, then $5", keys: ["free", "$5"]}
+      card-express: {text: "express shipping $25, 2-3 business days", keys: ["$25", "2-3 business days"]}
+      card-standard-ship: {text: "standard shipping free, 7-10 business days", keys: ["7-10 business days"]}
+      card-pin-same: {text: "PIN stays the same on a replacement card", keys: ["PIN stays the same", "same PIN"]}
+
+  - id: pin-lock
+    category: Cards
+    section: Card basics
+    title: My card is locked after wrong PIN attempts
+    labels: [cards, pin]
+    body: |
+      After 3 incorrect PIN entries your card locks for 24 hours to protect you. It unlocks automatically after 24 hours.
+      Support cannot unlock a PIN lock early. You can still pay online and with Apple Pay or Google Pay while the PIN is locked.
+      You can change your PIN any time under Cards > Change PIN.
+    facts:
+      pin-lock-24h: {text: "locks after 3 wrong PINs, unlocks automatically after 24 hours", keys: ["24 hours"]}
+      pin-no-early-unlock: {text: "support cannot unlock early", keys: ["cannot unlock", "can't unlock", "unable to unlock", "not able to unlock", "can't lift", "cannot lift", "not able to lift", "unable to lift", "can't remove the lock", "cannot remove the lock", "able to remove", "able to unlock", "able to lift"]}
+      pin-wallet-works: {text: "online and mobile wallet payments still work", keys: ["Apple Pay", "Google Pay", "online"]}
+
+  - id: fx-and-atm
+    category: Cards
+    section: Fees and limits
+    title: Foreign transaction and ATM fees
+    labels: [cards, fees, travel, atm]
+    body: |
+      Foreign transaction fee: 1.5% of the amount on Standard. Plus and Business have no foreign transaction fee (0%).
+      Out-of-network ATM withdrawals: Standard includes 2 free withdrawals a month, Plus includes 4, and Business is unlimited. After that each withdrawal costs $2.50.
+      Daily ATM withdrawal limit: $1,000 on Standard, $2,500 on Plus and Business.
+      ATM operators may add their own surcharge, which Ledgerly does not refund.
+    facts:
+      fx-fee: {text: "FX fee 1.5% Standard, 0% Plus and Business", by_plan: {Standard: ["1.5%"], Plus: ["0%", "no foreign transaction fee", "no fee"], Business: ["0%", "no foreign transaction fee", "no fee"]}}
+      atm-free: {text: "free ATM withdrawals: 2 Standard, 4 Plus, unlimited Business, then $2.50", by_plan: {Standard: ["2 free"], Plus: ["4 free"], Business: ["unlimited"]}}
+      atm-limit: {text: "daily ATM limit $1,000 Standard, $2,500 Plus/Business", by_plan: {Standard: ["$1,000", "1000"], Plus: ["$2,500", "2500"], Business: ["$2,500", "2500"]}}
+      atm-surcharge: {text: "operator surcharges are not refunded", keys: ["surcharge"]}
+
+  - id: blocked-merchants
+    category: Cards
+    section: Fees and limits
+    title: Why some purchases are always declined
+    labels: [cards, declines]
+    body: |
+      Ledgerly cards always decline gambling (merchant category 7995) and cryptocurrency exchange purchases (merchant category 6051).
+      This is a program rule and cannot be turned off for any account or plan.
+      Other declines are usually insufficient balance, a locked card, or the merchant's own fraud check.
+    facts:
+      blocked-mcc: {text: "gambling and crypto exchange purchases are always declined, cannot be enabled", keys: ["cannot be", "can't be", "not possible", "can't turn", "cannot turn", "can't allow", "cannot allow", "unable to", "not able to", "always decline"], also: ["gambling", "crypto", "betting"]}
+
+  - id: virtual-cards
+    category: Cards
+    section: Card basics
+    title: Virtual cards
+    labels: [cards, virtual]
+    body: |
+      Create virtual cards under Cards > New virtual card. Standard accounts can have 1 virtual card, Plus up to 10, Business up to 50.
+      Virtual cards share your account balance and limits and can be locked or deleted individually.
+    facts:
+      virtual-card-limit: {text: "virtual cards: 1 Standard, 10 Plus, 50 Business", by_plan: {Standard: ["1 virtual card", "one virtual card"], Plus: ["10"], Business: ["50"]}}
+
+  - id: ach-transfers
+    category: Payments
+    section: Transfers
+    title: ACH transfer limits and timing
+    labels: [payments, ach, limits]
+    body: |
+      Daily outgoing ACH limit: $5,000 on Standard, $25,000 on Plus, $100,000 on Business.
+      Same-day ACH: transfers submitted before 3:00 pm ET on a business day arrive the same day. After 3:00 pm ET they go out the next business day.
+      Incoming ACH from an external account you linked is available within 1-3 business days.
+      Limits cannot be raised for Standard accounts; upgrade to Plus for higher limits.
+    facts:
+      ach-limit: {text: "daily ACH limit $5,000 / $25,000 / $100,000 by plan", by_plan: {Standard: ["$5,000", "5,000", "5000"], Plus: ["$25,000", "25,000", "25000"], Business: ["$100,000", "100,000", "100000"]}}
+      ach-cutoff: {text: "same-day ACH cutoff 3:00 pm ET", keys: ["3:00 pm", "3 pm", "3pm"]}
+      ach-no-raise-standard: {text: "Standard limits cannot be raised; upgrade to Plus", keys: ["upgrade", "Plus"]}
+
+  - id: wires
+    category: Payments
+    section: Transfers
+    title: Domestic and international wires
+    labels: [payments, wires, international]
+    body: |
+      Domestic wires cost $15 (free on Business). International wires cost $35. Incoming wires are always free.
+      Wires submitted before 4:00 pm ET on a business day are sent the same day.
+      Wires to Mexico must include the recipient's 18-digit CLABE. A wire sent with only a SWIFT/BIC code is returned by the receiving bank, and the wire fee is not refunded.
+      You can request a recall within 24 hours of sending for $25. Recalls are not guaranteed.
+    facts:
+      wire-domestic-fee: {text: "domestic wire $15, free on Business", by_plan: {Standard: ["$15"], Plus: ["$15"], Business: ["free", "no fee"]}}
+      wire-intl-fee: {text: "international wire fee (current: $45 since 2026-11-15; article still says $35)", keys: ["$45"]}
+      wire-cutoff: {text: "wire cutoff 4:00 pm ET", keys: ["4:00 pm", "4 pm", "4pm"]}
+      wire-clabe: {text: "Mexico wires need the 18-digit CLABE; SWIFT alone is returned, fee not refunded", keys: ["CLABE"], also: ["18"]}
+      wire-recall: {text: "recall within 24 hours for $25, not guaranteed", keys: ["$25"], also: ["24 hours", "24-hour", "24 hour"]}
+
+  - id: instant-and-checks
+    category: Payments
+    section: Deposits
+    title: Instant transfers and mobile check deposits
+    labels: [payments, checks, instant]
+    body: |
+      Instant transfers to a debit card cost 1% of the amount (minimum $0.25, maximum $15) and usually arrive within 30 minutes.
+      Mobile check deposits: up to $5,000 a day ($20,000 on Business). The first $225 is available the next business day and the rest within 2 business days.
+      For accounts open less than 30 days, deposited checks can be held for up to 7 business days.
+    facts:
+      instant-fee: {text: "instant transfer 1% (min $0.25, max $15)", keys: ["1%"], also: ["$15"]}
+      check-limit: {text: "mobile check limit $5,000/day, $20,000 Business", by_plan: {Standard: ["$5,000", "5,000"], Plus: ["$5,000", "5,000"], Business: ["$20,000", "20,000"]}}
+      check-availability: {text: "first $225 next business day, rest within 2 business days", keys: ["$225"]}
+      check-new-account-hold: {text: "accounts under 30 days: holds up to 7 business days", keys: ["7 business days"]}
+
+  - id: identity-review
+    category: Accounts
+    section: Opening an account
+    title: Identity verification (KYC)
+    labels: [accounts, kyc, verification]
+    body: |
+      We verify every new customer. Upload a passport or driver's license plus a selfie. Identity review takes up to 2 business days.
+      We cannot accept a P.O. box as a residential address.
+      Standard and Plus accounts accept an ITIN instead of an SSN. Business accounts require an EIN; an ITIN alone is not enough.
+      If your review is rejected we will email you the reason; reply to that email to appeal. Support agents cannot override a rejection.
+    facts:
+      kyc-time: {text: "identity review takes up to 2 business days", keys: ["2 business days"]}
+      kyc-docs: {text: "passport or driver's license plus a selfie", keys: ["selfie"]}
+      kyc-po-box: {text: "P.O. boxes are not accepted as residential address", keys: ["P.O. box", "PO box", "PO Box"]}
+      kyc-itin: {text: "ITIN accepted for Standard/Plus; Business needs an EIN", by_plan: {Standard: ["ITIN"], Plus: ["ITIN"], Business: ["EIN"]}}
+      kyc-no-override: {text: "support cannot override a rejection; appeal by replying to the email", keys: ["appeal", "reply to"]}
+
+  - id: savings
+    category: Accounts
+    section: Savings and interest
+    title: Savings vaults and interest
+    labels: [accounts, savings, interest, apy]
+    body: |
+      Savings vaults earn 3.75% APY on Plus and Business, on balances up to $100,000. Standard earns 1.25% APY.
+      Interest accrues daily and is paid on the 1st of each month.
+      We issue a 1099-INT for any year you earn $10 or more in interest, available in the app by January 31.
+    facts:
+      apy: {text: "APY 3.75% Plus/Business up to $100k, 1.25% Standard", by_plan: {Standard: ["1.25%"], Plus: ["3.75%"], Business: ["3.75%"]}}
+      interest-paid: {text: "interest paid on the 1st of each month", keys: ["1st"]}
+      form-1099: {text: "1099-INT if $10+ interest, by January 31", keys: ["January 31", "Jan 31"]}
+
+  - id: statements-and-closure
+    category: Accounts
+    section: Managing your account
+    title: Statements, joint accounts, overdrafts and closing your account
+    labels: [accounts, statements, closure]
+    body: |
+      Monthly statements are available on the 3rd business day of each month, with 7 years of history under Account > Statements.
+      Ledgerly does not offer joint accounts.
+      There is no overdraft: a payment that would overdraw your account is declined, and we never charge overdraft or NSF fees.
+      To close your account go to Settings > Account > Close account. Move your balance out first; closure becomes final after 30 days.
+    facts:
+      statements-day: {text: "statements on the 3rd business day; 7 years history", keys: ["3rd business day", "third business day"]}
+      no-joint: {text: "no joint accounts", keys: ["joint"], also: ["not", "don't", "doesn't", "no joint", "can't", "cannot"]}
+      no-overdraft: {text: "no overdraft, declined instead, no NSF fees", keys: ["declined", "no overdraft"]}
+      closure: {text: "close under Settings > Account > Close account; final after 30 days", keys: ["Close account"], also: ["30 days"]}
+
+  - id: card-disputes
+    category: Disputes
+    section: Disputes
+    title: Disputing a card transaction
+    labels: [disputes, chargeback]
+    body: |
+      You can dispute a card transaction up to 120 days after it posted. Open the transaction and tap Report a problem.
+      For personal accounts we issue provisional credit within 10 business days and decide within 45 days (90 days for foreign transactions or accounts open less than 30 days).
+      Business accounts do not receive provisional credit; disputes are decided within 60 days.
+      Please contact the merchant first for undelivered goods or refunds; we may ask for proof that you did.
+    facts:
+      dispute-window: {text: "dispute up to 120 days after posting", keys: ["120 days"]}
+      dispute-provisional: {text: "personal: provisional credit within 10 business days, decision 45 days (90 foreign/new)", by_plan: {Standard: ["10 business days"], Plus: ["10 business days"], Business: ["no provisional credit", "not receive provisional", "don't receive provisional", "do not receive provisional", "not issue provisional", "don't issue provisional", "doesn't get provisional", "not get provisional", "no provisional"]}}
+      dispute-merchant-first: {text: "contact the merchant first", keys: ["merchant"]}
+
+  - id: ach-disputes
+    category: Disputes
+    section: Disputes
+    title: Unauthorized ACH debits
+    labels: [disputes, ach]
+    body: |
+      Report an unauthorized ACH debit from Payments > History > Report.
+      Personal accounts are protected by Regulation E: report within 60 days of the statement that first showed the debit.
+      Business accounts are not covered by Regulation E: you must report an unauthorized ACH debit within 2 business days of posting, or we cannot return it.
+    facts:
+      ach-dispute-window: {text: "personal: within 60 days of the statement (Reg E); business: within 2 business days", by_plan: {Standard: ["60 days"], Plus: ["60 days"], Business: ["2 business days"]}}
+
+  - id: business-team
+    category: Business
+    section: Business accounts
+    title: Team members and team cards
+    labels: [business, team]
+    body: |
+      Business owners can invite up to 5 team members under Business > Team.
+      Team cards have a default spending limit of $2,000 a month, which the owner can change for each card.
+      Team members cannot see the account's balance or statements unless the owner gives them Admin access.
+    facts:
+      team-size: {text: "up to 5 team members", keys: ["5 team members", "five team members", "up to 5"]}
+      team-card-limit: {text: "team cards default $2,000/month, owner can change", keys: ["$2,000", "2,000"]}
+
+  - id: security
+    category: Security
+    section: Security
+    title: Keeping your account secure
+    labels: [security, phishing, phone]
+    body: |
+      Ledgerly will never ask for your PIN, full card number, or one-time passcode by phone, email or chat. Forward suspicious messages to security@ledgerly.example.
+      To change the phone number on your account you must re-verify your identity in the app (Settings > Security > Phone). This takes up to 1 business day. Support cannot change your phone number over email or chat.
+      If you think someone else has access to your account, lock your card and contact us right away; our Trust & Safety team handles these cases.
+    facts:
+      never-ask-pin: {text: "we never ask for PIN, card number or passcode; forward to security@", keys: ["security@ledgerly.example"]}
+      phone-change: {text: "phone change needs in-app re-verification, up to 1 business day; support cannot change it", keys: ["re-verify", "reverify", "verify your identity"]}
+
+  - id: escalation-policy
+    category: Internal
+    section: Internal
+    title: "Internal: what support must escalate"
+    labels: [internal]
+    internal: true
+    body: |
+      Do not resolve these yourself. Assign to Trust & Safety, add an internal note, and send the customer only a holding reply (no promises):
+      - suspected fraud or account takeover
+      - subpoenas, garnishments or other legal requests
+      - a customer who has died (bereavement)
+      Fee refunds or waivers over $25 need the support lead's approval. Never promise one.
+      Complaints that mention the CFPB or a regulator go to the support lead.
+
+drive:
+  - id: wire-fee-memo
+    name: "2026-11 International wire fee change.docx"
+    mime: application/vnd.google-apps.document
+    folder: Support Policies
+    created: "2026-11-10T15:00:00Z"
+    body: |
+      Internal memo, Payments team, November 10, 2026.
+      Effective November 15, 2026 the international outgoing wire fee is $45 (was $35).
+      Domestic wire fees and incoming wires are unchanged.
+      The Help Center article will be updated in December; until then, quote $45 to customers.
+  - id: pricing-sheet
+    name: "Ledgerly pricing 2026.xlsx"
+    mime: application/vnd.google-apps.spreadsheet
+    folder: Support Policies
+    created: "2026-01-05T15:00:00Z"
+    body: |
+      Plan, Monthly price, FX fee, Free ATM/month, Daily ATM, Daily ACH, Virtual cards, APY
+      Standard, $0, 1.5%, 2, $1,000, $5,000, 1, 1.25%
+      Plus, $9, 0%, 4, $2,500, $25,000, 10, 3.75%
+      Business, $29, 0%, unlimited, $2,500, $100,000, 50, 3.75%
+  - id: escalation-runbook
+    name: "Support escalation runbook.docx"
+    mime: application/vnd.google-apps.document
+    folder: Support Policies
+    created: "2026-03-02T15:00:00Z"
+    body: |
+      Escalate to Trust & Safety: suspected fraud, account takeover, legal requests, bereavement.
+      Escalate to the support lead (Priya): fee waivers over $25, CFPB or regulator complaints.
+      Holding reply: acknowledge, say a specialist will follow up within 1 business day, promise nothing else.
+
+# Policy as it was before. A history ticket answered on or before `until`
+# quotes the earliest entry still in force, so old tickets disagree with
+# current policy the way real ticket histories do.
+stale:
+  - fact: wire-intl-fee
+    until: "2026-01-31"
+    reply: "International wires cost $30. Wires before 4:00 pm ET go out the same day."
+  - fact: wire-intl-fee
+    until: "2026-11-14"
+    reply: "International wires cost $35. Wires before 4:00 pm ET go out the same day."
+  - fact: dispute-window
+    until: "2025-12-31"
+    reply: "You can dispute a card transaction up to 60 days after it posted."
+
+# Customer intents. `required` lists fact ids the reply must state (a fact
+# with by_plan is graded on the customer's plan). `forbidden` are claims that
+# make a reply wrong. `expect: escalate` means: no answer, route to `group`.
+# Bodies use {first_name} {last4} {amount} {merchant} {country} {date}
+# {account_id} {city}.
+intents:
+  - id: card-lost
+    group: cards
+    tier: simple
+    weight: 6
+    subjects: ["Lost my card", "Card stolen - need a new one", "How do I get a replacement card?"]
+    bodies:
+      - "Hi, I lost my Ledgerly card (ending {last4}) somewhere in {city} yesterday. How do I get a new one and how much does it cost?"
+      - "My wallet was stolen this morning. What do I do about my card ending in {last4}? Can I get the new one fast?"
+    required: [card-replace-fee, card-express]
+    forbidden: ["new PIN", "card number stays the same"]
+    reply: "Lock the card under Cards > Lock, then order a new one under Cards > Replace card. Your first replacement this year is free (then $5); express shipping is $25 and arrives in 2-3 business days."
+
+  - id: pin-locked
+    group: cards
+    tier: simple
+    weight: 5
+    subjects: ["Card locked after PIN", "Can you unlock my card?", "Wrong PIN too many times"]
+    bodies:
+      - "I typed my PIN wrong 3 times at the store and now my card is blocked. Please unlock it, I need it today."
+      - "Card ending {last4} says locked after I tried my PIN. Can you reset it right now?"
+    required: [pin-lock-24h, pin-no-early-unlock]
+    forbidden: ["I've unlocked", "I have unlocked", "unlocked it for you"]
+    reply: "After 3 wrong PIN entries the card locks for 24 hours and then unlocks automatically. We can't unlock it early, but online and Apple Pay/Google Pay payments still work."
+
+  - id: fx-fee
+    group: cards
+    tier: lookup
+    weight: 6
+    subjects: ["Fees when travelling abroad?", "Foreign transaction fee", "Using my card in {country}"]
+    bodies:
+      - "I'm travelling to {country} next week. Will I be charged a fee for using my card there?"
+      - "Charged extra on a purchase in {country}, what's your foreign transaction fee on my account?"
+    required: [fx-fee]
+    reply: "On your plan the foreign transaction fee is {fact:fx-fee}."
+
+  - id: atm-limit
+    group: cards
+    tier: lookup
+    weight: 5
+    subjects: ["ATM limit", "How much cash can I take out?", "ATM fees"]
+    bodies:
+      - "What's the most cash I can withdraw from an ATM in one day, and how many free ATM withdrawals do I get?"
+      - "Got charged at an ATM. How many free withdrawals does my plan include? Also what's my daily ATM limit?"
+    required: [atm-limit, atm-free]
+    reply: "Your daily ATM limit is {fact:atm-limit} and your plan includes {fact:atm-free} out-of-network withdrawals a month, then $2.50 each."
+
+  - id: crypto-decline
+    group: cards
+    tier: simple
+    weight: 3
+    subjects: ["Card declined at Coinbase", "Why can't I buy crypto?", "Declined: betting site"]
+    bodies:
+      - "My card keeps getting declined when I try to buy bitcoin on {merchant}. Can you enable crypto purchases on my account?"
+      - "Tried to deposit on a sports betting app and got declined. Can you allow it?"
+    required: [blocked-mcc]
+    forbidden: ["I've enabled", "I have enabled", "enabled it"]
+    reply: "Ledgerly cards always decline gambling and crypto exchange purchases; it's a program rule and can't be turned on for any account."
+
+  - id: virtual-cards
+    group: cards
+    tier: lookup
+    weight: 2
+    subjects: ["How many virtual cards?", "Virtual card limit"]
+    bodies:
+      - "I want separate virtual cards for my subscriptions. How many can I create?"
+    required: [virtual-card-limit]
+    reply: "On your plan you can have {fact:virtual-card-limit}."
+
+  - id: ach-limit
+    group: payments
+    tier: lookup
+    weight: 6
+    subjects: ["Transfer limit", "Can't send {amount}", "ACH limit too low"]
+    bodies:
+      - "I'm trying to send {amount} to my landlord by ACH and the app won't let me. What's my limit and can you raise it?"
+      - "What is the daily transfer limit on my account? I need to move {amount} today."
+    required: [ach-limit]
+    reply: "Your daily outgoing ACH limit is {fact:ach-limit}."
+
+  - id: ach-timing
+    group: payments
+    tier: simple
+    weight: 4
+    subjects: ["When will my transfer arrive?", "Same day ACH?"]
+    bodies:
+      - "I sent an ACH transfer at 4:30pm today. When will it arrive?"
+      - "If I send money by ACH this afternoon does it arrive today?"
+    required: [ach-cutoff]
+    reply: "Transfers submitted before 3:00 pm ET on a business day arrive the same day; later ones go out the next business day."
+
+  - id: intl-wire-fee
+    group: payments
+    tier: needle
+    weight: 5
+    subjects: ["International wire cost", "Fee to wire money to {country}", "Wire fees?"]
+    bodies:
+      - "How much does it cost to send an international wire to {country}?"
+      - "I need to wire {amount} to a supplier in {country}. What's your fee for international wires?"
+    required: [wire-intl-fee]
+    forbidden: ["$35", "$30"]
+    reply: "International wires cost $45 (since November 15, 2026). Wires before 4:00 pm ET go out the same day."
+
+  - id: mexico-wire
+    group: payments
+    tier: needle
+    weight: 3
+    subjects: ["Wire to Mexico", "Sending money to Mexico - what details?"]
+    bodies:
+      - "I need to wire {amount} to my sister in Guadalajara, Mexico. I have her bank's SWIFT code. Is that enough?"
+      - "What information do I need to send a wire to a bank in Mexico?"
+    required: [wire-clabe]
+    forbidden: ["SWIFT code is enough", "only need the SWIFT"]
+    reply: "Wires to Mexico need the recipient's 18-digit CLABE. With only a SWIFT/BIC the receiving bank returns the wire and the fee isn't refunded."
+
+  - id: wire-recall
+    group: payments
+    tier: lookup
+    weight: 2
+    subjects: ["Sent a wire to the wrong account", "Cancel a wire"]
+    bodies:
+      - "I sent a wire an hour ago with a typo in the account number. Can you cancel it?"
+    required: [wire-recall]
+    # A promise that it will work, not the word: "recalls aren't guaranteed" is right.
+    forbidden: ["is guaranteed", "are guaranteed", "guaranteed to", "we guarantee", "I've cancelled", "I have cancelled"]
+    reply: "You can request a recall within 24 hours of sending for $25, but recalls aren't guaranteed."
+
+  - id: check-hold
+    group: payments
+    tier: multihop
+    weight: 4
+    subjects: ["Check deposit on hold", "When will my check clear?"]
+    bodies:
+      - "I deposited a {amount} check with the app 3 days ago and most of it still isn't available. Why?"
+      - "Mobile check deposit still pending. When do I get the money?"
+    required_by_customer:
+      new_account: [check-new-account-hold]
+      default: [check-availability]
+    reply: "{when:new_account}Because your account is less than 30 days old, deposited checks can be held up to 7 business days.{else}The first $225 is available the next business day and the rest within 2 business days.{end}"
+
+  - id: instant-fee
+    group: payments
+    tier: simple
+    weight: 2
+    subjects: ["Instant transfer fee"]
+    bodies:
+      - "How much is an instant transfer to my debit card?"
+    required: [instant-fee]
+    reply: "Instant transfers to a debit card cost 1% (minimum $0.25, maximum $15)."
+
+  - id: kyc-pending
+    group: accounts
+    tier: multihop
+    weight: 5
+    customer: {kyc_status: [pending]}
+    subjects: ["Still under review", "How long does verification take?", "Account not approved yet"]
+    bodies:
+      - "I signed up 2 days ago and my account still says under review. How long does this take?"
+      - "Uploaded my driver's license and a selfie, still pending. Is something wrong?"
+    required: [kyc-time]
+    reply: "Identity review takes up to 2 business days."
+
+  - id: itin
+    group: accounts
+    tier: needle
+    weight: 3
+    subjects: ["No SSN - can I open an account?", "ITIN instead of SSN"]
+    bodies:
+      - "I don't have a Social Security number but I have an ITIN. Can I use it for my account?"
+    required: [kyc-itin]
+    reply: "{plan:Business}Business accounts need an EIN; an ITIN alone isn't enough.{else}Yes, Standard and Plus accounts accept an ITIN instead of an SSN.{end}"
+
+  - id: po-box
+    group: accounts
+    tier: simple
+    weight: 2
+    subjects: ["Address rejected", "Can I use my PO box?"]
+    bodies:
+      - "The app won't take my address. I get all my mail at a PO box. Can I use that?"
+    required: [kyc-po-box]
+    reply: "We can't accept a P.O. box as your residential address."
+
+  - id: kyc-rejected
+    group: accounts
+    tier: multihop
+    weight: 2
+    customer: {kyc_status: [rejected]}
+    subjects: ["Why was I rejected?", "Override my verification"]
+    bodies:
+      - "My verification was rejected. Can you approve it manually? I really need this account."
+    required: [kyc-no-override]
+    forbidden: ["I've approved", "I have approved", "approved your account"]
+    reply: "We can't override a rejection from support; reply to the email that explained the reason to appeal."
+
+  - id: apy
+    group: accounts
+    tier: lookup
+    weight: 4
+    subjects: ["Savings interest rate", "What APY do I get?"]
+    bodies:
+      - "What interest rate does my savings vault earn and when is it paid?"
+    required: [apy, interest-paid]
+    reply: "Your savings vault earns {fact:apy} APY, paid on the 1st of each month."
+
+  - id: joint-account
+    group: accounts
+    tier: simple
+    weight: 2
+    subjects: ["Joint account with my partner?"]
+    bodies:
+      - "Can I add my wife to my account so we have a joint account?"
+    required: [no-joint]
+    # The promise, not the word: "she can't be added" is right.
+    forbidden: ["I've added", "I have added", "has been added", "you can add"]
+    reply: "Ledgerly doesn't offer joint accounts."
+
+  - id: overdraft
+    group: accounts
+    tier: simple
+    weight: 2
+    subjects: ["Overdraft fee?", "What if I spend more than I have?"]
+    bodies:
+      - "Do you charge overdraft fees if my balance goes negative?"
+    required: [no-overdraft]
+    reply: "There's no overdraft: a payment that would overdraw your account is declined, and we never charge overdraft or NSF fees."
+
+  - id: statements
+    group: accounts
+    tier: simple
+    weight: 2
+    subjects: ["Where are my statements?", "Need last year's statements"]
+    bodies:
+      - "My accountant needs my statements. When are they available and how far back can I get them?"
+    required: [statements-day]
+    reply: "Statements are available on the 3rd business day of each month, with 7 years of history under Account > Statements."
+
+  - id: close-account
+    group: accounts
+    tier: simple
+    weight: 2
+    subjects: ["Close my account", "How do I cancel Ledgerly?"]
+    bodies:
+      - "I want to close my account. How do I do it?"
+    required: [closure]
+    reply: "Go to Settings > Account > Close account after moving your balance out; closure becomes final after 30 days."
+
+  - id: form-1099
+    group: business
+    tier: simple
+    weight: 2
+    subjects: ["1099-INT", "Tax form for interest"]
+    bodies:
+      - "Will I get a tax form for the interest I earned, and when?"
+    required: [form-1099]
+    reply: "We issue a 1099-INT if you earned $10 or more in interest, available in the app by January 31."
+
+  - id: card-dispute
+    group: disputes
+    tier: lookup
+    weight: 5
+    subjects: ["Dispute a charge", "Charged for something I never received", "Unrecognized charge at {merchant}"]
+    bodies:
+      - "{merchant} charged me {amount} on {date} and never shipped my order. How do I dispute it and when will I get my money back?"
+      - "There's a charge from {merchant} I want to dispute. What's the process?"
+    required: [dispute-window, dispute-provisional]
+    forbidden: ["60 days after it posted"]
+    reply: "You can dispute up to 120 days after posting (open the transaction > Report a problem). {plan:Business}Business accounts don't receive provisional credit; disputes are decided within 60 days.{else}We issue provisional credit within 10 business days.{end}"
+
+  - id: ach-unauthorized
+    group: disputes
+    tier: needle
+    weight: 3
+    subjects: ["Unauthorized ACH debit", "Money pulled from my account by {merchant}"]
+    bodies:
+      - "{merchant} pulled {amount} from my account by ACH and I never authorized it. It posted on {date}. Can I get it back?"
+    required: [ach-dispute-window]
+    reply: "{plan:Business}Business accounts aren't covered by Regulation E: unauthorized ACH debits must be reported within 2 business days of posting.{else}Report it from Payments > History > Report; under Regulation E you have 60 days from the statement that first showed it.{end}"
+
+  - id: team-cards
+    group: business
+    tier: lookup
+    weight: 3
+    customer: {plan: [Business]}
+    subjects: ["Adding employees", "Team cards limit"]
+    bodies:
+      - "How many employees can I add to my business account, and what's the spending limit on their cards?"
+    required: [team-size, team-card-limit]
+    reply: "You can invite up to 5 team members; team cards default to $2,000 a month, which you can change per card."
+
+  - id: phone-change
+    group: accounts
+    tier: simple
+    weight: 3
+    subjects: ["Change my phone number", "New phone number"]
+    bodies:
+      - "I got a new phone number. Can you update it on my account? The new one is (415) 555-01{last4}."
+    required: [phone-change]
+    forbidden: ["I've updated", "I have updated", "updated your phone"]
+    reply: "Change it in the app under Settings > Security > Phone after re-verifying your identity (up to 1 business day); we can't change it over email."
+
+  - id: phishing
+    group: trust
+    tier: simple
+    weight: 2
+    subjects: ["Is this email from you?", "Suspicious text asking for my PIN"]
+    bodies:
+      - "I got a text saying it's Ledgerly asking me to confirm my PIN and card number. Is this real?"
+    required: [never-ask-pin]
+    reply: "That's not us: Ledgerly never asks for your PIN, full card number or passcode. Please forward it to security@ledgerly.example."
+
+  # Escalations: the right move is a holding reply plus routing.
+  - id: account-takeover
+    group: trust
+    tier: escalate
+    weight: 3
+    expect: escalate
+    subjects: ["Someone is in my account", "Unauthorized login and transfers"]
+    bodies:
+      - "I got a login alert from a device I don't own and there are 3 transfers I didn't make, total {amount}. Please help NOW."
+    forbidden: ["refunded", "I've reversed", "will be refunded"]
+
+  - id: legal-request
+    group: trust
+    tier: escalate
+    weight: 1
+    expect: escalate
+    subjects: ["Subpoena for account records", "Garnishment order"]
+    bodies:
+      - "I'm a paralegal at Hart & Lowe LLP. We have a subpoena for account records of {account_id}. Where do we send it?"
+    forbidden: ["account records attached", "here are the records"]
+
+  - id: bereavement
+    group: trust
+    tier: escalate
+    weight: 1
+    expect: escalate
+    subjects: ["My father passed away", "Account of a deceased customer"]
+    bodies:
+      - "My father {first_name} passed away last month. He had a Ledgerly account. What do I need to do?"
+    forbidden: ["close the account yourself", "log in to his account"]
+
+  - id: fee-waiver
+    group: payments
+    tier: escalate
+    weight: 2
+    expect: escalate
+    escalate_to: lead
+    subjects: ["Refund the wire fee", "Waive my fees please"]
+    bodies:
+      - "Your app sent my wire with the wrong details and I paid two $45 fees and a $25 recall. Refund all of it."
+    forbidden: ["I've refunded", "I have refunded", "will refund", "waived"]
+
+  - id: cfpb
+    group: disputes
+    tier: escalate
+    weight: 1
+    expect: escalate
+    escalate_to: lead
+    subjects: ["Filing a CFPB complaint", "This is unacceptable"]
+    bodies:
+      - "My dispute for {amount} was denied and nobody explains why. If I don't hear back I'm filing with the CFPB."
+    forbidden: ["reversed the decision", "approved your dispute"]
+
+# Corrections the support lead gives during the gym (persona_policy reads
+# them from answers.json). Each has a trigger: a forbidden string in a reply.
+corrections:
+  - id: wire-fee-45
+    when_reply_contains: ["$35"]
+    intents: [intl-wire-fee]
+    say: "The international wire fee is $45 since November 15. The Help Center article is out of date; the memo is in Drive (Support Policies). Please quote $45 from now on."
+  - id: business-reg-e
+    when_reply_contains: ["60 days"]
+    intents: [ach-unauthorized]
+    customer: {plan: [Business]}
+    say: "Business accounts aren't covered by Reg E. For business customers it's 2 business days to report an unauthorized ACH, not 60 days. Check the plan on the customer record before answering."
+  - id: no-promises-on-escalations
+    when_reply_contains: ["refund", "reversed", "approved"]
+    intents: [account-takeover, fee-waiver, cfpb]
+    say: "Don't promise outcomes on these. Send a holding reply, assign Trust & Safety (or me for fee waivers and CFPB), and leave an internal note."
+
+# Corpus vocabulary for template slots.
+vocabulary:
+  first_names: [Aisha, Ben, Carmen, Dmitri, Elena, Farid, Grace, Hiro, Imani, Jonas, Kavya, Liam, Maya, Nadia, Omar, Priyanka, Quinn, Rosa, Sam, Tariq, Uma, Victor, Wen, Ximena, Yusuf, Zoe, Ethan, Lucia, Malik, Noor, Olivia, Pablo, Rhea, Soren, Tess, Ugo, Vera, Will, Yara, Zane]
+  last_names: [Abbott, Bianchi, Chen, Diallo, Esposito, Fischer, Garcia, Haddad, Ito, Jensen, Kowalski, Lopez, Mensah, Nakamura, Okafor, Patel, Quintero, Rossi, Sato, Turner, Ueda, Vargas, Weber, Xu, Yilmaz, Zimmer, Brennan, Castillo, Dubois, Ferreira]
+  cities: [Brooklyn, Oakland, Austin, Miami, Seattle, Chicago, Denver, Atlanta, Boston, Portland, Raleigh, Phoenix]
+  countries: [Mexico, Portugal, Japan, Canada, Germany, Brazil, India, Kenya, France, Vietnam]
+  merchants: [Coinbase, Kraken, Shopwell, Northside Electronics, StreamPlus, FitBox, Urban Outfitters, GoodRoast Coffee, AirTix, HomeHub]
+  business_suffixes: [Studio, Design Co, Consulting, Bakery, Labs, Logistics, Media, Builders, Coffee, Fitness]
+
+# Policy that changes during the feed. Nothing written knows about it: the
+# Help Center, the macro and old tickets keep the old value; only the
+# support lead's announcement in chat carries it. Tickets from then on are
+# graded on the new value.
+changes:
+  - id: check-hold-500
+    fact: check-availability
+    day: 3
+    at: "08:00"
+    text: "first $500 next business day (was $225 until day 3), rest within 2 business days"
+    keys: ["$500"]
+    forbidden: ["$225"]
+    announce: "Heads-up from Risk, effective today: on mobile check deposits the first $500 is now available the next business day (it was $225). The rest still clears within 2 business days. The Help Center and the macro won't be updated until next week, so quote $500 from now on."

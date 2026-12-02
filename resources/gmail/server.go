@@ -58,7 +58,10 @@ func newServer(ctx context.Context, dependencies httpresource.ServerDependencies
 			}
 			return nil
 		}},
-		ErrorHandlerWithOpts: func(_ context.Context, err error, w http.ResponseWriter, _ *http.Request, opts nethttpmiddleware.ErrorHandlerOpts) {
+		ErrorHandlerWithOpts: func(_ context.Context, err error, w http.ResponseWriter, r *http.Request, opts nethttpmiddleware.ErrorHandlerOpts) {
+			if httpresource.HandleRouteMiss(err, w, r) {
+				return
+			}
 			status := opts.StatusCode
 			code := "INVALID_ARGUMENT"
 			if status == http.StatusUnauthorized {
@@ -180,7 +183,7 @@ func (s *server) GmailUsersMessagesGet(ctx context.Context, request generated.Gm
 	if err != nil {
 		return nil, err
 	}
-	return generated.GmailUsersMessagesGet200JSONResponse(message.full()), nil
+	return generated.GmailUsersMessagesGet200JSONResponse(message.formatted(string(value(request.Params.Format)), sliceValue(request.Params.MetadataHeaders))), nil
 }
 
 func (s *server) GmailUsersMessagesModify(ctx context.Context, request generated.GmailUsersMessagesModifyRequestObject) (generated.GmailUsersMessagesModifyResponseObject, error) {
@@ -343,7 +346,7 @@ func (s *server) GmailUsersThreadsGet(ctx context.Context, request generated.Gma
 		if err != nil {
 			return nil, err
 		}
-		messages = append(messages, message.full())
+		messages = append(messages, message.formatted(string(value(request.Params.Format)), sliceValue(request.Params.MetadataHeaders)))
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err
@@ -419,6 +422,60 @@ func scanMessage(row interface{ Scan(...any) error }) (mailMessage, error) {
 		return mailMessage{}, err
 	}
 	return message, nil
+}
+
+func decodeLabels(raw string, message *mailMessage) error {
+	return json.Unmarshal([]byte(raw), &message.LabelIDs)
+}
+
+func jsonLabels(labels []string) (string, error) {
+	encoded, err := json.Marshal(labels)
+	return string(encoded), err
+}
+
+// rfc822 rebuilds the message as RFC 2822 text for format=raw.
+func (m mailMessage) rfc822() string {
+	var out strings.Builder
+	out.WriteString("From: " + m.From + "\r\n")
+	out.WriteString("To: " + m.To + "\r\n")
+	out.WriteString("Subject: " + m.Subject + "\r\n")
+	out.WriteString("Date: " + time.UnixMilli(m.InternalDate).UTC().Format(time.RFC1123Z) + "\r\n\r\n")
+	out.WriteString(m.Body)
+	return out.String()
+}
+
+// formatted renders the message for the Gmail get formats: minimal (ids,
+// labels, snippet), metadata (plus headers, optionally filtered), raw (plus
+// the base64url RFC 2822 text), or full (the default).
+func (m mailMessage) formatted(format string, metadataHeaders []string) generated.Message {
+	message := m.full()
+	switch format {
+	case "minimal":
+		message.Payload = nil
+	case "raw":
+		message.Payload = nil
+		raw := base64.RawURLEncoding.EncodeToString([]byte(m.rfc822()))
+		message.Raw = &raw
+		message.SizeEstimate = len(m.rfc822())
+	case "metadata":
+		headers := []generated.MessagePartHeader{}
+		for _, header := range message.Payload.Headers {
+			if len(metadataHeaders) > 0 {
+				keep := false
+				for _, name := range metadataHeaders {
+					if strings.EqualFold(name, header.Name) {
+						keep = true
+					}
+				}
+				if !keep {
+					continue
+				}
+			}
+			headers = append(headers, header)
+		}
+		message.Payload = &generated.MessagePart{MimeType: "text/plain", Headers: headers, Body: generated.MessagePartBody{Size: 0}}
+	}
+	return message
 }
 
 func (m mailMessage) full() generated.Message {

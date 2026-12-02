@@ -1,0 +1,9 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: acme-zohodesk
+
+services:
+  zohodesk:
+    resource: zohodesk
+    scenario: zohodesk.acme-desk.v1

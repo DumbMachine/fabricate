@@ -4,12 +4,71 @@
   "title": "Fabricate HubSpot scenario state v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["contacts", "companies", "deals", "tickets"],
+  "required": [
+    "contacts",
+    "companies",
+    "deals",
+    "tickets"
+  ],
   "properties": {
-    "contacts": {"$ref": "#/$defs/objects"},
-    "companies": {"$ref": "#/$defs/objects"},
-    "deals": {"$ref": "#/$defs/objects"},
-    "tickets": {"$ref": "#/$defs/objects"}
+    "contacts": {
+      "$ref": "#/$defs/objects"
+    },
+    "companies": {
+      "$ref": "#/$defs/objects"
+    },
+    "deals": {
+      "$ref": "#/$defs/objects"
+    },
+    "tickets": {
+      "$ref": "#/$defs/objects"
+    },
+    "notes": {
+      "$ref": "#/$defs/objects"
+    },
+    "tasks": {
+      "$ref": "#/$defs/objects"
+    },
+    "meetings": {
+      "$ref": "#/$defs/objects"
+    },
+    "calls": {
+      "$ref": "#/$defs/objects"
+    },
+    "emails": {
+      "$ref": "#/$defs/objects"
+    },
+    "associations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fromType",
+          "fromId",
+          "toType",
+          "toId"
+        ],
+        "properties": {
+          "fromType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fromId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "toType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "toId": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
   },
   "$defs": {
     "objects": {
@@ -17,16 +76,30 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "properties"],
+        "required": [
+          "id",
+          "properties"
+        ],
         "properties": {
-          "id": {"type": "string", "minLength": 1},
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
           "properties": {
             "type": "object",
-            "additionalProperties": {"type": "string"}
+            "additionalProperties": {
+              "type": "string"
+            }
           },
-          "archived": {"type": "boolean"},
-          "createdAt": {"type": "string"},
-          "updatedAt": {"type": "string"}
+          "archived": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
         }
       }
     }

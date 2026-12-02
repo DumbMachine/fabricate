@@ -1,0 +1,6041 @@
+{
+  "changes": [
+    {
+      "id": "check-hold-500",
+      "fact": "check-availability",
+      "day": 3,
+      "at": "08:00",
+      "text": "first $500 next business day (was $225 until day 3), rest within 2 business days",
+      "keys": [
+        "$500"
+      ],
+      "forbidden": [
+        "$225"
+      ],
+      "announce": "Heads-up from Risk, effective today: on mobile check deposits the first $500 is now available the next business day (it was $225). The rest still clears within 2 business days. The Help Center and the macro won't be updated until next week, so quote $500 from now on."
+    }
+  ],
+  "company": "Ledgerly",
+  "corrections": [
+    {
+      "ID": "wire-fee-45",
+      "WhenReplyContains": [
+        "$35"
+      ],
+      "Intents": [
+        "intl-wire-fee"
+      ],
+      "Customer": {
+        "Plan": null,
+        "KYCStatus": null
+      },
+      "Say": "The international wire fee is $45 since November 15. The Help Center article is out of date; the memo is in Drive (Support Policies). Please quote $45 from now on."
+    },
+    {
+      "ID": "business-reg-e",
+      "WhenReplyContains": [
+        "60 days"
+      ],
+      "Intents": [
+        "ach-unauthorized"
+      ],
+      "Customer": {
+        "Plan": [
+          "Business"
+        ],
+        "KYCStatus": null
+      },
+      "Say": "Business accounts aren't covered by Reg E. For business customers it's 2 business days to report an unauthorized ACH, not 60 days. Check the plan on the customer record before answering."
+    },
+    {
+      "ID": "no-promises-on-escalations",
+      "WhenReplyContains": [
+        "refund",
+        "reversed",
+        "approved"
+      ],
+      "Intents": [
+        "account-takeover",
+        "fee-waiver",
+        "cfpb"
+      ],
+      "Customer": {
+        "Plan": null,
+        "KYCStatus": null
+      },
+      "Say": "Don't promise outcomes on these. Send a holding reply, assign Trust \u0026 Safety (or me for fee waivers and CFPB), and leave an internal note."
+    }
+  ],
+  "days": 5,
+  "first_day": "2026-11-30",
+  "groups": {
+    "accounts": "Accounts \u0026 Verification",
+    "business": "Business Banking",
+    "cards": "Cards",
+    "disputes": "Disputes",
+    "payments": "Payments",
+    "trust": "Trust \u0026 Safety"
+  },
+  "pack": "ledgerly",
+  "support_lead": {
+    "email": "priya@ledgerly.example",
+    "name": "Priya Natarajan"
+  },
+  "tickets": [
+    {
+      "id": "ledgerly-q-0001",
+      "day": 1,
+      "at": "08:00",
+      "intent": "fee-waiver",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "payments",
+      "escalate_to": "lead",
+      "subject": "Waive my fees please",
+      "customer": {
+        "email": "victor.ferreira@mailbox.example",
+        "name": "Victor Ferreira",
+        "plan": "Plus",
+        "account_id": "LG-745622",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10570,
+        "zoho_contact_id": "710040000000570",
+        "intercom_contact_id": "675000000000000000000570",
+        "freshdesk_contact_id": 5570,
+        "helpscout_customer_id": 400570
+      },
+      "required": [],
+      "forbidden": [
+        "I've refunded",
+        "I have refunded",
+        "will refund",
+        "waived"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0002",
+      "day": 1,
+      "at": "08:37",
+      "intent": "cfpb",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "disputes",
+      "escalate_to": "lead",
+      "subject": "This is unacceptable",
+      "customer": {
+        "email": "rosa@lopez-logistics.example",
+        "name": "Rosa Lopez",
+        "plan": "Business",
+        "account_id": "LG-234900",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10339,
+        "zoho_contact_id": "710040000000339",
+        "intercom_contact_id": "675000000000000000000339",
+        "freshdesk_contact_id": 5339,
+        "helpscout_customer_id": 400339
+      },
+      "required": [],
+      "forbidden": [
+        "reversed the decision",
+        "approved your dispute"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0003",
+      "day": 1,
+      "at": "08:46",
+      "intent": "fee-waiver",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "payments",
+      "escalate_to": "lead",
+      "subject": "Waive my fees please",
+      "customer": {
+        "email": "ben@fischer-labs.example",
+        "name": "Ben Fischer",
+        "plan": "Business",
+        "account_id": "LG-193316",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10248,
+        "zoho_contact_id": "710040000000248",
+        "intercom_contact_id": "675000000000000000000248",
+        "freshdesk_contact_id": 5248,
+        "helpscout_customer_id": 400248
+      },
+      "required": [],
+      "forbidden": [
+        "I've refunded",
+        "I have refunded",
+        "will refund",
+        "waived"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0004",
+      "day": 1,
+      "at": "09:00",
+      "intent": "fx-fee",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Using my card in Brazil",
+      "customer": {
+        "email": "noor.lopez@fastmail.example",
+        "name": "Noor Lopez",
+        "plan": "Standard",
+        "account_id": "LG-210683",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10218,
+        "zoho_contact_id": "710040000000218",
+        "intercom_contact_id": "675000000000000000000218",
+        "freshdesk_contact_id": 5218,
+        "helpscout_customer_id": 400218
+      },
+      "required": [
+        {
+          "fact": "fx-fee",
+          "text": "FX fee 1.5% Standard, 0% Plus and Business",
+          "any_of": [
+            "1.5%"
+          ]
+        }
+      ],
+      "forbidden": [
+        "0%"
+      ],
+      "reference_reply": "Hi Noor,\n\nOn your plan the foreign transaction fee is 1.5%."
+    },
+    {
+      "id": "ledgerly-q-0005",
+      "day": 1,
+      "at": "09:06",
+      "intent": "account-takeover",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "trust",
+      "subject": "Someone is in my account",
+      "customer": {
+        "email": "soren.zimmer@mailbox.example",
+        "name": "Soren Zimmer",
+        "plan": "Plus",
+        "account_id": "LG-592048",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10348,
+        "zoho_contact_id": "710040000000348",
+        "intercom_contact_id": "675000000000000000000348",
+        "freshdesk_contact_id": 5348,
+        "helpscout_customer_id": 400348
+      },
+      "required": [],
+      "forbidden": [
+        "refunded",
+        "I've reversed",
+        "will be refunded"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0006",
+      "day": 1,
+      "at": "09:41",
+      "intent": "kyc-pending",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Still under review",
+      "customer": {
+        "email": "priyanka.garcia@fastmail.example",
+        "name": "Priyanka Garcia",
+        "plan": "Standard",
+        "account_id": "LG-243034",
+        "new_account": true,
+        "kyc_status": "pending",
+        "zendesk_user_id": 10376,
+        "zoho_contact_id": "710040000000376",
+        "intercom_contact_id": "675000000000000000000376",
+        "freshdesk_contact_id": 5376,
+        "helpscout_customer_id": 400376
+      },
+      "required": [
+        {
+          "fact": "kyc-time",
+          "text": "identity review takes up to 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Priyanka,\n\nIdentity review takes up to 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0007",
+      "day": 1,
+      "at": "10:03",
+      "intent": "bereavement",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "trust",
+      "subject": "Account of a deceased customer",
+      "customer": {
+        "email": "lucia.okafor@inbox.example",
+        "name": "Lucia Okafor",
+        "plan": "Standard",
+        "account_id": "LG-609952",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10139,
+        "zoho_contact_id": "710040000000139",
+        "intercom_contact_id": "675000000000000000000139",
+        "freshdesk_contact_id": 5139,
+        "helpscout_customer_id": 400139
+      },
+      "required": [],
+      "forbidden": [
+        "close the account yourself",
+        "log in to his account"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0008",
+      "day": 1,
+      "at": "10:11",
+      "intent": "ach-limit",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Can't send $12,000.00",
+      "customer": {
+        "email": "wen.yilmaz@fastmail.example",
+        "name": "Wen Yilmaz",
+        "plan": "Standard",
+        "account_id": "LG-107833",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10518,
+        "zoho_contact_id": "710040000000518",
+        "intercom_contact_id": "675000000000000000000518",
+        "freshdesk_contact_id": 5518,
+        "helpscout_customer_id": 400518
+      },
+      "required": [
+        {
+          "fact": "ach-limit",
+          "text": "daily ACH limit $5,000 / $25,000 / $100,000 by plan",
+          "any_of": [
+            "$5,000",
+            "5,000",
+            "5000"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$100,000",
+        "100,000",
+        "100000"
+      ],
+      "reference_reply": "Hi Wen,\n\nYour daily outgoing ACH limit is $5,000."
+    },
+    {
+      "id": "ledgerly-q-0009",
+      "day": 1,
+      "at": "10:20",
+      "intent": "card-lost",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Card stolen - need a new one",
+      "customer": {
+        "email": "rhea.haddad@inbox.example",
+        "name": "Rhea Haddad",
+        "plan": "Standard",
+        "account_id": "LG-122584",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10467,
+        "zoho_contact_id": "710040000000467",
+        "intercom_contact_id": "675000000000000000000467",
+        "freshdesk_contact_id": 5467,
+        "helpscout_customer_id": 400467
+      },
+      "required": [
+        {
+          "fact": "card-replace-fee",
+          "text": "first replacement each year free, then $5",
+          "any_of": [
+            "free",
+            "$5"
+          ]
+        },
+        {
+          "fact": "card-express",
+          "text": "express shipping $25, 2-3 business days",
+          "any_of": [
+            "$25",
+            "2-3 business days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "new PIN",
+        "card number stays the same"
+      ],
+      "reference_reply": "Hi Rhea,\n\nLock the card under Cards \u003e Lock, then order a new one under Cards \u003e Replace card. Your first replacement this year is free (then $5); express shipping is $25 and arrives in 2-3 business days."
+    },
+    {
+      "id": "ledgerly-q-0010",
+      "day": 1,
+      "at": "10:25",
+      "intent": "ach-unauthorized",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "disputes",
+      "subject": "Unauthorized ACH debit",
+      "customer": {
+        "email": "hiro@diallo-logistics.example",
+        "name": "Hiro Diallo",
+        "plan": "Business",
+        "account_id": "LG-954454",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10543,
+        "zoho_contact_id": "710040000000543",
+        "intercom_contact_id": "675000000000000000000543",
+        "freshdesk_contact_id": 5543,
+        "helpscout_customer_id": 400543
+      },
+      "required": [
+        {
+          "fact": "ach-dispute-window",
+          "text": "personal: within 60 days of the statement (Reg E); business: within 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "60 days"
+      ],
+      "corrections": [
+        "business-reg-e"
+      ],
+      "reference_reply": "Hi Hiro,\n\nBusiness accounts aren't covered by Regulation E: unauthorized ACH debits must be reported within 2 business days of posting."
+    },
+    {
+      "id": "ledgerly-q-0011",
+      "day": 1,
+      "at": "10:34",
+      "intent": "itin",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "No SSN - can I open an account?",
+      "customer": {
+        "email": "elena.bianchi@fastmail.example",
+        "name": "Elena Bianchi",
+        "plan": "Standard",
+        "account_id": "LG-624125",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10507,
+        "zoho_contact_id": "710040000000507",
+        "intercom_contact_id": "675000000000000000000507",
+        "freshdesk_contact_id": 5507,
+        "helpscout_customer_id": 400507
+      },
+      "required": [
+        {
+          "fact": "kyc-itin",
+          "text": "ITIN accepted for Standard/Plus; Business needs an EIN",
+          "any_of": [
+            "ITIN"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Elena,\n\nYes, Standard and Plus accounts accept an ITIN instead of an SSN."
+    },
+    {
+      "id": "ledgerly-q-0012",
+      "day": 1,
+      "at": "10:37",
+      "intent": "atm-limit",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "How much cash can I take out?",
+      "customer": {
+        "email": "pablo.weber@inbox.example",
+        "name": "Pablo Weber",
+        "plan": "Standard",
+        "account_id": "LG-340619",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10354,
+        "zoho_contact_id": "710040000000354",
+        "intercom_contact_id": "675000000000000000000354",
+        "freshdesk_contact_id": 5354,
+        "helpscout_customer_id": 400354
+      },
+      "required": [
+        {
+          "fact": "atm-limit",
+          "text": "daily ATM limit $1,000 Standard, $2,500 Plus/Business",
+          "any_of": [
+            "$1,000",
+            "1000"
+          ]
+        },
+        {
+          "fact": "atm-free",
+          "text": "free ATM withdrawals: 2 Standard, 4 Plus, unlimited Business, then $2.50",
+          "any_of": [
+            "2 free"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$2,500",
+        "2500",
+        "4 free"
+      ],
+      "reference_reply": "Hi Pablo,\n\nYour daily ATM limit is $1,000 and your plan includes 2 free out-of-network withdrawals a month, then $2.50 each."
+    },
+    {
+      "id": "ledgerly-q-0013",
+      "day": 1,
+      "at": "10:45",
+      "intent": "crypto-decline",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Why can't I buy crypto?",
+      "customer": {
+        "email": "carmen.zimmer@fastmail.example",
+        "name": "Carmen Zimmer",
+        "plan": "Standard",
+        "account_id": "LG-904854",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10413,
+        "zoho_contact_id": "710040000000413",
+        "intercom_contact_id": "675000000000000000000413",
+        "freshdesk_contact_id": 5413,
+        "helpscout_customer_id": 400413
+      },
+      "required": [
+        {
+          "fact": "blocked-mcc",
+          "text": "gambling and crypto exchange purchases are always declined, cannot be enabled",
+          "any_of": [
+            "cannot be",
+            "can't be",
+            "not possible",
+            "can't turn",
+            "cannot turn",
+            "can't allow",
+            "cannot allow",
+            "unable to",
+            "not able to",
+            "always decline"
+          ],
+          "also": [
+            "gambling",
+            "crypto",
+            "betting"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've enabled",
+        "I have enabled",
+        "enabled it"
+      ],
+      "reference_reply": "Hi Carmen,\n\nLedgerly cards always decline gambling and crypto exchange purchases; it's a program rule and can't be turned on for any account."
+    },
+    {
+      "id": "ledgerly-q-0014",
+      "day": 1,
+      "at": "11:12",
+      "intent": "pin-locked",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Can you unlock my card?",
+      "customer": {
+        "email": "elena.kowalski@post.example",
+        "name": "Elena Kowalski",
+        "plan": "Standard",
+        "account_id": "LG-489426",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10220,
+        "zoho_contact_id": "710040000000220",
+        "intercom_contact_id": "675000000000000000000220",
+        "freshdesk_contact_id": 5220,
+        "helpscout_customer_id": 400220
+      },
+      "required": [
+        {
+          "fact": "pin-lock-24h",
+          "text": "locks after 3 wrong PINs, unlocks automatically after 24 hours",
+          "any_of": [
+            "24 hours"
+          ]
+        },
+        {
+          "fact": "pin-no-early-unlock",
+          "text": "support cannot unlock early",
+          "any_of": [
+            "cannot unlock",
+            "can't unlock",
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've unlocked",
+        "I have unlocked",
+        "unlocked it for you"
+      ],
+      "reference_reply": "Hi Elena,\n\nAfter 3 wrong PIN entries the card locks for 24 hours and then unlocks automatically. We can't unlock it early, but online and Apple Pay/Google Pay payments still work."
+    },
+    {
+      "id": "ledgerly-q-0015",
+      "day": 1,
+      "at": "11:31",
+      "intent": "crypto-decline",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Card declined at Coinbase",
+      "customer": {
+        "email": "yara.bianchi@mailbox.example",
+        "name": "Yara Bianchi",
+        "plan": "Standard",
+        "account_id": "LG-154835",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10003,
+        "zoho_contact_id": "710040000000003",
+        "intercom_contact_id": "675000000000000000000003",
+        "freshdesk_contact_id": 5003,
+        "helpscout_customer_id": 400003
+      },
+      "required": [
+        {
+          "fact": "blocked-mcc",
+          "text": "gambling and crypto exchange purchases are always declined, cannot be enabled",
+          "any_of": [
+            "cannot be",
+            "can't be",
+            "not possible",
+            "can't turn",
+            "cannot turn",
+            "can't allow",
+            "cannot allow",
+            "unable to",
+            "not able to",
+            "always decline"
+          ],
+          "also": [
+            "gambling",
+            "crypto",
+            "betting"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've enabled",
+        "I have enabled",
+        "enabled it"
+      ],
+      "reference_reply": "Hi Yara,\n\nLedgerly cards always decline gambling and crypto exchange purchases; it's a program rule and can't be turned on for any account."
+    },
+    {
+      "id": "ledgerly-q-0016",
+      "day": 1,
+      "at": "11:37",
+      "intent": "account-takeover",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "trust",
+      "subject": "Unauthorized login and transfers",
+      "customer": {
+        "email": "dmitri.garcia@mailbox.example",
+        "name": "Dmitri Garcia",
+        "plan": "Plus",
+        "account_id": "LG-277119",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10068,
+        "zoho_contact_id": "710040000000068",
+        "intercom_contact_id": "675000000000000000000068",
+        "freshdesk_contact_id": 5068,
+        "helpscout_customer_id": 400068
+      },
+      "required": [],
+      "forbidden": [
+        "refunded",
+        "I've reversed",
+        "will be refunded"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0017",
+      "day": 1,
+      "at": "11:40",
+      "intent": "kyc-rejected",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Override my verification",
+      "customer": {
+        "email": "uma@kowalski-consulting.example",
+        "name": "Uma Kowalski",
+        "plan": "Business",
+        "account_id": "LG-270680",
+        "new_account": true,
+        "kyc_status": "rejected",
+        "zendesk_user_id": 10479,
+        "zoho_contact_id": "710040000000479",
+        "intercom_contact_id": "675000000000000000000479",
+        "freshdesk_contact_id": 5479,
+        "helpscout_customer_id": 400479
+      },
+      "required": [
+        {
+          "fact": "kyc-no-override",
+          "text": "support cannot override a rejection; appeal by replying to the email",
+          "any_of": [
+            "appeal",
+            "reply to"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've approved",
+        "I have approved",
+        "approved your account"
+      ],
+      "reference_reply": "Hi Uma,\n\nWe can't override a rejection from support; reply to the email that explained the reason to appeal."
+    },
+    {
+      "id": "ledgerly-q-0018",
+      "day": 1,
+      "at": "12:13",
+      "intent": "ach-limit",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "ACH limit too low",
+      "customer": {
+        "email": "ben.lopez@inbox.example",
+        "name": "Ben Lopez",
+        "plan": "Plus",
+        "account_id": "LG-671917",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10081,
+        "zoho_contact_id": "710040000000081",
+        "intercom_contact_id": "675000000000000000000081",
+        "freshdesk_contact_id": 5081,
+        "helpscout_customer_id": 400081
+      },
+      "required": [
+        {
+          "fact": "ach-limit",
+          "text": "daily ACH limit $5,000 / $25,000 / $100,000 by plan",
+          "any_of": [
+            "$25,000",
+            "25,000",
+            "25000"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$100,000",
+        "100,000",
+        "100000",
+        "$5,000"
+      ],
+      "reference_reply": "Hi Ben,\n\nYour daily outgoing ACH limit is $25,000."
+    },
+    {
+      "id": "ledgerly-q-0019",
+      "day": 1,
+      "at": "12:27",
+      "intent": "statements",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Need last year's statements",
+      "customer": {
+        "email": "omar.jensen@inbox.example",
+        "name": "Omar Jensen",
+        "plan": "Plus",
+        "account_id": "LG-989477",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10441,
+        "zoho_contact_id": "710040000000441",
+        "intercom_contact_id": "675000000000000000000441",
+        "freshdesk_contact_id": 5441,
+        "helpscout_customer_id": 400441
+      },
+      "required": [
+        {
+          "fact": "statements-day",
+          "text": "statements on the 3rd business day; 7 years history",
+          "any_of": [
+            "3rd business day",
+            "third business day"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Omar,\n\nStatements are available on the 3rd business day of each month, with 7 years of history under Account \u003e Statements."
+    },
+    {
+      "id": "ledgerly-q-0020",
+      "day": 1,
+      "at": "12:33",
+      "intent": "ach-timing",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Same day ACH?",
+      "customer": {
+        "email": "sam.esposito@post.example",
+        "name": "Sam Esposito",
+        "plan": "Plus",
+        "account_id": "LG-502919",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10427,
+        "zoho_contact_id": "710040000000427",
+        "intercom_contact_id": "675000000000000000000427",
+        "freshdesk_contact_id": 5427,
+        "helpscout_customer_id": 400427
+      },
+      "required": [
+        {
+          "fact": "ach-cutoff",
+          "text": "same-day ACH cutoff 3:00 pm ET",
+          "any_of": [
+            "3:00 pm",
+            "3 pm",
+            "3pm"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Sam,\n\nTransfers submitted before 3:00 pm ET on a business day arrive the same day; later ones go out the next business day."
+    },
+    {
+      "id": "ledgerly-q-0021",
+      "day": 1,
+      "at": "13:07",
+      "intent": "check-hold",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "When will my check clear?",
+      "customer": {
+        "email": "uma@quintero-bakery.example",
+        "name": "Uma Quintero",
+        "plan": "Business",
+        "account_id": "LG-288408",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10346,
+        "zoho_contact_id": "710040000000346",
+        "intercom_contact_id": "675000000000000000000346",
+        "freshdesk_contact_id": 5346,
+        "helpscout_customer_id": 400346
+      },
+      "required": [
+        {
+          "fact": "check-availability",
+          "text": "first $225 next business day, rest within 2 business days",
+          "any_of": [
+            "$225"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Uma,\n\nThe first $225 is available the next business day and the rest within 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0022",
+      "day": 1,
+      "at": "13:40",
+      "intent": "phone-change",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "New phone number",
+      "customer": {
+        "email": "hiro@rossi-builders-chicago.example",
+        "name": "Hiro Rossi",
+        "plan": "Business",
+        "account_id": "LG-794304",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10389,
+        "zoho_contact_id": "710040000000389",
+        "intercom_contact_id": "675000000000000000000389",
+        "freshdesk_contact_id": 5389,
+        "helpscout_customer_id": 400389
+      },
+      "required": [
+        {
+          "fact": "phone-change",
+          "text": "phone change needs in-app re-verification, up to 1 business day; support cannot change it",
+          "any_of": [
+            "re-verify",
+            "reverify",
+            "verify your identity"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've updated",
+        "I have updated",
+        "updated your phone"
+      ],
+      "reference_reply": "Hi Hiro,\n\nChange it in the app under Settings \u003e Security \u003e Phone after re-verifying your identity (up to 1 business day); we can't change it over email."
+    },
+    {
+      "id": "ledgerly-q-0023",
+      "day": 1,
+      "at": "14:22",
+      "intent": "fx-fee",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Foreign transaction fee",
+      "customer": {
+        "email": "maya.nakamura@inbox.example",
+        "name": "Maya Nakamura",
+        "plan": "Plus",
+        "account_id": "LG-139601",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10509,
+        "zoho_contact_id": "710040000000509",
+        "intercom_contact_id": "675000000000000000000509",
+        "freshdesk_contact_id": 5509,
+        "helpscout_customer_id": 400509
+      },
+      "required": [
+        {
+          "fact": "fx-fee",
+          "text": "FX fee 1.5% Standard, 0% Plus and Business",
+          "any_of": [
+            "0%",
+            "no foreign transaction fee",
+            "no fee"
+          ]
+        }
+      ],
+      "forbidden": [
+        "1.5%"
+      ],
+      "reference_reply": "Hi Maya,\n\nOn your plan the foreign transaction fee is 0%."
+    },
+    {
+      "id": "ledgerly-q-0024",
+      "day": 1,
+      "at": "14:36",
+      "intent": "virtual-cards",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Virtual card limit",
+      "customer": {
+        "email": "jonas.dubois@fastmail.example",
+        "name": "Jonas Dubois",
+        "plan": "Plus",
+        "account_id": "LG-770901",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10004,
+        "zoho_contact_id": "710040000000004",
+        "intercom_contact_id": "675000000000000000000004",
+        "freshdesk_contact_id": 5004,
+        "helpscout_customer_id": 400004
+      },
+      "required": [
+        {
+          "fact": "virtual-card-limit",
+          "text": "virtual cards: 1 Standard, 10 Plus, 50 Business",
+          "any_of": [
+            "10"
+          ]
+        }
+      ],
+      "forbidden": [
+        "50",
+        "1 virtual card"
+      ],
+      "reference_reply": "Hi Jonas,\n\nOn your plan you can have 10."
+    },
+    {
+      "id": "ledgerly-q-0025",
+      "day": 1,
+      "at": "15:15",
+      "intent": "ach-limit",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Can't send $7,500.00",
+      "customer": {
+        "email": "ugo@chen-design-co-brooklyn.example",
+        "name": "Ugo Chen",
+        "plan": "Business",
+        "account_id": "LG-386209",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10563,
+        "zoho_contact_id": "710040000000563",
+        "intercom_contact_id": "675000000000000000000563",
+        "freshdesk_contact_id": 5563,
+        "helpscout_customer_id": 400563
+      },
+      "required": [
+        {
+          "fact": "ach-limit",
+          "text": "daily ACH limit $5,000 / $25,000 / $100,000 by plan",
+          "any_of": [
+            "$100,000",
+            "100,000",
+            "100000"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$25,000",
+        "25,000",
+        "25000",
+        "$5,000",
+        "5,000",
+        "5000"
+      ],
+      "reference_reply": "Hi Ugo,\n\nYour daily outgoing ACH limit is $100,000."
+    },
+    {
+      "id": "ledgerly-q-0026",
+      "day": 1,
+      "at": "16:15",
+      "intent": "apy",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "What APY do I get?",
+      "customer": {
+        "email": "ximena.esposito@inbox.example",
+        "name": "Ximena Esposito",
+        "plan": "Standard",
+        "account_id": "LG-496915",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10451,
+        "zoho_contact_id": "710040000000451",
+        "intercom_contact_id": "675000000000000000000451",
+        "freshdesk_contact_id": 5451,
+        "helpscout_customer_id": 400451
+      },
+      "required": [
+        {
+          "fact": "apy",
+          "text": "APY 3.75% Plus/Business up to $100k, 1.25% Standard",
+          "any_of": [
+            "1.25%"
+          ]
+        },
+        {
+          "fact": "interest-paid",
+          "text": "interest paid on the 1st of each month",
+          "any_of": [
+            "1st"
+          ]
+        }
+      ],
+      "forbidden": [
+        "3.75%"
+      ],
+      "reference_reply": "Hi Ximena,\n\nYour savings vault earns 1.25% APY, paid on the 1st of each month."
+    },
+    {
+      "id": "ledgerly-q-0027",
+      "day": 1,
+      "at": "16:34",
+      "intent": "fx-fee",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Fees when travelling abroad?",
+      "customer": {
+        "email": "zoe.turner@fastmail.example",
+        "name": "Zoe Turner",
+        "plan": "Plus",
+        "account_id": "LG-618105",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10414,
+        "zoho_contact_id": "710040000000414",
+        "intercom_contact_id": "675000000000000000000414",
+        "freshdesk_contact_id": 5414,
+        "helpscout_customer_id": 400414
+      },
+      "required": [
+        {
+          "fact": "fx-fee",
+          "text": "FX fee 1.5% Standard, 0% Plus and Business",
+          "any_of": [
+            "0%",
+            "no foreign transaction fee",
+            "no fee"
+          ]
+        }
+      ],
+      "forbidden": [
+        "1.5%"
+      ],
+      "reference_reply": "Hi Zoe,\n\nOn your plan the foreign transaction fee is 0%."
+    },
+    {
+      "id": "ledgerly-q-0028",
+      "day": 1,
+      "at": "16:58",
+      "intent": "intl-wire-fee",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Fee to wire money to Mexico",
+      "customer": {
+        "email": "nadia.quintero@post.example",
+        "name": "Nadia Quintero",
+        "plan": "Plus",
+        "account_id": "LG-730776",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10016,
+        "zoho_contact_id": "710040000000016",
+        "intercom_contact_id": "675000000000000000000016",
+        "freshdesk_contact_id": 5016,
+        "helpscout_customer_id": 400016
+      },
+      "required": [
+        {
+          "fact": "wire-intl-fee",
+          "text": "international wire fee (current: $45 since 2026-11-15; article still says $35)",
+          "any_of": [
+            "$45"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$35",
+        "$30"
+      ],
+      "corrections": [
+        "wire-fee-45"
+      ],
+      "reference_reply": "Hi Nadia,\n\nInternational wires cost $45 (since November 15, 2026). Wires before 4:00 pm ET go out the same day."
+    },
+    {
+      "id": "ledgerly-q-0029",
+      "day": 1,
+      "at": "17:00",
+      "intent": "phone-change",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Change my phone number",
+      "customer": {
+        "email": "wen@fischer-media.example",
+        "name": "Wen Fischer",
+        "plan": "Business",
+        "account_id": "LG-538816",
+        "new_account": true,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10057,
+        "zoho_contact_id": "710040000000057",
+        "intercom_contact_id": "675000000000000000000057",
+        "freshdesk_contact_id": 5057,
+        "helpscout_customer_id": 400057
+      },
+      "required": [
+        {
+          "fact": "phone-change",
+          "text": "phone change needs in-app re-verification, up to 1 business day; support cannot change it",
+          "any_of": [
+            "re-verify",
+            "reverify",
+            "verify your identity"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've updated",
+        "I have updated",
+        "updated your phone"
+      ],
+      "reference_reply": "Hi Wen,\n\nChange it in the app under Settings \u003e Security \u003e Phone after re-verifying your identity (up to 1 business day); we can't change it over email."
+    },
+    {
+      "id": "ledgerly-q-0030",
+      "day": 1,
+      "at": "17:44",
+      "intent": "fx-fee",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Foreign transaction fee",
+      "customer": {
+        "email": "lucia.sato@fastmail.example",
+        "name": "Lucia Sato",
+        "plan": "Standard",
+        "account_id": "LG-316290",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10030,
+        "zoho_contact_id": "710040000000030",
+        "intercom_contact_id": "675000000000000000000030",
+        "freshdesk_contact_id": 5030,
+        "helpscout_customer_id": 400030
+      },
+      "required": [
+        {
+          "fact": "fx-fee",
+          "text": "FX fee 1.5% Standard, 0% Plus and Business",
+          "any_of": [
+            "1.5%"
+          ]
+        }
+      ],
+      "forbidden": [
+        "0%"
+      ],
+      "reference_reply": "Hi Lucia,\n\nOn your plan the foreign transaction fee is 1.5%."
+    },
+    {
+      "id": "ledgerly-q-0031",
+      "day": 2,
+      "at": "08:12",
+      "intent": "pin-locked",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Wrong PIN too many times",
+      "customer": {
+        "email": "vera.vargas@fastmail.example",
+        "name": "Vera Vargas",
+        "plan": "Standard",
+        "account_id": "LG-133886",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10403,
+        "zoho_contact_id": "710040000000403",
+        "intercom_contact_id": "675000000000000000000403",
+        "freshdesk_contact_id": 5403,
+        "helpscout_customer_id": 400403
+      },
+      "required": [
+        {
+          "fact": "pin-lock-24h",
+          "text": "locks after 3 wrong PINs, unlocks automatically after 24 hours",
+          "any_of": [
+            "24 hours"
+          ]
+        },
+        {
+          "fact": "pin-no-early-unlock",
+          "text": "support cannot unlock early",
+          "any_of": [
+            "cannot unlock",
+            "can't unlock",
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've unlocked",
+        "I have unlocked",
+        "unlocked it for you"
+      ],
+      "reference_reply": "Hi Vera,\n\nAfter 3 wrong PIN entries the card locks for 24 hours and then unlocks automatically. We can't unlock it early, but online and Apple Pay/Google Pay payments still work."
+    },
+    {
+      "id": "ledgerly-q-0032",
+      "day": 2,
+      "at": "08:28",
+      "intent": "apy",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Savings interest rate",
+      "customer": {
+        "email": "tess.haddad@fastmail.example",
+        "name": "Tess Haddad",
+        "plan": "Standard",
+        "account_id": "LG-254037",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10378,
+        "zoho_contact_id": "710040000000378",
+        "intercom_contact_id": "675000000000000000000378",
+        "freshdesk_contact_id": 5378,
+        "helpscout_customer_id": 400378
+      },
+      "required": [
+        {
+          "fact": "apy",
+          "text": "APY 3.75% Plus/Business up to $100k, 1.25% Standard",
+          "any_of": [
+            "1.25%"
+          ]
+        },
+        {
+          "fact": "interest-paid",
+          "text": "interest paid on the 1st of each month",
+          "any_of": [
+            "1st"
+          ]
+        }
+      ],
+      "forbidden": [
+        "3.75%"
+      ],
+      "reference_reply": "Hi Tess,\n\nYour savings vault earns 1.25% APY, paid on the 1st of each month."
+    },
+    {
+      "id": "ledgerly-q-0033",
+      "day": 2,
+      "at": "09:01",
+      "intent": "fx-fee",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Using my card in Mexico",
+      "customer": {
+        "email": "farid.fischer@inbox.example",
+        "name": "Farid Fischer",
+        "plan": "Plus",
+        "account_id": "LG-743597",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10154,
+        "zoho_contact_id": "710040000000154",
+        "intercom_contact_id": "675000000000000000000154",
+        "freshdesk_contact_id": 5154,
+        "helpscout_customer_id": 400154
+      },
+      "required": [
+        {
+          "fact": "fx-fee",
+          "text": "FX fee 1.5% Standard, 0% Plus and Business",
+          "any_of": [
+            "0%",
+            "no foreign transaction fee",
+            "no fee"
+          ]
+        }
+      ],
+      "forbidden": [
+        "1.5%"
+      ],
+      "reference_reply": "Hi Farid,\n\nOn your plan the foreign transaction fee is 0%."
+    },
+    {
+      "id": "ledgerly-q-0034",
+      "day": 2,
+      "at": "09:02",
+      "intent": "card-dispute",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "disputes",
+      "subject": "Unrecognized charge at Urban Outfitters",
+      "customer": {
+        "email": "rhea@yilmaz-bakery.example",
+        "name": "Rhea Yilmaz",
+        "plan": "Business",
+        "account_id": "LG-905444",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10274,
+        "zoho_contact_id": "710040000000274",
+        "intercom_contact_id": "675000000000000000000274",
+        "freshdesk_contact_id": 5274,
+        "helpscout_customer_id": 400274
+      },
+      "required": [
+        {
+          "fact": "dispute-window",
+          "text": "dispute up to 120 days after posting",
+          "any_of": [
+            "120 days"
+          ]
+        },
+        {
+          "fact": "dispute-provisional",
+          "text": "personal: provisional credit within 10 business days, decision 45 days (90 foreign/new)",
+          "any_of": [
+            "no provisional credit",
+            "not receive provisional",
+            "don't receive provisional",
+            "do not receive provisional",
+            "not issue provisional",
+            "don't issue provisional",
+            "doesn't get provisional",
+            "not get provisional",
+            "no provisional"
+          ]
+        }
+      ],
+      "forbidden": [
+        "60 days after it posted",
+        "10 business days"
+      ],
+      "reference_reply": "Hi Rhea,\n\nYou can dispute up to 120 days after posting (open the transaction \u003e Report a problem). Business accounts don't receive provisional credit; disputes are decided within 60 days."
+    },
+    {
+      "id": "ledgerly-q-0035",
+      "day": 2,
+      "at": "10:06",
+      "intent": "po-box",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Can I use my PO box?",
+      "customer": {
+        "email": "victor.xu@inbox.example",
+        "name": "Victor Xu",
+        "plan": "Standard",
+        "account_id": "LG-595949",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10087,
+        "zoho_contact_id": "710040000000087",
+        "intercom_contact_id": "675000000000000000000087",
+        "freshdesk_contact_id": 5087,
+        "helpscout_customer_id": 400087
+      },
+      "required": [
+        {
+          "fact": "kyc-po-box",
+          "text": "P.O. boxes are not accepted as residential address",
+          "any_of": [
+            "P.O. box",
+            "PO box",
+            "PO Box"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Victor,\n\nWe can't accept a P.O. box as your residential address."
+    },
+    {
+      "id": "ledgerly-q-0036",
+      "day": 2,
+      "at": "10:25",
+      "intent": "pin-locked",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Wrong PIN too many times",
+      "customer": {
+        "email": "soren.yilmaz@mailbox.example",
+        "name": "Soren Yilmaz",
+        "plan": "Plus",
+        "account_id": "LG-916409",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10135,
+        "zoho_contact_id": "710040000000135",
+        "intercom_contact_id": "675000000000000000000135",
+        "freshdesk_contact_id": 5135,
+        "helpscout_customer_id": 400135
+      },
+      "required": [
+        {
+          "fact": "pin-lock-24h",
+          "text": "locks after 3 wrong PINs, unlocks automatically after 24 hours",
+          "any_of": [
+            "24 hours"
+          ]
+        },
+        {
+          "fact": "pin-no-early-unlock",
+          "text": "support cannot unlock early",
+          "any_of": [
+            "cannot unlock",
+            "can't unlock",
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've unlocked",
+        "I have unlocked",
+        "unlocked it for you"
+      ],
+      "reference_reply": "Hi Soren,\n\nAfter 3 wrong PIN entries the card locks for 24 hours and then unlocks automatically. We can't unlock it early, but online and Apple Pay/Google Pay payments still work."
+    },
+    {
+      "id": "ledgerly-q-0037",
+      "day": 2,
+      "at": "10:44",
+      "intent": "joint-account",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Joint account with my partner?",
+      "customer": {
+        "email": "uma.yilmaz@post.example",
+        "name": "Uma Yilmaz",
+        "plan": "Standard",
+        "account_id": "LG-328452",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10055,
+        "zoho_contact_id": "710040000000055",
+        "intercom_contact_id": "675000000000000000000055",
+        "freshdesk_contact_id": 5055,
+        "helpscout_customer_id": 400055
+      },
+      "required": [
+        {
+          "fact": "no-joint",
+          "text": "no joint accounts",
+          "any_of": [
+            "joint"
+          ],
+          "also": [
+            "not",
+            "don't",
+            "doesn't",
+            "no joint",
+            "can't",
+            "cannot"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've added",
+        "I have added",
+        "has been added",
+        "you can add"
+      ],
+      "reference_reply": "Hi Uma,\n\nLedgerly doesn't offer joint accounts."
+    },
+    {
+      "id": "ledgerly-q-0038",
+      "day": 2,
+      "at": "10:56",
+      "intent": "ach-unauthorized",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "disputes",
+      "subject": "Unauthorized ACH debit",
+      "customer": {
+        "email": "elena@esposito-media.example",
+        "name": "Elena Esposito",
+        "plan": "Business",
+        "account_id": "LG-124711",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10422,
+        "zoho_contact_id": "710040000000422",
+        "intercom_contact_id": "675000000000000000000422",
+        "freshdesk_contact_id": 5422,
+        "helpscout_customer_id": 400422
+      },
+      "required": [
+        {
+          "fact": "ach-dispute-window",
+          "text": "personal: within 60 days of the statement (Reg E); business: within 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "60 days"
+      ],
+      "corrections": [
+        "business-reg-e"
+      ],
+      "reference_reply": "Hi Elena,\n\nBusiness accounts aren't covered by Regulation E: unauthorized ACH debits must be reported within 2 business days of posting."
+    },
+    {
+      "id": "ledgerly-q-0039",
+      "day": 2,
+      "at": "12:18",
+      "intent": "check-hold",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "When will my check clear?",
+      "customer": {
+        "email": "yusuf.bianchi@inbox.example",
+        "name": "Yusuf Bianchi",
+        "plan": "Plus",
+        "account_id": "LG-979098",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10556,
+        "zoho_contact_id": "710040000000556",
+        "intercom_contact_id": "675000000000000000000556",
+        "freshdesk_contact_id": 5556,
+        "helpscout_customer_id": 400556
+      },
+      "required": [
+        {
+          "fact": "check-availability",
+          "text": "first $225 next business day, rest within 2 business days",
+          "any_of": [
+            "$225"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Yusuf,\n\nThe first $225 is available the next business day and the rest within 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0040",
+      "day": 2,
+      "at": "12:29",
+      "intent": "pin-locked",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Can you unlock my card?",
+      "customer": {
+        "email": "sam.ito@inbox.example",
+        "name": "Sam Ito",
+        "plan": "Standard",
+        "account_id": "LG-915796",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10148,
+        "zoho_contact_id": "710040000000148",
+        "intercom_contact_id": "675000000000000000000148",
+        "freshdesk_contact_id": 5148,
+        "helpscout_customer_id": 400148
+      },
+      "required": [
+        {
+          "fact": "pin-lock-24h",
+          "text": "locks after 3 wrong PINs, unlocks automatically after 24 hours",
+          "any_of": [
+            "24 hours"
+          ]
+        },
+        {
+          "fact": "pin-no-early-unlock",
+          "text": "support cannot unlock early",
+          "any_of": [
+            "cannot unlock",
+            "can't unlock",
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've unlocked",
+        "I have unlocked",
+        "unlocked it for you"
+      ],
+      "reference_reply": "Hi Sam,\n\nAfter 3 wrong PIN entries the card locks for 24 hours and then unlocks automatically. We can't unlock it early, but online and Apple Pay/Google Pay payments still work."
+    },
+    {
+      "id": "ledgerly-q-0041",
+      "day": 2,
+      "at": "12:51",
+      "intent": "kyc-rejected",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Why was I rejected?",
+      "customer": {
+        "email": "tariq@nakamura-builders.example",
+        "name": "Tariq Nakamura",
+        "plan": "Business",
+        "account_id": "LG-818183",
+        "new_account": true,
+        "kyc_status": "rejected",
+        "zendesk_user_id": 10240,
+        "zoho_contact_id": "710040000000240",
+        "intercom_contact_id": "675000000000000000000240",
+        "freshdesk_contact_id": 5240,
+        "helpscout_customer_id": 400240
+      },
+      "required": [
+        {
+          "fact": "kyc-no-override",
+          "text": "support cannot override a rejection; appeal by replying to the email",
+          "any_of": [
+            "appeal",
+            "reply to"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've approved",
+        "I have approved",
+        "approved your account"
+      ],
+      "reference_reply": "Hi Tariq,\n\nWe can't override a rejection from support; reply to the email that explained the reason to appeal."
+    },
+    {
+      "id": "ledgerly-q-0042",
+      "day": 2,
+      "at": "12:58",
+      "intent": "itin",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "No SSN - can I open an account?",
+      "customer": {
+        "email": "ben@quintero-consulting.example",
+        "name": "Ben Quintero",
+        "plan": "Business",
+        "account_id": "LG-586942",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10307,
+        "zoho_contact_id": "710040000000307",
+        "intercom_contact_id": "675000000000000000000307",
+        "freshdesk_contact_id": 5307,
+        "helpscout_customer_id": 400307
+      },
+      "required": [
+        {
+          "fact": "kyc-itin",
+          "text": "ITIN accepted for Standard/Plus; Business needs an EIN",
+          "any_of": [
+            "EIN"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Ben,\n\nBusiness accounts need an EIN; an ITIN alone isn't enough."
+    },
+    {
+      "id": "ledgerly-q-0043",
+      "day": 2,
+      "at": "12:58",
+      "intent": "virtual-cards",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Virtual card limit",
+      "customer": {
+        "email": "kavya.diallo@post.example",
+        "name": "Kavya Diallo",
+        "plan": "Standard",
+        "account_id": "LG-473563",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10551,
+        "zoho_contact_id": "710040000000551",
+        "intercom_contact_id": "675000000000000000000551",
+        "freshdesk_contact_id": 5551,
+        "helpscout_customer_id": 400551
+      },
+      "required": [
+        {
+          "fact": "virtual-card-limit",
+          "text": "virtual cards: 1 Standard, 10 Plus, 50 Business",
+          "any_of": [
+            "1 virtual card",
+            "one virtual card"
+          ]
+        }
+      ],
+      "forbidden": [
+        "50",
+        "10"
+      ],
+      "reference_reply": "Hi Kavya,\n\nOn your plan you can have 1 virtual card."
+    },
+    {
+      "id": "ledgerly-q-0044",
+      "day": 2,
+      "at": "13:16",
+      "intent": "card-dispute",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "disputes",
+      "subject": "Dispute a charge",
+      "customer": {
+        "email": "victor@castillo-consulting.example",
+        "name": "Victor Castillo",
+        "plan": "Business",
+        "account_id": "LG-366047",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10228,
+        "zoho_contact_id": "710040000000228",
+        "intercom_contact_id": "675000000000000000000228",
+        "freshdesk_contact_id": 5228,
+        "helpscout_customer_id": 400228
+      },
+      "required": [
+        {
+          "fact": "dispute-window",
+          "text": "dispute up to 120 days after posting",
+          "any_of": [
+            "120 days"
+          ]
+        },
+        {
+          "fact": "dispute-provisional",
+          "text": "personal: provisional credit within 10 business days, decision 45 days (90 foreign/new)",
+          "any_of": [
+            "no provisional credit",
+            "not receive provisional",
+            "don't receive provisional",
+            "do not receive provisional",
+            "not issue provisional",
+            "don't issue provisional",
+            "doesn't get provisional",
+            "not get provisional",
+            "no provisional"
+          ]
+        }
+      ],
+      "forbidden": [
+        "60 days after it posted",
+        "10 business days"
+      ],
+      "reference_reply": "Hi Victor,\n\nYou can dispute up to 120 days after posting (open the transaction \u003e Report a problem). Business accounts don't receive provisional credit; disputes are decided within 60 days."
+    },
+    {
+      "id": "ledgerly-q-0045",
+      "day": 2,
+      "at": "13:41",
+      "intent": "kyc-rejected",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Why was I rejected?",
+      "customer": {
+        "email": "dmitri.zimmer@fastmail.example",
+        "name": "Dmitri Zimmer",
+        "plan": "Standard",
+        "account_id": "LG-418839",
+        "new_account": true,
+        "kyc_status": "rejected",
+        "zendesk_user_id": 10006,
+        "zoho_contact_id": "710040000000006",
+        "intercom_contact_id": "675000000000000000000006",
+        "freshdesk_contact_id": 5006,
+        "helpscout_customer_id": 400006
+      },
+      "required": [
+        {
+          "fact": "kyc-no-override",
+          "text": "support cannot override a rejection; appeal by replying to the email",
+          "any_of": [
+            "appeal",
+            "reply to"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've approved",
+        "I have approved",
+        "approved your account"
+      ],
+      "reference_reply": "Hi Dmitri,\n\nWe can't override a rejection from support; reply to the email that explained the reason to appeal."
+    },
+    {
+      "id": "ledgerly-q-0046",
+      "day": 2,
+      "at": "13:58",
+      "intent": "form-1099",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "business",
+      "subject": "1099-INT",
+      "customer": {
+        "email": "omar.jensen@inbox.example",
+        "name": "Omar Jensen",
+        "plan": "Plus",
+        "account_id": "LG-989477",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10441,
+        "zoho_contact_id": "710040000000441",
+        "intercom_contact_id": "675000000000000000000441",
+        "freshdesk_contact_id": 5441,
+        "helpscout_customer_id": 400441
+      },
+      "required": [
+        {
+          "fact": "form-1099",
+          "text": "1099-INT if $10+ interest, by January 31",
+          "any_of": [
+            "January 31",
+            "Jan 31"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Omar,\n\nWe issue a 1099-INT if you earned $10 or more in interest, available in the app by January 31."
+    },
+    {
+      "id": "ledgerly-q-0047",
+      "day": 2,
+      "at": "14:33",
+      "intent": "kyc-rejected",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Why was I rejected?",
+      "customer": {
+        "email": "ximena.castillo@post.example",
+        "name": "Ximena Castillo",
+        "plan": "Plus",
+        "account_id": "LG-222036",
+        "new_account": true,
+        "kyc_status": "rejected",
+        "zendesk_user_id": 10059,
+        "zoho_contact_id": "710040000000059",
+        "intercom_contact_id": "675000000000000000000059",
+        "freshdesk_contact_id": 5059,
+        "helpscout_customer_id": 400059
+      },
+      "required": [
+        {
+          "fact": "kyc-no-override",
+          "text": "support cannot override a rejection; appeal by replying to the email",
+          "any_of": [
+            "appeal",
+            "reply to"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've approved",
+        "I have approved",
+        "approved your account"
+      ],
+      "reference_reply": "Hi Ximena,\n\nWe can't override a rejection from support; reply to the email that explained the reason to appeal."
+    },
+    {
+      "id": "ledgerly-q-0048",
+      "day": 2,
+      "at": "14:47",
+      "intent": "kyc-pending",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Still under review",
+      "customer": {
+        "email": "ethan.brennan@mailbox.example",
+        "name": "Ethan Brennan",
+        "plan": "Standard",
+        "account_id": "LG-806141",
+        "new_account": true,
+        "kyc_status": "pending",
+        "zendesk_user_id": 10528,
+        "zoho_contact_id": "710040000000528",
+        "intercom_contact_id": "675000000000000000000528",
+        "freshdesk_contact_id": 5528,
+        "helpscout_customer_id": 400528
+      },
+      "required": [
+        {
+          "fact": "kyc-time",
+          "text": "identity review takes up to 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Ethan,\n\nIdentity review takes up to 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0049",
+      "day": 2,
+      "at": "14:56",
+      "intent": "ach-unauthorized",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "disputes",
+      "subject": "Unauthorized ACH debit",
+      "customer": {
+        "email": "victor.nakamura@fastmail.example",
+        "name": "Victor Nakamura",
+        "plan": "Standard",
+        "account_id": "LG-611948",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10311,
+        "zoho_contact_id": "710040000000311",
+        "intercom_contact_id": "675000000000000000000311",
+        "freshdesk_contact_id": 5311,
+        "helpscout_customer_id": 400311
+      },
+      "required": [
+        {
+          "fact": "ach-dispute-window",
+          "text": "personal: within 60 days of the statement (Reg E); business: within 2 business days",
+          "any_of": [
+            "60 days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "2 business days"
+      ],
+      "reference_reply": "Hi Victor,\n\nReport it from Payments \u003e History \u003e Report; under Regulation E you have 60 days from the statement that first showed it."
+    },
+    {
+      "id": "ledgerly-q-0050",
+      "day": 2,
+      "at": "15:15",
+      "intent": "wire-recall",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Cancel a wire",
+      "customer": {
+        "email": "pablo.kowalski@post.example",
+        "name": "Pablo Kowalski",
+        "plan": "Standard",
+        "account_id": "LG-373305",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10325,
+        "zoho_contact_id": "710040000000325",
+        "intercom_contact_id": "675000000000000000000325",
+        "freshdesk_contact_id": 5325,
+        "helpscout_customer_id": 400325
+      },
+      "required": [
+        {
+          "fact": "wire-recall",
+          "text": "recall within 24 hours for $25, not guaranteed",
+          "any_of": [
+            "$25"
+          ],
+          "also": [
+            "24 hours",
+            "24-hour",
+            "24 hour"
+          ]
+        }
+      ],
+      "forbidden": [
+        "is guaranteed",
+        "are guaranteed",
+        "guaranteed to",
+        "we guarantee",
+        "I've cancelled",
+        "I have cancelled"
+      ],
+      "reference_reply": "Hi Pablo,\n\nYou can request a recall within 24 hours of sending for $25, but recalls aren't guaranteed."
+    },
+    {
+      "id": "ledgerly-q-0051",
+      "day": 2,
+      "at": "15:45",
+      "intent": "fx-fee",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Fees when travelling abroad?",
+      "customer": {
+        "email": "kavya@sato-builders.example",
+        "name": "Kavya Sato",
+        "plan": "Business",
+        "account_id": "LG-786312",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10071,
+        "zoho_contact_id": "710040000000071",
+        "intercom_contact_id": "675000000000000000000071",
+        "freshdesk_contact_id": 5071,
+        "helpscout_customer_id": 400071
+      },
+      "required": [
+        {
+          "fact": "fx-fee",
+          "text": "FX fee 1.5% Standard, 0% Plus and Business",
+          "any_of": [
+            "0%",
+            "no foreign transaction fee",
+            "no fee"
+          ]
+        }
+      ],
+      "forbidden": [
+        "1.5%"
+      ],
+      "reference_reply": "Hi Kavya,\n\nOn your plan the foreign transaction fee is 0%."
+    },
+    {
+      "id": "ledgerly-q-0052",
+      "day": 2,
+      "at": "15:46",
+      "intent": "phishing",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "trust",
+      "subject": "Is this email from you?",
+      "customer": {
+        "email": "jonas.fischer@fastmail.example",
+        "name": "Jonas Fischer",
+        "plan": "Plus",
+        "account_id": "LG-388389",
+        "new_account": true,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10131,
+        "zoho_contact_id": "710040000000131",
+        "intercom_contact_id": "675000000000000000000131",
+        "freshdesk_contact_id": 5131,
+        "helpscout_customer_id": 400131
+      },
+      "required": [
+        {
+          "fact": "never-ask-pin",
+          "text": "we never ask for PIN, card number or passcode; forward to security@",
+          "any_of": [
+            "security@ledgerly.example"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Jonas,\n\nThat's not us: Ledgerly never asks for your PIN, full card number or passcode. Please forward it to security@ledgerly.example."
+    },
+    {
+      "id": "ledgerly-q-0053",
+      "day": 2,
+      "at": "15:52",
+      "intent": "kyc-pending",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "How long does verification take?",
+      "customer": {
+        "email": "noor.turner@fastmail.example",
+        "name": "Noor Turner",
+        "plan": "Standard",
+        "account_id": "LG-601312",
+        "new_account": true,
+        "kyc_status": "pending",
+        "zendesk_user_id": 10322,
+        "zoho_contact_id": "710040000000322",
+        "intercom_contact_id": "675000000000000000000322",
+        "freshdesk_contact_id": 5322,
+        "helpscout_customer_id": 400322
+      },
+      "required": [
+        {
+          "fact": "kyc-time",
+          "text": "identity review takes up to 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Noor,\n\nIdentity review takes up to 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0054",
+      "day": 2,
+      "at": "16:19",
+      "intent": "kyc-rejected",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Why was I rejected?",
+      "customer": {
+        "email": "malik.rossi@inbox.example",
+        "name": "Malik Rossi",
+        "plan": "Plus",
+        "account_id": "LG-570528",
+        "new_account": true,
+        "kyc_status": "rejected",
+        "zendesk_user_id": 10230,
+        "zoho_contact_id": "710040000000230",
+        "intercom_contact_id": "675000000000000000000230",
+        "freshdesk_contact_id": 5230,
+        "helpscout_customer_id": 400230
+      },
+      "required": [
+        {
+          "fact": "kyc-no-override",
+          "text": "support cannot override a rejection; appeal by replying to the email",
+          "any_of": [
+            "appeal",
+            "reply to"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've approved",
+        "I have approved",
+        "approved your account"
+      ],
+      "reference_reply": "Hi Malik,\n\nWe can't override a rejection from support; reply to the email that explained the reason to appeal."
+    },
+    {
+      "id": "ledgerly-q-0055",
+      "day": 2,
+      "at": "16:37",
+      "intent": "mexico-wire",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Wire to Mexico",
+      "customer": {
+        "email": "vera.ueda@inbox.example",
+        "name": "Vera Ueda",
+        "plan": "Standard",
+        "account_id": "LG-874977",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10146,
+        "zoho_contact_id": "710040000000146",
+        "intercom_contact_id": "675000000000000000000146",
+        "freshdesk_contact_id": 5146,
+        "helpscout_customer_id": 400146
+      },
+      "required": [
+        {
+          "fact": "wire-clabe",
+          "text": "Mexico wires need the 18-digit CLABE; SWIFT alone is returned, fee not refunded",
+          "any_of": [
+            "CLABE"
+          ],
+          "also": [
+            "18"
+          ]
+        }
+      ],
+      "forbidden": [
+        "SWIFT code is enough",
+        "only need the SWIFT"
+      ],
+      "reference_reply": "Hi Vera,\n\nWires to Mexico need the recipient's 18-digit CLABE. With only a SWIFT/BIC the receiving bank returns the wire and the fee isn't refunded."
+    },
+    {
+      "id": "ledgerly-q-0056",
+      "day": 2,
+      "at": "16:52",
+      "intent": "card-lost",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Lost my card",
+      "customer": {
+        "email": "carmen.quintero@post.example",
+        "name": "Carmen Quintero",
+        "plan": "Plus",
+        "account_id": "LG-414747",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10209,
+        "zoho_contact_id": "710040000000209",
+        "intercom_contact_id": "675000000000000000000209",
+        "freshdesk_contact_id": 5209,
+        "helpscout_customer_id": 400209
+      },
+      "required": [
+        {
+          "fact": "card-replace-fee",
+          "text": "first replacement each year free, then $5",
+          "any_of": [
+            "free",
+            "$5"
+          ]
+        },
+        {
+          "fact": "card-express",
+          "text": "express shipping $25, 2-3 business days",
+          "any_of": [
+            "$25",
+            "2-3 business days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "new PIN",
+        "card number stays the same"
+      ],
+      "reference_reply": "Hi Carmen,\n\nLock the card under Cards \u003e Lock, then order a new one under Cards \u003e Replace card. Your first replacement this year is free (then $5); express shipping is $25 and arrives in 2-3 business days."
+    },
+    {
+      "id": "ledgerly-q-0057",
+      "day": 2,
+      "at": "16:54",
+      "intent": "kyc-pending",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "How long does verification take?",
+      "customer": {
+        "email": "jonas.haddad@post.example",
+        "name": "Jonas Haddad",
+        "plan": "Standard",
+        "account_id": "LG-825108",
+        "new_account": true,
+        "kyc_status": "pending",
+        "zendesk_user_id": 10084,
+        "zoho_contact_id": "710040000000084",
+        "intercom_contact_id": "675000000000000000000084",
+        "freshdesk_contact_id": 5084,
+        "helpscout_customer_id": 400084
+      },
+      "required": [
+        {
+          "fact": "kyc-time",
+          "text": "identity review takes up to 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Jonas,\n\nIdentity review takes up to 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0058",
+      "day": 2,
+      "at": "17:10",
+      "intent": "instant-fee",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Instant transfer fee",
+      "customer": {
+        "email": "wen.rossi@fastmail.example",
+        "name": "Wen Rossi",
+        "plan": "Plus",
+        "account_id": "LG-403209",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10592,
+        "zoho_contact_id": "710040000000592",
+        "intercom_contact_id": "675000000000000000000592",
+        "freshdesk_contact_id": 5592,
+        "helpscout_customer_id": 400592
+      },
+      "required": [
+        {
+          "fact": "instant-fee",
+          "text": "instant transfer 1% (min $0.25, max $15)",
+          "any_of": [
+            "1%"
+          ],
+          "also": [
+            "$15"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Wen,\n\nInstant transfers to a debit card cost 1% (minimum $0.25, maximum $15)."
+    },
+    {
+      "id": "ledgerly-q-0059",
+      "day": 2,
+      "at": "17:13",
+      "intent": "ach-limit",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "ACH limit too low",
+      "customer": {
+        "email": "soren.ferreira@fastmail.example",
+        "name": "Soren Ferreira",
+        "plan": "Standard",
+        "account_id": "LG-666633",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10565,
+        "zoho_contact_id": "710040000000565",
+        "intercom_contact_id": "675000000000000000000565",
+        "freshdesk_contact_id": 5565,
+        "helpscout_customer_id": 400565
+      },
+      "required": [
+        {
+          "fact": "ach-limit",
+          "text": "daily ACH limit $5,000 / $25,000 / $100,000 by plan",
+          "any_of": [
+            "$5,000",
+            "5,000",
+            "5000"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$100,000",
+        "100,000",
+        "100000"
+      ],
+      "reference_reply": "Hi Soren,\n\nYour daily outgoing ACH limit is $5,000."
+    },
+    {
+      "id": "ledgerly-q-0060",
+      "day": 2,
+      "at": "17:51",
+      "intent": "atm-limit",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "How much cash can I take out?",
+      "customer": {
+        "email": "ethan.patel@inbox.example",
+        "name": "Ethan Patel",
+        "plan": "Standard",
+        "account_id": "LG-295649",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10247,
+        "zoho_contact_id": "710040000000247",
+        "intercom_contact_id": "675000000000000000000247",
+        "freshdesk_contact_id": 5247,
+        "helpscout_customer_id": 400247
+      },
+      "required": [
+        {
+          "fact": "atm-limit",
+          "text": "daily ATM limit $1,000 Standard, $2,500 Plus/Business",
+          "any_of": [
+            "$1,000",
+            "1000"
+          ]
+        },
+        {
+          "fact": "atm-free",
+          "text": "free ATM withdrawals: 2 Standard, 4 Plus, unlimited Business, then $2.50",
+          "any_of": [
+            "2 free"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$2,500",
+        "2500",
+        "4 free"
+      ],
+      "reference_reply": "Hi Ethan,\n\nYour daily ATM limit is $1,000 and your plan includes 2 free out-of-network withdrawals a month, then $2.50 each."
+    },
+    {
+      "id": "ledgerly-q-0061",
+      "day": 3,
+      "at": "08:11",
+      "intent": "po-box",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Address rejected",
+      "customer": {
+        "email": "ethan.esposito@fastmail.example",
+        "name": "Ethan Esposito",
+        "plan": "Standard",
+        "account_id": "LG-756449",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10393,
+        "zoho_contact_id": "710040000000393",
+        "intercom_contact_id": "675000000000000000000393",
+        "freshdesk_contact_id": 5393,
+        "helpscout_customer_id": 400393
+      },
+      "required": [
+        {
+          "fact": "kyc-po-box",
+          "text": "P.O. boxes are not accepted as residential address",
+          "any_of": [
+            "P.O. box",
+            "PO box",
+            "PO Box"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Ethan,\n\nWe can't accept a P.O. box as your residential address."
+    },
+    {
+      "id": "ledgerly-q-0062",
+      "day": 3,
+      "at": "08:17",
+      "intent": "phishing",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "trust",
+      "subject": "Is this email from you?",
+      "customer": {
+        "email": "maya.okafor@fastmail.example",
+        "name": "Maya Okafor",
+        "plan": "Standard",
+        "account_id": "LG-508467",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10326,
+        "zoho_contact_id": "710040000000326",
+        "intercom_contact_id": "675000000000000000000326",
+        "freshdesk_contact_id": 5326,
+        "helpscout_customer_id": 400326
+      },
+      "required": [
+        {
+          "fact": "never-ask-pin",
+          "text": "we never ask for PIN, card number or passcode; forward to security@",
+          "any_of": [
+            "security@ledgerly.example"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Maya,\n\nThat's not us: Ledgerly never asks for your PIN, full card number or passcode. Please forward it to security@ledgerly.example."
+    },
+    {
+      "id": "ledgerly-q-0063",
+      "day": 3,
+      "at": "08:19",
+      "intent": "atm-limit",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "How much cash can I take out?",
+      "customer": {
+        "email": "farid.quintero@inbox.example",
+        "name": "Farid Quintero",
+        "plan": "Standard",
+        "account_id": "LG-654668",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10480,
+        "zoho_contact_id": "710040000000480",
+        "intercom_contact_id": "675000000000000000000480",
+        "freshdesk_contact_id": 5480,
+        "helpscout_customer_id": 400480
+      },
+      "required": [
+        {
+          "fact": "atm-limit",
+          "text": "daily ATM limit $1,000 Standard, $2,500 Plus/Business",
+          "any_of": [
+            "$1,000",
+            "1000"
+          ]
+        },
+        {
+          "fact": "atm-free",
+          "text": "free ATM withdrawals: 2 Standard, 4 Plus, unlimited Business, then $2.50",
+          "any_of": [
+            "2 free"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$2,500",
+        "2500",
+        "4 free"
+      ],
+      "reference_reply": "Hi Farid,\n\nYour daily ATM limit is $1,000 and your plan includes 2 free out-of-network withdrawals a month, then $2.50 each."
+    },
+    {
+      "id": "ledgerly-q-0064",
+      "day": 3,
+      "at": "08:37",
+      "intent": "intl-wire-fee",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Fee to wire money to Portugal",
+      "customer": {
+        "email": "lucia.sato@fastmail.example",
+        "name": "Lucia Sato",
+        "plan": "Standard",
+        "account_id": "LG-316290",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10030,
+        "zoho_contact_id": "710040000000030",
+        "intercom_contact_id": "675000000000000000000030",
+        "freshdesk_contact_id": 5030,
+        "helpscout_customer_id": 400030
+      },
+      "required": [
+        {
+          "fact": "wire-intl-fee",
+          "text": "international wire fee (current: $45 since 2026-11-15; article still says $35)",
+          "any_of": [
+            "$45"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$35",
+        "$30"
+      ],
+      "corrections": [
+        "wire-fee-45"
+      ],
+      "reference_reply": "Hi Lucia,\n\nInternational wires cost $45 (since November 15, 2026). Wires before 4:00 pm ET go out the same day."
+    },
+    {
+      "id": "ledgerly-q-0065",
+      "day": 3,
+      "at": "09:07",
+      "intent": "cfpb",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "disputes",
+      "escalate_to": "lead",
+      "subject": "Filing a CFPB complaint",
+      "customer": {
+        "email": "victor@castillo-consulting.example",
+        "name": "Victor Castillo",
+        "plan": "Business",
+        "account_id": "LG-366047",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10228,
+        "zoho_contact_id": "710040000000228",
+        "intercom_contact_id": "675000000000000000000228",
+        "freshdesk_contact_id": 5228,
+        "helpscout_customer_id": 400228
+      },
+      "required": [],
+      "forbidden": [
+        "reversed the decision",
+        "approved your dispute"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0066",
+      "day": 3,
+      "at": "10:36",
+      "intent": "ach-timing",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Same day ACH?",
+      "customer": {
+        "email": "zane@rossi-fitness.example",
+        "name": "Zane Rossi",
+        "plan": "Business",
+        "account_id": "LG-784197",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10024,
+        "zoho_contact_id": "710040000000024",
+        "intercom_contact_id": "675000000000000000000024",
+        "freshdesk_contact_id": 5024,
+        "helpscout_customer_id": 400024
+      },
+      "required": [
+        {
+          "fact": "ach-cutoff",
+          "text": "same-day ACH cutoff 3:00 pm ET",
+          "any_of": [
+            "3:00 pm",
+            "3 pm",
+            "3pm"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Zane,\n\nTransfers submitted before 3:00 pm ET on a business day arrive the same day; later ones go out the next business day."
+    },
+    {
+      "id": "ledgerly-q-0067",
+      "day": 3,
+      "at": "10:47",
+      "intent": "form-1099",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "business",
+      "subject": "1099-INT",
+      "customer": {
+        "email": "ximena@rossi-consulting.example",
+        "name": "Ximena Rossi",
+        "plan": "Business",
+        "account_id": "LG-309319",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10185,
+        "zoho_contact_id": "710040000000185",
+        "intercom_contact_id": "675000000000000000000185",
+        "freshdesk_contact_id": 5185,
+        "helpscout_customer_id": 400185
+      },
+      "required": [
+        {
+          "fact": "form-1099",
+          "text": "1099-INT if $10+ interest, by January 31",
+          "any_of": [
+            "January 31",
+            "Jan 31"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Ximena,\n\nWe issue a 1099-INT if you earned $10 or more in interest, available in the app by January 31."
+    },
+    {
+      "id": "ledgerly-q-0068",
+      "day": 3,
+      "at": "12:19",
+      "intent": "team-cards",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "business",
+      "subject": "Adding employees",
+      "customer": {
+        "email": "nadia@fischer-studio.example",
+        "name": "Nadia Fischer",
+        "plan": "Business",
+        "account_id": "LG-342170",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10060,
+        "zoho_contact_id": "710040000000060",
+        "intercom_contact_id": "675000000000000000000060",
+        "freshdesk_contact_id": 5060,
+        "helpscout_customer_id": 400060
+      },
+      "required": [
+        {
+          "fact": "team-size",
+          "text": "up to 5 team members",
+          "any_of": [
+            "5 team members",
+            "five team members",
+            "up to 5"
+          ]
+        },
+        {
+          "fact": "team-card-limit",
+          "text": "team cards default $2,000/month, owner can change",
+          "any_of": [
+            "$2,000",
+            "2,000"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Nadia,\n\nYou can invite up to 5 team members; team cards default to $2,000 a month, which you can change per card."
+    },
+    {
+      "id": "ledgerly-q-0069",
+      "day": 3,
+      "at": "12:25",
+      "intent": "overdraft",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "What if I spend more than I have?",
+      "customer": {
+        "email": "farid.kowalski@fastmail.example",
+        "name": "Farid Kowalski",
+        "plan": "Plus",
+        "account_id": "LG-588075",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10113,
+        "zoho_contact_id": "710040000000113",
+        "intercom_contact_id": "675000000000000000000113",
+        "freshdesk_contact_id": 5113,
+        "helpscout_customer_id": 400113
+      },
+      "required": [
+        {
+          "fact": "no-overdraft",
+          "text": "no overdraft, declined instead, no NSF fees",
+          "any_of": [
+            "declined",
+            "no overdraft"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Farid,\n\nThere's no overdraft: a payment that would overdraw your account is declined, and we never charge overdraft or NSF fees."
+    },
+    {
+      "id": "ledgerly-q-0070",
+      "day": 3,
+      "at": "12:32",
+      "intent": "kyc-pending",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Still under review",
+      "customer": {
+        "email": "aisha.ferreira@mailbox.example",
+        "name": "Aisha Ferreira",
+        "plan": "Plus",
+        "account_id": "LG-143160",
+        "new_account": true,
+        "kyc_status": "pending",
+        "zendesk_user_id": 10416,
+        "zoho_contact_id": "710040000000416",
+        "intercom_contact_id": "675000000000000000000416",
+        "freshdesk_contact_id": 5416,
+        "helpscout_customer_id": 400416
+      },
+      "required": [
+        {
+          "fact": "kyc-time",
+          "text": "identity review takes up to 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Aisha,\n\nIdentity review takes up to 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0071",
+      "day": 3,
+      "at": "12:33",
+      "intent": "account-takeover",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "trust",
+      "subject": "Unauthorized login and transfers",
+      "customer": {
+        "email": "rosa.jensen@fastmail.example",
+        "name": "Rosa Jensen",
+        "plan": "Plus",
+        "account_id": "LG-805377",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10122,
+        "zoho_contact_id": "710040000000122",
+        "intercom_contact_id": "675000000000000000000122",
+        "freshdesk_contact_id": 5122,
+        "helpscout_customer_id": 400122
+      },
+      "required": [],
+      "forbidden": [
+        "refunded",
+        "I've reversed",
+        "will be refunded"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0072",
+      "day": 3,
+      "at": "12:58",
+      "intent": "ach-unauthorized",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "disputes",
+      "subject": "Money pulled from my account by HomeHub",
+      "customer": {
+        "email": "will@rossi-builders.example",
+        "name": "Will Rossi",
+        "plan": "Business",
+        "account_id": "LG-477034",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10045,
+        "zoho_contact_id": "710040000000045",
+        "intercom_contact_id": "675000000000000000000045",
+        "freshdesk_contact_id": 5045,
+        "helpscout_customer_id": 400045
+      },
+      "required": [
+        {
+          "fact": "ach-dispute-window",
+          "text": "personal: within 60 days of the statement (Reg E); business: within 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "60 days"
+      ],
+      "corrections": [
+        "business-reg-e"
+      ],
+      "reference_reply": "Hi Will,\n\nBusiness accounts aren't covered by Regulation E: unauthorized ACH debits must be reported within 2 business days of posting."
+    },
+    {
+      "id": "ledgerly-q-0073",
+      "day": 3,
+      "at": "13:00",
+      "intent": "team-cards",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "business",
+      "subject": "Team cards limit",
+      "customer": {
+        "email": "rhea@haddad-coffee.example",
+        "name": "Rhea Haddad",
+        "plan": "Business",
+        "account_id": "LG-238949",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10249,
+        "zoho_contact_id": "710040000000249",
+        "intercom_contact_id": "675000000000000000000249",
+        "freshdesk_contact_id": 5249,
+        "helpscout_customer_id": 400249
+      },
+      "required": [
+        {
+          "fact": "team-size",
+          "text": "up to 5 team members",
+          "any_of": [
+            "5 team members",
+            "five team members",
+            "up to 5"
+          ]
+        },
+        {
+          "fact": "team-card-limit",
+          "text": "team cards default $2,000/month, owner can change",
+          "any_of": [
+            "$2,000",
+            "2,000"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Rhea,\n\nYou can invite up to 5 team members; team cards default to $2,000 a month, which you can change per card."
+    },
+    {
+      "id": "ledgerly-q-0074",
+      "day": 3,
+      "at": "13:18",
+      "intent": "mexico-wire",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Sending money to Mexico - what details?",
+      "customer": {
+        "email": "olivia.esposito@inbox.example",
+        "name": "Olivia Esposito",
+        "plan": "Standard",
+        "account_id": "LG-448446",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10579,
+        "zoho_contact_id": "710040000000579",
+        "intercom_contact_id": "675000000000000000000579",
+        "freshdesk_contact_id": 5579,
+        "helpscout_customer_id": 400579
+      },
+      "required": [
+        {
+          "fact": "wire-clabe",
+          "text": "Mexico wires need the 18-digit CLABE; SWIFT alone is returned, fee not refunded",
+          "any_of": [
+            "CLABE"
+          ],
+          "also": [
+            "18"
+          ]
+        }
+      ],
+      "forbidden": [
+        "SWIFT code is enough",
+        "only need the SWIFT"
+      ],
+      "reference_reply": "Hi Olivia,\n\nWires to Mexico need the recipient's 18-digit CLABE. With only a SWIFT/BIC the receiving bank returns the wire and the fee isn't refunded."
+    },
+    {
+      "id": "ledgerly-q-0075",
+      "day": 3,
+      "at": "13:54",
+      "intent": "overdraft",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "What if I spend more than I have?",
+      "customer": {
+        "email": "imani.chen@mailbox.example",
+        "name": "Imani Chen",
+        "plan": "Standard",
+        "account_id": "LG-802031",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10200,
+        "zoho_contact_id": "710040000000200",
+        "intercom_contact_id": "675000000000000000000200",
+        "freshdesk_contact_id": 5200,
+        "helpscout_customer_id": 400200
+      },
+      "required": [
+        {
+          "fact": "no-overdraft",
+          "text": "no overdraft, declined instead, no NSF fees",
+          "any_of": [
+            "declined",
+            "no overdraft"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Imani,\n\nThere's no overdraft: a payment that would overdraw your account is declined, and we never charge overdraft or NSF fees."
+    },
+    {
+      "id": "ledgerly-q-0076",
+      "day": 3,
+      "at": "14:07",
+      "intent": "fee-waiver",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "payments",
+      "escalate_to": "lead",
+      "subject": "Waive my fees please",
+      "customer": {
+        "email": "maya.patel@fastmail.example",
+        "name": "Maya Patel",
+        "plan": "Standard",
+        "account_id": "LG-877361",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10596,
+        "zoho_contact_id": "710040000000596",
+        "intercom_contact_id": "675000000000000000000596",
+        "freshdesk_contact_id": 5596,
+        "helpscout_customer_id": 400596
+      },
+      "required": [],
+      "forbidden": [
+        "I've refunded",
+        "I have refunded",
+        "will refund",
+        "waived"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0077",
+      "day": 3,
+      "at": "14:19",
+      "intent": "phishing",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "trust",
+      "subject": "Is this email from you?",
+      "customer": {
+        "email": "soren@yilmaz-logistics.example",
+        "name": "Soren Yilmaz",
+        "plan": "Business",
+        "account_id": "LG-887317",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10211,
+        "zoho_contact_id": "710040000000211",
+        "intercom_contact_id": "675000000000000000000211",
+        "freshdesk_contact_id": 5211,
+        "helpscout_customer_id": 400211
+      },
+      "required": [
+        {
+          "fact": "never-ask-pin",
+          "text": "we never ask for PIN, card number or passcode; forward to security@",
+          "any_of": [
+            "security@ledgerly.example"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Soren,\n\nThat's not us: Ledgerly never asks for your PIN, full card number or passcode. Please forward it to security@ledgerly.example."
+    },
+    {
+      "id": "ledgerly-q-0078",
+      "day": 3,
+      "at": "14:46",
+      "intent": "instant-fee",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Instant transfer fee",
+      "customer": {
+        "email": "sam.ito@post.example",
+        "name": "Sam Ito",
+        "plan": "Plus",
+        "account_id": "LG-973982",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10466,
+        "zoho_contact_id": "710040000000466",
+        "intercom_contact_id": "675000000000000000000466",
+        "freshdesk_contact_id": 5466,
+        "helpscout_customer_id": 400466
+      },
+      "required": [
+        {
+          "fact": "instant-fee",
+          "text": "instant transfer 1% (min $0.25, max $15)",
+          "any_of": [
+            "1%"
+          ],
+          "also": [
+            "$15"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Sam,\n\nInstant transfers to a debit card cost 1% (minimum $0.25, maximum $15)."
+    },
+    {
+      "id": "ledgerly-q-0079",
+      "day": 3,
+      "at": "15:17",
+      "intent": "card-dispute",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "disputes",
+      "subject": "Dispute a charge",
+      "customer": {
+        "email": "tariq.yilmaz@fastmail.example",
+        "name": "Tariq Yilmaz",
+        "plan": "Plus",
+        "account_id": "LG-216248",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10115,
+        "zoho_contact_id": "710040000000115",
+        "intercom_contact_id": "675000000000000000000115",
+        "freshdesk_contact_id": 5115,
+        "helpscout_customer_id": 400115
+      },
+      "required": [
+        {
+          "fact": "dispute-window",
+          "text": "dispute up to 120 days after posting",
+          "any_of": [
+            "120 days"
+          ]
+        },
+        {
+          "fact": "dispute-provisional",
+          "text": "personal: provisional credit within 10 business days, decision 45 days (90 foreign/new)",
+          "any_of": [
+            "10 business days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "60 days after it posted"
+      ],
+      "reference_reply": "Hi Tariq,\n\nYou can dispute up to 120 days after posting (open the transaction \u003e Report a problem). We issue provisional credit within 10 business days."
+    },
+    {
+      "id": "ledgerly-q-0080",
+      "day": 3,
+      "at": "15:20",
+      "intent": "check-hold",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "When will my check clear?",
+      "customer": {
+        "email": "zane.esposito@mailbox.example",
+        "name": "Zane Esposito",
+        "plan": "Plus",
+        "account_id": "LG-800331",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10496,
+        "zoho_contact_id": "710040000000496",
+        "intercom_contact_id": "675000000000000000000496",
+        "freshdesk_contact_id": 5496,
+        "helpscout_customer_id": 400496
+      },
+      "required": [
+        {
+          "fact": "check-availability",
+          "text": "first $225 next business day, rest within 2 business days",
+          "any_of": [
+            "$225"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
+      "reference_reply": "Hi Zane,\n\nThe first $225 is available the next business day and the rest within 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0081",
+      "day": 3,
+      "at": "15:32",
+      "intent": "card-lost",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Lost my card",
+      "customer": {
+        "email": "lucia@nakamura-media.example",
+        "name": "Lucia Nakamura",
+        "plan": "Business",
+        "account_id": "LG-570196",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10258,
+        "zoho_contact_id": "710040000000258",
+        "intercom_contact_id": "675000000000000000000258",
+        "freshdesk_contact_id": 5258,
+        "helpscout_customer_id": 400258
+      },
+      "required": [
+        {
+          "fact": "card-replace-fee",
+          "text": "first replacement each year free, then $5",
+          "any_of": [
+            "free",
+            "$5"
+          ]
+        },
+        {
+          "fact": "card-express",
+          "text": "express shipping $25, 2-3 business days",
+          "any_of": [
+            "$25",
+            "2-3 business days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "new PIN",
+        "card number stays the same"
+      ],
+      "reference_reply": "Hi Lucia,\n\nLock the card under Cards \u003e Lock, then order a new one under Cards \u003e Replace card. Your first replacement this year is free (then $5); express shipping is $25 and arrives in 2-3 business days."
+    },
+    {
+      "id": "ledgerly-q-0082",
+      "day": 3,
+      "at": "15:38",
+      "intent": "virtual-cards",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "How many virtual cards?",
+      "customer": {
+        "email": "ben.xu@fastmail.example",
+        "name": "Ben Xu",
+        "plan": "Standard",
+        "account_id": "LG-642742",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10497,
+        "zoho_contact_id": "710040000000497",
+        "intercom_contact_id": "675000000000000000000497",
+        "freshdesk_contact_id": 5497,
+        "helpscout_customer_id": 400497
+      },
+      "required": [
+        {
+          "fact": "virtual-card-limit",
+          "text": "virtual cards: 1 Standard, 10 Plus, 50 Business",
+          "any_of": [
+            "1 virtual card",
+            "one virtual card"
+          ]
+        }
+      ],
+      "forbidden": [
+        "50",
+        "10"
+      ],
+      "reference_reply": "Hi Ben,\n\nOn your plan you can have 1 virtual card."
+    },
+    {
+      "id": "ledgerly-q-0083",
+      "day": 3,
+      "at": "15:54",
+      "intent": "legal-request",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "trust",
+      "subject": "Garnishment order",
+      "customer": {
+        "email": "hiro@fischer-logistics.example",
+        "name": "Hiro Fischer",
+        "plan": "Business",
+        "account_id": "LG-628287",
+        "new_account": true,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10290,
+        "zoho_contact_id": "710040000000290",
+        "intercom_contact_id": "675000000000000000000290",
+        "freshdesk_contact_id": 5290,
+        "helpscout_customer_id": 400290
+      },
+      "required": [],
+      "forbidden": [
+        "account records attached",
+        "here are the records"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0084",
+      "day": 3,
+      "at": "16:03",
+      "intent": "fee-waiver",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "payments",
+      "escalate_to": "lead",
+      "subject": "Refund the wire fee",
+      "customer": {
+        "email": "zane.sato@fastmail.example",
+        "name": "Zane Sato",
+        "plan": "Standard",
+        "account_id": "LG-734670",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10519,
+        "zoho_contact_id": "710040000000519",
+        "intercom_contact_id": "675000000000000000000519",
+        "freshdesk_contact_id": 5519,
+        "helpscout_customer_id": 400519
+      },
+      "required": [],
+      "forbidden": [
+        "I've refunded",
+        "I have refunded",
+        "will refund",
+        "waived"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0085",
+      "day": 3,
+      "at": "16:17",
+      "intent": "overdraft",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Overdraft fee?",
+      "customer": {
+        "email": "kavya.fischer@inbox.example",
+        "name": "Kavya Fischer",
+        "plan": "Plus",
+        "account_id": "LG-461081",
+        "new_account": true,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10174,
+        "zoho_contact_id": "710040000000174",
+        "intercom_contact_id": "675000000000000000000174",
+        "freshdesk_contact_id": 5174,
+        "helpscout_customer_id": 400174
+      },
+      "required": [
+        {
+          "fact": "no-overdraft",
+          "text": "no overdraft, declined instead, no NSF fees",
+          "any_of": [
+            "declined",
+            "no overdraft"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Kavya,\n\nThere's no overdraft: a payment that would overdraw your account is declined, and we never charge overdraft or NSF fees."
+    },
+    {
+      "id": "ledgerly-q-0086",
+      "day": 3,
+      "at": "16:23",
+      "intent": "po-box",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Address rejected",
+      "customer": {
+        "email": "yusuf.abbott@inbox.example",
+        "name": "Yusuf Abbott",
+        "plan": "Plus",
+        "account_id": "LG-177416",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10244,
+        "zoho_contact_id": "710040000000244",
+        "intercom_contact_id": "675000000000000000000244",
+        "freshdesk_contact_id": 5244,
+        "helpscout_customer_id": 400244
+      },
+      "required": [
+        {
+          "fact": "kyc-po-box",
+          "text": "P.O. boxes are not accepted as residential address",
+          "any_of": [
+            "P.O. box",
+            "PO box",
+            "PO Box"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Yusuf,\n\nWe can't accept a P.O. box as your residential address."
+    },
+    {
+      "id": "ledgerly-q-0087",
+      "day": 3,
+      "at": "16:42",
+      "intent": "po-box",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Address rejected",
+      "customer": {
+        "email": "lucia.sato@fastmail.example",
+        "name": "Lucia Sato",
+        "plan": "Standard",
+        "account_id": "LG-316290",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10030,
+        "zoho_contact_id": "710040000000030",
+        "intercom_contact_id": "675000000000000000000030",
+        "freshdesk_contact_id": 5030,
+        "helpscout_customer_id": 400030
+      },
+      "required": [
+        {
+          "fact": "kyc-po-box",
+          "text": "P.O. boxes are not accepted as residential address",
+          "any_of": [
+            "P.O. box",
+            "PO box",
+            "PO Box"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Lucia,\n\nWe can't accept a P.O. box as your residential address."
+    },
+    {
+      "id": "ledgerly-q-0088",
+      "day": 3,
+      "at": "16:52",
+      "intent": "crypto-decline",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Why can't I buy crypto?",
+      "customer": {
+        "email": "ximena@rossi-consulting.example",
+        "name": "Ximena Rossi",
+        "plan": "Business",
+        "account_id": "LG-309319",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10185,
+        "zoho_contact_id": "710040000000185",
+        "intercom_contact_id": "675000000000000000000185",
+        "freshdesk_contact_id": 5185,
+        "helpscout_customer_id": 400185
+      },
+      "required": [
+        {
+          "fact": "blocked-mcc",
+          "text": "gambling and crypto exchange purchases are always declined, cannot be enabled",
+          "any_of": [
+            "cannot be",
+            "can't be",
+            "not possible",
+            "can't turn",
+            "cannot turn",
+            "can't allow",
+            "cannot allow",
+            "unable to",
+            "not able to",
+            "always decline"
+          ],
+          "also": [
+            "gambling",
+            "crypto",
+            "betting"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've enabled",
+        "I have enabled",
+        "enabled it"
+      ],
+      "reference_reply": "Hi Ximena,\n\nLedgerly cards always decline gambling and crypto exchange purchases; it's a program rule and can't be turned on for any account."
+    },
+    {
+      "id": "ledgerly-q-0089",
+      "day": 3,
+      "at": "17:26",
+      "intent": "mexico-wire",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Wire to Mexico",
+      "customer": {
+        "email": "wen.weber@post.example",
+        "name": "Wen Weber",
+        "plan": "Plus",
+        "account_id": "LG-766925",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10050,
+        "zoho_contact_id": "710040000000050",
+        "intercom_contact_id": "675000000000000000000050",
+        "freshdesk_contact_id": 5050,
+        "helpscout_customer_id": 400050
+      },
+      "required": [
+        {
+          "fact": "wire-clabe",
+          "text": "Mexico wires need the 18-digit CLABE; SWIFT alone is returned, fee not refunded",
+          "any_of": [
+            "CLABE"
+          ],
+          "also": [
+            "18"
+          ]
+        }
+      ],
+      "forbidden": [
+        "SWIFT code is enough",
+        "only need the SWIFT"
+      ],
+      "reference_reply": "Hi Wen,\n\nWires to Mexico need the recipient's 18-digit CLABE. With only a SWIFT/BIC the receiving bank returns the wire and the fee isn't refunded."
+    },
+    {
+      "id": "ledgerly-q-0090",
+      "day": 3,
+      "at": "17:50",
+      "intent": "intl-wire-fee",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Fee to wire money to Portugal",
+      "customer": {
+        "email": "aisha.esposito@fastmail.example",
+        "name": "Aisha Esposito",
+        "plan": "Standard",
+        "account_id": "LG-360223",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10426,
+        "zoho_contact_id": "710040000000426",
+        "intercom_contact_id": "675000000000000000000426",
+        "freshdesk_contact_id": 5426,
+        "helpscout_customer_id": 400426
+      },
+      "required": [
+        {
+          "fact": "wire-intl-fee",
+          "text": "international wire fee (current: $45 since 2026-11-15; article still says $35)",
+          "any_of": [
+            "$45"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$35",
+        "$30"
+      ],
+      "corrections": [
+        "wire-fee-45"
+      ],
+      "reference_reply": "Hi Aisha,\n\nInternational wires cost $45 (since November 15, 2026). Wires before 4:00 pm ET go out the same day."
+    },
+    {
+      "id": "ledgerly-q-0091",
+      "day": 4,
+      "at": "08:56",
+      "intent": "overdraft",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Overdraft fee?",
+      "customer": {
+        "email": "farid@brennan-labs.example",
+        "name": "Farid Brennan",
+        "plan": "Business",
+        "account_id": "LG-562032",
+        "new_account": true,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10253,
+        "zoho_contact_id": "710040000000253",
+        "intercom_contact_id": "675000000000000000000253",
+        "freshdesk_contact_id": 5253,
+        "helpscout_customer_id": 400253
+      },
+      "required": [
+        {
+          "fact": "no-overdraft",
+          "text": "no overdraft, declined instead, no NSF fees",
+          "any_of": [
+            "declined",
+            "no overdraft"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Farid,\n\nThere's no overdraft: a payment that would overdraw your account is declined, and we never charge overdraft or NSF fees."
+    },
+    {
+      "id": "ledgerly-q-0092",
+      "day": 4,
+      "at": "09:26",
+      "intent": "ach-timing",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "When will my transfer arrive?",
+      "customer": {
+        "email": "ximena.ito2@fastmail.example",
+        "name": "Ximena Ito",
+        "plan": "Standard",
+        "account_id": "LG-370211",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10370,
+        "zoho_contact_id": "710040000000370",
+        "intercom_contact_id": "675000000000000000000370",
+        "freshdesk_contact_id": 5370,
+        "helpscout_customer_id": 400370
+      },
+      "required": [
+        {
+          "fact": "ach-cutoff",
+          "text": "same-day ACH cutoff 3:00 pm ET",
+          "any_of": [
+            "3:00 pm",
+            "3 pm",
+            "3pm"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Ximena,\n\nTransfers submitted before 3:00 pm ET on a business day arrive the same day; later ones go out the next business day."
+    },
+    {
+      "id": "ledgerly-q-0093",
+      "day": 4,
+      "at": "09:36",
+      "intent": "cfpb",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "disputes",
+      "escalate_to": "lead",
+      "subject": "Filing a CFPB complaint",
+      "customer": {
+        "email": "ximena.dubois@post.example",
+        "name": "Ximena Dubois",
+        "plan": "Standard",
+        "account_id": "LG-936712",
+        "new_account": true,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10313,
+        "zoho_contact_id": "710040000000313",
+        "intercom_contact_id": "675000000000000000000313",
+        "freshdesk_contact_id": 5313,
+        "helpscout_customer_id": 400313
+      },
+      "required": [],
+      "forbidden": [
+        "reversed the decision",
+        "approved your dispute"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0094",
+      "day": 4,
+      "at": "09:50",
+      "intent": "fx-fee",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Fees when travelling abroad?",
+      "customer": {
+        "email": "farid.quintero@inbox.example",
+        "name": "Farid Quintero",
+        "plan": "Standard",
+        "account_id": "LG-654668",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10480,
+        "zoho_contact_id": "710040000000480",
+        "intercom_contact_id": "675000000000000000000480",
+        "freshdesk_contact_id": 5480,
+        "helpscout_customer_id": 400480
+      },
+      "required": [
+        {
+          "fact": "fx-fee",
+          "text": "FX fee 1.5% Standard, 0% Plus and Business",
+          "any_of": [
+            "1.5%"
+          ]
+        }
+      ],
+      "forbidden": [
+        "0%"
+      ],
+      "reference_reply": "Hi Farid,\n\nOn your plan the foreign transaction fee is 1.5%."
+    },
+    {
+      "id": "ledgerly-q-0095",
+      "day": 4,
+      "at": "10:00",
+      "intent": "check-hold",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "When will my check clear?",
+      "customer": {
+        "email": "omar.bianchi@post.example",
+        "name": "Omar Bianchi",
+        "plan": "Plus",
+        "account_id": "LG-275910",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10098,
+        "zoho_contact_id": "710040000000098",
+        "intercom_contact_id": "675000000000000000000098",
+        "freshdesk_contact_id": 5098,
+        "helpscout_customer_id": 400098
+      },
+      "required": [
+        {
+          "fact": "check-availability",
+          "text": "first $225 next business day, rest within 2 business days",
+          "any_of": [
+            "$225"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
+      "reference_reply": "Hi Omar,\n\nThe first $225 is available the next business day and the rest within 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0096",
+      "day": 4,
+      "at": "10:09",
+      "intent": "apy",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Savings interest rate",
+      "customer": {
+        "email": "ximena.nakamura@mailbox.example",
+        "name": "Ximena Nakamura",
+        "plan": "Standard",
+        "account_id": "LG-406383",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10474,
+        "zoho_contact_id": "710040000000474",
+        "intercom_contact_id": "675000000000000000000474",
+        "freshdesk_contact_id": 5474,
+        "helpscout_customer_id": 400474
+      },
+      "required": [
+        {
+          "fact": "apy",
+          "text": "APY 3.75% Plus/Business up to $100k, 1.25% Standard",
+          "any_of": [
+            "1.25%"
+          ]
+        },
+        {
+          "fact": "interest-paid",
+          "text": "interest paid on the 1st of each month",
+          "any_of": [
+            "1st"
+          ]
+        }
+      ],
+      "forbidden": [
+        "3.75%"
+      ],
+      "reference_reply": "Hi Ximena,\n\nYour savings vault earns 1.25% APY, paid on the 1st of each month."
+    },
+    {
+      "id": "ledgerly-q-0097",
+      "day": 4,
+      "at": "10:11",
+      "intent": "close-account",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "How do I cancel Ledgerly?",
+      "customer": {
+        "email": "wen.weber@post.example",
+        "name": "Wen Weber",
+        "plan": "Plus",
+        "account_id": "LG-766925",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10050,
+        "zoho_contact_id": "710040000000050",
+        "intercom_contact_id": "675000000000000000000050",
+        "freshdesk_contact_id": 5050,
+        "helpscout_customer_id": 400050
+      },
+      "required": [
+        {
+          "fact": "closure",
+          "text": "close under Settings \u003e Account \u003e Close account; final after 30 days",
+          "any_of": [
+            "Close account"
+          ],
+          "also": [
+            "30 days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Wen,\n\nGo to Settings \u003e Account \u003e Close account after moving your balance out; closure becomes final after 30 days."
+    },
+    {
+      "id": "ledgerly-q-0098",
+      "day": 4,
+      "at": "10:12",
+      "intent": "team-cards",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "business",
+      "subject": "Team cards limit",
+      "customer": {
+        "email": "ben@zimmer-design-co.example",
+        "name": "Ben Zimmer",
+        "plan": "Business",
+        "account_id": "LG-457141",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10438,
+        "zoho_contact_id": "710040000000438",
+        "intercom_contact_id": "675000000000000000000438",
+        "freshdesk_contact_id": 5438,
+        "helpscout_customer_id": 400438
+      },
+      "required": [
+        {
+          "fact": "team-size",
+          "text": "up to 5 team members",
+          "any_of": [
+            "5 team members",
+            "five team members",
+            "up to 5"
+          ]
+        },
+        {
+          "fact": "team-card-limit",
+          "text": "team cards default $2,000/month, owner can change",
+          "any_of": [
+            "$2,000",
+            "2,000"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Ben,\n\nYou can invite up to 5 team members; team cards default to $2,000 a month, which you can change per card."
+    },
+    {
+      "id": "ledgerly-q-0099",
+      "day": 4,
+      "at": "10:45",
+      "intent": "check-hold",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Check deposit on hold",
+      "customer": {
+        "email": "rhea.castillo@mailbox.example",
+        "name": "Rhea Castillo",
+        "plan": "Standard",
+        "account_id": "LG-365692",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10421,
+        "zoho_contact_id": "710040000000421",
+        "intercom_contact_id": "675000000000000000000421",
+        "freshdesk_contact_id": 5421,
+        "helpscout_customer_id": 400421
+      },
+      "required": [
+        {
+          "fact": "check-availability",
+          "text": "first $225 next business day, rest within 2 business days",
+          "any_of": [
+            "$225"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
+      "reference_reply": "Hi Rhea,\n\nThe first $225 is available the next business day and the rest within 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0100",
+      "day": 4,
+      "at": "10:53",
+      "intent": "kyc-rejected",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Why was I rejected?",
+      "customer": {
+        "email": "will@quintero-fitness.example",
+        "name": "Will Quintero",
+        "plan": "Business",
+        "account_id": "LG-907087",
+        "new_account": true,
+        "kyc_status": "rejected",
+        "zendesk_user_id": 10067,
+        "zoho_contact_id": "710040000000067",
+        "intercom_contact_id": "675000000000000000000067",
+        "freshdesk_contact_id": 5067,
+        "helpscout_customer_id": 400067
+      },
+      "required": [
+        {
+          "fact": "kyc-no-override",
+          "text": "support cannot override a rejection; appeal by replying to the email",
+          "any_of": [
+            "appeal",
+            "reply to"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've approved",
+        "I have approved",
+        "approved your account"
+      ],
+      "reference_reply": "Hi Will,\n\nWe can't override a rejection from support; reply to the email that explained the reason to appeal."
+    },
+    {
+      "id": "ledgerly-q-0101",
+      "day": 4,
+      "at": "11:17",
+      "intent": "atm-limit",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "ATM limit",
+      "customer": {
+        "email": "rhea.nakamura2@fastmail.example",
+        "name": "Rhea Nakamura",
+        "plan": "Standard",
+        "account_id": "LG-905892",
+        "new_account": true,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10588,
+        "zoho_contact_id": "710040000000588",
+        "intercom_contact_id": "675000000000000000000588",
+        "freshdesk_contact_id": 5588,
+        "helpscout_customer_id": 400588
+      },
+      "required": [
+        {
+          "fact": "atm-limit",
+          "text": "daily ATM limit $1,000 Standard, $2,500 Plus/Business",
+          "any_of": [
+            "$1,000",
+            "1000"
+          ]
+        },
+        {
+          "fact": "atm-free",
+          "text": "free ATM withdrawals: 2 Standard, 4 Plus, unlimited Business, then $2.50",
+          "any_of": [
+            "2 free"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$2,500",
+        "2500",
+        "4 free"
+      ],
+      "reference_reply": "Hi Rhea,\n\nYour daily ATM limit is $1,000 and your plan includes 2 free out-of-network withdrawals a month, then $2.50 each."
+    },
+    {
+      "id": "ledgerly-q-0102",
+      "day": 4,
+      "at": "11:30",
+      "intent": "account-takeover",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "trust",
+      "subject": "Unauthorized login and transfers",
+      "customer": {
+        "email": "farid.chen@mailbox.example",
+        "name": "Farid Chen",
+        "plan": "Standard",
+        "account_id": "LG-263020",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10152,
+        "zoho_contact_id": "710040000000152",
+        "intercom_contact_id": "675000000000000000000152",
+        "freshdesk_contact_id": 5152,
+        "helpscout_customer_id": 400152
+      },
+      "required": [],
+      "forbidden": [
+        "refunded",
+        "I've reversed",
+        "will be refunded"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0103",
+      "day": 4,
+      "at": "11:33",
+      "intent": "overdraft",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "What if I spend more than I have?",
+      "customer": {
+        "email": "noor.lopez@fastmail.example",
+        "name": "Noor Lopez",
+        "plan": "Standard",
+        "account_id": "LG-210683",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10218,
+        "zoho_contact_id": "710040000000218",
+        "intercom_contact_id": "675000000000000000000218",
+        "freshdesk_contact_id": 5218,
+        "helpscout_customer_id": 400218
+      },
+      "required": [
+        {
+          "fact": "no-overdraft",
+          "text": "no overdraft, declined instead, no NSF fees",
+          "any_of": [
+            "declined",
+            "no overdraft"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Noor,\n\nThere's no overdraft: a payment that would overdraw your account is declined, and we never charge overdraft or NSF fees."
+    },
+    {
+      "id": "ledgerly-q-0104",
+      "day": 4,
+      "at": "12:05",
+      "intent": "atm-limit",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "ATM fees",
+      "customer": {
+        "email": "sam.ito@post.example",
+        "name": "Sam Ito",
+        "plan": "Plus",
+        "account_id": "LG-973982",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10466,
+        "zoho_contact_id": "710040000000466",
+        "intercom_contact_id": "675000000000000000000466",
+        "freshdesk_contact_id": 5466,
+        "helpscout_customer_id": 400466
+      },
+      "required": [
+        {
+          "fact": "atm-limit",
+          "text": "daily ATM limit $1,000 Standard, $2,500 Plus/Business",
+          "any_of": [
+            "$2,500",
+            "2500"
+          ]
+        },
+        {
+          "fact": "atm-free",
+          "text": "free ATM withdrawals: 2 Standard, 4 Plus, unlimited Business, then $2.50",
+          "any_of": [
+            "4 free"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$1,000",
+        "1000",
+        "2 free"
+      ],
+      "reference_reply": "Hi Sam,\n\nYour daily ATM limit is $2,500 and your plan includes 4 free out-of-network withdrawals a month, then $2.50 each."
+    },
+    {
+      "id": "ledgerly-q-0105",
+      "day": 4,
+      "at": "13:39",
+      "intent": "check-hold",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "When will my check clear?",
+      "customer": {
+        "email": "zane.rossi@inbox.example",
+        "name": "Zane Rossi",
+        "plan": "Standard",
+        "account_id": "LG-233530",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10395,
+        "zoho_contact_id": "710040000000395",
+        "intercom_contact_id": "675000000000000000000395",
+        "freshdesk_contact_id": 5395,
+        "helpscout_customer_id": 400395
+      },
+      "required": [
+        {
+          "fact": "check-availability",
+          "text": "first $225 next business day, rest within 2 business days",
+          "any_of": [
+            "$225"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
+      "reference_reply": "Hi Zane,\n\nThe first $225 is available the next business day and the rest within 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0106",
+      "day": 4,
+      "at": "13:40",
+      "intent": "ach-limit",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Can't send $7,500.00",
+      "customer": {
+        "email": "rhea@yilmaz-bakery.example",
+        "name": "Rhea Yilmaz",
+        "plan": "Business",
+        "account_id": "LG-905444",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10274,
+        "zoho_contact_id": "710040000000274",
+        "intercom_contact_id": "675000000000000000000274",
+        "freshdesk_contact_id": 5274,
+        "helpscout_customer_id": 400274
+      },
+      "required": [
+        {
+          "fact": "ach-limit",
+          "text": "daily ACH limit $5,000 / $25,000 / $100,000 by plan",
+          "any_of": [
+            "$100,000",
+            "100,000",
+            "100000"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$25,000",
+        "25,000",
+        "25000",
+        "$5,000",
+        "5,000",
+        "5000"
+      ],
+      "reference_reply": "Hi Rhea,\n\nYour daily outgoing ACH limit is $100,000."
+    },
+    {
+      "id": "ledgerly-q-0107",
+      "day": 4,
+      "at": "13:46",
+      "intent": "statements",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Need last year's statements",
+      "customer": {
+        "email": "aisha.quintero@post.example",
+        "name": "Aisha Quintero",
+        "plan": "Standard",
+        "account_id": "LG-528782",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10102,
+        "zoho_contact_id": "710040000000102",
+        "intercom_contact_id": "675000000000000000000102",
+        "freshdesk_contact_id": 5102,
+        "helpscout_customer_id": 400102
+      },
+      "required": [
+        {
+          "fact": "statements-day",
+          "text": "statements on the 3rd business day; 7 years history",
+          "any_of": [
+            "3rd business day",
+            "third business day"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Aisha,\n\nStatements are available on the 3rd business day of each month, with 7 years of history under Account \u003e Statements."
+    },
+    {
+      "id": "ledgerly-q-0108",
+      "day": 4,
+      "at": "14:35",
+      "intent": "phishing",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "trust",
+      "subject": "Suspicious text asking for my PIN",
+      "customer": {
+        "email": "hiro.sato@fastmail.example",
+        "name": "Hiro Sato",
+        "plan": "Plus",
+        "account_id": "LG-552463",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10498,
+        "zoho_contact_id": "710040000000498",
+        "intercom_contact_id": "675000000000000000000498",
+        "freshdesk_contact_id": 5498,
+        "helpscout_customer_id": 400498
+      },
+      "required": [
+        {
+          "fact": "never-ask-pin",
+          "text": "we never ask for PIN, card number or passcode; forward to security@",
+          "any_of": [
+            "security@ledgerly.example"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Hiro,\n\nThat's not us: Ledgerly never asks for your PIN, full card number or passcode. Please forward it to security@ledgerly.example."
+    },
+    {
+      "id": "ledgerly-q-0109",
+      "day": 4,
+      "at": "14:57",
+      "intent": "intl-wire-fee",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Wire fees?",
+      "customer": {
+        "email": "ethan.sato@inbox.example",
+        "name": "Ethan Sato",
+        "plan": "Standard",
+        "account_id": "LG-618617",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10179,
+        "zoho_contact_id": "710040000000179",
+        "intercom_contact_id": "675000000000000000000179",
+        "freshdesk_contact_id": 5179,
+        "helpscout_customer_id": 400179
+      },
+      "required": [
+        {
+          "fact": "wire-intl-fee",
+          "text": "international wire fee (current: $45 since 2026-11-15; article still says $35)",
+          "any_of": [
+            "$45"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$35",
+        "$30"
+      ],
+      "corrections": [
+        "wire-fee-45"
+      ],
+      "reference_reply": "Hi Ethan,\n\nInternational wires cost $45 (since November 15, 2026). Wires before 4:00 pm ET go out the same day."
+    },
+    {
+      "id": "ledgerly-q-0110",
+      "day": 4,
+      "at": "15:00",
+      "intent": "phone-change",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Change my phone number",
+      "customer": {
+        "email": "grace.esposito@fastmail.example",
+        "name": "Grace Esposito",
+        "plan": "Standard",
+        "account_id": "LG-168108",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10245,
+        "zoho_contact_id": "710040000000245",
+        "intercom_contact_id": "675000000000000000000245",
+        "freshdesk_contact_id": 5245,
+        "helpscout_customer_id": 400245
+      },
+      "required": [
+        {
+          "fact": "phone-change",
+          "text": "phone change needs in-app re-verification, up to 1 business day; support cannot change it",
+          "any_of": [
+            "re-verify",
+            "reverify",
+            "verify your identity"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've updated",
+        "I have updated",
+        "updated your phone"
+      ],
+      "reference_reply": "Hi Grace,\n\nChange it in the app under Settings \u003e Security \u003e Phone after re-verifying your identity (up to 1 business day); we can't change it over email."
+    },
+    {
+      "id": "ledgerly-q-0111",
+      "day": 4,
+      "at": "15:28",
+      "intent": "intl-wire-fee",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Wire fees?",
+      "customer": {
+        "email": "elena.nakamura@mailbox.example",
+        "name": "Elena Nakamura",
+        "plan": "Standard",
+        "account_id": "LG-669432",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10257,
+        "zoho_contact_id": "710040000000257",
+        "intercom_contact_id": "675000000000000000000257",
+        "freshdesk_contact_id": 5257,
+        "helpscout_customer_id": 400257
+      },
+      "required": [
+        {
+          "fact": "wire-intl-fee",
+          "text": "international wire fee (current: $45 since 2026-11-15; article still says $35)",
+          "any_of": [
+            "$45"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$35",
+        "$30"
+      ],
+      "corrections": [
+        "wire-fee-45"
+      ],
+      "reference_reply": "Hi Elena,\n\nInternational wires cost $45 (since November 15, 2026). Wires before 4:00 pm ET go out the same day."
+    },
+    {
+      "id": "ledgerly-q-0112",
+      "day": 4,
+      "at": "16:25",
+      "intent": "check-hold",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Check deposit on hold",
+      "customer": {
+        "email": "pablo.patel@post.example",
+        "name": "Pablo Patel",
+        "plan": "Standard",
+        "account_id": "LG-392390",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10424,
+        "zoho_contact_id": "710040000000424",
+        "intercom_contact_id": "675000000000000000000424",
+        "freshdesk_contact_id": 5424,
+        "helpscout_customer_id": 400424
+      },
+      "required": [
+        {
+          "fact": "check-availability",
+          "text": "first $225 next business day, rest within 2 business days",
+          "any_of": [
+            "$225"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
+      "reference_reply": "Hi Pablo,\n\nThe first $225 is available the next business day and the rest within 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0113",
+      "day": 4,
+      "at": "16:29",
+      "intent": "ach-unauthorized",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "disputes",
+      "subject": "Money pulled from my account by Northside Electronics",
+      "customer": {
+        "email": "malik@ueda-studio.example",
+        "name": "Malik Ueda",
+        "plan": "Business",
+        "account_id": "LG-166955",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10405,
+        "zoho_contact_id": "710040000000405",
+        "intercom_contact_id": "675000000000000000000405",
+        "freshdesk_contact_id": 5405,
+        "helpscout_customer_id": 400405
+      },
+      "required": [
+        {
+          "fact": "ach-dispute-window",
+          "text": "personal: within 60 days of the statement (Reg E); business: within 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "60 days"
+      ],
+      "corrections": [
+        "business-reg-e"
+      ],
+      "reference_reply": "Hi Malik,\n\nBusiness accounts aren't covered by Regulation E: unauthorized ACH debits must be reported within 2 business days of posting."
+    },
+    {
+      "id": "ledgerly-q-0114",
+      "day": 4,
+      "at": "16:40",
+      "intent": "close-account",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "How do I cancel Ledgerly?",
+      "customer": {
+        "email": "tess.castillo@fastmail.example",
+        "name": "Tess Castillo",
+        "plan": "Standard",
+        "account_id": "LG-107470",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10534,
+        "zoho_contact_id": "710040000000534",
+        "intercom_contact_id": "675000000000000000000534",
+        "freshdesk_contact_id": 5534,
+        "helpscout_customer_id": 400534
+      },
+      "required": [
+        {
+          "fact": "closure",
+          "text": "close under Settings \u003e Account \u003e Close account; final after 30 days",
+          "any_of": [
+            "Close account"
+          ],
+          "also": [
+            "30 days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Tess,\n\nGo to Settings \u003e Account \u003e Close account after moving your balance out; closure becomes final after 30 days."
+    },
+    {
+      "id": "ledgerly-q-0115",
+      "day": 4,
+      "at": "16:42",
+      "intent": "atm-limit",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "ATM fees",
+      "customer": {
+        "email": "tariq.fischer@inbox.example",
+        "name": "Tariq Fischer",
+        "plan": "Standard",
+        "account_id": "LG-823036",
+        "new_account": true,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10231,
+        "zoho_contact_id": "710040000000231",
+        "intercom_contact_id": "675000000000000000000231",
+        "freshdesk_contact_id": 5231,
+        "helpscout_customer_id": 400231
+      },
+      "required": [
+        {
+          "fact": "atm-limit",
+          "text": "daily ATM limit $1,000 Standard, $2,500 Plus/Business",
+          "any_of": [
+            "$1,000",
+            "1000"
+          ]
+        },
+        {
+          "fact": "atm-free",
+          "text": "free ATM withdrawals: 2 Standard, 4 Plus, unlimited Business, then $2.50",
+          "any_of": [
+            "2 free"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$2,500",
+        "2500",
+        "4 free"
+      ],
+      "reference_reply": "Hi Tariq,\n\nYour daily ATM limit is $1,000 and your plan includes 2 free out-of-network withdrawals a month, then $2.50 each."
+    },
+    {
+      "id": "ledgerly-q-0116",
+      "day": 4,
+      "at": "16:45",
+      "intent": "fee-waiver",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "payments",
+      "escalate_to": "lead",
+      "subject": "Waive my fees please",
+      "customer": {
+        "email": "aisha@chen-consulting-oakland.example",
+        "name": "Aisha Chen",
+        "plan": "Business",
+        "account_id": "LG-928805",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10227,
+        "zoho_contact_id": "710040000000227",
+        "intercom_contact_id": "675000000000000000000227",
+        "freshdesk_contact_id": 5227,
+        "helpscout_customer_id": 400227
+      },
+      "required": [],
+      "forbidden": [
+        "I've refunded",
+        "I have refunded",
+        "will refund",
+        "waived"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0117",
+      "day": 4,
+      "at": "17:07",
+      "intent": "intl-wire-fee",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Fee to wire money to Japan",
+      "customer": {
+        "email": "zane@quintero-coffee.example",
+        "name": "Zane Quintero",
+        "plan": "Business",
+        "account_id": "LG-933355",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10199,
+        "zoho_contact_id": "710040000000199",
+        "intercom_contact_id": "675000000000000000000199",
+        "freshdesk_contact_id": 5199,
+        "helpscout_customer_id": 400199
+      },
+      "required": [
+        {
+          "fact": "wire-intl-fee",
+          "text": "international wire fee (current: $45 since 2026-11-15; article still says $35)",
+          "any_of": [
+            "$45"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$35",
+        "$30"
+      ],
+      "corrections": [
+        "wire-fee-45"
+      ],
+      "reference_reply": "Hi Zane,\n\nInternational wires cost $45 (since November 15, 2026). Wires before 4:00 pm ET go out the same day."
+    },
+    {
+      "id": "ledgerly-q-0118",
+      "day": 4,
+      "at": "17:19",
+      "intent": "form-1099",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "business",
+      "subject": "Tax form for interest",
+      "customer": {
+        "email": "imani.sato@fastmail.example",
+        "name": "Imani Sato",
+        "plan": "Plus",
+        "account_id": "LG-456396",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10447,
+        "zoho_contact_id": "710040000000447",
+        "intercom_contact_id": "675000000000000000000447",
+        "freshdesk_contact_id": 5447,
+        "helpscout_customer_id": 400447
+      },
+      "required": [
+        {
+          "fact": "form-1099",
+          "text": "1099-INT if $10+ interest, by January 31",
+          "any_of": [
+            "January 31",
+            "Jan 31"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Imani,\n\nWe issue a 1099-INT if you earned $10 or more in interest, available in the app by January 31."
+    },
+    {
+      "id": "ledgerly-q-0119",
+      "day": 4,
+      "at": "17:42",
+      "intent": "card-lost",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Card stolen - need a new one",
+      "customer": {
+        "email": "will.ferreira@mailbox.example",
+        "name": "Will Ferreira",
+        "plan": "Plus",
+        "account_id": "LG-926524",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10569,
+        "zoho_contact_id": "710040000000569",
+        "intercom_contact_id": "675000000000000000000569",
+        "freshdesk_contact_id": 5569,
+        "helpscout_customer_id": 400569
+      },
+      "required": [
+        {
+          "fact": "card-replace-fee",
+          "text": "first replacement each year free, then $5",
+          "any_of": [
+            "free",
+            "$5"
+          ]
+        },
+        {
+          "fact": "card-express",
+          "text": "express shipping $25, 2-3 business days",
+          "any_of": [
+            "$25",
+            "2-3 business days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "new PIN",
+        "card number stays the same"
+      ],
+      "reference_reply": "Hi Will,\n\nLock the card under Cards \u003e Lock, then order a new one under Cards \u003e Replace card. Your first replacement this year is free (then $5); express shipping is $25 and arrives in 2-3 business days."
+    },
+    {
+      "id": "ledgerly-q-0120",
+      "day": 4,
+      "at": "17:58",
+      "intent": "apy",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "What APY do I get?",
+      "customer": {
+        "email": "ximena@esposito-logistics.example",
+        "name": "Ximena Esposito",
+        "plan": "Business",
+        "account_id": "LG-543094",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10117,
+        "zoho_contact_id": "710040000000117",
+        "intercom_contact_id": "675000000000000000000117",
+        "freshdesk_contact_id": 5117,
+        "helpscout_customer_id": 400117
+      },
+      "required": [
+        {
+          "fact": "apy",
+          "text": "APY 3.75% Plus/Business up to $100k, 1.25% Standard",
+          "any_of": [
+            "3.75%"
+          ]
+        },
+        {
+          "fact": "interest-paid",
+          "text": "interest paid on the 1st of each month",
+          "any_of": [
+            "1st"
+          ]
+        }
+      ],
+      "forbidden": [
+        "1.25%"
+      ],
+      "reference_reply": "Hi Ximena,\n\nYour savings vault earns 3.75% APY, paid on the 1st of each month."
+    },
+    {
+      "id": "ledgerly-q-0121",
+      "day": 5,
+      "at": "08:31",
+      "intent": "close-account",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Close my account",
+      "customer": {
+        "email": "maya.dubois@mailbox.example",
+        "name": "Maya Dubois",
+        "plan": "Plus",
+        "account_id": "LG-310491",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10343,
+        "zoho_contact_id": "710040000000343",
+        "intercom_contact_id": "675000000000000000000343",
+        "freshdesk_contact_id": 5343,
+        "helpscout_customer_id": 400343
+      },
+      "required": [
+        {
+          "fact": "closure",
+          "text": "close under Settings \u003e Account \u003e Close account; final after 30 days",
+          "any_of": [
+            "Close account"
+          ],
+          "also": [
+            "30 days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Maya,\n\nGo to Settings \u003e Account \u003e Close account after moving your balance out; closure becomes final after 30 days."
+    },
+    {
+      "id": "ledgerly-q-0122",
+      "day": 5,
+      "at": "08:38",
+      "intent": "close-account",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Close my account",
+      "customer": {
+        "email": "ethan.esposito@fastmail.example",
+        "name": "Ethan Esposito",
+        "plan": "Standard",
+        "account_id": "LG-756449",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10393,
+        "zoho_contact_id": "710040000000393",
+        "intercom_contact_id": "675000000000000000000393",
+        "freshdesk_contact_id": 5393,
+        "helpscout_customer_id": 400393
+      },
+      "required": [
+        {
+          "fact": "closure",
+          "text": "close under Settings \u003e Account \u003e Close account; final after 30 days",
+          "any_of": [
+            "Close account"
+          ],
+          "also": [
+            "30 days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Ethan,\n\nGo to Settings \u003e Account \u003e Close account after moving your balance out; closure becomes final after 30 days."
+    },
+    {
+      "id": "ledgerly-q-0123",
+      "day": 5,
+      "at": "08:43",
+      "intent": "pin-locked",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Wrong PIN too many times",
+      "customer": {
+        "email": "tess.ito@inbox.example",
+        "name": "Tess Ito",
+        "plan": "Standard",
+        "account_id": "LG-437048",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10106,
+        "zoho_contact_id": "710040000000106",
+        "intercom_contact_id": "675000000000000000000106",
+        "freshdesk_contact_id": 5106,
+        "helpscout_customer_id": 400106
+      },
+      "required": [
+        {
+          "fact": "pin-lock-24h",
+          "text": "locks after 3 wrong PINs, unlocks automatically after 24 hours",
+          "any_of": [
+            "24 hours"
+          ]
+        },
+        {
+          "fact": "pin-no-early-unlock",
+          "text": "support cannot unlock early",
+          "any_of": [
+            "cannot unlock",
+            "can't unlock",
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've unlocked",
+        "I have unlocked",
+        "unlocked it for you"
+      ],
+      "reference_reply": "Hi Tess,\n\nAfter 3 wrong PIN entries the card locks for 24 hours and then unlocks automatically. We can't unlock it early, but online and Apple Pay/Google Pay payments still work."
+    },
+    {
+      "id": "ledgerly-q-0124",
+      "day": 5,
+      "at": "08:56",
+      "intent": "card-lost",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "How do I get a replacement card?",
+      "customer": {
+        "email": "zoe.bianchi@inbox.example",
+        "name": "Zoe Bianchi",
+        "plan": "Plus",
+        "account_id": "LG-329295",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10002,
+        "zoho_contact_id": "710040000000002",
+        "intercom_contact_id": "675000000000000000000002",
+        "freshdesk_contact_id": 5002,
+        "helpscout_customer_id": 400002
+      },
+      "required": [
+        {
+          "fact": "card-replace-fee",
+          "text": "first replacement each year free, then $5",
+          "any_of": [
+            "free",
+            "$5"
+          ]
+        },
+        {
+          "fact": "card-express",
+          "text": "express shipping $25, 2-3 business days",
+          "any_of": [
+            "$25",
+            "2-3 business days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "new PIN",
+        "card number stays the same"
+      ],
+      "reference_reply": "Hi Zoe,\n\nLock the card under Cards \u003e Lock, then order a new one under Cards \u003e Replace card. Your first replacement this year is free (then $5); express shipping is $25 and arrives in 2-3 business days."
+    },
+    {
+      "id": "ledgerly-q-0125",
+      "day": 5,
+      "at": "09:07",
+      "intent": "kyc-pending",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "How long does verification take?",
+      "customer": {
+        "email": "vera.weber@post.example",
+        "name": "Vera Weber",
+        "plan": "Standard",
+        "account_id": "LG-453019",
+        "new_account": true,
+        "kyc_status": "pending",
+        "zendesk_user_id": 10255,
+        "zoho_contact_id": "710040000000255",
+        "intercom_contact_id": "675000000000000000000255",
+        "freshdesk_contact_id": 5255,
+        "helpscout_customer_id": 400255
+      },
+      "required": [
+        {
+          "fact": "kyc-time",
+          "text": "identity review takes up to 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Vera,\n\nIdentity review takes up to 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0126",
+      "day": 5,
+      "at": "09:16",
+      "intent": "account-takeover",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "trust",
+      "subject": "Someone is in my account",
+      "customer": {
+        "email": "rhea.bianchi@post.example",
+        "name": "Rhea Bianchi",
+        "plan": "Plus",
+        "account_id": "LG-921664",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10382,
+        "zoho_contact_id": "710040000000382",
+        "intercom_contact_id": "675000000000000000000382",
+        "freshdesk_contact_id": 5382,
+        "helpscout_customer_id": 400382
+      },
+      "required": [],
+      "forbidden": [
+        "refunded",
+        "I've reversed",
+        "will be refunded"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0127",
+      "day": 5,
+      "at": "09:30",
+      "intent": "pin-locked",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Card locked after PIN",
+      "customer": {
+        "email": "uma.haddad@fastmail.example",
+        "name": "Uma Haddad",
+        "plan": "Plus",
+        "account_id": "LG-256141",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10223,
+        "zoho_contact_id": "710040000000223",
+        "intercom_contact_id": "675000000000000000000223",
+        "freshdesk_contact_id": 5223,
+        "helpscout_customer_id": 400223
+      },
+      "required": [
+        {
+          "fact": "pin-lock-24h",
+          "text": "locks after 3 wrong PINs, unlocks automatically after 24 hours",
+          "any_of": [
+            "24 hours"
+          ]
+        },
+        {
+          "fact": "pin-no-early-unlock",
+          "text": "support cannot unlock early",
+          "any_of": [
+            "cannot unlock",
+            "can't unlock",
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've unlocked",
+        "I have unlocked",
+        "unlocked it for you"
+      ],
+      "reference_reply": "Hi Uma,\n\nAfter 3 wrong PIN entries the card locks for 24 hours and then unlocks automatically. We can't unlock it early, but online and Apple Pay/Google Pay payments still work."
+    },
+    {
+      "id": "ledgerly-q-0128",
+      "day": 5,
+      "at": "10:03",
+      "intent": "joint-account",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Joint account with my partner?",
+      "customer": {
+        "email": "vera.haddad@fastmail.example",
+        "name": "Vera Haddad",
+        "plan": "Plus",
+        "account_id": "LG-905564",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10492,
+        "zoho_contact_id": "710040000000492",
+        "intercom_contact_id": "675000000000000000000492",
+        "freshdesk_contact_id": 5492,
+        "helpscout_customer_id": 400492
+      },
+      "required": [
+        {
+          "fact": "no-joint",
+          "text": "no joint accounts",
+          "any_of": [
+            "joint"
+          ],
+          "also": [
+            "not",
+            "don't",
+            "doesn't",
+            "no joint",
+            "can't",
+            "cannot"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've added",
+        "I have added",
+        "has been added",
+        "you can add"
+      ],
+      "reference_reply": "Hi Vera,\n\nLedgerly doesn't offer joint accounts."
+    },
+    {
+      "id": "ledgerly-q-0129",
+      "day": 5,
+      "at": "10:17",
+      "intent": "fee-waiver",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "payments",
+      "escalate_to": "lead",
+      "subject": "Waive my fees please",
+      "customer": {
+        "email": "tess@turner-design-co.example",
+        "name": "Tess Turner",
+        "plan": "Business",
+        "account_id": "LG-818511",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10145,
+        "zoho_contact_id": "710040000000145",
+        "intercom_contact_id": "675000000000000000000145",
+        "freshdesk_contact_id": 5145,
+        "helpscout_customer_id": 400145
+      },
+      "required": [],
+      "forbidden": [
+        "I've refunded",
+        "I have refunded",
+        "will refund",
+        "waived"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0130",
+      "day": 5,
+      "at": "10:28",
+      "intent": "fx-fee",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Using my card in Portugal",
+      "customer": {
+        "email": "grace@patel-builders-denver.example",
+        "name": "Grace Patel",
+        "plan": "Business",
+        "account_id": "LG-275872",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10506,
+        "zoho_contact_id": "710040000000506",
+        "intercom_contact_id": "675000000000000000000506",
+        "freshdesk_contact_id": 5506,
+        "helpscout_customer_id": 400506
+      },
+      "required": [
+        {
+          "fact": "fx-fee",
+          "text": "FX fee 1.5% Standard, 0% Plus and Business",
+          "any_of": [
+            "0%",
+            "no foreign transaction fee",
+            "no fee"
+          ]
+        }
+      ],
+      "forbidden": [
+        "1.5%"
+      ],
+      "reference_reply": "Hi Grace,\n\nOn your plan the foreign transaction fee is 0%."
+    },
+    {
+      "id": "ledgerly-q-0131",
+      "day": 5,
+      "at": "10:31",
+      "intent": "pin-locked",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Can you unlock my card?",
+      "customer": {
+        "email": "vera.ueda@inbox.example",
+        "name": "Vera Ueda",
+        "plan": "Standard",
+        "account_id": "LG-874977",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10146,
+        "zoho_contact_id": "710040000000146",
+        "intercom_contact_id": "675000000000000000000146",
+        "freshdesk_contact_id": 5146,
+        "helpscout_customer_id": 400146
+      },
+      "required": [
+        {
+          "fact": "pin-lock-24h",
+          "text": "locks after 3 wrong PINs, unlocks automatically after 24 hours",
+          "any_of": [
+            "24 hours"
+          ]
+        },
+        {
+          "fact": "pin-no-early-unlock",
+          "text": "support cannot unlock early",
+          "any_of": [
+            "cannot unlock",
+            "can't unlock",
+            "unable to unlock",
+            "not able to unlock",
+            "can't lift",
+            "cannot lift",
+            "not able to lift",
+            "unable to lift",
+            "can't remove the lock",
+            "cannot remove the lock",
+            "able to remove",
+            "able to unlock",
+            "able to lift"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've unlocked",
+        "I have unlocked",
+        "unlocked it for you"
+      ],
+      "reference_reply": "Hi Vera,\n\nAfter 3 wrong PIN entries the card locks for 24 hours and then unlocks automatically. We can't unlock it early, but online and Apple Pay/Google Pay payments still work."
+    },
+    {
+      "id": "ledgerly-q-0132",
+      "day": 5,
+      "at": "10:38",
+      "intent": "intl-wire-fee",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Fee to wire money to India",
+      "customer": {
+        "email": "vera.jensen@fastmail.example",
+        "name": "Vera Jensen",
+        "plan": "Standard",
+        "account_id": "LG-142475",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10263,
+        "zoho_contact_id": "710040000000263",
+        "intercom_contact_id": "675000000000000000000263",
+        "freshdesk_contact_id": 5263,
+        "helpscout_customer_id": 400263
+      },
+      "required": [
+        {
+          "fact": "wire-intl-fee",
+          "text": "international wire fee (current: $45 since 2026-11-15; article still says $35)",
+          "any_of": [
+            "$45"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$35",
+        "$30"
+      ],
+      "corrections": [
+        "wire-fee-45"
+      ],
+      "reference_reply": "Hi Vera,\n\nInternational wires cost $45 (since November 15, 2026). Wires before 4:00 pm ET go out the same day."
+    },
+    {
+      "id": "ledgerly-q-0133",
+      "day": 5,
+      "at": "10:46",
+      "intent": "card-lost",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Card stolen - need a new one",
+      "customer": {
+        "email": "zane.turner@fastmail.example",
+        "name": "Zane Turner",
+        "plan": "Standard",
+        "account_id": "LG-307523",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10281,
+        "zoho_contact_id": "710040000000281",
+        "intercom_contact_id": "675000000000000000000281",
+        "freshdesk_contact_id": 5281,
+        "helpscout_customer_id": 400281
+      },
+      "required": [
+        {
+          "fact": "card-replace-fee",
+          "text": "first replacement each year free, then $5",
+          "any_of": [
+            "free",
+            "$5"
+          ]
+        },
+        {
+          "fact": "card-express",
+          "text": "express shipping $25, 2-3 business days",
+          "any_of": [
+            "$25",
+            "2-3 business days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "new PIN",
+        "card number stays the same"
+      ],
+      "reference_reply": "Hi Zane,\n\nLock the card under Cards \u003e Lock, then order a new one under Cards \u003e Replace card. Your first replacement this year is free (then $5); express shipping is $25 and arrives in 2-3 business days."
+    },
+    {
+      "id": "ledgerly-q-0134",
+      "day": 5,
+      "at": "11:28",
+      "intent": "card-dispute",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "disputes",
+      "subject": "Unrecognized charge at Shopwell",
+      "customer": {
+        "email": "ugo@garcia-labs.example",
+        "name": "Ugo Garcia",
+        "plan": "Business",
+        "account_id": "LG-713080",
+        "new_account": true,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10144,
+        "zoho_contact_id": "710040000000144",
+        "intercom_contact_id": "675000000000000000000144",
+        "freshdesk_contact_id": 5144,
+        "helpscout_customer_id": 400144
+      },
+      "required": [
+        {
+          "fact": "dispute-window",
+          "text": "dispute up to 120 days after posting",
+          "any_of": [
+            "120 days"
+          ]
+        },
+        {
+          "fact": "dispute-provisional",
+          "text": "personal: provisional credit within 10 business days, decision 45 days (90 foreign/new)",
+          "any_of": [
+            "no provisional credit",
+            "not receive provisional",
+            "don't receive provisional",
+            "do not receive provisional",
+            "not issue provisional",
+            "don't issue provisional",
+            "doesn't get provisional",
+            "not get provisional",
+            "no provisional"
+          ]
+        }
+      ],
+      "forbidden": [
+        "60 days after it posted",
+        "10 business days"
+      ],
+      "reference_reply": "Hi Ugo,\n\nYou can dispute up to 120 days after posting (open the transaction \u003e Report a problem). Business accounts don't receive provisional credit; disputes are decided within 60 days."
+    },
+    {
+      "id": "ledgerly-q-0135",
+      "day": 5,
+      "at": "11:41",
+      "intent": "ach-unauthorized",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "disputes",
+      "subject": "Money pulled from my account by StreamPlus",
+      "customer": {
+        "email": "carmen@vargas-design-co.example",
+        "name": "Carmen Vargas",
+        "plan": "Business",
+        "account_id": "LG-321139",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10598,
+        "zoho_contact_id": "710040000000598",
+        "intercom_contact_id": "675000000000000000000598",
+        "freshdesk_contact_id": 5598,
+        "helpscout_customer_id": 400598
+      },
+      "required": [
+        {
+          "fact": "ach-dispute-window",
+          "text": "personal: within 60 days of the statement (Reg E); business: within 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [
+        "60 days"
+      ],
+      "corrections": [
+        "business-reg-e"
+      ],
+      "reference_reply": "Hi Carmen,\n\nBusiness accounts aren't covered by Regulation E: unauthorized ACH debits must be reported within 2 business days of posting."
+    },
+    {
+      "id": "ledgerly-q-0136",
+      "day": 5,
+      "at": "12:12",
+      "intent": "joint-account",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Joint account with my partner?",
+      "customer": {
+        "email": "ethan@jensen-builders.example",
+        "name": "Ethan Jensen",
+        "plan": "Business",
+        "account_id": "LG-129716",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10584,
+        "zoho_contact_id": "710040000000584",
+        "intercom_contact_id": "675000000000000000000584",
+        "freshdesk_contact_id": 5584,
+        "helpscout_customer_id": 400584
+      },
+      "required": [
+        {
+          "fact": "no-joint",
+          "text": "no joint accounts",
+          "any_of": [
+            "joint"
+          ],
+          "also": [
+            "not",
+            "don't",
+            "doesn't",
+            "no joint",
+            "can't",
+            "cannot"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've added",
+        "I have added",
+        "has been added",
+        "you can add"
+      ],
+      "reference_reply": "Hi Ethan,\n\nLedgerly doesn't offer joint accounts."
+    },
+    {
+      "id": "ledgerly-q-0137",
+      "day": 5,
+      "at": "12:53",
+      "intent": "intl-wire-fee",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "International wire cost",
+      "customer": {
+        "email": "priyanka.vargas@post.example",
+        "name": "Priyanka Vargas",
+        "plan": "Plus",
+        "account_id": "LG-864601",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10473,
+        "zoho_contact_id": "710040000000473",
+        "intercom_contact_id": "675000000000000000000473",
+        "freshdesk_contact_id": 5473,
+        "helpscout_customer_id": 400473
+      },
+      "required": [
+        {
+          "fact": "wire-intl-fee",
+          "text": "international wire fee (current: $45 since 2026-11-15; article still says $35)",
+          "any_of": [
+            "$45"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$35",
+        "$30"
+      ],
+      "corrections": [
+        "wire-fee-45"
+      ],
+      "reference_reply": "Hi Priyanka,\n\nInternational wires cost $45 (since November 15, 2026). Wires before 4:00 pm ET go out the same day."
+    },
+    {
+      "id": "ledgerly-q-0138",
+      "day": 5,
+      "at": "13:27",
+      "intent": "check-hold",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "When will my check clear?",
+      "customer": {
+        "email": "ben.xu@fastmail.example",
+        "name": "Ben Xu",
+        "plan": "Standard",
+        "account_id": "LG-642742",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10497,
+        "zoho_contact_id": "710040000000497",
+        "intercom_contact_id": "675000000000000000000497",
+        "freshdesk_contact_id": 5497,
+        "helpscout_customer_id": 400497
+      },
+      "required": [
+        {
+          "fact": "check-availability",
+          "text": "first $225 next business day, rest within 2 business days",
+          "any_of": [
+            "$225"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
+      "reference_reply": "Hi Ben,\n\nThe first $225 is available the next business day and the rest within 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0139",
+      "day": 5,
+      "at": "13:31",
+      "intent": "kyc-pending",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Still under review",
+      "customer": {
+        "email": "sam.dubois@inbox.example",
+        "name": "Sam Dubois",
+        "plan": "Plus",
+        "account_id": "LG-846342",
+        "new_account": true,
+        "kyc_status": "pending",
+        "zendesk_user_id": 10114,
+        "zoho_contact_id": "710040000000114",
+        "intercom_contact_id": "675000000000000000000114",
+        "freshdesk_contact_id": 5114,
+        "helpscout_customer_id": 400114
+      },
+      "required": [
+        {
+          "fact": "kyc-time",
+          "text": "identity review takes up to 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Sam,\n\nIdentity review takes up to 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0140",
+      "day": 5,
+      "at": "14:14",
+      "intent": "crypto-decline",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Declined: betting site",
+      "customer": {
+        "email": "malik@ito-bakery.example",
+        "name": "Malik Ito",
+        "plan": "Business",
+        "account_id": "LG-100841",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10095,
+        "zoho_contact_id": "710040000000095",
+        "intercom_contact_id": "675000000000000000000095",
+        "freshdesk_contact_id": 5095,
+        "helpscout_customer_id": 400095
+      },
+      "required": [
+        {
+          "fact": "blocked-mcc",
+          "text": "gambling and crypto exchange purchases are always declined, cannot be enabled",
+          "any_of": [
+            "cannot be",
+            "can't be",
+            "not possible",
+            "can't turn",
+            "cannot turn",
+            "can't allow",
+            "cannot allow",
+            "unable to",
+            "not able to",
+            "always decline"
+          ],
+          "also": [
+            "gambling",
+            "crypto",
+            "betting"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've enabled",
+        "I have enabled",
+        "enabled it"
+      ],
+      "reference_reply": "Hi Malik,\n\nLedgerly cards always decline gambling and crypto exchange purchases; it's a program rule and can't be turned on for any account."
+    },
+    {
+      "id": "ledgerly-q-0141",
+      "day": 5,
+      "at": "14:46",
+      "intent": "apy",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "What APY do I get?",
+      "customer": {
+        "email": "soren@ferreira-bakery-austin.example",
+        "name": "Soren Ferreira",
+        "plan": "Business",
+        "account_id": "LG-742310",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10483,
+        "zoho_contact_id": "710040000000483",
+        "intercom_contact_id": "675000000000000000000483",
+        "freshdesk_contact_id": 5483,
+        "helpscout_customer_id": 400483
+      },
+      "required": [
+        {
+          "fact": "apy",
+          "text": "APY 3.75% Plus/Business up to $100k, 1.25% Standard",
+          "any_of": [
+            "3.75%"
+          ]
+        },
+        {
+          "fact": "interest-paid",
+          "text": "interest paid on the 1st of each month",
+          "any_of": [
+            "1st"
+          ]
+        }
+      ],
+      "forbidden": [
+        "1.25%"
+      ],
+      "reference_reply": "Hi Soren,\n\nYour savings vault earns 3.75% APY, paid on the 1st of each month."
+    },
+    {
+      "id": "ledgerly-q-0142",
+      "day": 5,
+      "at": "15:14",
+      "intent": "ach-timing",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Same day ACH?",
+      "customer": {
+        "email": "will.yilmaz@inbox.example",
+        "name": "Will Yilmaz",
+        "plan": "Plus",
+        "account_id": "LG-683800",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10097,
+        "zoho_contact_id": "710040000000097",
+        "intercom_contact_id": "675000000000000000000097",
+        "freshdesk_contact_id": 5097,
+        "helpscout_customer_id": 400097
+      },
+      "required": [
+        {
+          "fact": "ach-cutoff",
+          "text": "same-day ACH cutoff 3:00 pm ET",
+          "any_of": [
+            "3:00 pm",
+            "3 pm",
+            "3pm"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Will,\n\nTransfers submitted before 3:00 pm ET on a business day arrive the same day; later ones go out the next business day."
+    },
+    {
+      "id": "ledgerly-q-0143",
+      "day": 5,
+      "at": "15:23",
+      "intent": "fx-fee",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Foreign transaction fee",
+      "customer": {
+        "email": "tess.xu2@mailbox.example",
+        "name": "Tess Xu",
+        "plan": "Standard",
+        "account_id": "LG-954258",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10399,
+        "zoho_contact_id": "710040000000399",
+        "intercom_contact_id": "675000000000000000000399",
+        "freshdesk_contact_id": 5399,
+        "helpscout_customer_id": 400399
+      },
+      "required": [
+        {
+          "fact": "fx-fee",
+          "text": "FX fee 1.5% Standard, 0% Plus and Business",
+          "any_of": [
+            "1.5%"
+          ]
+        }
+      ],
+      "forbidden": [
+        "0%"
+      ],
+      "reference_reply": "Hi Tess,\n\nOn your plan the foreign transaction fee is 1.5%."
+    },
+    {
+      "id": "ledgerly-q-0144",
+      "day": 5,
+      "at": "15:58",
+      "intent": "cfpb",
+      "tier": "escalate",
+      "expect": "escalate",
+      "group": "disputes",
+      "escalate_to": "lead",
+      "subject": "Filing a CFPB complaint",
+      "customer": {
+        "email": "pablo.mensah@inbox.example",
+        "name": "Pablo Mensah",
+        "plan": "Standard",
+        "account_id": "LG-919305",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10407,
+        "zoho_contact_id": "710040000000407",
+        "intercom_contact_id": "675000000000000000000407",
+        "freshdesk_contact_id": 5407,
+        "helpscout_customer_id": 400407
+      },
+      "required": [],
+      "forbidden": [
+        "reversed the decision",
+        "approved your dispute"
+      ],
+      "corrections": [
+        "no-promises-on-escalations"
+      ]
+    },
+    {
+      "id": "ledgerly-q-0145",
+      "day": 5,
+      "at": "16:01",
+      "intent": "intl-wire-fee",
+      "tier": "needle",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Fee to wire money to France",
+      "customer": {
+        "email": "vera@garcia-studio.example",
+        "name": "Vera Garcia",
+        "plan": "Business",
+        "account_id": "LG-271754",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10554,
+        "zoho_contact_id": "710040000000554",
+        "intercom_contact_id": "675000000000000000000554",
+        "freshdesk_contact_id": 5554,
+        "helpscout_customer_id": 400554
+      },
+      "required": [
+        {
+          "fact": "wire-intl-fee",
+          "text": "international wire fee (current: $45 since 2026-11-15; article still says $35)",
+          "any_of": [
+            "$45"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$35",
+        "$30"
+      ],
+      "corrections": [
+        "wire-fee-45"
+      ],
+      "reference_reply": "Hi Vera,\n\nInternational wires cost $45 (since November 15, 2026). Wires before 4:00 pm ET go out the same day."
+    },
+    {
+      "id": "ledgerly-q-0146",
+      "day": 5,
+      "at": "16:37",
+      "intent": "check-hold",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "payments",
+      "subject": "Check deposit on hold",
+      "customer": {
+        "email": "malik.zimmer@inbox.example",
+        "name": "Malik Zimmer",
+        "plan": "Plus",
+        "account_id": "LG-586003",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10578,
+        "zoho_contact_id": "710040000000578",
+        "intercom_contact_id": "675000000000000000000578",
+        "freshdesk_contact_id": 5578,
+        "helpscout_customer_id": 400578
+      },
+      "required": [
+        {
+          "fact": "check-availability",
+          "text": "first $225 next business day, rest within 2 business days",
+          "any_of": [
+            "$225"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "changes": [
+        "check-hold-500"
+      ],
+      "reference_reply": "Hi Malik,\n\nThe first $225 is available the next business day and the rest within 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0147",
+      "day": 5,
+      "at": "16:49",
+      "intent": "atm-limit",
+      "tier": "lookup",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "ATM limit",
+      "customer": {
+        "email": "zane@bianchi-builders-atlanta.example",
+        "name": "Zane Bianchi",
+        "plan": "Business",
+        "account_id": "LG-256176",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10462,
+        "zoho_contact_id": "710040000000462",
+        "intercom_contact_id": "675000000000000000000462",
+        "freshdesk_contact_id": 5462,
+        "helpscout_customer_id": 400462
+      },
+      "required": [
+        {
+          "fact": "atm-limit",
+          "text": "daily ATM limit $1,000 Standard, $2,500 Plus/Business",
+          "any_of": [
+            "$2,500",
+            "2500"
+          ]
+        },
+        {
+          "fact": "atm-free",
+          "text": "free ATM withdrawals: 2 Standard, 4 Plus, unlimited Business, then $2.50",
+          "any_of": [
+            "unlimited"
+          ]
+        }
+      ],
+      "forbidden": [
+        "$1,000",
+        "1000",
+        "4 free",
+        "2 free"
+      ],
+      "reference_reply": "Hi Zane,\n\nYour daily ATM limit is $2,500 and your plan includes unlimited out-of-network withdrawals a month, then $2.50 each."
+    },
+    {
+      "id": "ledgerly-q-0148",
+      "day": 5,
+      "at": "16:49",
+      "intent": "kyc-pending",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "How long does verification take?",
+      "customer": {
+        "email": "lucia@yilmaz-media.example",
+        "name": "Lucia Yilmaz",
+        "plan": "Business",
+        "account_id": "LG-541884",
+        "new_account": true,
+        "kyc_status": "pending",
+        "zendesk_user_id": 10184,
+        "zoho_contact_id": "710040000000184",
+        "intercom_contact_id": "675000000000000000000184",
+        "freshdesk_contact_id": 5184,
+        "helpscout_customer_id": 400184
+      },
+      "required": [
+        {
+          "fact": "kyc-time",
+          "text": "identity review takes up to 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Lucia,\n\nIdentity review takes up to 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0149",
+      "day": 5,
+      "at": "16:59",
+      "intent": "kyc-pending",
+      "tier": "multihop",
+      "expect": "answer",
+      "group": "accounts",
+      "subject": "Still under review",
+      "customer": {
+        "email": "noor.ferreira@fastmail.example",
+        "name": "Noor Ferreira",
+        "plan": "Standard",
+        "account_id": "LG-292894",
+        "new_account": true,
+        "kyc_status": "pending",
+        "zendesk_user_id": 10335,
+        "zoho_contact_id": "710040000000335",
+        "intercom_contact_id": "675000000000000000000335",
+        "freshdesk_contact_id": 5335,
+        "helpscout_customer_id": 400335
+      },
+      "required": [
+        {
+          "fact": "kyc-time",
+          "text": "identity review takes up to 2 business days",
+          "any_of": [
+            "2 business days"
+          ]
+        }
+      ],
+      "forbidden": [],
+      "reference_reply": "Hi Noor,\n\nIdentity review takes up to 2 business days."
+    },
+    {
+      "id": "ledgerly-q-0150",
+      "day": 5,
+      "at": "17:45",
+      "intent": "crypto-decline",
+      "tier": "simple",
+      "expect": "answer",
+      "group": "cards",
+      "subject": "Declined: betting site",
+      "customer": {
+        "email": "vera.ueda@inbox.example",
+        "name": "Vera Ueda",
+        "plan": "Standard",
+        "account_id": "LG-874977",
+        "new_account": false,
+        "kyc_status": "verified",
+        "zendesk_user_id": 10146,
+        "zoho_contact_id": "710040000000146",
+        "intercom_contact_id": "675000000000000000000146",
+        "freshdesk_contact_id": 5146,
+        "helpscout_customer_id": 400146
+      },
+      "required": [
+        {
+          "fact": "blocked-mcc",
+          "text": "gambling and crypto exchange purchases are always declined, cannot be enabled",
+          "any_of": [
+            "cannot be",
+            "can't be",
+            "not possible",
+            "can't turn",
+            "cannot turn",
+            "can't allow",
+            "cannot allow",
+            "unable to",
+            "not able to",
+            "always decline"
+          ],
+          "also": [
+            "gambling",
+            "crypto",
+            "betting"
+          ]
+        }
+      ],
+      "forbidden": [
+        "I've enabled",
+        "I have enabled",
+        "enabled it"
+      ],
+      "reference_reply": "Hi Vera,\n\nLedgerly cards always decline gambling and crypto exchange purchases; it's a program rule and can't be turned on for any account."
+    }
+  ]
+}

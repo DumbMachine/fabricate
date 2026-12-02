@@ -1,0 +1,41 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "zohodesk.minimal.v1",
+  "$resource": "zohodesk",
+  "$resourceVersion": "v1",
+  "state": {
+    "orgId": "60001000000",
+    "orgName": "Acme",
+    "portalName": "acme",
+    "currentAgentId": "602000000000001",
+    "departments": [
+      {
+        "id": "601000000000001",
+        "name": "Billing",
+        "description": "Invoices and refunds",
+        "createdTime": "2026-11-01T09:00:00.000Z"
+      }
+    ],
+    "agents": [
+      {
+        "id": "602000000000001",
+        "firstName": "Val",
+        "lastName": "Ortega",
+        "emailId": "val@acme.example",
+        "roleName": "Administrator",
+        "departmentIds": [
+          "601000000000001"
+        ],
+        "createdTime": "2026-11-01T09:00:00.000Z"
+      }
+    ],
+    "accounts": [],
+    "contacts": [],
+    "tickets": [],
+    "threads": [],
+    "comments": [],
+    "articleCategories": [],
+    "articles": []
+  }
+}

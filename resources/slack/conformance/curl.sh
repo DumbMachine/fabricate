@@ -68,6 +68,22 @@ echo "$after" | jq -e '.messages | length == 3' >/dev/null
 echo "$after" | jq -e --arg ts "$posted_ts" '[.messages[].ts] | index($ts) != null' >/dev/null
 echo "$after" | jq -e '[.messages[].text] | any(contains("Dock check"))' >/dev/null
 
+# Direct messages: posting to a user id opens the DM, which then lists as an im.
+dm=$(read_json -X POST "$base/api/chat.postMessage" -H "Content-Type: application/json" \
+  -d '{"channel":"U-aisha","text":"Refund rfnd_Acme10484 is ready."}')
+echo "$dm" | jq -e '.ok == true and (.channel | startswith("D")) and .message.user == "U-val"' >/dev/null
+dm_id=$(echo "$dm" | jq -r '.channel')
+read_json "$base/api/conversations.list?types=im" | jq -e --arg id "$dm_id" '[.channels[] | select(.is_im == true and .user == "U-aisha") | .id] == [$id]' >/dev/null
+read_json -X POST "$base/api/conversations.open" -d "users=U-aisha" | jq -e --arg id "$dm_id" '.ok == true and .already_open == true and .channel.id == $id' >/dev/null
+read_json "$base/api/users.lookupByEmail?email=aisha@acme.example" | jq -e '.ok == true and .user.id == "U-aisha"' >/dev/null
+read_json "$base/api/users.lookupByEmail?email=nobody@acme.example" | jq -e '.ok == false and .error == "users_not_found"' >/dev/null
+# A scenario user's own token acts as that user, also through the proxy.
+curl "${curl_opts[@]}" -H "Authorization: Bearer xoxp-fab-aisha" "$base/api/auth.test" | jq -e '.ok == true and .user_id == "U-aisha"' >/dev/null
+curl "${curl_opts[@]}" -H "Authorization: Bearer xoxp-fab-aisha" -X POST "$base/api/chat.postMessage" -H "Content-Type: application/json" \
+  -d '{"channel":"U-val","text":"Thanks, refund noted."}' | jq -e '.ok == true and .message.user == "U-aisha" and (.channel | startswith("D"))' >/dev/null
+# A method the sandbox lacks answers like Slack: HTTP 200 with unknown_method.
+read_json -X POST "$base/api/reactions.add" -d "name=eyes" | jq -e '.ok == false and .error == "unknown_method"' >/dev/null
+
 python3 - "$mode" <<'PY'
 import json, os, sys
 from datetime import datetime, timezone
@@ -76,7 +92,7 @@ mode = sys.argv[1]
 mode_report = {
     "messagesAfter": 3,
     "messagesBefore": 2,
-    "operations": {"read": "passed", "write": "passed", "persistence": "passed"},
+    "operations": {"read": "passed", "write": "passed", "persistence": "passed", "directMessages": "passed", "userTokens": "passed", "unknownMethod": "passed"},
     "status": "passed",
 }
 path = os.environ.get("FAB_COMPATIBILITY_REPORT")
@@ -94,6 +110,9 @@ if path:
             "read": "Read fulfillment history",
             "write": "Post a channel message",
             "persistence": "Confirm history contains it",
+            "directMessages": "Open a direct message and list it",
+            "userTokens": "Post as another user with their own token",
+            "unknownMethod": "Unknown method answers like Slack",
         },
         "verification": {
             "kind": "curl",

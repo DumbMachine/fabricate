@@ -46,6 +46,7 @@ var systemLabels = []fixtureLabel{
 	{ID: "INBOX", Name: "INBOX", Type: "system"},
 	{ID: "UNREAD", Name: "UNREAD", Type: "system"},
 	{ID: "SENT", Name: "SENT", Type: "system"},
+	{ID: "DRAFT", Name: "DRAFT", Type: "system"},
 	{ID: "TRASH", Name: "TRASH", Type: "system"},
 	{ID: "SPAM", Name: "SPAM", Type: "system"},
 	{ID: "STARRED", Name: "STARRED", Type: "system"},
@@ -58,6 +59,13 @@ type fixtureState struct {
 	EmailAddress string           `json:"emailAddress"`
 	Labels       []fixtureLabel   `json:"labels"`
 	Messages     []fixtureMessage `json:"messages"`
+	Drafts       []fixtureDraft   `json:"drafts,omitempty"`
+}
+
+// fixtureDraft names the message (labelled DRAFT) that a draft id points at.
+type fixtureDraft struct {
+	ID        string `json:"id"`
+	MessageID string `json:"messageId"`
 }
 
 type fixtureLabel struct {
@@ -134,6 +142,23 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 			seenLabels[labelID] = struct{}{}
 		}
 	}
+	drafts := map[string]struct{}{}
+	draftMessages := map[string]struct{}{}
+	for i, draft := range state.Drafts {
+		if draft.ID == "" || draft.MessageID == "" {
+			return fmt.Errorf("gmail scenario: drafts[%d] requires id and messageId", i)
+		}
+		if _, exists := drafts[draft.ID]; exists {
+			return fmt.Errorf("gmail scenario: duplicate draft id %q", draft.ID)
+		}
+		if _, exists := draftMessages[draft.MessageID]; exists {
+			return fmt.Errorf("gmail scenario: message %q is the message of two drafts", draft.MessageID)
+		}
+		drafts[draft.ID], draftMessages[draft.MessageID] = struct{}{}, struct{}{}
+		if _, exists := messages[draft.MessageID]; !exists {
+			return fmt.Errorf("gmail scenario: draft %q references unknown message %q", draft.ID, draft.MessageID)
+		}
+	}
 	return nil
 }
 
@@ -154,7 +179,7 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 		return fmt.Errorf("gmail scenario: begin load: %w", err)
 	}
 	defer tx.Rollback()
-	for _, table := range []string{"messages", "labels", "metadata"} {
+	for _, table := range []string{"drafts", "messages", "labels", "metadata"} {
 		if _, err := tx.ExecContext(ctx, "DELETE FROM "+table); err != nil {
 			return fmt.Errorf("gmail scenario: clear %s: %w", table, err)
 		}
@@ -174,6 +199,11 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 			VALUES(?, ?, ?, ?, ?, ?, ?, ?)`, message.ID, message.ThreadID, message.From,
 			message.To, message.Subject, message.Body, message.InternalDate, string(labels)); err != nil {
 			return fmt.Errorf("gmail scenario: insert message %s: %w", message.ID, err)
+		}
+	}
+	for _, draft := range state.Drafts {
+		if _, err := tx.ExecContext(ctx, "INSERT INTO drafts(id, message_id) VALUES(?, ?)", draft.ID, draft.MessageID); err != nil {
+			return fmt.Errorf("gmail scenario: insert draft %s: %w", draft.ID, err)
 		}
 	}
 	if err := tx.Commit(); err != nil {
@@ -221,6 +251,21 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 		state.Messages = append(state.Messages, message)
 	}
 	if err := messageRows.Err(); err != nil {
+		return scenario.Document{}, err
+	}
+	draftRows, err := db.QueryContext(ctx, "SELECT id, message_id FROM drafts ORDER BY id")
+	if err != nil {
+		return scenario.Document{}, fmt.Errorf("gmail scenario: dump drafts: %w", err)
+	}
+	defer draftRows.Close()
+	for draftRows.Next() {
+		var draft fixtureDraft
+		if err := draftRows.Scan(&draft.ID, &draft.MessageID); err != nil {
+			return scenario.Document{}, err
+		}
+		state.Drafts = append(state.Drafts, draft)
+	}
+	if err := draftRows.Err(); err != nil {
 		return scenario.Document{}, err
 	}
 	if state.Labels == nil {

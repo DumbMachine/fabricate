@@ -3,7 +3,7 @@
   "$contractVersion": 1,
   "$id": "intercom.acme-inbox.v1",
   "$resource": "intercom",
-  "$resourceVersion": "2.16",
+  "$resourceVersion": "2.18",
   "state": {
     "currentAdminId": "admin-val",
     "admins": [
@@ -75,7 +75,10 @@
         "state": "open",
         "contactId": "contact-dana",
         "createdAt": 1755525600,
-        "updatedAt": 1756132800
+        "updatedAt": 1756132800,
+        "tagIds": [
+          "9001"
+        ]
       },
       {
         "id": "102",
@@ -174,6 +177,57 @@
         "authorId": "contact-contoso",
         "body": "Employees loop between Okta and the Acme callback. Existing sessions still work. Org slug: contoso-eu.",
         "createdAt": 1756194720
+      }
+    ],
+    "tags": [
+      {
+        "id": "9001",
+        "name": "billing"
+      },
+      {
+        "id": "9002",
+        "name": "vip"
+      }
+    ],
+    "collections": [
+      {
+        "id": "301",
+        "name": "Billing",
+        "createdAt": 1755000000,
+        "updatedAt": 1755000000
+      }
+    ],
+    "articles": [
+      {
+        "id": "501",
+        "title": "How refunds work",
+        "description": "Refund timelines and duplicate charges.",
+        "body": "<p>Refunds go back to the original payment method within <b>5-10 business days</b>. Duplicate charges are refunded in full.</p>",
+        "authorId": "admin-val",
+        "state": "published",
+        "parentId": "301",
+        "createdAt": 1755000000,
+        "updatedAt": 1755000000
+      },
+      {
+        "id": "502",
+        "title": "Old refund policy",
+        "body": "<p>Refunds take 30 days.</p>",
+        "authorId": "admin-val",
+        "state": "draft",
+        "parentId": "301",
+        "createdAt": 1755000000,
+        "updatedAt": 1755000000
+      }
+    ],
+    "internalArticles": [
+      {
+        "id": "701",
+        "title": "Refunds over $1,000",
+        "body": "<p>Refunds over $1,000 need Harper's approval before they are issued.</p>",
+        "authorId": "admin-harper",
+        "createdAt": 1755000000,
+        "updatedAt": 1755000000
       }
     ]
   }

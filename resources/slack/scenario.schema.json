@@ -34,7 +34,8 @@
           "isOwner": {"type": "boolean"},
           "isAdmin": {"type": "boolean"},
           "isBot": {"type": "boolean"},
-          "deleted": {"type": "boolean"}
+          "deleted": {"type": "boolean"},
+          "token": {"type": "string", "pattern": "^xox[bp]-fab-[A-Za-z0-9_-]+$"}
         }
       }
     },
@@ -58,6 +59,19 @@
             "uniqueItems": true,
             "items": {"type": "string", "minLength": 1}
           }
+        }
+      }
+    },
+    "ims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "users", "created"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^D[A-Z0-9]{8,11}$"},
+          "users": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "string", "minLength": 1}},
+          "created": {"type": "integer", "minimum": 0}
         }
       }
     },

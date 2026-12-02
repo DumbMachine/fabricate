@@ -14,7 +14,9 @@
         "read": "passed",
         "send": "passed",
         "insert": "passed",
-        "persistence": "passed"
+        "persistence": "passed",
+        "drafts": "passed",
+        "unimplemented": "passed"
       },
       "status": "passed"
     },
@@ -25,19 +27,23 @@
         "read": "passed",
         "send": "passed",
         "insert": "passed",
-        "persistence": "passed"
+        "persistence": "passed",
+        "drafts": "passed",
+        "unimplemented": "passed"
       },
       "status": "passed"
     }
   },
   "operationLabels": {
+    "drafts": "Create, update, send and delete drafts",
     "insert": "Deliver and search new mail",
     "persistence": "Confirm persistence",
     "read": "Read mailbox",
-    "send": "Send message"
+    "send": "Send message",
+    "unimplemented": "Unknown operation answers like Google"
   },
-  "testedAt": "2026-11-08T07:47:52.317Z",
-  "testedCommit": "58be56228b9e25d2076bb24588899d70ce3bceac",
+  "testedAt": "2026-11-27T09:09:00.091Z",
+  "testedCommit": "82f0c9fda890e72b019093e90d173b0118dd3b17",
   "verification": {
     "client": "googleapis@144.0.0",
     "kind": "official-sdk",

@@ -1,0 +1,29 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "helpscout.minimal.v1",
+  "$resource": "helpscout",
+  "$resourceVersion": "v2",
+  "state": {
+    "currentUserId": 11,
+    "users": [
+      {
+        "id": 11,
+        "firstName": "Val",
+        "lastName": "Ortega",
+        "email": "val@acme.example",
+        "role": "owner"
+      }
+    ],
+    "mailboxes": [
+      {
+        "id": 21,
+        "name": "Support",
+        "email": "support@acme.example"
+      }
+    ],
+    "customers": [],
+    "conversations": [],
+    "threads": []
+  }
+}

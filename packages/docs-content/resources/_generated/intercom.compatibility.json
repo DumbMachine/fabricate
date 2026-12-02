@@ -1,5 +1,5 @@
 {
-  "api": "Intercom API 2.16",
+  "api": "Intercom API 2.18",
   "environment": {
     "label": "Acme Intercom",
     "manifest": "environments/acme-intercom.yaml",
@@ -39,6 +39,6 @@
     "client": "curl@8",
     "title": "HTTP API verification"
   },
-  "testedAt": "2026-08-26T15:05:12.324Z",
-  "testedCommit": "0a00f68581c1375559c37e7d07804e197e67a021"
+  "testedAt": "2026-12-01T16:10:27.870Z",
+  "testedCommit": "6ca4d0a6e6df85f53e905e7ac44d90c4c4fc8c7a"
 }

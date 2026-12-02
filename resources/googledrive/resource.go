@@ -28,8 +28,14 @@ func (*Resource) Descriptor() httpresource.Descriptor {
 		ID: "googledrive", DisplayName: "Google Drive", Version: "v3", OpenAPIVersion: "3.0.3",
 		OpenAPIDigest: scenario.Digest(raw), ScenarioVersion: 1,
 		ProviderHosts: []string{"www.googleapis.com"},
+		Unimplemented: &httpresource.UnimplementedGoogle,
 		HostPrefixes:  map[string]string{"www.googleapis.com": "/drive/"},
-		SDK:           httpresource.SDKDescriptor{Package: "curl", Language: "http", DirectTest: true, ProxyTest: true},
+		// Google API clients refresh their access token first; the proxy
+		// answers it so a connected client never reaches Google.
+		ProxyRoutes: []httpresource.ProxyRoute{{
+			Host: "oauth2.googleapis.com", PathPrefix: "/token", OAuthToken: true,
+		}},
+		SDK: httpresource.SDKDescriptor{Package: "curl", Language: "http", DirectTest: true, ProxyTest: true},
 	}
 }
 

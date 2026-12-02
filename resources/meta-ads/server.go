@@ -41,7 +41,10 @@ func newServer(ctx context.Context, d httpresource.ServerDependencies) (*server,
 	}
 	s := &server{db: d.DB}
 	generatedHandler := generated.Handler(generated.NewStrictHandler(s, nil))
-	validate := middleware.OapiRequestValidatorWithOptions(spec, &middleware.Options{DoNotValidateServers: true, ErrorHandlerWithOpts: func(_ context.Context, _ error, w http.ResponseWriter, _ *http.Request, opts middleware.ErrorHandlerOpts) {
+	validate := middleware.OapiRequestValidatorWithOptions(spec, &middleware.Options{DoNotValidateServers: true, ErrorHandlerWithOpts: func(_ context.Context, err error, w http.ResponseWriter, r *http.Request, opts middleware.ErrorHandlerOpts) {
+		if httpresource.HandleRouteMiss(err, w, r) {
+			return
+		}
 		status := opts.StatusCode
 		if status == 0 {
 			status = 400

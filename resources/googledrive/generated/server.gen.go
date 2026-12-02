@@ -387,6 +387,12 @@ type DriveFilesCopyParams struct {
 	SupportsAllDrives *SupportsAllDrives `form:"supportsAllDrives,omitempty" json:"supportsAllDrives,omitempty"`
 }
 
+// DriveFilesExportParams defines parameters for DriveFilesExport.
+type DriveFilesExportParams struct {
+	// MimeType Required. The MIME type of the format requested for this export.
+	MimeType string `form:"mimeType" json:"mimeType"`
+}
+
 // DrivePermissionsListParams defines parameters for DrivePermissionsList.
 type DrivePermissionsListParams struct {
 	// PageSize The maximum number of files to return. The maximum value is 1000. When omitted, files.list returns the full My Drive list.
@@ -449,6 +455,9 @@ type ServerInterface interface {
 	// DriveFilesCopy Creates a copy of a file and applies any requested updates with patch semantics.
 	// (POST /drive/v3/files/{fileId}/copy)
 	DriveFilesCopy(w http.ResponseWriter, r *http.Request, fileId FileId, params DriveFilesCopyParams)
+	// DriveFilesExport Exports a Google Workspace document to the requested MIME type and returns exported byte content.
+	// (GET /drive/v3/files/{fileId}/export)
+	DriveFilesExport(w http.ResponseWriter, r *http.Request, fileId FileId, params DriveFilesExportParams)
 	// DrivePermissionsList Lists a file's permissions.
 	// (GET /drive/v3/files/{fileId}/permissions)
 	DrivePermissionsList(w http.ResponseWriter, r *http.Request, fileId FileId, params DrivePermissionsListParams)
@@ -912,6 +921,48 @@ func (siw *ServerInterfaceWrapper) DriveFilesCopy(w http.ResponseWriter, r *http
 	handler.ServeHTTP(w, r)
 }
 
+// DriveFilesExport operation middleware
+func (siw *ServerInterfaceWrapper) DriveFilesExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "fileId" -------------
+	var fileId FileId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "fileId", r.PathValue("fileId"), &fileId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "fileId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DriveFilesExportParams
+
+	// ------------- Required query parameter "mimeType" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "mimeType", r.URL.Query(), &params.MimeType, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "mimeType"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "mimeType", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DriveFilesExport(w, r, fileId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // DrivePermissionsList operation middleware
 func (siw *ServerInterfaceWrapper) DrivePermissionsList(w http.ResponseWriter, r *http.Request) {
 
@@ -1212,6 +1263,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/drive/v3/files/{fileId}", wrapper.DriveFilesDelete)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/drive/v3/files/{fileId}", wrapper.DriveFilesGet)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/drive/v3/files/{fileId}", wrapper.DriveFilesUpdate)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/drive/v3/files/{fileId}/export", wrapper.DriveFilesExport)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/drive/v3/files/{fileId}/copy", wrapper.DriveFilesCopy)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/drive/v3/files/{fileId}/permissions", wrapper.DrivePermissionsList)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/drive/v3/files/{fileId}/permissions", wrapper.DrivePermissionsCreate)
@@ -1495,6 +1547,43 @@ func (response DriveFilesCopydefaultJSONResponse) VisitDriveFilesCopyResponse(w 
 	return err
 }
 
+type DriveFilesExportRequestObject struct {
+	FileId FileId `json:"fileId"`
+	Params DriveFilesExportParams
+}
+
+type DriveFilesExportResponseObject interface {
+	VisitDriveFilesExportResponse(w http.ResponseWriter) error
+}
+
+type DriveFilesExport200TextResponse string
+
+func (response DriveFilesExport200TextResponse) VisitDriveFilesExportResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "text/plain")
+	w.WriteHeader(200)
+
+	_, err := w.Write([]byte(fmt.Sprint(response)))
+	return err
+}
+
+type DriveFilesExportdefaultJSONResponse struct {
+	Body       ErrorEnvelope
+	StatusCode int
+}
+
+func (response DriveFilesExportdefaultJSONResponse) VisitDriveFilesExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type DrivePermissionsListRequestObject struct {
 	FileId FileId `json:"fileId"`
 	Params DrivePermissionsListParams
@@ -1640,6 +1729,9 @@ type StrictServerInterface interface {
 	// DriveFilesCopy Creates a copy of a file and applies any requested updates with patch semantics.
 	// (POST /drive/v3/files/{fileId}/copy)
 	DriveFilesCopy(ctx context.Context, request DriveFilesCopyRequestObject) (DriveFilesCopyResponseObject, error)
+	// DriveFilesExport Exports a Google Workspace document to the requested MIME type and returns exported byte content.
+	// (GET /drive/v3/files/{fileId}/export)
+	DriveFilesExport(ctx context.Context, request DriveFilesExportRequestObject) (DriveFilesExportResponseObject, error)
 	// DrivePermissionsList Lists a file's permissions.
 	// (GET /drive/v3/files/{fileId}/permissions)
 	DrivePermissionsList(ctx context.Context, request DrivePermissionsListRequestObject) (DrivePermissionsListResponseObject, error)
@@ -1895,6 +1987,33 @@ func (sh *strictHandler) DriveFilesCopy(w http.ResponseWriter, r *http.Request, 
 	}
 }
 
+// DriveFilesExport operation middleware
+func (sh *strictHandler) DriveFilesExport(w http.ResponseWriter, r *http.Request, fileId FileId, params DriveFilesExportParams) {
+	var request DriveFilesExportRequestObject
+
+	request.FileId = fileId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DriveFilesExport(ctx, request.(DriveFilesExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DriveFilesExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DriveFilesExportResponseObject); ok {
+		if err := validResponse.VisitDriveFilesExportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // DrivePermissionsList operation middleware
 func (sh *strictHandler) DrivePermissionsList(w http.ResponseWriter, r *http.Request, fileId FileId, params DrivePermissionsListParams) {
 	var request DrivePermissionsListRequestObject
@@ -1989,71 +2108,73 @@ func (sh *strictHandler) DrivePermissionsGet(w http.ResponseWriter, r *http.Requ
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

@@ -99,6 +99,11 @@ fab run acme-gmail --proxy -- npm test
 
 Runnable sample apps (Python, Node, Rust) live in [`examples/`](examples/).
 
+An environment can also move through time: `fab timeline apply <env> --day N`
+sends that day's dated provider API calls (an email arrives, someone posts in
+Slack) to the running environment, once. See
+[`docs/environment-timelines.md`](docs/environment-timelines.md).
+
 ## Managed console
 
 `fab serve` opens a local console where you can see which scenario a sandbox

@@ -73,3 +73,16 @@ func TestValidateProxyUnknownHostsPolicy(t *testing.T) {
 		t.Fatal("expected unknown_hosts validation error")
 	}
 }
+
+func TestParseEnvironmentTimelineMustBeYAMLFile(t *testing.T) {
+	doc := func(timeline string) []byte {
+		return []byte("apiVersion: fabricate.dev/v1alpha1\nkind: Environment\nmetadata: {name: acme-gmail}\ntimeline: " + timeline + "\nservices:\n  mail: {resource: gmail, scenario: gmail.acme-corp.v1}\n")
+	}
+	spec, err := Parse(doc("acme.timeline.yaml"))
+	if err != nil || spec.Timeline != "acme.timeline.yaml" {
+		t.Fatalf("valid timeline: %v %#v", err, spec)
+	}
+	if _, err := Parse(doc("acme.json")); err == nil {
+		t.Fatal("a timeline that is not a YAML file must be rejected")
+	}
+}

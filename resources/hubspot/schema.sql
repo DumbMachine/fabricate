@@ -9,3 +9,11 @@ CREATE TABLE objects (
 );
 
 CREATE INDEX objects_type ON objects(object_type, id);
+
+CREATE TABLE associations (
+  from_type TEXT NOT NULL,
+  from_id TEXT NOT NULL,
+  to_type TEXT NOT NULL,
+  to_id TEXT NOT NULL,
+  PRIMARY KEY (from_type, from_id, to_type, to_id)
+);

@@ -2,11 +2,11 @@
 
 `openapi.yaml` is the unmodified official Intercom OpenAPI 3 document from
 [`intercom/Intercom-OpenAPI`](https://github.com/intercom/Intercom-OpenAPI)
-`descriptions/2.16/api.intercom.io.yaml` on `main` at retrieval date 2026-08-26.
+`descriptions/2.18/api.intercom.io.yaml` at commit `a01375844b6965fb83b6fa4347d4109df9d08806` (retrieved
+2026-12-01). Krucible's `intercom` connection pins the same document.
 
-- Source: https://raw.githubusercontent.com/intercom/Intercom-OpenAPI/main/descriptions/2.16/api.intercom.io.yaml
-- Declared version: `2.16`
-- SHA-256: `212b09336bf561992d998e6650d4eaacb44aa0a0f02504e398cf10f1cfb9d238`
+oapi-codegen compiles the implemented operations after a gitignored prepare
+step that keeps those operations and makes response schemas free-form (the
+handlers write Intercom's JSON directly).
 
-oapi-codegen compiles the implemented operation IDs from this full document
-after a gitignored prepare step. The stored YAML stays unmodified.
+- SHA-256: `0ee72922c1df0803fb1114ac4328a04eda2dd4da63727d8ce6850cc7252a827a`

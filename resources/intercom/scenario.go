@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"io"
 	"net/mail"
-	"strconv"
 
 	"github.com/dumbmachine/fabricate/scenario"
 	"github.com/santhosh-tekuri/jsonschema/v6"
@@ -23,6 +22,8 @@ var scenarioSchema []byte
 
 //go:embed scenarios/*.json
 var builtInScenarios embed.FS
+
+const resourceVersion = "2.18"
 
 var compiledScenarioSchema = func() *jsonschema.Schema {
 	parsed, err := jsonschema.UnmarshalJSON(bytes.NewReader(scenarioSchema))
@@ -40,55 +41,116 @@ var compiledScenarioSchema = func() *jsonschema.Schema {
 	return compiled
 }()
 
-type scenarioCodec struct{}
-
+// A conversation's opening message is its earliest part; later parts are
+// replies, notes and state changes. Times are Unix seconds, as Intercom's.
 type fixtureState struct {
-	CurrentAdminId string                `json:"currentAdminId"`
-	Admins         []fixtureAdmin        `json:"admins"`
-	Contacts       []fixtureContact      `json:"contacts"`
-	Conversations  []fixtureConversation `json:"conversations"`
-	Parts          []fixturePart         `json:"parts"`
+	CurrentAdminID   string            `json:"currentAdminId"`
+	Admins           []admin           `json:"admins"`
+	Teams            []team            `json:"teams,omitempty"`
+	Contacts         []contact         `json:"contacts"`
+	Tags             []tag             `json:"tags,omitempty"`
+	Conversations    []conversation    `json:"conversations"`
+	Parts            []part            `json:"parts"`
+	Collections      []collection      `json:"collections,omitempty"`
+	Articles         []article         `json:"articles,omitempty"`
+	InternalArticles []internalArticle `json:"internalArticles,omitempty"`
 }
 
-type fixtureAdmin struct {
-	ID    string `json:"id"`
-	Name  string `json:"name"`
-	Email string `json:"email"`
+type admin struct {
+	ID      string   `json:"id"`
+	Name    string   `json:"name"`
+	Email   string   `json:"email"`
+	TeamIDs []string `json:"teamIds,omitempty"`
 }
 
-type fixtureContact struct {
-	ID        string `json:"id"`
-	Name      string `json:"name"`
-	Email     string `json:"email"`
-	Role      string `json:"role,omitempty"`
-	CreatedAt int    `json:"createdAt,omitempty"`
-	UpdatedAt int    `json:"updatedAt,omitempty"`
+type team struct {
+	ID       string   `json:"id"`
+	Name     string   `json:"name"`
+	AdminIDs []string `json:"adminIds,omitempty"`
 }
 
-type fixtureConversation struct {
-	ID        string `json:"id"`
-	Title     string `json:"title"`
-	State     string `json:"state"`
-	ContactID string `json:"contactId"`
-	CreatedAt int    `json:"createdAt,omitempty"`
-	UpdatedAt int    `json:"updatedAt,omitempty"`
+type contact struct {
+	ID               string         `json:"id"`
+	Name             string         `json:"name"`
+	Email            string         `json:"email"`
+	Role             string         `json:"role,omitempty"`
+	Phone            string         `json:"phone,omitempty"`
+	ExternalID       string         `json:"externalId,omitempty"`
+	CompanyName      string         `json:"companyName,omitempty"`
+	CustomAttributes map[string]any `json:"customAttributes,omitempty"`
+	CreatedAt        int64          `json:"createdAt"`
+	UpdatedAt        int64          `json:"updatedAt"`
 }
 
-type fixturePart struct {
+type tag struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+type conversation struct {
+	ID              string   `json:"id"`
+	Title           string   `json:"title"`
+	State           string   `json:"state"`
+	ContactID       string   `json:"contactId"`
+	AdminAssigneeID string   `json:"adminAssigneeId,omitempty"`
+	TeamAssigneeID  string   `json:"teamAssigneeId,omitempty"`
+	Priority        string   `json:"priority,omitempty"`
+	TagIDs          []string `json:"tagIds,omitempty"`
+	Read            bool     `json:"read,omitempty"`
+	SnoozedUntil    int64    `json:"snoozedUntil,omitempty"`
+	CreatedAt       int64    `json:"createdAt"`
+	UpdatedAt       int64    `json:"updatedAt"`
+}
+
+type part struct {
 	ID             string `json:"id"`
 	ConversationID string `json:"conversationId"`
-	AuthorType     string `json:"authorType"`
+	PartType       string `json:"partType,omitempty"` // comment (default), note, close, open, snoozed, assignment
+	AuthorType     string `json:"authorType"`         // user, admin, bot
 	AuthorID       string `json:"authorId"`
 	Body           string `json:"body"`
-	CreatedAt      int    `json:"createdAt,omitempty"`
+	AssignedToID   string `json:"assignedToId,omitempty"`
+	CreatedAt      int64  `json:"createdAt"`
 }
+
+type collection struct {
+	ID          string `json:"id"`
+	Name        string `json:"name"`
+	Description string `json:"description,omitempty"`
+	CreatedAt   int64  `json:"createdAt"`
+	UpdatedAt   int64  `json:"updatedAt"`
+}
+
+type article struct {
+	ID          string `json:"id"`
+	Title       string `json:"title"`
+	Description string `json:"description,omitempty"`
+	Body        string `json:"body"`
+	AuthorID    string `json:"authorId"`
+	State       string `json:"state"` // published, draft
+	ParentID    string `json:"parentId,omitempty"`
+	CreatedAt   int64  `json:"createdAt"`
+	UpdatedAt   int64  `json:"updatedAt"`
+}
+
+type internalArticle struct {
+	ID        string `json:"id"`
+	Title     string `json:"title"`
+	Body      string `json:"body"`
+	AuthorID  string `json:"authorId"`
+	OwnerID   string `json:"ownerId,omitempty"`
+	CreatedAt int64  `json:"createdAt"`
+	UpdatedAt int64  `json:"updatedAt"`
+}
+
+type scenarioCodec struct{}
 
 func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 	if err := doc.ValidateEnvelope(); err != nil {
 		return err
 	}
-	if doc.Resource != "intercom" || doc.ResourceVersion != "2.16" {
-		return fmt.Errorf("intercom scenario: expected resource intercom 2.16, got %s %s", doc.Resource, doc.ResourceVersion)
+	if doc.Resource != "intercom" || doc.ResourceVersion != resourceVersion {
+		return fmt.Errorf("intercom scenario: expected resource intercom %s, got %s %s", resourceVersion, doc.Resource, doc.ResourceVersion)
 	}
 	instance, err := jsonschema.UnmarshalJSON(bytes.NewReader(doc.State))
 	if err != nil {
@@ -101,51 +163,123 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 	if err != nil {
 		return err
 	}
-	admins := map[string]struct{}{}
-	for i, admin := range state.Admins {
-		if _, err := mail.ParseAddress(admin.Email); err != nil {
-			return fmt.Errorf("intercom scenario: admins[%d].email: %w", i, err)
+	return validateState(state)
+}
+
+func validateState(s fixtureState) error {
+	unique := func(kind string, ids []string) (map[string]bool, error) {
+		seen := map[string]bool{}
+		for _, id := range ids {
+			if id == "" || seen[id] {
+				return nil, fmt.Errorf("intercom scenario: %s id %q is empty or duplicated", kind, id)
+			}
+			seen[id] = true
 		}
-		if _, exists := admins[admin.ID]; exists {
-			return fmt.Errorf("intercom scenario: duplicate admin id %q", admin.ID)
-		}
-		admins[admin.ID] = struct{}{}
+		return seen, nil
 	}
-	if _, ok := admins[state.CurrentAdminId]; !ok {
-		return fmt.Errorf("intercom scenario: currentAdminId %q is not a seeded admin", state.CurrentAdminId)
+	collect := func(n int, at func(int) string) []string {
+		out := make([]string, n)
+		for i := range out {
+			out[i] = at(i)
+		}
+		return out
 	}
-	contacts := map[string]struct{}{}
-	for i, contact := range state.Contacts {
-		if _, err := mail.ParseAddress(contact.Email); err != nil {
-			return fmt.Errorf("intercom scenario: contacts[%d].email: %w", i, err)
-		}
-		if _, exists := contacts[contact.ID]; exists {
-			return fmt.Errorf("intercom scenario: duplicate contact id %q", contact.ID)
-		}
-		contacts[contact.ID] = struct{}{}
+	admins, err := unique("admin", collect(len(s.Admins), func(i int) string { return s.Admins[i].ID }))
+	if err != nil {
+		return err
 	}
-	conversations := map[string]struct{}{}
-	for i, conversation := range state.Conversations {
-		if _, err := strconv.Atoi(conversation.ID); err != nil {
-			return fmt.Errorf("intercom scenario: conversations[%d].id must be a decimal integer because retrieve/update path params are integers, got %q", i, conversation.ID)
-		}
-		if _, ok := contacts[conversation.ContactID]; !ok {
-			return fmt.Errorf("intercom scenario: conversations[%d] references unknown contact %q", i, conversation.ContactID)
-		}
-		if _, exists := conversations[conversation.ID]; exists {
-			return fmt.Errorf("intercom scenario: duplicate conversation id %q", conversation.ID)
-		}
-		conversations[conversation.ID] = struct{}{}
+	teams, err := unique("team", collect(len(s.Teams), func(i int) string { return s.Teams[i].ID }))
+	if err != nil {
+		return err
 	}
-	parts := map[string]struct{}{}
-	for i, part := range state.Parts {
-		if _, ok := conversations[part.ConversationID]; !ok {
-			return fmt.Errorf("intercom scenario: parts[%d] references unknown conversation %q", i, part.ConversationID)
+	contacts, err := unique("contact", collect(len(s.Contacts), func(i int) string { return s.Contacts[i].ID }))
+	if err != nil {
+		return err
+	}
+	tags, err := unique("tag", collect(len(s.Tags), func(i int) string { return s.Tags[i].ID }))
+	if err != nil {
+		return err
+	}
+	conversations, err := unique("conversation", collect(len(s.Conversations), func(i int) string { return s.Conversations[i].ID }))
+	if err != nil {
+		return err
+	}
+	if _, err := unique("part", collect(len(s.Parts), func(i int) string { return s.Parts[i].ID })); err != nil {
+		return err
+	}
+	collections, err := unique("collection", collect(len(s.Collections), func(i int) string { return s.Collections[i].ID }))
+	if err != nil {
+		return err
+	}
+	if _, err := unique("article", collect(len(s.Articles), func(i int) string { return s.Articles[i].ID })); err != nil {
+		return err
+	}
+	if _, err := unique("internal article", collect(len(s.InternalArticles), func(i int) string { return s.InternalArticles[i].ID })); err != nil {
+		return err
+	}
+	if !admins[s.CurrentAdminID] {
+		return fmt.Errorf("intercom scenario: currentAdminId %q is not a seeded admin", s.CurrentAdminID)
+	}
+	for _, a := range s.Admins {
+		if _, err := mail.ParseAddress(a.Email); err != nil {
+			return fmt.Errorf("intercom scenario: admin %s email: %w", a.ID, err)
 		}
-		if _, exists := parts[part.ID]; exists {
-			return fmt.Errorf("intercom scenario: duplicate part id %q", part.ID)
+		for _, t := range a.TeamIDs {
+			if !teams[t] {
+				return fmt.Errorf("intercom scenario: admin %s references unknown team %s", a.ID, t)
+			}
 		}
-		parts[part.ID] = struct{}{}
+	}
+	for _, c := range s.Contacts {
+		if _, err := mail.ParseAddress(c.Email); err != nil {
+			return fmt.Errorf("intercom scenario: contact %s email: %w", c.ID, err)
+		}
+		if c.Role != "" && c.Role != "user" && c.Role != "lead" {
+			return fmt.Errorf("intercom scenario: contact %s role %q is not user or lead", c.ID, c.Role)
+		}
+	}
+	for _, c := range s.Conversations {
+		if !contacts[c.ContactID] {
+			return fmt.Errorf("intercom scenario: conversation %s references unknown contact %s", c.ID, c.ContactID)
+		}
+		switch c.State {
+		case "open", "closed", "snoozed":
+		default:
+			return fmt.Errorf("intercom scenario: conversation %s state %q is not open, closed or snoozed", c.ID, c.State)
+		}
+		if c.AdminAssigneeID != "" && !admins[c.AdminAssigneeID] {
+			return fmt.Errorf("intercom scenario: conversation %s assigned to unknown admin %s", c.ID, c.AdminAssigneeID)
+		}
+		if c.TeamAssigneeID != "" && !teams[c.TeamAssigneeID] {
+			return fmt.Errorf("intercom scenario: conversation %s assigned to unknown team %s", c.ID, c.TeamAssigneeID)
+		}
+		for _, t := range c.TagIDs {
+			if !tags[t] {
+				return fmt.Errorf("intercom scenario: conversation %s references unknown tag %s", c.ID, t)
+			}
+		}
+	}
+	for _, p := range s.Parts {
+		if !conversations[p.ConversationID] {
+			return fmt.Errorf("intercom scenario: part %s references unknown conversation %s", p.ID, p.ConversationID)
+		}
+		known := (p.AuthorType == "user" && contacts[p.AuthorID]) || (p.AuthorType != "user" && admins[p.AuthorID])
+		if !known {
+			return fmt.Errorf("intercom scenario: part %s author %s %s is not seeded", p.ID, p.AuthorType, p.AuthorID)
+		}
+	}
+	for _, a := range s.Articles {
+		if !admins[a.AuthorID] {
+			return fmt.Errorf("intercom scenario: article %s references unknown author %s", a.ID, a.AuthorID)
+		}
+		if a.ParentID != "" && !collections[a.ParentID] {
+			return fmt.Errorf("intercom scenario: article %s references unknown collection %s", a.ID, a.ParentID)
+		}
+	}
+	for _, a := range s.InternalArticles {
+		if !admins[a.AuthorID] {
+			return fmt.Errorf("intercom scenario: internal article %s references unknown author %s", a.ID, a.AuthorID)
+		}
 	}
 	return nil
 }
@@ -164,149 +298,99 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 	state, _ := decodeState(doc.State)
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
-		return fmt.Errorf("intercom scenario: begin load: %w", err)
-	}
-	defer tx.Rollback()
-	for _, table := range []string{"conversation_parts", "conversations", "contacts", "admins", "metadata"} {
-		if _, err := tx.ExecContext(ctx, "DELETE FROM "+table); err != nil {
-			return fmt.Errorf("intercom scenario: clear %s: %w", table, err)
-		}
-	}
-	if _, err := tx.ExecContext(ctx, "INSERT INTO metadata(key, value) VALUES('currentAdminId', ?)", state.CurrentAdminId); err != nil {
 		return err
 	}
-	for _, admin := range state.Admins {
-		if _, err := tx.ExecContext(ctx, "INSERT INTO admins(id, name, email) VALUES(?, ?, ?)", admin.ID, admin.Name, admin.Email); err != nil {
-			return fmt.Errorf("intercom scenario: insert admin %s: %w", admin.ID, err)
+	defer tx.Rollback()
+	for _, table := range []string{"internal_articles", "articles", "collections", "conversation_parts", "conversations", "tags", "contacts", "teams", "admins", "metadata"} {
+		if _, err := tx.ExecContext(ctx, "DELETE FROM "+table); err != nil {
+			return err
 		}
 	}
-	for _, contact := range state.Contacts {
-		role := contact.Role
-		if role == "" {
-			role = "user"
-		}
-		created, updated := defaultUnix(contact.CreatedAt), defaultUnix(contact.UpdatedAt)
-		if contact.UpdatedAt == 0 {
-			updated = created
-		}
-		if _, err := tx.ExecContext(ctx, `INSERT INTO contacts(id, name, email, role, created_at, updated_at) VALUES(?, ?, ?, ?, ?, ?)`,
-			contact.ID, contact.Name, contact.Email, role, created, updated); err != nil {
-			return fmt.Errorf("intercom scenario: insert contact %s: %w", contact.ID, err)
+	if _, err := tx.ExecContext(ctx, "INSERT INTO metadata(key, value) VALUES('currentAdminId', ?)", state.CurrentAdminID); err != nil {
+		return err
+	}
+	st := store{tx}
+	steps := []func() error{
+		func() error { return each(state.Admins, func(a admin) error { return st.putAdmin(ctx, a) }) },
+		func() error { return each(state.Teams, func(t team) error { return st.putTeam(ctx, t) }) },
+		func() error { return each(state.Contacts, func(c contact) error { return st.putContact(ctx, c) }) },
+		func() error { return each(state.Tags, func(t tag) error { return st.putTag(ctx, t) }) },
+		func() error {
+			return each(state.Conversations, func(c conversation) error { return st.putConversation(ctx, c) })
+		},
+		func() error {
+			for i, p := range state.Parts {
+				if err := st.putPart(ctx, p, i+1); err != nil {
+					return err
+				}
+			}
+			return nil
+		},
+		func() error {
+			return each(state.Collections, func(c collection) error { return st.putCollection(ctx, c) })
+		},
+		func() error { return each(state.Articles, func(a article) error { return st.putArticle(ctx, a) }) },
+		func() error {
+			return each(state.InternalArticles, func(a internalArticle) error { return st.putInternalArticle(ctx, a) })
+		},
+	}
+	for _, step := range steps {
+		if err := step(); err != nil {
+			return fmt.Errorf("intercom scenario: load: %w", err)
 		}
 	}
-	for _, conversation := range state.Conversations {
-		created, updated := defaultUnix(conversation.CreatedAt), defaultUnix(conversation.UpdatedAt)
-		if conversation.UpdatedAt == 0 {
-			updated = created
+	return tx.Commit()
+}
+
+func each[T any](items []T, f func(T) error) error {
+	for _, item := range items {
+		if err := f(item); err != nil {
+			return err
 		}
-		if _, err := tx.ExecContext(ctx, `INSERT INTO conversations(id, title, state, contact_id, created_at, updated_at) VALUES(?, ?, ?, ?, ?, ?)`,
-			conversation.ID, conversation.Title, conversation.State, conversation.ContactID, created, updated); err != nil {
-			return fmt.Errorf("intercom scenario: insert conversation %s: %w", conversation.ID, err)
-		}
-	}
-	for _, part := range state.Parts {
-		if _, err := tx.ExecContext(ctx, `INSERT INTO conversation_parts(id, conversation_id, author_type, author_id, body, created_at) VALUES(?, ?, ?, ?, ?, ?)`,
-			part.ID, part.ConversationID, part.AuthorType, part.AuthorID, part.Body, defaultUnix(part.CreatedAt)); err != nil {
-			return fmt.Errorf("intercom scenario: insert part %s: %w", part.ID, err)
-		}
-	}
-	if err := tx.Commit(); err != nil {
-		return fmt.Errorf("intercom scenario: commit load: %w", err)
 	}
 	return nil
 }
 
 func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Metadata) (scenario.Document, error) {
+	st := store{db}
 	var state fixtureState
-	if err := db.QueryRowContext(ctx, "SELECT value FROM metadata WHERE key='currentAdminId'").Scan(&state.CurrentAdminId); err != nil {
+	var err error
+	if state.CurrentAdminID, err = st.meta(ctx, "currentAdminId"); err != nil {
 		return scenario.Document{}, fmt.Errorf("intercom scenario: dump current admin: %w", err)
 	}
-	adminRows, err := db.QueryContext(ctx, "SELECT id, name, email FROM admins ORDER BY id")
-	if err != nil {
-		return scenario.Document{}, err
+	byID := "ORDER BY id"
+	steps := []func() error{
+		func() (e error) { state.Admins, e = rows[admin](ctx, st, "admins", byID); return },
+		func() (e error) { state.Teams, e = rows[team](ctx, st, "teams", byID); return },
+		func() (e error) { state.Contacts, e = rows[contact](ctx, st, "contacts", byID); return },
+		func() (e error) { state.Tags, e = rows[tag](ctx, st, "tags", byID); return },
+		func() (e error) { state.Conversations, e = rows[conversation](ctx, st, "conversations", byID); return },
+		func() (e error) { state.Parts, e = rows[part](ctx, st, "conversation_parts", "ORDER BY seq"); return },
+		func() (e error) { state.Collections, e = rows[collection](ctx, st, "collections", byID); return },
+		func() (e error) { state.Articles, e = rows[article](ctx, st, "articles", byID); return },
+		func() (e error) {
+			state.InternalArticles, e = rows[internalArticle](ctx, st, "internal_articles", byID)
+			return
+		},
 	}
-	for adminRows.Next() {
-		var admin fixtureAdmin
-		if err := adminRows.Scan(&admin.ID, &admin.Name, &admin.Email); err != nil {
-			adminRows.Close()
-			return scenario.Document{}, err
+	for _, step := range steps {
+		if err := step(); err != nil {
+			return scenario.Document{}, fmt.Errorf("intercom scenario: dump: %w", err)
 		}
-		state.Admins = append(state.Admins, admin)
-	}
-	if err := adminRows.Close(); err != nil {
-		return scenario.Document{}, err
-	}
-	contactRows, err := db.QueryContext(ctx, "SELECT id, name, email, role, created_at, updated_at FROM contacts ORDER BY id")
-	if err != nil {
-		return scenario.Document{}, err
-	}
-	for contactRows.Next() {
-		var contact fixtureContact
-		if err := contactRows.Scan(&contact.ID, &contact.Name, &contact.Email, &contact.Role, &contact.CreatedAt, &contact.UpdatedAt); err != nil {
-			contactRows.Close()
-			return scenario.Document{}, err
-		}
-		state.Contacts = append(state.Contacts, contact)
-	}
-	if err := contactRows.Close(); err != nil {
-		return scenario.Document{}, err
-	}
-	conversationRows, err := db.QueryContext(ctx, "SELECT id, title, state, contact_id, created_at, updated_at FROM conversations ORDER BY id")
-	if err != nil {
-		return scenario.Document{}, err
-	}
-	for conversationRows.Next() {
-		var conversation fixtureConversation
-		if err := conversationRows.Scan(&conversation.ID, &conversation.Title, &conversation.State, &conversation.ContactID, &conversation.CreatedAt, &conversation.UpdatedAt); err != nil {
-			conversationRows.Close()
-			return scenario.Document{}, err
-		}
-		state.Conversations = append(state.Conversations, conversation)
-	}
-	if err := conversationRows.Close(); err != nil {
-		return scenario.Document{}, err
-	}
-	partRows, err := db.QueryContext(ctx, "SELECT id, conversation_id, author_type, author_id, body, created_at FROM conversation_parts ORDER BY id")
-	if err != nil {
-		return scenario.Document{}, err
-	}
-	for partRows.Next() {
-		var part fixturePart
-		if err := partRows.Scan(&part.ID, &part.ConversationID, &part.AuthorType, &part.AuthorID, &part.Body, &part.CreatedAt); err != nil {
-			partRows.Close()
-			return scenario.Document{}, err
-		}
-		state.Parts = append(state.Parts, part)
-	}
-	if err := partRows.Close(); err != nil {
-		return scenario.Document{}, err
-	}
-	if state.Admins == nil {
-		state.Admins = []fixtureAdmin{}
-	}
-	if state.Contacts == nil {
-		state.Contacts = []fixtureContact{}
-	}
-	if state.Conversations == nil {
-		state.Conversations = []fixtureConversation{}
-	}
-	if state.Parts == nil {
-		state.Parts = []fixturePart{}
 	}
 	raw, err := json.Marshal(state)
 	if err != nil {
 		return scenario.Document{}, err
 	}
-	return scenario.Document{
-		Contract: ContractName(), ContractVersion: 1, ID: metadata.ID,
-		Resource: "intercom", ResourceVersion: "2.16", State: raw,
-	}, nil
+	return scenario.Document{Contract: scenario.Contract, ContractVersion: 1, ID: metadata.ID,
+		Resource: "intercom", ResourceVersion: resourceVersion, State: raw}, nil
 }
 
 func decodeState(raw []byte) (fixtureState, error) {
 	var state fixtureState
 	dec := json.NewDecoder(bytes.NewReader(raw))
 	dec.DisallowUnknownFields()
+	dec.UseNumber()
 	if err := dec.Decode(&state); err != nil {
 		return fixtureState{}, fmt.Errorf("intercom scenario: decode state: %w", err)
 	}
@@ -314,17 +398,7 @@ func decodeState(raw []byte) (fixtureState, error) {
 	if err := dec.Decode(&extra); err != io.EOF {
 		return fixtureState{}, fmt.Errorf("intercom scenario: state has trailing data")
 	}
-	if state.Admins == nil || state.Contacts == nil || state.Conversations == nil || state.Parts == nil {
-		return fixtureState{}, fmt.Errorf("intercom scenario: admins, contacts, conversations, and parts are required arrays")
-	}
 	return state, nil
-}
-
-func defaultUnix(value int) int {
-	if value == 0 {
-		return 1754006400
-	}
-	return value
 }
 
 func ContractName() string { return scenario.Contract }

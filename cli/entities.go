@@ -72,6 +72,9 @@ var environmentValidateCmd = &cobra.Command{
 		if err := validateEnvironmentDefinition(spec, all.Registry()); err != nil {
 			return err
 		}
+		if err := validateEnvironmentTimeline(spec, all.Registry()); err != nil {
+			return err
+		}
 		return writeValidation(os.Stdout, "environment", spec.Metadata.Name)
 	},
 }

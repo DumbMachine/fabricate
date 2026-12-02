@@ -40,12 +40,16 @@ echo "$me" | jq -e '.email == "val@acme.example"' >/dev/null
 conversations=$(read_json "$base/conversations")
 echo "$conversations" | jq -e '[.conversations[].id] | index("101")' >/dev/null
 
-replied=$(read_json -X POST "$base/conversations/101/reply" -d '{"type":"admin","message_type":"comment","body":"Refund issued as rf_4812."}')
+replied=$(read_json -X POST "$base/conversations/101/reply" -d '{"type":"admin","admin_id":"admin-val","message_type":"comment","body":"Refund issued as rf_4812."}')
 echo "$replied" | jq -e '.conversation_parts.conversation_parts | map(.body) | any(test("Refund issued"))' >/dev/null
 
 retrieved=$(read_json "$base/conversations/101")
 echo "$retrieved" | jq -e '.conversation_parts.conversation_parts | map(.body) | any(test("Refund issued"))' >/dev/null
-echo "$retrieved" | jq -e '.conversation_parts.total_count == 2' >/dev/null
+# The opening message is the conversation's source; parts are what followed.
+echo "$retrieved" | jq -e '.conversation_parts.total_count == 1 and (.source.body | test("INV-4812"))' >/dev/null
+
+found=$(read_json -X POST "$base/conversations/search" -d '{"query":{"field":"source.body","operator":"~","value":"INV-4812"}}')
+echo "$found" | jq -e '.total_count == 1 and .conversations[0].id == "101"' >/dev/null
 
 python3 - "$mode" <<'PY'
 import json, os, sys
@@ -61,7 +65,7 @@ mode_report = {
 path = os.environ.get("FAB_COMPATIBILITY_REPORT")
 if path:
     report = {
-        "api": "Intercom API 2.16",
+        "api": "Intercom API 2.18",
         "environment": {
             "label": "Acme Intercom",
             "manifest": "environments/acme-intercom.yaml",
