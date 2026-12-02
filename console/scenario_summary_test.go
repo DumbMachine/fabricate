@@ -32,7 +32,7 @@ func TestScenarioNamesAndDescriptions(t *testing.T) {
 		t.Fatalf("minimal: %#v", minimal)
 	}
 	acme := byID["gmail.acme-corp.v1"]
-	if acme.Name != "Acme Corp" || !strings.Contains(acme.Description, "28 messages") || !strings.Contains(acme.Description, "support@acme.example") {
+	if acme.Name != "Acme Corp" || !strings.Contains(acme.Description, "28 messages") || !strings.Contains(acme.Description, "support@acme.example") || !acme.Runnable || acme.AppURL != "/apps/gmail/gmail.acme-corp.v1/" {
 		t.Fatalf("acme: %#v", acme)
 	}
 	zones := byID["cloudflare.acme-zones.v1"]

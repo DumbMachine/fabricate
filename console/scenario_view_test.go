@@ -24,8 +24,8 @@ func TestScenarioViewSummarizesSeedData(t *testing.T) {
 	if !containsHost(minimal.ProviderHosts, "gmail.googleapis.com") {
 		t.Fatalf("hosts: %#v", minimal.ProviderHosts)
 	}
-	if !minimal.Runnable || minimal.AppURL != "" {
-		t.Fatalf("gmail has no product screen: %#v", minimal)
+	if !minimal.Runnable || minimal.AppName != "Gmail" || minimal.AppURL != "/apps/gmail/gmail.minimal.v1/" {
+		t.Fatalf("gmail product screen: %#v", minimal)
 	}
 	labels := collectionByKey(t, minimal, "labels")
 	messages := collectionByKey(t, minimal, "messages")
@@ -131,10 +131,15 @@ func TestScenarioRouteAndResourceIcons(t *testing.T) {
 	if crmDoc.StatusCode != http.StatusOK || !strings.Contains(crmBody, "Northwind renewal") {
 		t.Fatalf("crm document status %d: %s", crmDoc.StatusCode, crmBody[:min(180, len(crmBody))])
 	}
-	missingApp := get(t, server.URL+"/apps/gmail/gmail.minimal.v1/")
+	mail := get(t, server.URL+"/apps/gmail/gmail.acme-corp.v1/")
+	mailBody := readBody(t, mail)
+	if mail.StatusCode != http.StatusOK || !strings.Contains(mailBody, `"scenario":"gmail.acme-corp.v1"`) || !strings.Contains(mailBody, "/apps/assets/") {
+		t.Fatalf("gmail screen status %d: %s", mail.StatusCode, mailBody[:min(180, len(mailBody))])
+	}
+	missingApp := get(t, server.URL+"/apps/slack/slack.missing.v1/")
 	missingApp.Body.Close()
 	if missingApp.StatusCode != http.StatusNotFound {
-		t.Fatalf("gmail screen status %d", missingApp.StatusCode)
+		t.Fatalf("slack screen status %d", missingApp.StatusCode)
 	}
 
 	page := get(t, server.URL+"/environments")

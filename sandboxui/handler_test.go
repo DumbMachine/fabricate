@@ -92,8 +92,8 @@ func TestUIScenariosStayOutOfAPIResources(t *testing.T) {
 	if _, ok := Lookup("zohodesk.acme-desk.v1"); ok {
 		t.Fatal("desk scenario leaked into the UI catalog")
 	}
-	if LivePath("gmail", "gmail.minimal.v1", "box", "gmail") != "" {
-		t.Fatal("gmail has no product screen")
+	if LivePath("gmail", "gmail.minimal.v1", "box", "gmail") != "/apps/gmail/gmail.minimal.v1/?sandbox=box&service=gmail" {
+		t.Fatalf("gmail live path %s", LivePath("gmail", "gmail.minimal.v1", "box", "gmail"))
 	}
 	if LivePath("zohocrm", "zohocrm.minimal.v1", "box", "crm") != "/apps/zohocrm/zohocrm.minimal.v1/?sandbox=box&service=crm" {
 		t.Fatalf("live path %s", LivePath("zohocrm", "zohocrm.minimal.v1", "box", "crm"))

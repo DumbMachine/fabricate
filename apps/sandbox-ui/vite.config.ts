@@ -10,6 +10,7 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
+        gmail: "gmail/index.html",
         zohodesk: "zohodesk/index.html",
         zohocrm: "zohocrm/index.html",
       },

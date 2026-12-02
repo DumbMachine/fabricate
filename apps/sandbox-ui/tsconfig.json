@@ -17,6 +17,8 @@
   },
   "include": [
     "vite.config.ts",
+    "gmail/**/*.ts",
+    "gmail/**/*.tsx",
     "zohodesk/**/*.ts",
     "zohodesk/**/*.tsx",
     "zohocrm/**/*.ts",
