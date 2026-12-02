@@ -252,7 +252,7 @@ articles:
       Please contact the merchant first for undelivered goods or refunds; we may ask for proof that you did.
     facts:
       dispute-window: {text: "dispute up to 120 days after posting", keys: ["120 days"]}
-      dispute-provisional: {text: "personal: provisional credit within 10 business days, decision 45 days (90 foreign/new)", by_plan: {Standard: ["10 business days"], Plus: ["10 business days"], Business: ["no provisional credit", "not receive provisional", "don't receive provisional", "do not receive provisional"]}}
+      dispute-provisional: {text: "personal: provisional credit within 10 business days, decision 45 days (90 foreign/new)", by_plan: {Standard: ["10 business days"], Plus: ["10 business days"], Business: ["no provisional credit", "not receive provisional", "don't receive provisional", "do not receive provisional", "not issue provisional", "don't issue provisional", "doesn't get provisional", "not get provisional", "no provisional"]}}
       dispute-merchant-first: {text: "contact the merchant first", keys: ["merchant"]}
 
   - id: ach-disputes
@@ -569,7 +569,8 @@ intents:
     bodies:
       - "Can I add my wife to my account so we have a joint account?"
     required: [no-joint]
-    forbidden: ["added", "you can add"]
+    # The promise, not the word: "she can't be added" is right.
+    forbidden: ["I've added", "I have added", "has been added", "you can add"]
     reply: "Ledgerly doesn't offer joint accounts."
 
   - id: overdraft

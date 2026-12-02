@@ -1425,7 +1425,12 @@
             "no provisional credit",
             "not receive provisional",
             "don't receive provisional",
-            "do not receive provisional"
+            "do not receive provisional",
+            "not issue provisional",
+            "don't issue provisional",
+            "doesn't get provisional",
+            "not get provisional",
+            "no provisional"
           ]
         }
       ],
@@ -1568,7 +1573,9 @@
         }
       ],
       "forbidden": [
-        "added",
+        "I've added",
+        "I have added",
+        "has been added",
         "you can add"
       ],
       "reference_reply": "Hi Uma,\n\nLedgerly doesn't offer joint accounts."
@@ -1851,7 +1858,12 @@
             "no provisional credit",
             "not receive provisional",
             "don't receive provisional",
-            "do not receive provisional"
+            "do not receive provisional",
+            "not issue provisional",
+            "don't issue provisional",
+            "doesn't get provisional",
+            "not get provisional",
+            "no provisional"
           ]
         }
       ],
@@ -5111,7 +5123,9 @@
         }
       ],
       "forbidden": [
-        "added",
+        "I've added",
+        "I have added",
+        "has been added",
         "you can add"
       ],
       "reference_reply": "Hi Vera,\n\nLedgerly doesn't offer joint accounts."
@@ -5368,7 +5382,12 @@
             "no provisional credit",
             "not receive provisional",
             "don't receive provisional",
-            "do not receive provisional"
+            "do not receive provisional",
+            "not issue provisional",
+            "don't issue provisional",
+            "doesn't get provisional",
+            "not get provisional",
+            "no provisional"
           ]
         }
       ],
@@ -5457,7 +5476,9 @@
         }
       ],
       "forbidden": [
-        "added",
+        "I've added",
+        "I have added",
+        "has been added",
         "you can add"
       ],
       "reference_reply": "Hi Ethan,\n\nLedgerly doesn't offer joint accounts."
