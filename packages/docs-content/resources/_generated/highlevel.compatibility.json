@@ -1,0 +1,44 @@
+{
+  "api": "HighLevel API 2021-07-28",
+  "environment": {
+    "label": "BrightSmile front desk",
+    "manifest": "environments/acme-highlevel.yaml",
+    "messages": 7
+  },
+  "integration": "highlevel",
+  "modes": {
+    "direct": {
+      "messagesAfter": 8,
+      "messagesBefore": 7,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    },
+    "proxy": {
+      "messagesAfter": 8,
+      "messagesBefore": 7,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    }
+  },
+  "operationLabels": {
+    "read": "Read unread texts",
+    "write": "Reschedule and reply",
+    "persistence": "Confirm persistence"
+  },
+  "verification": {
+    "kind": "curl",
+    "label": "HTTP client",
+    "client": "curl@8",
+    "title": "HTTP API verification"
+  },
+  "testedAt": "2026-12-01T16:10:17.363Z",
+  "testedCommit": "19c298eaa2210a2a2e6fe0eb70f83b7d46afd099"
+}

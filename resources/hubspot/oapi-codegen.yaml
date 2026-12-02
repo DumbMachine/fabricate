@@ -27,3 +27,7 @@ output-options:
     - get-/crm/v3/objects/tickets/{ticketId}_getById
     - patch-/crm/v3/objects/tickets/{ticketId}_update
     - post-/crm/v3/objects/tickets/search_doSearch
+    - get-/crm/v3/owners_/crm/v3/owners
+    - get-/crm/v3/owners/{ownerId}_getById
+    - get-/crm/v3/pipelines/{objectType}_getAll
+    - get-/crm/v3/pipelines/{objectType}/{pipelineId}_getById

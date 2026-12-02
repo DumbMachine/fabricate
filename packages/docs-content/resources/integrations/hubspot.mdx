@@ -1,14 +1,16 @@
 ---
 title: HubSpot
-description: Contacts, companies, deals, and tickets.
+description: Contacts, companies, deals, tickets, notes, tasks, associations, owners, and pipelines.
 sidebar:
   icon: /integrations/hubspot.svg
 ---
 
 <ResourceCoverage resource="hubspot" />
 
-Contacts, companies, deals, and tickets. Local HubSpot CRM v3 that keeps
-object state across requests.
+Contacts, companies, deals, tickets, notes, tasks, associations, owners, and
+deal and ticket pipelines. Local HubSpot CRM that keeps object state across
+requests: notes and tasks need `hs_timestamp`, inline associations use
+HubSpot's default type ids, and an association reads from either end.
 
 ## Integration
 
@@ -124,6 +126,7 @@ settings. In that case, use the direct URL.
   descriptions={{
     "hubspot.minimal.v1": "Empty CRM objects for a clean test.",
     "hubspot.acme-pipeline.v1": "Dana at Northwind, a stalled INV-4812 deal, Contoso SSO, and Fernworks.",
+    "hubspot.acme-followups.v1": "The same pipeline with owners, stages, deal contacts, call notes, and open follow-up tasks.",
   }}
 />
 

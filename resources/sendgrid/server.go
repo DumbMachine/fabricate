@@ -181,7 +181,17 @@ func newServer(ctx context.Context, dependencies httpresource.ServerDependencies
 			writeError(w, status, err.Error())
 		},
 	})
-	impl.handler = withRawBody(validator(generatedHandler))
+	// SendGrid's suppression document marks Accept required, but the API
+	// answers requests without it; default it so plain clients behave alike.
+	defaultAccept := func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(w http.ResponseWriter, request *http.Request) {
+			if request.Header.Get("Accept") == "" {
+				request.Header.Set("Accept", "application/json")
+			}
+			next.ServeHTTP(w, request)
+		})
+	}
+	impl.handler = defaultAccept(withRawBody(validator(generatedHandler)))
 	return impl, nil
 }
 
@@ -220,6 +230,15 @@ func (s *server) SendMail(ctx context.Context, request generated.SendMailRequest
 	if request.Body != nil {
 		mergeMap(item, asMap(request.Body))
 	}
+	if templateID, _ := item["template_id"].(string); templateID != "" {
+		exists, err := s.templateExists(ctx, templateID)
+		if err != nil {
+			return nil, err
+		}
+		if !exists {
+			return sendgridErrors(http.StatusBadRequest, "template_id", "The template_id must be a valid template ID."), nil
+		}
+	}
 	id, err := s.ids.Next(ctx, "sendgrid.message")
 	if err != nil {
 		return nil, err
@@ -235,4 +254,9 @@ func (s *server) SendMail(ctx context.Context, request generated.SendMailRequest
 		return nil, err
 	}
 	return jsonResponse{status: http.StatusAccepted}, nil
+}
+
+func jsonString(value any) (string, error) {
+	raw, err := json.Marshal(value)
+	return string(raw), err
 }

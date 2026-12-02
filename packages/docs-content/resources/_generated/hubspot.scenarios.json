@@ -2,6 +2,20 @@
   "integration": "hubspot",
   "scenarios": [
     {
+      "id": "hubspot.acme-followups.v1",
+      "counts": {
+        "associations": 37,
+        "companies": 9,
+        "contacts": 10,
+        "deals": 5,
+        "notes": 3,
+        "owners": 3,
+        "pipelines": 2,
+        "tasks": 3,
+        "tickets": 4
+      }
+    },
+    {
       "id": "hubspot.acme-pipeline.v1",
       "counts": {
         "companies": 9,

@@ -19,6 +19,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/chargebee"
 	"github.com/dumbmachine/fabricate/resources/close"
 	"github.com/dumbmachine/fabricate/resources/cloudflare"
+	"github.com/dumbmachine/fabricate/resources/datadog"
 	"github.com/dumbmachine/fabricate/resources/digitalocean"
 	"github.com/dumbmachine/fabricate/resources/docusign"
 	"github.com/dumbmachine/fabricate/resources/freshdesk"
@@ -31,6 +32,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/greenhouse"
 	"github.com/dumbmachine/fabricate/resources/gupshup"
 	"github.com/dumbmachine/fabricate/resources/helpscout"
+	"github.com/dumbmachine/fabricate/resources/highlevel"
 	"github.com/dumbmachine/fabricate/resources/hubspot"
 	"github.com/dumbmachine/fabricate/resources/impact"
 	"github.com/dumbmachine/fabricate/resources/intercom"
@@ -73,6 +75,7 @@ func Registry() *httpresource.Registry {
 		chargebee.NewResource(),
 		close.NewResource(),
 		cloudflare.NewResource(),
+		datadog.NewResource(),
 		digitalocean.NewResource(),
 		docusign.NewResource(),
 		freshdesk.NewResource(),
@@ -83,6 +86,7 @@ func Registry() *httpresource.Registry {
 		googlecalendar.NewResource(),
 		googledrive.NewResource(),
 		greenhouse.NewResource(),
+		highlevel.NewResource(),
 		gupshup.NewResource(),
 		helpscout.NewResource(),
 		hubspot.NewResource(),

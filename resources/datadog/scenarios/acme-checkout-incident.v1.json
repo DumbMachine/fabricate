@@ -1,0 +1,759 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "datadog.acme-checkout-incident.v1",
+  "$resource": "datadog",
+  "$resourceVersion": "v2",
+  "state": {
+    "liveAnchor": "2026-12-01T14:45:00Z",
+    "monitors": [
+      {
+        "id": 4100231,
+        "name": "Checkout API p95 latency above 2s",
+        "type": "query alert",
+        "query": "avg(last_5m):p95:trace.http.request.duration{service:checkout-api,env:prod} > 2",
+        "message": "Checkout p95 is above 2s. @pagerduty-payments",
+        "tags": [
+          "service:checkout-api",
+          "team:payments",
+          "env:prod"
+        ],
+        "priority": 2,
+        "overall_state": "Alert",
+        "overall_state_modified": "2026-12-01T14:40:00Z",
+        "created": "2026-03-04T10:00:00Z",
+        "modified": "2026-09-12T09:00:00Z",
+        "options": {
+          "thresholds": {
+            "critical": 2,
+            "warning": 1.5
+          },
+          "notify_no_data": false
+        }
+      },
+      {
+        "id": 4100232,
+        "name": "Checkout API error rate above 5%",
+        "type": "query alert",
+        "query": "sum(last_5m):sum:trace.http.request.errors{service:checkout-api,env:prod}.as_count() / sum:trace.http.request.hits{service:checkout-api,env:prod}.as_count() > 0.05",
+        "message": "Checkout errors above 5%. @pagerduty-payments",
+        "tags": [
+          "service:checkout-api",
+          "team:payments",
+          "env:prod"
+        ],
+        "priority": 1,
+        "overall_state": "Alert",
+        "overall_state_modified": "2026-12-01T14:39:00Z",
+        "created": "2026-03-04T10:00:00Z",
+        "modified": "2026-09-12T09:00:00Z",
+        "options": {
+          "thresholds": {
+            "critical": 0.05
+          }
+        }
+      },
+      {
+        "id": 4100240,
+        "name": "tax-service DB connection pool saturation",
+        "type": "query alert",
+        "query": "avg(last_5m):avg:tax_service.db.pool.in_use{env:prod} / avg:tax_service.db.pool.max{env:prod} > 0.9",
+        "message": "tax-service pool near max. @slack-tax-oncall",
+        "tags": [
+          "service:tax-service",
+          "team:finance-platform",
+          "env:prod"
+        ],
+        "priority": 2,
+        "overall_state": "Warn",
+        "overall_state_modified": "2026-12-01T14:37:00Z",
+        "created": "2026-05-20T10:00:00Z",
+        "modified": "2026-05-20T10:00:00Z",
+        "options": {
+          "thresholds": {
+            "critical": 1,
+            "warning": 0.9
+          }
+        }
+      },
+      {
+        "id": 4100250,
+        "name": "Web frontend 5xx rate",
+        "type": "query alert",
+        "query": "sum(last_5m):sum:nginx.net.5xx{service:web,env:prod}.as_count() > 50",
+        "message": "Frontend 5xx spike. @slack-web",
+        "tags": [
+          "service:web",
+          "team:frontend",
+          "env:prod"
+        ],
+        "priority": 3,
+        "overall_state": "OK",
+        "overall_state_modified": "2026-11-29T08:00:00Z",
+        "created": "2026-01-10T10:00:00Z",
+        "modified": "2026-01-10T10:00:00Z",
+        "options": {}
+      },
+      {
+        "id": 4100260,
+        "name": "Disk usage on db-replica-2 above 85%",
+        "type": "metric alert",
+        "query": "avg(last_10m):avg:system.disk.in_use{host:db-replica-2,env:prod} > 0.85",
+        "message": "Disk usage high on db-replica-2. Known noisy until the volume resize on Dec 3. @slack-infra",
+        "tags": [
+          "service:postgres",
+          "team:infra",
+          "env:prod",
+          "host:db-replica-2"
+        ],
+        "priority": 4,
+        "overall_state": "Warn",
+        "overall_state_modified": "2026-12-01T14:31:00Z",
+        "created": "2026-02-01T10:00:00Z",
+        "modified": "2026-11-28T16:00:00Z",
+        "options": {
+          "thresholds": {
+            "critical": 0.95,
+            "warning": 0.85
+          }
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": 7300001,
+        "title": "Deployed checkout-api v2026.12.01-3 to prod",
+        "text": "Release v2026.12.01-3: switch tax quotes to tax-service /v2/quote (PR #4821). Deployed by ci@acme.example.",
+        "date_happened": 1796135530,
+        "priority": "normal",
+        "source_type_name": "github",
+        "alert_type": "info",
+        "tags": [
+          "service:checkout-api",
+          "env:prod",
+          "version:v2026.12.01-3"
+        ]
+      },
+      {
+        "id": 7300002,
+        "title": "Feature flag new-tax-engine rolled out to 100%",
+        "text": "new-tax-engine changed from 10% to 100% in production by priya@acme.example.",
+        "date_happened": 1796135700,
+        "priority": "normal",
+        "source_type_name": "launchdarkly",
+        "alert_type": "info",
+        "tags": [
+          "service:tax-service",
+          "env:prod",
+          "flag:new-tax-engine"
+        ]
+      },
+      {
+        "id": 7300003,
+        "title": "[Triggered] Checkout API error rate above 5%",
+        "text": "Monitor 4100232 triggered: 11.8% errors on service:checkout-api.",
+        "date_happened": 1796135940,
+        "priority": "normal",
+        "source_type_name": "monitor alert",
+        "alert_type": "error",
+        "tags": [
+          "service:checkout-api",
+          "env:prod",
+          "monitor:4100232"
+        ]
+      },
+      {
+        "id": 7300004,
+        "title": "[Triggered] Checkout API p95 latency above 2s",
+        "text": "Monitor 4100231 triggered: p95 3.4s on service:checkout-api.",
+        "date_happened": 1796136000,
+        "priority": "normal",
+        "source_type_name": "monitor alert",
+        "alert_type": "error",
+        "tags": [
+          "service:checkout-api",
+          "env:prod",
+          "monitor:4100231"
+        ]
+      },
+      {
+        "id": 7300005,
+        "title": "Deployed web v2026.11.30-1 to prod",
+        "text": "Frontend release; copy changes only.",
+        "date_happened": 1796058300,
+        "priority": "low",
+        "source_type_name": "github",
+        "alert_type": "info",
+        "tags": [
+          "service:web",
+          "env:prod"
+        ]
+      }
+    ],
+    "logs": [
+      {
+        "id": "AQAAAZ0001",
+        "timestamp": "2026-12-01T14:20:05Z",
+        "status": "info",
+        "service": "checkout-api",
+        "host": "checkout-7f9c",
+        "message": "POST /v1/checkout 200 in 182ms",
+        "tags": [
+          "service:checkout-api",
+          "env:prod"
+        ],
+        "attributes": {
+          "http": {
+            "status_code": 200,
+            "method": "POST",
+            "url_details": {
+              "path": "/v1/checkout"
+            }
+          },
+          "duration": 182
+        }
+      },
+      {
+        "id": "AQAAAZ0002",
+        "timestamp": "2026-12-01T14:28:41Z",
+        "status": "info",
+        "service": "checkout-api",
+        "host": "checkout-7f9c",
+        "message": "POST /v1/checkout 200 in 201ms",
+        "tags": [
+          "service:checkout-api",
+          "env:prod"
+        ],
+        "attributes": {
+          "http": {
+            "status_code": 200,
+            "method": "POST",
+            "url_details": {
+              "path": "/v1/checkout"
+            }
+          },
+          "duration": 201
+        }
+      },
+      {
+        "id": "AQAAAZ0022",
+        "timestamp": "2026-12-01T14:31:05Z",
+        "status": "warn",
+        "service": "postgres",
+        "host": "db-replica-2",
+        "message": "Disk usage 86% on /var/lib/postgresql",
+        "tags": [
+          "host:db-replica-2",
+          "service:postgres",
+          "env:prod"
+        ],
+        "attributes": {
+          "disk": {
+            "in_use": 0.86
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0003",
+        "timestamp": "2026-12-01T14:32:15Z",
+        "status": "info",
+        "service": "checkout-api",
+        "host": "checkout-a12e",
+        "message": "Starting checkout-api v2026.12.01-3",
+        "tags": [
+          "version:v2026.12.01-3",
+          "service:checkout-api",
+          "env:prod"
+        ],
+        "attributes": {
+          "version": "v2026.12.01-3"
+        }
+      },
+      {
+        "id": "AQAAAZ0004",
+        "timestamp": "2026-12-01T14:35:02Z",
+        "status": "info",
+        "service": "tax-service",
+        "host": "tax-3b07",
+        "message": "Flag new-tax-engine evaluated true for 100% of requests",
+        "tags": [
+          "service:tax-service",
+          "env:prod"
+        ],
+        "attributes": {
+          "flag": "new-tax-engine"
+        }
+      },
+      {
+        "id": "AQAAAZ0005",
+        "timestamp": "2026-12-01T14:36:12Z",
+        "status": "warn",
+        "service": "tax-service",
+        "host": "tax-3b07",
+        "message": "DB connection pool at 18/20, 41 requests waiting",
+        "tags": [
+          "service:tax-service",
+          "env:prod"
+        ],
+        "attributes": {
+          "db": {
+            "pool": {
+              "in_use": 18,
+              "max": 20,
+              "waiting": 41
+            }
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0006",
+        "timestamp": "2026-12-01T14:36:30Z",
+        "status": "error",
+        "service": "checkout-api",
+        "host": "checkout-a12e",
+        "message": "Timeout calling tax-service POST /v2/quote after 3004ms; returning 504 to client",
+        "tags": [
+          "service:checkout-api",
+          "env:prod"
+        ],
+        "attributes": {
+          "http": {
+            "status_code": 504,
+            "method": "POST",
+            "url_details": {
+              "path": "/v1/checkout"
+            }
+          },
+          "duration": 3004,
+          "usr": {
+            "id": "cus_N8xT"
+          },
+          "error": {
+            "kind": "UpstreamTimeout",
+            "message": "tax-service /v2/quote timed out"
+          },
+          "upstream": {
+            "service": "tax-service",
+            "path": "/v2/quote"
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0007",
+        "timestamp": "2026-12-01T14:37:02Z",
+        "status": "error",
+        "service": "checkout-api",
+        "host": "checkout-a12e",
+        "message": "Timeout calling tax-service POST /v2/quote after 3001ms; returning 504 to client",
+        "tags": [
+          "service:checkout-api",
+          "env:prod"
+        ],
+        "attributes": {
+          "http": {
+            "status_code": 504,
+            "method": "POST",
+            "url_details": {
+              "path": "/v1/checkout"
+            }
+          },
+          "duration": 3001,
+          "usr": {
+            "id": "cus_Q2mL"
+          },
+          "error": {
+            "kind": "UpstreamTimeout",
+            "message": "tax-service /v2/quote timed out"
+          },
+          "upstream": {
+            "service": "tax-service",
+            "path": "/v2/quote"
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0014",
+        "timestamp": "2026-12-01T14:37:20Z",
+        "status": "error",
+        "service": "tax-service",
+        "host": "tax-3b07",
+        "message": "Connection pool exhausted (max=20, waiting=87); /v2/quote opens a new transaction per line item",
+        "tags": [
+          "service:tax-service",
+          "env:prod"
+        ],
+        "attributes": {
+          "db": {
+            "pool": {
+              "in_use": 20,
+              "max": 20,
+              "waiting": 87
+            }
+          },
+          "error": {
+            "kind": "PoolExhausted"
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0008",
+        "timestamp": "2026-12-01T14:37:44Z",
+        "status": "error",
+        "service": "checkout-api",
+        "host": "checkout-b55d",
+        "message": "Timeout calling tax-service POST /v2/quote after 3010ms; returning 504 to client",
+        "tags": [
+          "service:checkout-api",
+          "env:prod"
+        ],
+        "attributes": {
+          "http": {
+            "status_code": 504,
+            "method": "POST",
+            "url_details": {
+              "path": "/v1/checkout"
+            }
+          },
+          "duration": 3010,
+          "usr": {
+            "id": "cus_R7pa"
+          },
+          "error": {
+            "kind": "UpstreamTimeout",
+            "message": "tax-service /v2/quote timed out"
+          },
+          "upstream": {
+            "service": "tax-service",
+            "path": "/v2/quote"
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0009",
+        "timestamp": "2026-12-01T14:38:19Z",
+        "status": "error",
+        "service": "checkout-api",
+        "host": "checkout-a12e",
+        "message": "Timeout calling tax-service POST /v2/quote after 3002ms; returning 504 to client",
+        "tags": [
+          "service:checkout-api",
+          "env:prod"
+        ],
+        "attributes": {
+          "http": {
+            "status_code": 504,
+            "method": "POST",
+            "url_details": {
+              "path": "/v1/checkout"
+            }
+          },
+          "duration": 3002,
+          "usr": {
+            "id": "cus_K1zw"
+          },
+          "error": {
+            "kind": "UpstreamTimeout",
+            "message": "tax-service /v2/quote timed out"
+          },
+          "upstream": {
+            "service": "tax-service",
+            "path": "/v2/quote"
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0015",
+        "timestamp": "2026-12-01T14:38:40Z",
+        "status": "error",
+        "service": "tax-service",
+        "host": "tax-3b07",
+        "message": "Connection pool exhausted (max=20, waiting=143); /v2/quote opens a new transaction per line item",
+        "tags": [
+          "service:tax-service",
+          "env:prod"
+        ],
+        "attributes": {
+          "db": {
+            "pool": {
+              "in_use": 20,
+              "max": 20,
+              "waiting": 143
+            }
+          },
+          "error": {
+            "kind": "PoolExhausted"
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0018",
+        "timestamp": "2026-12-01T14:38:55Z",
+        "status": "warn",
+        "service": "payments-worker",
+        "host": "payments-2c4a",
+        "message": "Retrying charge for order ord_88213 after checkout timeout (attempt 2)",
+        "tags": [
+          "service:payments-worker",
+          "env:prod"
+        ],
+        "attributes": {
+          "order_id": "ord_88213",
+          "attempt": 2
+        }
+      },
+      {
+        "id": "AQAAAZ0010",
+        "timestamp": "2026-12-01T14:39:05Z",
+        "status": "error",
+        "service": "checkout-api",
+        "host": "checkout-b55d",
+        "message": "Timeout calling tax-service POST /v2/quote after 3006ms; returning 504 to client",
+        "tags": [
+          "service:checkout-api",
+          "env:prod"
+        ],
+        "attributes": {
+          "http": {
+            "status_code": 504,
+            "method": "POST",
+            "url_details": {
+              "path": "/v1/checkout"
+            }
+          },
+          "duration": 3006,
+          "usr": {
+            "id": "cus_T4hv"
+          },
+          "error": {
+            "kind": "UpstreamTimeout",
+            "message": "tax-service /v2/quote timed out"
+          },
+          "upstream": {
+            "service": "tax-service",
+            "path": "/v2/quote"
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0020",
+        "timestamp": "2026-12-01T14:39:30Z",
+        "status": "info",
+        "service": "web",
+        "host": "web-1a",
+        "message": "GET / 200 in 41ms",
+        "tags": [
+          "service:web",
+          "env:prod"
+        ],
+        "attributes": {
+          "http": {
+            "status_code": 200,
+            "method": "GET"
+          },
+          "duration": 41
+        }
+      },
+      {
+        "id": "AQAAAZ0011",
+        "timestamp": "2026-12-01T14:40:11Z",
+        "status": "error",
+        "service": "checkout-api",
+        "host": "checkout-a12e",
+        "message": "Timeout calling tax-service POST /v2/quote after 3003ms; returning 504 to client",
+        "tags": [
+          "service:checkout-api",
+          "env:prod"
+        ],
+        "attributes": {
+          "http": {
+            "status_code": 504,
+            "method": "POST",
+            "url_details": {
+              "path": "/v1/checkout"
+            }
+          },
+          "duration": 3003,
+          "usr": {
+            "id": "cus_V9cy"
+          },
+          "error": {
+            "kind": "UpstreamTimeout",
+            "message": "tax-service /v2/quote timed out"
+          },
+          "upstream": {
+            "service": "tax-service",
+            "path": "/v2/quote"
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0016",
+        "timestamp": "2026-12-01T14:40:30Z",
+        "status": "error",
+        "service": "tax-service",
+        "host": "tax-3b07",
+        "message": "Connection pool exhausted (max=20, waiting=171); /v2/quote opens a new transaction per line item",
+        "tags": [
+          "service:tax-service",
+          "env:prod"
+        ],
+        "attributes": {
+          "db": {
+            "pool": {
+              "in_use": 20,
+              "max": 20,
+              "waiting": 171
+            }
+          },
+          "error": {
+            "kind": "PoolExhausted"
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0019",
+        "timestamp": "2026-12-01T14:41:02Z",
+        "status": "warn",
+        "service": "payments-worker",
+        "host": "payments-2c4a",
+        "message": "Retrying charge for order ord_88240 after checkout timeout (attempt 2)",
+        "tags": [
+          "service:payments-worker",
+          "env:prod"
+        ],
+        "attributes": {
+          "order_id": "ord_88240",
+          "attempt": 2
+        }
+      },
+      {
+        "id": "AQAAAZ0012",
+        "timestamp": "2026-12-01T14:41:37Z",
+        "status": "error",
+        "service": "checkout-api",
+        "host": "checkout-b55d",
+        "message": "Timeout calling tax-service POST /v2/quote after 3008ms; returning 504 to client",
+        "tags": [
+          "service:checkout-api",
+          "env:prod"
+        ],
+        "attributes": {
+          "http": {
+            "status_code": 504,
+            "method": "POST",
+            "url_details": {
+              "path": "/v1/checkout"
+            }
+          },
+          "duration": 3008,
+          "usr": {
+            "id": "cus_B3dn"
+          },
+          "error": {
+            "kind": "UpstreamTimeout",
+            "message": "tax-service /v2/quote timed out"
+          },
+          "upstream": {
+            "service": "tax-service",
+            "path": "/v2/quote"
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0017",
+        "timestamp": "2026-12-01T14:42:10Z",
+        "status": "error",
+        "service": "tax-service",
+        "host": "tax-3b07",
+        "message": "Connection pool exhausted (max=20, waiting=188); /v2/quote opens a new transaction per line item",
+        "tags": [
+          "service:tax-service",
+          "env:prod"
+        ],
+        "attributes": {
+          "db": {
+            "pool": {
+              "in_use": 20,
+              "max": 20,
+              "waiting": 188
+            }
+          },
+          "error": {
+            "kind": "PoolExhausted"
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0013",
+        "timestamp": "2026-12-01T14:42:58Z",
+        "status": "error",
+        "service": "checkout-api",
+        "host": "checkout-a12e",
+        "message": "Timeout calling tax-service POST /v2/quote after 3001ms; returning 504 to client",
+        "tags": [
+          "service:checkout-api",
+          "env:prod"
+        ],
+        "attributes": {
+          "http": {
+            "status_code": 504,
+            "method": "POST",
+            "url_details": {
+              "path": "/v1/checkout"
+            }
+          },
+          "duration": 3001,
+          "usr": {
+            "id": "cus_M6qe"
+          },
+          "error": {
+            "kind": "UpstreamTimeout",
+            "message": "tax-service /v2/quote timed out"
+          },
+          "upstream": {
+            "service": "tax-service",
+            "path": "/v2/quote"
+          }
+        }
+      },
+      {
+        "id": "AQAAAZ0021",
+        "timestamp": "2026-12-01T14:43:15Z",
+        "status": "info",
+        "service": "checkout-api",
+        "host": "checkout-b55d",
+        "message": "GET /v1/health 200 in 3ms",
+        "tags": [
+          "service:checkout-api",
+          "env:prod"
+        ],
+        "attributes": {
+          "http": {
+            "status_code": 200,
+            "method": "GET",
+            "url_details": {
+              "path": "/v1/health"
+            }
+          },
+          "duration": 3
+        }
+      }
+    ],
+    "incidents": [
+      {
+        "id": "2f9d6a1e-3b7c-4d2a-9e8f-1a2b3c4d5e6f",
+        "public_id": 41,
+        "title": "Delayed webhook deliveries to merchants",
+        "customer_impacted": true,
+        "customer_impact_scope": "Webhooks delayed up to 25 minutes for ~3% of merchants",
+        "severity": "SEV-3",
+        "state": "resolved",
+        "created": "2026-11-20T09:12:00Z",
+        "modified": "2026-11-20T11:40:00Z",
+        "detected": "2026-11-20T09:05:00Z",
+        "resolved": "2026-11-20T11:30:00Z"
+      }
+    ],
+    "downtimes": []
+  }
+}

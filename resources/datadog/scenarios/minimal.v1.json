@@ -1,0 +1,14 @@
+{
+    "$contract": "fabricate.scenario",
+    "$contractVersion": 1,
+    "$id": "datadog.minimal.v1",
+    "$resource": "datadog",
+    "$resourceVersion": "v2",
+    "state": {
+        "monitors": [],
+        "events": [],
+        "logs": [],
+        "incidents": [],
+        "downtimes": []
+    }
+}

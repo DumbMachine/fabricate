@@ -1,0 +1,44 @@
+{
+  "api": "Datadog API v1 and v2",
+  "environment": {
+    "label": "Acme checkout incident",
+    "manifest": "environments/acme-datadog.yaml",
+    "messages": 1
+  },
+  "integration": "datadog",
+  "modes": {
+    "direct": {
+      "messagesAfter": 2,
+      "messagesBefore": 1,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    },
+    "proxy": {
+      "messagesAfter": 2,
+      "messagesBefore": 1,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    }
+  },
+  "operationLabels": {
+    "read": "Read alerts and logs",
+    "write": "Open and resolve an incident",
+    "persistence": "Confirm persistence"
+  },
+  "verification": {
+    "kind": "curl",
+    "label": "HTTP client",
+    "client": "curl@8",
+    "title": "HTTP API verification"
+  },
+  "testedAt": "2026-12-01T16:18:01.923Z",
+  "testedCommit": "19c298eaa2210a2a2e6fe0eb70f83b7d46afd099"
+}

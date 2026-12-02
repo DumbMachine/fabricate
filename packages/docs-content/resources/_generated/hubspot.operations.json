@@ -121,6 +121,29 @@
       "path": "/crm/v3/objects/tickets/{ticketId}",
       "operationId": "Patchcrmv3objectsticketsTicketIdUpdate",
       "summary": "Update"
+    },
+    {
+      "method": "GET",
+      "path": "/crm/v3/owners",
+      "operationId": "Getcrmv3ownerscrmv3owners"
+    },
+    {
+      "method": "GET",
+      "path": "/crm/v3/owners/{ownerId}",
+      "operationId": "Getcrmv3ownersOwnerIdGetById",
+      "summary": "Retrieve a specific owner by ID"
+    },
+    {
+      "method": "GET",
+      "path": "/crm/v3/pipelines/{objectType}",
+      "operationId": "Getcrmv3pipelinesObjectTypeGetAll",
+      "summary": "Retrieve all pipelines"
+    },
+    {
+      "method": "GET",
+      "path": "/crm/v3/pipelines/{objectType}/{pipelineId}",
+      "operationId": "Getcrmv3pipelinesObjectTypePipelineIdGetById",
+      "summary": "Return a pipeline by ID"
     }
   ]
 }

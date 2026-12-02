@@ -10,3 +10,18 @@ output-options:
     - SendMail
     - CreateMailBatch
     - GetMailBatch
+    - ListSuppressionBounces
+    - GetSuppressionBounces
+    - DeleteSuppressionBounce
+    - ListSuppressionBlock
+    - GetSuppressionBlock
+    - ListSpamReport
+    - GetSpamReport
+    - GetGlobalSuppression
+    - ListTemplate
+    - GetTemplate
+    - UpdateContact
+    - ListContactByEmail
+    - GetContact
+    - ListMarketingList
+    - GetMarketingList

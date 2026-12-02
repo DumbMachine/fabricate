@@ -106,7 +106,6 @@ func request(t *testing.T, handler http.Handler, method, path, body, token strin
 	return recorder
 }
 
-
 func do(t *testing.T, handler http.Handler, method, path, body string) (int, map[string]any) {
 	t.Helper()
 	recorder := request(t, handler, method, path, body, testToken)

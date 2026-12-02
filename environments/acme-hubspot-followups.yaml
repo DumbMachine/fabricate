@@ -1,0 +1,12 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: acme-hubspot-followups
+
+# A sales rep's follow-up week: owners, deal pipeline stages, notes and tasks
+# associated with deals and contacts. Agents read who is on a deal and what
+# was said, log the call, set the next task, and move the deal's stage.
+services:
+  hubspot:
+    resource: hubspot
+    scenario: hubspot.acme-followups.v1

@@ -1,0 +1,13 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: acme-datadog
+
+# On call for Acme's checkout outage: a deploy and a feature flag, checkout
+# timeouts to an exhausted tax-service pool, alerting monitors, a noisy disk
+# monitor to silence, and the incident to open and resolve. The scenario's
+# times follow the clock, so "the last 30 minutes" finds the outage.
+services:
+  datadog:
+    resource: datadog
+    scenario: datadog.acme-checkout-incident.v1

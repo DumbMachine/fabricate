@@ -23,7 +23,7 @@ func TestUnknownOperationLooksLikeHubSpot(t *testing.T) {
 	for _, c := range []struct{ method, path string }{
 		{http.MethodGet, "/crm/v3/properties/contacts"},
 		{http.MethodPost, "/crm/v3/objects/contacts/merge"},
-		{http.MethodGet, "/crm/v3/owners"},
+		{http.MethodGet, "/crm/v3/schemas"},
 	} {
 		response := request(t, handler, c.method, c.path, "", testToken)
 		body := decode(t, response.Body.String())

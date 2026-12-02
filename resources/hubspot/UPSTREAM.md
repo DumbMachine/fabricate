@@ -18,3 +18,18 @@ The deals document uses HubSpot's object-type-id path `/crm/v3/objects/0-3`.
 The running server also accepts the documented alias `/crm/v3/objects/deals`.
 oapi-codegen compiles the implemented operation IDs from a merged, gitignored
 prepare output. The stored JSON files stay unmodified.
+
+## Owners and pipelines
+
+`owners.json` and `pipelines.json` are unmodified HubSpot release specs from
+HubSpot's public spec catalog (`https://api.hubspot.com/public/api/spec/v1/specs`),
+retrieved 2026-12-01, the same releases Krucible's HubSpot preset pins. Notes,
+tasks and associations are served by `ext.go`.
+
+| File | API | Release | SHA-256 |
+| --- | --- | --- | --- |
+| `owners.json` | CRM Owners v3 | `release/22153/version/3` | `f4716c1bd64c31f9029970d726ad129df207127fb0120440efc049d9ca6fad87` |
+| `pipelines.json` | CRM Pipelines v3 | `release/22177/version/3` | `902e423e76a0da5e257e6f3beb0b799f606006db375d31b74593de3ebc0136db` |
+
+Owners filter by email; a pipeline carries its stages; pipelines accept an
+object type by name or id (`deals`, `0-3`).

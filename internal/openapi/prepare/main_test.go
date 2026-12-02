@@ -210,6 +210,36 @@ func TestStripExamples(t *testing.T) {
 	}
 }
 
+// HighLevel's documents put an `examples` object on schemas and use
+// `type: any`; neither is OpenAPI, and kin-openapi refuses both.
+func TestStripsSchemaExamplesObjectsAndTypeAny(t *testing.T) {
+	doc := map[string]any{
+		"schema":    map[string]any{"type": "object", "examples": map[string]any{"a": 1}},
+		"listed":    map[string]any{"type": "string", "examples": []any{"x"}},
+		"parameter": map[string]any{"in": "query", "name": "q", "examples": map[string]any{"a": map[string]any{"value": 1}}, "schema": map[string]any{"type": "any"}},
+	}
+	stripCodegenIncompatibilities(doc, true)
+	if _, ok := doc["schema"].(map[string]any)["examples"]; ok {
+		t.Fatal("a schema's examples object should be stripped")
+	}
+	if _, ok := doc["listed"].(map[string]any)["examples"]; !ok {
+		t.Fatal("a schema's examples array is valid and should stay")
+	}
+	parameter := doc["parameter"].(map[string]any)
+	if _, ok := parameter["examples"]; !ok {
+		t.Fatal("a parameter's examples map is valid and should stay")
+	}
+	if _, ok := parameter["schema"].(map[string]any)["type"]; ok {
+		t.Fatal("type: any should be dropped")
+	}
+
+	kept := map[string]any{"schema": map[string]any{"type": "object", "examples": map[string]any{"a": 1}}}
+	stripCodegenIncompatibilities(kept, false)
+	if _, ok := kept["schema"].(map[string]any)["examples"]; !ok {
+		t.Fatal("without -strip-examples the document should be left alone")
+	}
+}
+
 func TestJSONAbleConvertsYAMLMaps(t *testing.T) {
 	converted := jsonable(map[string]any{
 		"paths": map[any]any{

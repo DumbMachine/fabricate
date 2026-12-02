@@ -1,0 +1,12 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: acme-sendgrid-deliverability
+
+# Why didn't they get our email? Bounces, blocks, spam reports and global
+# unsubscribes for Acme's recipients, legacy and dynamic templates, and the
+# Marketing Campaigns lists a new lead goes on.
+services:
+  sendgrid:
+    resource: sendgrid
+    scenario: sendgrid.acme-deliverability.v1

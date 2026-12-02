@@ -3,6 +3,12 @@
   "api": "SendGrid v3",
   "operations": [
     {
+      "method": "GET",
+      "path": "/v3/asm/suppressions/global/{email}",
+      "operationId": "GetGlobalSuppression",
+      "summary": "Retrieve a Global Suppression"
+    },
+    {
       "method": "POST",
       "path": "/v3/mail/batch",
       "operationId": "CreateMailBatch",
@@ -19,6 +25,90 @@
       "path": "/v3/mail/send",
       "operationId": "SendMail",
       "summary": "Send Email with Twilio SendGrid."
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/marketing/contacts",
+      "operationId": "UpdateContact",
+      "summary": "Add or Update a Contact"
+    },
+    {
+      "method": "POST",
+      "path": "/v3/marketing/contacts/search/emails",
+      "operationId": "ListContactByEmail",
+      "summary": "Get Contacts by Emails"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/marketing/contacts/{id}",
+      "operationId": "GetContact",
+      "summary": "Get a Contact by ID"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/marketing/lists",
+      "operationId": "ListMarketingList",
+      "summary": "Get All Lists"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/marketing/lists/{id}",
+      "operationId": "GetMarketingList",
+      "summary": "Get a List by ID"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/suppression/blocks",
+      "operationId": "ListSuppressionBlock",
+      "summary": "Retrieve all blocks"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/suppression/blocks/{email}",
+      "operationId": "GetSuppressionBlock",
+      "summary": "Retrieve a specific block"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/suppression/bounces",
+      "operationId": "ListSuppressionBounces",
+      "summary": "Retrieve all bounces"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/suppression/bounces/{email}",
+      "operationId": "GetSuppressionBounces",
+      "summary": "Retrieve a Bounce"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v3/suppression/bounces/{email}",
+      "operationId": "DeleteSuppressionBounce",
+      "summary": "Delete a bounce"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/suppression/spam_reports",
+      "operationId": "ListSpamReport",
+      "summary": "Retrieve all spam reports"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/suppression/spam_reports/{email}",
+      "operationId": "GetSpamReport",
+      "summary": "Retrieve a specific spam report"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/templates",
+      "operationId": "ListTemplate",
+      "summary": "Retrieve paged transactional templates."
+    },
+    {
+      "method": "GET",
+      "path": "/v3/templates/{template_id}",
+      "operationId": "GetTemplate",
+      "summary": "Retrieve a single transactional template."
     }
   ]
 }

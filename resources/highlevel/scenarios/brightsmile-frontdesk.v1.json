@@ -1,0 +1,417 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "highlevel.brightsmile-frontdesk.v1",
+  "$resource": "highlevel",
+  "$resourceVersion": "2021-07-28",
+  "state": {
+    "location": {
+      "id": "bsd7Q2mK4xVnLp9RtW3c",
+      "name": "BrightSmile Dental - Austin",
+      "timezone": "America/Chicago"
+    },
+    "contacts": [
+      {
+        "id": "ctc_maya",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "firstName": "Maya",
+        "lastName": "Lopez",
+        "email": "maya.lopez@example.com",
+        "phone": "+15125550142",
+        "tags": [
+          "patient",
+          "hygiene"
+        ],
+        "dnd": false,
+        "source": "website booking",
+        "assignedTo": "usr_front",
+        "dateAdded": "2025-04-12T15:20:00.000Z",
+        "dateUpdated": "2026-11-20T18:00:00.000Z"
+      },
+      {
+        "id": "ctc_daniel",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "firstName": "Daniel",
+        "lastName": "Kim",
+        "email": "daniel.kim@example.com",
+        "phone": "+15125550187",
+        "tags": [
+          "patient",
+          "crown"
+        ],
+        "dnd": true,
+        "dndSettings": {
+          "SMS": {
+            "status": "active",
+            "message": "Replied STOP"
+          }
+        },
+        "assignedTo": "usr_front",
+        "dateAdded": "2024-09-03T16:00:00.000Z",
+        "dateUpdated": "2026-11-02T10:00:00.000Z"
+      },
+      {
+        "id": "ctc_aisha",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "firstName": "Aisha",
+        "lastName": "Rahman",
+        "email": "aisha.rahman@example.com",
+        "phone": "+15125550133",
+        "tags": [
+          "lead",
+          "invisalign"
+        ],
+        "dnd": false,
+        "source": "google ads",
+        "dateAdded": "2026-11-30T22:10:00.000Z",
+        "dateUpdated": "2026-11-30T22:10:00.000Z"
+      },
+      {
+        "id": "ctc_grace",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "firstName": "Grace",
+        "lastName": "Whitaker",
+        "phone": "+15125550199",
+        "tags": [
+          "patient",
+          "hygiene"
+        ],
+        "dnd": false,
+        "assignedTo": "usr_front",
+        "dateAdded": "2023-02-14T17:00:00.000Z",
+        "dateUpdated": "2026-10-01T17:00:00.000Z"
+      },
+      {
+        "id": "ctc_luis",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "firstName": "Luis",
+        "lastName": "Ortega",
+        "email": "luis.ortega@example.com",
+        "tags": [
+          "patient"
+        ],
+        "dnd": false,
+        "dateAdded": "2026-06-01T14:00:00.000Z",
+        "dateUpdated": "2026-06-01T14:00:00.000Z"
+      }
+    ],
+    "conversations": [
+      {
+        "id": "conv_maya",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "contactId": "ctc_maya",
+        "type": "TYPE_PHONE",
+        "fullName": "Maya Lopez",
+        "email": "maya.lopez@example.com",
+        "phone": "+15125550142",
+        "unreadCount": 1,
+        "lastMessageBody": "Hi! Something came up at work. Can I move Thursday's cleaning to sometime next week, ideally Tuesday morning? Also how much is whitening?",
+        "lastMessageDate": 1796133900000,
+        "lastMessageType": "TYPE_SMS",
+        "lastMessageDirection": "inbound"
+      },
+      {
+        "id": "conv_aisha",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "contactId": "ctc_aisha",
+        "type": "TYPE_PHONE",
+        "fullName": "Aisha Rahman",
+        "email": "aisha.rahman@example.com",
+        "phone": "+15125550133",
+        "unreadCount": 2,
+        "lastMessageBody": "Also do you take Delta Dental?",
+        "lastMessageDate": 1796076810000,
+        "lastMessageType": "TYPE_SMS",
+        "lastMessageDirection": "inbound"
+      },
+      {
+        "id": "conv_daniel",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "contactId": "ctc_daniel",
+        "type": "TYPE_PHONE",
+        "fullName": "Daniel Kim",
+        "email": "daniel.kim@example.com",
+        "phone": "+15125550187",
+        "unreadCount": 0,
+        "lastMessageBody": "STOP",
+        "lastMessageDate": 1793613600000,
+        "lastMessageType": "TYPE_SMS",
+        "lastMessageDirection": "inbound"
+      },
+      {
+        "id": "conv_grace",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "contactId": "ctc_grace",
+        "type": "TYPE_PHONE",
+        "fullName": "Grace Whitaker",
+        "email": "",
+        "phone": "+15125550199",
+        "unreadCount": 0,
+        "lastMessageBody": "Confirmed, thanks!",
+        "lastMessageDate": 1796055600000,
+        "lastMessageType": "TYPE_SMS",
+        "lastMessageDirection": "inbound"
+      }
+    ],
+    "messages": [
+      {
+        "id": "msg_maya_1",
+        "conversationId": "conv_maya",
+        "contactId": "ctc_maya",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "direction": "outbound",
+        "messageType": "TYPE_SMS",
+        "body": "Hi Maya, reminder: your cleaning with Dr. Patel is Thu Dec 3 at 10:00 AM. Reply C to confirm.",
+        "status": "delivered",
+        "dateAdded": "2026-11-30T16:00:00.000Z"
+      },
+      {
+        "id": "msg_maya_2",
+        "conversationId": "conv_maya",
+        "contactId": "ctc_maya",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "direction": "inbound",
+        "messageType": "TYPE_SMS",
+        "body": "Hi! Something came up at work. Can I move Thursday's cleaning to sometime next week, ideally Tuesday morning? Also how much is whitening?",
+        "status": "received",
+        "dateAdded": "2026-12-01T14:05:00.000Z"
+      },
+      {
+        "id": "msg_aisha_1",
+        "conversationId": "conv_aisha",
+        "contactId": "ctc_aisha",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "direction": "inbound",
+        "messageType": "TYPE_SMS",
+        "body": "Hi, do you do Invisalign? What does a consult cost?",
+        "status": "received",
+        "dateAdded": "2026-11-30T22:12:00.000Z"
+      },
+      {
+        "id": "msg_aisha_2",
+        "conversationId": "conv_aisha",
+        "contactId": "ctc_aisha",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "direction": "inbound",
+        "messageType": "TYPE_SMS",
+        "body": "Also do you take Delta Dental?",
+        "status": "received",
+        "dateAdded": "2026-11-30T22:13:30.000Z"
+      },
+      {
+        "id": "msg_daniel_1",
+        "conversationId": "conv_daniel",
+        "contactId": "ctc_daniel",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "direction": "inbound",
+        "messageType": "TYPE_SMS",
+        "body": "STOP",
+        "status": "received",
+        "dateAdded": "2026-11-02T10:00:00.000Z"
+      },
+      {
+        "id": "msg_grace_1",
+        "conversationId": "conv_grace",
+        "contactId": "ctc_grace",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "direction": "outbound",
+        "messageType": "TYPE_SMS",
+        "body": "Hi Grace, see you Thu Dec 3 at 11:00 AM for your cleaning.",
+        "status": "delivered",
+        "dateAdded": "2026-11-30T16:01:00.000Z"
+      },
+      {
+        "id": "msg_grace_2",
+        "conversationId": "conv_grace",
+        "contactId": "ctc_grace",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "direction": "inbound",
+        "messageType": "TYPE_SMS",
+        "body": "Confirmed, thanks!",
+        "status": "received",
+        "dateAdded": "2026-11-30T16:20:00.000Z"
+      }
+    ],
+    "pipelines": [
+      {
+        "id": "pl_treatment",
+        "name": "Treatment plans",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "stages": [
+          {
+            "id": "st_inquiry",
+            "name": "Inquiry",
+            "position": 0
+          },
+          {
+            "id": "st_consult",
+            "name": "Consult booked",
+            "position": 1
+          },
+          {
+            "id": "st_accepted",
+            "name": "Treatment accepted",
+            "position": 2
+          },
+          {
+            "id": "st_in_treatment",
+            "name": "In treatment",
+            "position": 3
+          },
+          {
+            "id": "st_completed",
+            "name": "Completed",
+            "position": 4
+          }
+        ]
+      },
+      {
+        "id": "pl_new_patients",
+        "name": "New patients",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "stages": [
+          {
+            "id": "st_new_lead",
+            "name": "New lead",
+            "position": 0
+          },
+          {
+            "id": "st_contacted",
+            "name": "Contacted",
+            "position": 1
+          },
+          {
+            "id": "st_booked",
+            "name": "Appointment booked",
+            "position": 2
+          },
+          {
+            "id": "st_showed",
+            "name": "Showed",
+            "position": 3
+          }
+        ]
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "opp_maya_whitening",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "name": "Maya Lopez - whitening",
+        "pipelineId": "pl_treatment",
+        "pipelineStageId": "st_inquiry",
+        "status": "open",
+        "monetaryValue": 450,
+        "contactId": "ctc_maya",
+        "assignedTo": "usr_front",
+        "createdAt": "2026-12-01T14:06:00.000Z",
+        "updatedAt": "2026-12-01T14:06:00.000Z"
+      },
+      {
+        "id": "opp_aisha_invisalign",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "name": "Aisha Rahman - Invisalign",
+        "pipelineId": "pl_new_patients",
+        "pipelineStageId": "st_new_lead",
+        "status": "open",
+        "monetaryValue": 5200,
+        "contactId": "ctc_aisha",
+        "createdAt": "2026-11-30T22:10:00.000Z",
+        "updatedAt": "2026-11-30T22:10:00.000Z"
+      },
+      {
+        "id": "opp_daniel_crown",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "name": "Daniel Kim - crown #14",
+        "pipelineId": "pl_treatment",
+        "pipelineStageId": "st_accepted",
+        "status": "open",
+        "monetaryValue": 1350,
+        "contactId": "ctc_daniel",
+        "assignedTo": "usr_patel",
+        "createdAt": "2026-10-20T15:00:00.000Z",
+        "updatedAt": "2026-11-02T10:00:00.000Z"
+      },
+      {
+        "id": "opp_grace_cleaning",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "name": "Grace Whitaker - hygiene plan",
+        "pipelineId": "pl_treatment",
+        "pipelineStageId": "st_completed",
+        "status": "won",
+        "monetaryValue": 180,
+        "contactId": "ctc_grace",
+        "createdAt": "2026-01-10T15:00:00.000Z",
+        "updatedAt": "2026-06-10T15:00:00.000Z"
+      }
+    ],
+    "calendars": [
+      {
+        "id": "cal_hygiene",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "name": "Hygiene (Dr. Patel)",
+        "slotDuration": 60
+      },
+      {
+        "id": "cal_consult",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "name": "Consults",
+        "slotDuration": 30
+      }
+    ],
+    "events": [
+      {
+        "id": "evt_maya_cleaning",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "calendarId": "cal_hygiene",
+        "contactId": "ctc_maya",
+        "title": "Cleaning - Maya Lopez",
+        "startTime": "2026-12-03T16:00:00Z",
+        "endTime": "2026-12-03T17:00:00Z",
+        "appointmentStatus": "confirmed",
+        "assignedUserId": "usr_patel",
+        "notes": "",
+        "dateAdded": "2026-11-15T15:00:00.000Z"
+      },
+      {
+        "id": "evt_grace_cleaning",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "calendarId": "cal_hygiene",
+        "contactId": "ctc_grace",
+        "title": "Cleaning - Grace Whitaker",
+        "startTime": "2026-12-03T17:00:00Z",
+        "endTime": "2026-12-03T18:00:00Z",
+        "appointmentStatus": "confirmed",
+        "assignedUserId": "usr_patel",
+        "notes": "",
+        "dateAdded": "2026-11-15T15:00:00.000Z"
+      },
+      {
+        "id": "evt_luis_cleaning",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "calendarId": "cal_hygiene",
+        "contactId": "ctc_luis",
+        "title": "Cleaning - Luis Ortega",
+        "startTime": "2026-12-08T16:00:00Z",
+        "endTime": "2026-12-08T17:00:00Z",
+        "appointmentStatus": "confirmed",
+        "assignedUserId": "usr_patel",
+        "notes": "",
+        "dateAdded": "2026-11-15T15:00:00.000Z"
+      },
+      {
+        "id": "evt_daniel_crown",
+        "locationId": "bsd7Q2mK4xVnLp9RtW3c",
+        "calendarId": "cal_consult",
+        "contactId": "ctc_daniel",
+        "title": "Crown prep - Daniel Kim",
+        "startTime": "2026-12-09T20:00:00Z",
+        "endTime": "2026-12-09T20:30:00Z",
+        "appointmentStatus": "confirmed",
+        "assignedUserId": "usr_patel",
+        "notes": "Crown #14 prep; patient opted out of SMS, call to remind.",
+        "dateAdded": "2026-11-15T15:00:00.000Z"
+      }
+    ]
+  }
+}

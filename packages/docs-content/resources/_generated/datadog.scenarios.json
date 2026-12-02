@@ -1,0 +1,25 @@
+{
+  "integration": "datadog",
+  "scenarios": [
+    {
+      "id": "datadog.acme-checkout-incident.v1",
+      "counts": {
+        "downtimes": 0,
+        "events": 5,
+        "incidents": 1,
+        "logs": 22,
+        "monitors": 5
+      }
+    },
+    {
+      "id": "datadog.minimal.v1",
+      "counts": {
+        "downtimes": 0,
+        "events": 0,
+        "incidents": 0,
+        "logs": 0,
+        "monitors": 0
+      }
+    }
+  ]
+}

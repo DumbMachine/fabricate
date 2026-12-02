@@ -1,0 +1,21 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "highlevel.minimal.v1",
+  "$resource": "highlevel",
+  "$resourceVersion": "2021-07-28",
+  "state": {
+    "location": {
+      "id": "bsd7Q2mK4xVnLp9RtW3c",
+      "name": "BrightSmile Dental - Austin",
+      "timezone": "America/Chicago"
+    },
+    "contacts": [],
+    "conversations": [],
+    "messages": [],
+    "pipelines": [],
+    "opportunities": [],
+    "calendars": [],
+    "events": []
+  }
+}
