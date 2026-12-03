@@ -45,6 +45,25 @@ type fixtureState struct {
 	Products    []fixtureProduct     `json:"products"`
 	Events      []fixtureEvent       `json:"events"`
 	Idempotency []fixtureIdempotency `json:"idempotency_keys"`
+	// Objects are payment intents, charges, disputes and files as their
+	// Stripe documents. A file's bytes are base64 in content.
+	Objects []fixtureObject `json:"objects,omitempty"`
+}
+
+type fixtureObject struct {
+	ID      string          `json:"id"`
+	Kind    string          `json:"kind"`
+	Seq     int64           `json:"seq"`
+	Created int64           `json:"created"`
+	Doc     json.RawMessage `json:"doc"`
+	Content []byte          `json:"content,omitempty"`
+}
+
+var objectIDPatterns = map[string]*regexp.Regexp{
+	objectPaymentIntent: regexp.MustCompile(`^pi_[A-Za-z0-9]{24}$`),
+	objectCharge:        regexp.MustCompile(`^ch_[A-Za-z0-9]{24}$`),
+	objectDispute:       regexp.MustCompile(`^dp_[A-Za-z0-9]{24}$`),
+	objectFile:          regexp.MustCompile(`^file_[A-Za-z0-9]{24}$`),
 }
 
 type fixtureCustomer struct {
@@ -149,6 +168,26 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 		seqs["products"][row.Seq] = struct{}{}
 		products[row.ID] = row
 	}
+	objects := map[string]string{}
+	seqs["objects"] = map[int64]struct{}{}
+	for i, row := range state.Objects {
+		pattern, ok := objectIDPatterns[row.Kind]
+		if !ok || !pattern.MatchString(row.ID) {
+			return fmt.Errorf("stripe scenario: objects[%d] is not a payment_intent, charge, dispute or file id: %s %q", i, row.Kind, row.ID)
+		}
+		if _, dup := objects[row.ID]; dup {
+			return fmt.Errorf("stripe scenario: duplicate object id %q", row.ID)
+		}
+		if _, dup := seqs["objects"][row.Seq]; dup {
+			return fmt.Errorf("stripe scenario: duplicate object seq %d", row.Seq)
+		}
+		seqs["objects"][row.Seq] = struct{}{}
+		var doc map[string]any
+		if err := json.Unmarshal(row.Doc, &doc); err != nil || doc["id"] != row.ID || doc["object"] != row.Kind {
+			return fmt.Errorf("stripe scenario: objects[%d] doc is not the %s %s", i, row.Kind, row.ID)
+		}
+		objects[row.ID] = row.Kind
+	}
 	seenEvents := map[string]struct{}{}
 	for i, row := range state.Events {
 		if _, ok := seenEvents[row.ID]; ok {
@@ -194,6 +233,12 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 			}
 			if _, ok := products[id]; !ok {
 				return fmt.Errorf("stripe scenario: events[%d] product %s is not in state", i, id)
+			}
+		case "payment_intent.created", "payment_intent.succeeded", "charge.succeeded",
+			"charge.dispute.created", "charge.dispute.updated", "charge.dispute.closed",
+			"charge.dispute.funds_withdrawn", "charge.dispute.funds_reinstated":
+			if objects[id] != kind {
+				return fmt.Errorf("stripe scenario: events[%d] %s %s is not in objects", i, kind, id)
 			}
 		default:
 			return fmt.Errorf("stripe scenario: events[%d] unsupported type %q", i, row.Type)
@@ -247,7 +292,7 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 		return fmt.Errorf("stripe scenario: begin load: %w", err)
 	}
 	defer tx.Rollback()
-	for _, table := range []string{"idempotency_keys", "events", "products", "customers"} {
+	for _, table := range []string{"objects", "idempotency_keys", "events", "products", "customers"} {
 		if _, err := tx.ExecContext(ctx, "DELETE FROM "+table); err != nil {
 			return fmt.Errorf("stripe scenario: clear %s: %w", table, err)
 		}
@@ -264,6 +309,17 @@ func (codec scenarioCodec) Load(ctx context.Context, db *sql.DB, doc scenario.Do
 	}
 	for _, row := range state.Events {
 		if err := insertEvent(ctx, tx, eventFromFixture(row)); err != nil {
+			return err
+		}
+	}
+	for _, row := range state.Objects {
+		var doc map[string]any
+		decoder := json.NewDecoder(bytes.NewReader(row.Doc))
+		decoder.UseNumber()
+		if err := decoder.Decode(&doc); err != nil {
+			return fmt.Errorf("stripe scenario: object %s: %w", row.ID, err)
+		}
+		if err := insertObject(ctx, tx, objectRow{ID: row.ID, Kind: row.Kind, Seq: row.Seq, Created: row.Created, Doc: doc, Content: row.Content}); err != nil {
 			return err
 		}
 	}
@@ -295,6 +351,10 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 	if err != nil {
 		return scenario.Document{}, err
 	}
+	objects, err := listObjects(ctx, db, "", "id")
+	if err != nil {
+		return scenario.Document{}, err
+	}
 	state := fixtureState{
 		Customers:   make([]fixtureCustomer, 0, len(customers)),
 		Products:    make([]fixtureProduct, 0, len(products)),
@@ -312,6 +372,13 @@ func (scenarioCodec) Dump(ctx context.Context, db *sql.DB, metadata scenario.Met
 	}
 	for _, row := range keys {
 		state.Idempotency = append(state.Idempotency, fixtureIdempotency{Key: row.Key, Fingerprint: row.Fingerprint, Status: row.Status, Body: row.Body})
+	}
+	for _, row := range objects {
+		doc, err := json.Marshal(row.Doc)
+		if err != nil {
+			return scenario.Document{}, err
+		}
+		state.Objects = append(state.Objects, fixtureObject{ID: row.ID, Kind: row.Kind, Seq: row.Seq, Created: row.Created, Doc: doc, Content: row.Content})
 	}
 	raw, err := json.Marshal(state)
 	if err != nil {

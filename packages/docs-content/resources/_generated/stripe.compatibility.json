@@ -13,7 +13,8 @@
       "operations": {
         "read": "passed",
         "write": "passed",
-        "persistence": "passed"
+        "persistence": "passed",
+        "disputes": "passed"
       },
       "status": "passed"
     },
@@ -23,7 +24,8 @@
       "operations": {
         "read": "passed",
         "write": "passed",
-        "persistence": "passed"
+        "persistence": "passed",
+        "disputes": "passed"
       },
       "status": "passed"
     }
@@ -31,10 +33,11 @@
   "operationLabels": {
     "persistence": "Read the customer back",
     "read": "List customers and events",
-    "write": "Create a customer"
+    "write": "Create a customer",
+    "disputes": "Dispute a test charge and submit evidence"
   },
-  "testedAt": "2026-11-08T12:00:59.062Z",
-  "testedCommit": "d3ddaa9b1384c978b5c38551f7f847c4ebe59952",
+  "testedAt": "2026-12-03T20:24:57.114Z",
+  "testedCommit": "1f361e049d05894f6a4ac8bbe362a7b72ac7f8ac",
   "verification": {
     "client": "stripe@23.1.0",
     "kind": "official-sdk",

@@ -166,7 +166,7 @@ func TestCompiledOpenAPIContractIsValid(t *testing.T) {
 			seen[operation.OperationID] = method + " " + path
 		}
 	}
-	if len(seen) != 11 {
+	if len(seen) != 21 {
 		t.Fatalf("operations = %d %v", len(seen), seen)
 	}
 	desc := resource.Descriptor()
@@ -176,7 +176,7 @@ func TestCompiledOpenAPIContractIsValid(t *testing.T) {
 	if desc.OpenAPIDigest != scenario.Digest(resource.Contract().OpenAPIJSON) {
 		t.Fatal("descriptor digest does not match the contract")
 	}
-	if len(desc.ProviderHosts) != 1 || desc.ProviderHosts[0] != "api.stripe.com" {
+	if len(desc.ProviderHosts) != 2 || desc.ProviderHosts[0] != "api.stripe.com" || desc.ProviderHosts[1] != "files.stripe.com" {
 		t.Fatalf("hosts = %v", desc.ProviderHosts)
 	}
 }

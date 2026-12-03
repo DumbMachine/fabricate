@@ -49,3 +49,14 @@ CREATE TABLE idempotency_keys (
   status INTEGER NOT NULL,
   body TEXT NOT NULL
 );
+
+-- Payment intents, charges, disputes and files, each as its Stripe JSON
+-- document. content holds an uploaded file's bytes.
+CREATE TABLE objects (
+  id TEXT PRIMARY KEY,
+  kind TEXT NOT NULL,
+  seq INTEGER NOT NULL UNIQUE,
+  created INTEGER NOT NULL,
+  doc TEXT NOT NULL,
+  content BLOB
+);

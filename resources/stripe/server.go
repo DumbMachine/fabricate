@@ -79,7 +79,7 @@ func (s *server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx := context.WithValue(r.Context(), keyRequestID, requestID)
 	r = r.WithContext(ctx)
-	if r.Method == http.MethodPost {
+	if r.Method == http.MethodPost && !isMultipartUpload(r) {
 		if !formContentType(r) {
 			writeStripe(w, http.StatusBadRequest, invalidRequest("Invalid request (check your POST parameters): unable to parse request body", ""))
 			return

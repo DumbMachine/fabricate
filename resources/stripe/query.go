@@ -24,6 +24,9 @@ const (
 	kindEvents listKind = iota
 	kindCustomers
 	kindProducts
+	// kindObjects lists charges and disputes: their own filters are read
+	// by the handler before the common list parameters.
+	kindObjects
 )
 
 type listQuery struct {

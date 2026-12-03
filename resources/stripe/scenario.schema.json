@@ -4,81 +4,341 @@
   "title": "Fabricate Stripe scenario state v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["customers", "products", "events", "idempotency_keys"],
+  "required": [
+    "customers",
+    "products",
+    "events",
+    "idempotency_keys"
+  ],
   "properties": {
-    "customers": {"type": "array", "items": {"$ref": "#/$defs/customer"}},
-    "products": {"type": "array", "items": {"$ref": "#/$defs/product"}},
-    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
-    "idempotency_keys": {"type": "array", "items": {"$ref": "#/$defs/idempotency"}}
+    "customers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/customer"
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/product"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "idempotency_keys": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/idempotency"
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object"
+      }
+    }
   },
   "$defs": {
-    "metadata": {"type": "object", "additionalProperties": {"type": "string"}},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
     "customer": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "seq", "created", "email", "name", "description", "metadata", "invoice_prefix", "deleted", "balance", "currency", "delinquent", "tax_exempt", "preferred_locales"],
+      "required": [
+        "id",
+        "seq",
+        "created",
+        "email",
+        "name",
+        "description",
+        "metadata",
+        "invoice_prefix",
+        "deleted",
+        "balance",
+        "currency",
+        "delinquent",
+        "tax_exempt",
+        "preferred_locales"
+      ],
       "properties": {
-        "id": {"type": "string", "pattern": "^cus_[A-Za-z0-9]{14}$"},
-        "seq": {"type": "integer", "minimum": 1},
-        "created": {"type": "integer", "minimum": 0},
-        "email": {"type": ["string", "null"]},
-        "name": {"type": ["string", "null"]},
-        "description": {"type": ["string", "null"]},
-        "metadata": {"$ref": "#/$defs/metadata"},
-        "invoice_prefix": {"type": "string", "pattern": "^[A-Z0-9]{1,12}$"},
-        "deleted": {"type": "boolean"},
-        "balance": {"type": "integer"},
-        "currency": {"type": ["string", "null"]},
-        "delinquent": {"type": "boolean"},
-        "tax_exempt": {"enum": ["none", "exempt", "reverse"]},
-        "preferred_locales": {"type": "array", "items": {"type": "string"}}
+        "id": {
+          "type": "string",
+          "pattern": "^cus_[A-Za-z0-9]{14}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "created": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "invoice_prefix": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{1,12}$"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "balance": {
+          "type": "integer"
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "delinquent": {
+          "type": "boolean"
+        },
+        "tax_exempt": {
+          "enum": [
+            "none",
+            "exempt",
+            "reverse"
+          ]
+        },
+        "preferred_locales": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "product": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "seq", "active", "created", "updated", "name", "description", "metadata", "url", "images", "marketing_features"],
+      "required": [
+        "id",
+        "seq",
+        "active",
+        "created",
+        "updated",
+        "name",
+        "description",
+        "metadata",
+        "url",
+        "images",
+        "marketing_features"
+      ],
       "properties": {
-        "id": {"type": "string", "pattern": "^prod_[A-Za-z0-9]{14}$"},
-        "seq": {"type": "integer", "minimum": 1},
-        "active": {"type": "boolean"},
-        "created": {"type": "integer", "minimum": 0},
-        "updated": {"type": "integer", "minimum": 0},
-        "name": {"type": "string", "minLength": 1},
-        "description": {"type": ["string", "null"]},
-        "metadata": {"$ref": "#/$defs/metadata"},
-        "url": {"type": ["string", "null"]},
-        "images": {"type": "array", "items": {"type": "string"}},
-        "marketing_features": {"type": "array", "items": {"type": "string"}}
+        "id": {
+          "type": "string",
+          "pattern": "^prod_[A-Za-z0-9]{14}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "created": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "updated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "marketing_features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "event": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "seq", "type", "created", "api_version", "request_id", "idempotency_key", "delivery_success", "pending_webhooks", "data_object", "previous_attributes"],
+      "required": [
+        "id",
+        "seq",
+        "type",
+        "created",
+        "api_version",
+        "request_id",
+        "idempotency_key",
+        "delivery_success",
+        "pending_webhooks",
+        "data_object",
+        "previous_attributes"
+      ],
       "properties": {
-        "id": {"type": "string", "pattern": "^evt_[A-Za-z0-9]{24}$"},
-        "seq": {"type": "integer", "minimum": 1},
-        "type": {"type": "string", "minLength": 1},
-        "created": {"type": "integer", "minimum": 0},
-        "api_version": {"type": "string", "minLength": 1},
-        "request_id": {"type": ["string", "null"]},
-        "idempotency_key": {"type": ["string", "null"]},
-        "delivery_success": {"type": "boolean"},
-        "pending_webhooks": {"type": "integer", "minimum": 0},
-        "data_object": {"type": "object"},
-        "previous_attributes": {"type": ["object", "null"]}
+        "id": {
+          "type": "string",
+          "pattern": "^evt_[A-Za-z0-9]{24}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "api_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "delivery_success": {
+          "type": "boolean"
+        },
+        "pending_webhooks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "data_object": {
+          "type": "object"
+        },
+        "previous_attributes": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
       }
     },
     "idempotency": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["key", "fingerprint", "status", "body"],
+      "required": [
+        "key",
+        "fingerprint",
+        "status",
+        "body"
+      ],
       "properties": {
-        "key": {"type": "string", "minLength": 1, "maxLength": 255},
-        "fingerprint": {"type": "string", "minLength": 1},
-        "status": {"type": "integer", "minimum": 100, "maximum": 599},
-        "body": {"type": "string"}
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599
+        },
+        "body": {
+          "type": "string"
+        }
+      }
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "seq",
+        "created",
+        "doc"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(pi|ch|dp|file)_[A-Za-z0-9]{24}$"
+        },
+        "kind": {
+          "enum": [
+            "payment_intent",
+            "charge",
+            "dispute",
+            "file"
+          ]
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "created": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "doc": {
+          "type": "object"
+        },
+        "content": {
+          "type": "string",
+          "contentEncoding": "base64"
+        }
       }
     }
   }

@@ -136,10 +136,34 @@ const again = await stripe.customers.retrieve(created.id);
 assert.equal(again.email, "sdk@acme.example");
 assert.equal(again.name, "SDK Check");
 
+// A test card that disputes its charge, then evidence with a file
+// (uploaded on files.stripe.com in proxy mode, as the SDK sends it).
+const intent = await stripe.paymentIntents.create({
+  amount: 4900, currency: "usd", payment_method: "pm_card_createDispute", confirm: true,
+});
+assert.equal(intent.status, "succeeded");
+const disputes = await stripe.disputes.list({payment_intent: intent.id});
+assert.equal(disputes.data.length, 1);
+const dispute = disputes.data[0];
+assert.equal(dispute.reason, "fraudulent");
+assert.equal(dispute.status, "needs_response");
+const evidence = {access_activity_log: "14 logins after the charge", uncategorized_text: "winning_evidence"};
+if (mode === "proxy") {
+  const file = await stripe.files.create({
+    purpose: "dispute_evidence",
+    file: {data: Buffer.from("%PDF-1.7 activity"), name: "activity.pdf", type: "application/pdf"},
+  });
+  assert.equal(file.purpose, "dispute_evidence");
+  evidence.service_documentation = file.id;
+}
+const submitted = await stripe.disputes.update(dispute.id, {evidence, submit: true});
+assert.equal(submitted.status, "won");
+assert.equal(submitted.evidence.access_activity_log, "14 logins after the charge");
+
 const modeReport = {
   messagesAfter: before.data.length + 1,
   messagesBefore: before.data.length,
-  operations: {read: "passed", write: "passed", persistence: "passed"},
+  operations: {read: "passed", write: "passed", persistence: "passed", disputes: "passed"},
   status: "passed",
 };
 const reportPath = process.env.FAB_COMPATIBILITY_REPORT;
@@ -153,6 +177,7 @@ if (reportPath) {
       persistence: "Read the customer back",
       read: "List customers and events",
       write: "Create a customer",
+      disputes: "Dispute a test charge and submit evidence",
     },
     testedAt: new Date().toISOString(),
     testedCommit: process.env.FAB_COMPATIBILITY_COMMIT ?? "unknown",

@@ -13,6 +13,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"mime/multipart"
 	"net/http"
 	"net/url"
 	"path"
@@ -20,6 +21,7 @@ import (
 
 	"github.com/getkin/kin-openapi/openapi3"
 	"github.com/oapi-codegen/runtime"
+	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
 // Defines values for APIErrorType.
@@ -274,6 +276,14 @@ type DeletedCustomerDeleted bool
 // DeletedCustomerObject defines model for DeletedCustomer.Object.
 type DeletedCustomerObject string
 
+// DisputeWrite defines model for DisputeWrite.
+type DisputeWrite struct {
+	Evidence             *map[string]string     `json:"evidence,omitempty"`
+	Metadata             *Metadata              `json:"metadata,omitempty"`
+	Submit               *string                `json:"submit,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
 // Error defines model for Error.
 type Error struct {
 	Error APIError `json:"error"`
@@ -321,8 +331,27 @@ type EventRequest struct {
 	IdempotencyKey *string `json:"idempotency_key"`
 }
 
+// FileWrite defines model for FileWrite.
+type FileWrite struct {
+	File    openapi_types.File `json:"file"`
+	Purpose string             `json:"purpose"`
+}
+
 // Metadata defines model for Metadata.
 type Metadata map[string]string
+
+// PaymentIntentWrite defines model for PaymentIntentWrite.
+type PaymentIntentWrite struct {
+	Amount               string                 `json:"amount"`
+	Confirm              *string                `json:"confirm,omitempty"`
+	Currency             string                 `json:"currency"`
+	Customer             *string                `json:"customer,omitempty"`
+	Description          *string                `json:"description,omitempty"`
+	Metadata             *Metadata              `json:"metadata,omitempty"`
+	PaymentMethod        *string                `json:"payment_method,omitempty"`
+	ReceiptEmail         *string                `json:"receipt_email,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
 
 // Product defines model for Product.
 type Product struct {
@@ -368,8 +397,17 @@ type ProductWrite struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
+// StripeObject A Stripe object or list, encoded by the server from its stored document.
+type StripeObject = json.RawMessage
+
 // Active defines model for Active.
 type Active = bool
+
+// ChargeFilter defines model for ChargeFilter.
+type ChargeFilter = string
+
+// ChargeId defines model for ChargeId.
+type ChargeId = string
 
 // Created defines model for Created.
 type Created = int64
@@ -386,11 +424,17 @@ type CreatedLt = int64
 // CreatedLte defines model for CreatedLte.
 type CreatedLte = int64
 
+// CustomerFilter defines model for CustomerFilter.
+type CustomerFilter = string
+
 // CustomerId defines model for CustomerId.
 type CustomerId = string
 
 // DeliverySuccess defines model for DeliverySuccess.
 type DeliverySuccess = bool
+
+// DisputeId defines model for DisputeId.
+type DisputeId = string
 
 // Email defines model for Email.
 type Email = string
@@ -407,14 +451,48 @@ type EventType = string
 // EventTypes defines model for EventTypes.
 type EventTypes = []string
 
+// FileId defines model for FileId.
+type FileId = string
+
+// IntentId defines model for IntentId.
+type IntentId = string
+
 // Limit defines model for Limit.
 type Limit = int64
+
+// PaymentIntentFilter defines model for PaymentIntentFilter.
+type PaymentIntentFilter = string
 
 // ProductId defines model for ProductId.
 type ProductId = string
 
 // StartingAfter defines model for StartingAfter.
 type StartingAfter = string
+
+// GetChargesParams defines parameters for GetCharges.
+type GetChargesParams struct {
+	// Created Exact created unix timestamp. Mutually exclusive with created[gt|gte|lt|lte].
+	Created    *Created    `form:"created,omitempty" json:"created,omitempty"`
+	CreatedGt  *CreatedGt  `form:"created[gt],omitempty" json:"created[gt],omitempty"`
+	CreatedGte *CreatedGte `form:"created[gte],omitempty" json:"created[gte],omitempty"`
+	CreatedLt  *CreatedLt  `form:"created[lt],omitempty" json:"created[lt],omitempty"`
+	CreatedLte *CreatedLte `form:"created[lte],omitempty" json:"created[lte],omitempty"`
+
+	// Customer Only charges for this customer.
+	Customer *CustomerFilter `form:"customer,omitempty" json:"customer,omitempty"`
+
+	// EndingBefore Cursor. Returns objects before this id in list order (newer).
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// Limit Page size. Default 10. Must be from 1 to 100.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// PaymentIntent Only objects of this PaymentIntent.
+	PaymentIntent *PaymentIntentFilter `form:"payment_intent,omitempty" json:"payment_intent,omitempty"`
+
+	// StartingAfter Cursor. Returns objects after this id in list order (older).
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+}
 
 // GetCustomersParams defines parameters for GetCustomers.
 type GetCustomersParams struct {
@@ -433,6 +511,31 @@ type GetCustomersParams struct {
 
 	// Limit Page size. Default 10. Must be from 1 to 100.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// StartingAfter Cursor. Returns objects after this id in list order (older).
+	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
+}
+
+// GetDisputesParams defines parameters for GetDisputes.
+type GetDisputesParams struct {
+	// Charge Only disputes of this charge.
+	Charge *ChargeFilter `form:"charge,omitempty" json:"charge,omitempty"`
+
+	// Created Exact created unix timestamp. Mutually exclusive with created[gt|gte|lt|lte].
+	Created    *Created    `form:"created,omitempty" json:"created,omitempty"`
+	CreatedGt  *CreatedGt  `form:"created[gt],omitempty" json:"created[gt],omitempty"`
+	CreatedGte *CreatedGte `form:"created[gte],omitempty" json:"created[gte],omitempty"`
+	CreatedLt  *CreatedLt  `form:"created[lt],omitempty" json:"created[lt],omitempty"`
+	CreatedLte *CreatedLte `form:"created[lte],omitempty" json:"created[lte],omitempty"`
+
+	// EndingBefore Cursor. Returns objects before this id in list order (newer).
+	EndingBefore *EndingBefore `form:"ending_before,omitempty" json:"ending_before,omitempty"`
+
+	// Limit Page size. Default 10. Must be from 1 to 100.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// PaymentIntent Only objects of this PaymentIntent.
+	PaymentIntent *PaymentIntentFilter `form:"payment_intent,omitempty" json:"payment_intent,omitempty"`
 
 	// StartingAfter Cursor. Returns objects after this id in list order (older).
 	StartingAfter *StartingAfter `form:"starting_after,omitempty" json:"starting_after,omitempty"`
@@ -492,6 +595,15 @@ type PostCustomersFormdataRequestBody = CustomerWrite
 
 // PostCustomersCustomerFormdataRequestBody defines body for PostCustomersCustomer for application/x-www-form-urlencoded ContentType.
 type PostCustomersCustomerFormdataRequestBody = CustomerWrite
+
+// PostDisputesDisputeFormdataRequestBody defines body for PostDisputesDispute for application/x-www-form-urlencoded ContentType.
+type PostDisputesDisputeFormdataRequestBody = DisputeWrite
+
+// PostFilesMultipartRequestBody defines body for PostFiles for multipart/form-data ContentType.
+type PostFilesMultipartRequestBody = FileWrite
+
+// PostPaymentIntentsFormdataRequestBody defines body for PostPaymentIntents for application/x-www-form-urlencoded ContentType.
+type PostPaymentIntentsFormdataRequestBody = PaymentIntentWrite
 
 // PostProductsFormdataRequestBody defines body for PostProducts for application/x-www-form-urlencoded ContentType.
 type PostProductsFormdataRequestBody = ProductWrite
@@ -600,6 +712,273 @@ func (a CustomerWrite) MarshalJSON() ([]byte, error) {
 		object["name"], err = json.Marshal(a.Name)
 		if err != nil {
 			return nil, fmt.Errorf("error marshaling 'name': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for DisputeWrite. Returns the specified
+// element and whether it was found
+func (a DisputeWrite) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for DisputeWrite
+func (a *DisputeWrite) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for DisputeWrite to handle AdditionalProperties
+func (a *DisputeWrite) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["evidence"]; found {
+		err = json.Unmarshal(raw, &a.Evidence)
+		if err != nil {
+			return fmt.Errorf("error reading 'evidence': %w", err)
+		}
+		delete(object, "evidence")
+	}
+
+	if raw, found := object["metadata"]; found {
+		err = json.Unmarshal(raw, &a.Metadata)
+		if err != nil {
+			return fmt.Errorf("error reading 'metadata': %w", err)
+		}
+		delete(object, "metadata")
+	}
+
+	if raw, found := object["submit"]; found {
+		err = json.Unmarshal(raw, &a.Submit)
+		if err != nil {
+			return fmt.Errorf("error reading 'submit': %w", err)
+		}
+		delete(object, "submit")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for DisputeWrite to handle AdditionalProperties
+func (a DisputeWrite) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.Evidence != nil {
+		object["evidence"], err = json.Marshal(a.Evidence)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'evidence': %w", err)
+		}
+	}
+
+	if a.Metadata != nil {
+		object["metadata"], err = json.Marshal(a.Metadata)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'metadata': %w", err)
+		}
+	}
+
+	if a.Submit != nil {
+		object["submit"], err = json.Marshal(a.Submit)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'submit': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for PaymentIntentWrite. Returns the specified
+// element and whether it was found
+func (a PaymentIntentWrite) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for PaymentIntentWrite
+func (a *PaymentIntentWrite) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for PaymentIntentWrite to handle AdditionalProperties
+func (a *PaymentIntentWrite) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["amount"]; found {
+		err = json.Unmarshal(raw, &a.Amount)
+		if err != nil {
+			return fmt.Errorf("error reading 'amount': %w", err)
+		}
+		delete(object, "amount")
+	}
+
+	if raw, found := object["confirm"]; found {
+		err = json.Unmarshal(raw, &a.Confirm)
+		if err != nil {
+			return fmt.Errorf("error reading 'confirm': %w", err)
+		}
+		delete(object, "confirm")
+	}
+
+	if raw, found := object["currency"]; found {
+		err = json.Unmarshal(raw, &a.Currency)
+		if err != nil {
+			return fmt.Errorf("error reading 'currency': %w", err)
+		}
+		delete(object, "currency")
+	}
+
+	if raw, found := object["customer"]; found {
+		err = json.Unmarshal(raw, &a.Customer)
+		if err != nil {
+			return fmt.Errorf("error reading 'customer': %w", err)
+		}
+		delete(object, "customer")
+	}
+
+	if raw, found := object["description"]; found {
+		err = json.Unmarshal(raw, &a.Description)
+		if err != nil {
+			return fmt.Errorf("error reading 'description': %w", err)
+		}
+		delete(object, "description")
+	}
+
+	if raw, found := object["metadata"]; found {
+		err = json.Unmarshal(raw, &a.Metadata)
+		if err != nil {
+			return fmt.Errorf("error reading 'metadata': %w", err)
+		}
+		delete(object, "metadata")
+	}
+
+	if raw, found := object["payment_method"]; found {
+		err = json.Unmarshal(raw, &a.PaymentMethod)
+		if err != nil {
+			return fmt.Errorf("error reading 'payment_method': %w", err)
+		}
+		delete(object, "payment_method")
+	}
+
+	if raw, found := object["receipt_email"]; found {
+		err = json.Unmarshal(raw, &a.ReceiptEmail)
+		if err != nil {
+			return fmt.Errorf("error reading 'receipt_email': %w", err)
+		}
+		delete(object, "receipt_email")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for PaymentIntentWrite to handle AdditionalProperties
+func (a PaymentIntentWrite) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["amount"], err = json.Marshal(a.Amount)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'amount': %w", err)
+	}
+
+	if a.Confirm != nil {
+		object["confirm"], err = json.Marshal(a.Confirm)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'confirm': %w", err)
+		}
+	}
+
+	object["currency"], err = json.Marshal(a.Currency)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'currency': %w", err)
+	}
+
+	if a.Customer != nil {
+		object["customer"], err = json.Marshal(a.Customer)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'customer': %w", err)
+		}
+	}
+
+	if a.Description != nil {
+		object["description"], err = json.Marshal(a.Description)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'description': %w", err)
+		}
+	}
+
+	if a.Metadata != nil {
+		object["metadata"], err = json.Marshal(a.Metadata)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'metadata': %w", err)
+		}
+	}
+
+	if a.PaymentMethod != nil {
+		object["payment_method"], err = json.Marshal(a.PaymentMethod)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'payment_method': %w", err)
+		}
+	}
+
+	if a.ReceiptEmail != nil {
+		object["receipt_email"], err = json.Marshal(a.ReceiptEmail)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'receipt_email': %w", err)
 		}
 	}
 
@@ -742,6 +1121,12 @@ func (a ProductWrite) MarshalJSON() ([]byte, error) {
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
+	// GetCharges List all charges
+	// (GET /v1/charges)
+	GetCharges(w http.ResponseWriter, r *http.Request, params GetChargesParams)
+	// GetChargesCharge Retrieve a charge
+	// (GET /v1/charges/{charge})
+	GetChargesCharge(w http.ResponseWriter, r *http.Request, charge ChargeId)
 	// GetCustomers List customers
 	// (GET /v1/customers)
 	GetCustomers(w http.ResponseWriter, r *http.Request, params GetCustomersParams)
@@ -757,12 +1142,36 @@ type ServerInterface interface {
 	// PostCustomersCustomer Update a customer
 	// (POST /v1/customers/{customer})
 	PostCustomersCustomer(w http.ResponseWriter, r *http.Request, customer CustomerId)
+	// GetDisputes List all disputes
+	// (GET /v1/disputes)
+	GetDisputes(w http.ResponseWriter, r *http.Request, params GetDisputesParams)
+	// GetDisputesDispute Retrieve a dispute
+	// (GET /v1/disputes/{dispute})
+	GetDisputesDispute(w http.ResponseWriter, r *http.Request, dispute DisputeId)
+	// PostDisputesDispute Update a dispute
+	// (POST /v1/disputes/{dispute})
+	PostDisputesDispute(w http.ResponseWriter, r *http.Request, dispute DisputeId)
+	// PostDisputesDisputeClose Close a dispute
+	// (POST /v1/disputes/{dispute}/close)
+	PostDisputesDisputeClose(w http.ResponseWriter, r *http.Request, dispute DisputeId)
 	// GetEvents List events
 	// (GET /v1/events)
 	GetEvents(w http.ResponseWriter, r *http.Request, params GetEventsParams)
 	// GetEventsId Retrieve an event
 	// (GET /v1/events/{id})
 	GetEventsId(w http.ResponseWriter, r *http.Request, id EventId)
+	// PostFiles Create a file
+	// (POST /v1/files)
+	PostFiles(w http.ResponseWriter, r *http.Request)
+	// GetFilesFile Retrieve a file
+	// (GET /v1/files/{file})
+	GetFilesFile(w http.ResponseWriter, r *http.Request, file FileId)
+	// PostPaymentIntents Create a PaymentIntent
+	// (POST /v1/payment_intents)
+	PostPaymentIntents(w http.ResponseWriter, r *http.Request)
+	// GetPaymentIntentsIntent Retrieve a PaymentIntent
+	// (GET /v1/payment_intents/{intent})
+	GetPaymentIntentsIntent(w http.ResponseWriter, r *http.Request, intent IntentId)
 	// GetProducts List products
 	// (GET /v1/products)
 	GetProducts(w http.ResponseWriter, r *http.Request, params GetProductsParams)
@@ -785,6 +1194,182 @@ type ServerInterfaceWrapper struct {
 }
 
 type MiddlewareFunc func(http.Handler) http.Handler
+
+// GetCharges operation middleware
+func (siw *ServerInterfaceWrapper) GetCharges(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetChargesParams
+
+	// ------------- Optional query parameter "created" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "created", r.URL.Query(), &params.Created, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "created"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "created", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "created[gt]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "created[gt]", r.URL.Query(), &params.CreatedGt, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "created[gt]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "created[gt]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "created[gte]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "created[gte]", r.URL.Query(), &params.CreatedGte, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "created[gte]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "created[gte]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "created[lt]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "created[lt]", r.URL.Query(), &params.CreatedLt, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "created[lt]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "created[lt]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "created[lte]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "created[lte]", r.URL.Query(), &params.CreatedLte, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "created[lte]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "created[lte]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "customer" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "customer", r.URL.Query(), &params.Customer, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "customer"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "customer", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "ending_before" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "ending_before", r.URL.Query(), &params.EndingBefore, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "ending_before"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ending_before", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "payment_intent" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "payment_intent", r.URL.Query(), &params.PaymentIntent, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "payment_intent"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "payment_intent", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "starting_after" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "starting_after", r.URL.Query(), &params.StartingAfter, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "starting_after"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "starting_after", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetCharges(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetChargesCharge operation middleware
+func (siw *ServerInterfaceWrapper) GetChargesCharge(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "charge" -------------
+	var charge ChargeId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "charge", r.PathValue("charge"), &charge, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "charge", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetChargesCharge(w, r, charge)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
 
 // GetCustomers operation middleware
 func (siw *ServerInterfaceWrapper) GetCustomers(w http.ResponseWriter, r *http.Request) {
@@ -1015,6 +1600,234 @@ func (siw *ServerInterfaceWrapper) PostCustomersCustomer(w http.ResponseWriter, 
 	handler.ServeHTTP(w, r)
 }
 
+// GetDisputes operation middleware
+func (siw *ServerInterfaceWrapper) GetDisputes(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetDisputesParams
+
+	// ------------- Optional query parameter "charge" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "charge", r.URL.Query(), &params.Charge, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "charge"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "charge", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "created" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "created", r.URL.Query(), &params.Created, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "created"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "created", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "created[gt]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "created[gt]", r.URL.Query(), &params.CreatedGt, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "created[gt]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "created[gt]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "created[gte]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "created[gte]", r.URL.Query(), &params.CreatedGte, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "created[gte]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "created[gte]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "created[lt]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "created[lt]", r.URL.Query(), &params.CreatedLt, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "created[lt]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "created[lt]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "created[lte]" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "created[lte]", r.URL.Query(), &params.CreatedLte, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "created[lte]"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "created[lte]", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "ending_before" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "ending_before", r.URL.Query(), &params.EndingBefore, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "ending_before"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ending_before", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "payment_intent" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "payment_intent", r.URL.Query(), &params.PaymentIntent, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "payment_intent"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "payment_intent", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "starting_after" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "starting_after", r.URL.Query(), &params.StartingAfter, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "starting_after"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "starting_after", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetDisputes(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetDisputesDispute operation middleware
+func (siw *ServerInterfaceWrapper) GetDisputesDispute(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "dispute" -------------
+	var dispute DisputeId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "dispute", r.PathValue("dispute"), &dispute, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "dispute", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetDisputesDispute(w, r, dispute)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostDisputesDispute operation middleware
+func (siw *ServerInterfaceWrapper) PostDisputesDispute(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "dispute" -------------
+	var dispute DisputeId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "dispute", r.PathValue("dispute"), &dispute, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "dispute", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostDisputesDispute(w, r, dispute)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostDisputesDisputeClose operation middleware
+func (siw *ServerInterfaceWrapper) PostDisputesDisputeClose(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "dispute" -------------
+	var dispute DisputeId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "dispute", r.PathValue("dispute"), &dispute, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "dispute", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostDisputesDisputeClose(w, r, dispute)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetEvents operation middleware
 func (siw *ServerInterfaceWrapper) GetEvents(w http.ResponseWriter, r *http.Request) {
 
@@ -1195,6 +2008,86 @@ func (siw *ServerInterfaceWrapper) GetEventsId(w http.ResponseWriter, r *http.Re
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.GetEventsId(w, r, id)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostFiles operation middleware
+func (siw *ServerInterfaceWrapper) PostFiles(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostFiles(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetFilesFile operation middleware
+func (siw *ServerInterfaceWrapper) GetFilesFile(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "file" -------------
+	var file FileId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "file", r.PathValue("file"), &file, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "file", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetFilesFile(w, r, file)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PostPaymentIntents operation middleware
+func (siw *ServerInterfaceWrapper) PostPaymentIntents(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PostPaymentIntents(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetPaymentIntentsIntent operation middleware
+func (siw *ServerInterfaceWrapper) GetPaymentIntentsIntent(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "intent" -------------
+	var intent IntentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "intent", r.PathValue("intent"), &intent, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "intent", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetPaymentIntentsIntent(w, r, intent)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -1538,11 +2431,99 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/products", wrapper.PostProducts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/products/{id}", wrapper.GetProductsId)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/products/{id}", wrapper.PostProductsId)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/payment_intents", wrapper.PostPaymentIntents)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/payment_intents/{intent}", wrapper.GetPaymentIntentsIntent)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/charges", wrapper.GetCharges)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/charges/{charge}", wrapper.GetChargesCharge)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/disputes", wrapper.GetDisputes)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/disputes/{dispute}", wrapper.GetDisputesDispute)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/disputes/{dispute}", wrapper.PostDisputesDispute)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/disputes/{dispute}/close", wrapper.PostDisputesDisputeClose)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/files", wrapper.PostFiles)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/files/{file}", wrapper.GetFilesFile)
 
 	return m
 }
 
 type ErrorJSONResponse Error
+
+type GetChargesRequestObject struct {
+	Params GetChargesParams
+}
+
+type GetChargesResponseObject interface {
+	VisitGetChargesResponse(w http.ResponseWriter) error
+}
+
+type GetCharges200JSONResponse StripeObject
+
+func (response GetCharges200JSONResponse) VisitGetChargesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetChargesdefaultJSONResponse struct {
+	Body       Error
+	StatusCode int
+}
+
+func (response GetChargesdefaultJSONResponse) VisitGetChargesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetChargesChargeRequestObject struct {
+	Charge ChargeId `json:"charge"`
+}
+
+type GetChargesChargeResponseObject interface {
+	VisitGetChargesChargeResponse(w http.ResponseWriter) error
+}
+
+type GetChargesCharge200JSONResponse StripeObject
+
+func (response GetChargesCharge200JSONResponse) VisitGetChargesChargeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetChargesChargedefaultJSONResponse struct {
+	Body       Error
+	StatusCode int
+}
+
+func (response GetChargesChargedefaultJSONResponse) VisitGetChargesChargeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
 
 type GetCustomersRequestObject struct {
 	Params GetCustomersParams
@@ -1740,6 +2721,163 @@ func (response PostCustomersCustomerdefaultJSONResponse) VisitPostCustomersCusto
 	return err
 }
 
+type GetDisputesRequestObject struct {
+	Params GetDisputesParams
+}
+
+type GetDisputesResponseObject interface {
+	VisitGetDisputesResponse(w http.ResponseWriter) error
+}
+
+type GetDisputes200JSONResponse StripeObject
+
+func (response GetDisputes200JSONResponse) VisitGetDisputesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetDisputesdefaultJSONResponse struct {
+	Body       Error
+	StatusCode int
+}
+
+func (response GetDisputesdefaultJSONResponse) VisitGetDisputesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetDisputesDisputeRequestObject struct {
+	Dispute DisputeId `json:"dispute"`
+}
+
+type GetDisputesDisputeResponseObject interface {
+	VisitGetDisputesDisputeResponse(w http.ResponseWriter) error
+}
+
+type GetDisputesDispute200JSONResponse StripeObject
+
+func (response GetDisputesDispute200JSONResponse) VisitGetDisputesDisputeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetDisputesDisputedefaultJSONResponse struct {
+	Body       Error
+	StatusCode int
+}
+
+func (response GetDisputesDisputedefaultJSONResponse) VisitGetDisputesDisputeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostDisputesDisputeRequestObject struct {
+	Dispute DisputeId `json:"dispute"`
+	Body    *PostDisputesDisputeFormdataRequestBody
+}
+
+type PostDisputesDisputeResponseObject interface {
+	VisitPostDisputesDisputeResponse(w http.ResponseWriter) error
+}
+
+type PostDisputesDispute200JSONResponse StripeObject
+
+func (response PostDisputesDispute200JSONResponse) VisitPostDisputesDisputeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostDisputesDisputedefaultJSONResponse struct {
+	Body       Error
+	StatusCode int
+}
+
+func (response PostDisputesDisputedefaultJSONResponse) VisitPostDisputesDisputeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostDisputesDisputeCloseRequestObject struct {
+	Dispute DisputeId `json:"dispute"`
+}
+
+type PostDisputesDisputeCloseResponseObject interface {
+	VisitPostDisputesDisputeCloseResponse(w http.ResponseWriter) error
+}
+
+type PostDisputesDisputeClose200JSONResponse StripeObject
+
+func (response PostDisputesDisputeClose200JSONResponse) VisitPostDisputesDisputeCloseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostDisputesDisputeClosedefaultJSONResponse struct {
+	Body       Error
+	StatusCode int
+}
+
+func (response PostDisputesDisputeClosedefaultJSONResponse) VisitPostDisputesDisputeCloseResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetEventsRequestObject struct {
 	Params GetEventsParams
 }
@@ -1807,6 +2945,162 @@ type GetEventsIddefaultJSONResponse struct {
 }
 
 func (response GetEventsIddefaultJSONResponse) VisitGetEventsIdResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostFilesRequestObject struct {
+	Body *multipart.Reader
+}
+
+type PostFilesResponseObject interface {
+	VisitPostFilesResponse(w http.ResponseWriter) error
+}
+
+type PostFiles200JSONResponse StripeObject
+
+func (response PostFiles200JSONResponse) VisitPostFilesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostFilesdefaultJSONResponse struct {
+	Body       Error
+	StatusCode int
+}
+
+func (response PostFilesdefaultJSONResponse) VisitPostFilesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetFilesFileRequestObject struct {
+	File FileId `json:"file"`
+}
+
+type GetFilesFileResponseObject interface {
+	VisitGetFilesFileResponse(w http.ResponseWriter) error
+}
+
+type GetFilesFile200JSONResponse StripeObject
+
+func (response GetFilesFile200JSONResponse) VisitGetFilesFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetFilesFiledefaultJSONResponse struct {
+	Body       Error
+	StatusCode int
+}
+
+func (response GetFilesFiledefaultJSONResponse) VisitGetFilesFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostPaymentIntentsRequestObject struct {
+	Body *PostPaymentIntentsFormdataRequestBody
+}
+
+type PostPaymentIntentsResponseObject interface {
+	VisitPostPaymentIntentsResponse(w http.ResponseWriter) error
+}
+
+type PostPaymentIntents200JSONResponse StripeObject
+
+func (response PostPaymentIntents200JSONResponse) VisitPostPaymentIntentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PostPaymentIntentsdefaultJSONResponse struct {
+	Body       Error
+	StatusCode int
+}
+
+func (response PostPaymentIntentsdefaultJSONResponse) VisitPostPaymentIntentsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(response.StatusCode)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPaymentIntentsIntentRequestObject struct {
+	Intent IntentId `json:"intent"`
+}
+
+type GetPaymentIntentsIntentResponseObject interface {
+	VisitGetPaymentIntentsIntentResponse(w http.ResponseWriter) error
+}
+
+type GetPaymentIntentsIntent200JSONResponse StripeObject
+
+func (response GetPaymentIntentsIntent200JSONResponse) VisitGetPaymentIntentsIntentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetPaymentIntentsIntentdefaultJSONResponse struct {
+	Body       Error
+	StatusCode int
+}
+
+func (response GetPaymentIntentsIntentdefaultJSONResponse) VisitGetPaymentIntentsIntentResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response.Body); err != nil {
@@ -1977,6 +3271,12 @@ func (response PostProductsIddefaultJSONResponse) VisitPostProductsIdResponse(w 
 
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
+	// GetCharges List all charges
+	// (GET /v1/charges)
+	GetCharges(ctx context.Context, request GetChargesRequestObject) (GetChargesResponseObject, error)
+	// GetChargesCharge Retrieve a charge
+	// (GET /v1/charges/{charge})
+	GetChargesCharge(ctx context.Context, request GetChargesChargeRequestObject) (GetChargesChargeResponseObject, error)
 	// GetCustomers List customers
 	// (GET /v1/customers)
 	GetCustomers(ctx context.Context, request GetCustomersRequestObject) (GetCustomersResponseObject, error)
@@ -1992,12 +3292,36 @@ type StrictServerInterface interface {
 	// PostCustomersCustomer Update a customer
 	// (POST /v1/customers/{customer})
 	PostCustomersCustomer(ctx context.Context, request PostCustomersCustomerRequestObject) (PostCustomersCustomerResponseObject, error)
+	// GetDisputes List all disputes
+	// (GET /v1/disputes)
+	GetDisputes(ctx context.Context, request GetDisputesRequestObject) (GetDisputesResponseObject, error)
+	// GetDisputesDispute Retrieve a dispute
+	// (GET /v1/disputes/{dispute})
+	GetDisputesDispute(ctx context.Context, request GetDisputesDisputeRequestObject) (GetDisputesDisputeResponseObject, error)
+	// PostDisputesDispute Update a dispute
+	// (POST /v1/disputes/{dispute})
+	PostDisputesDispute(ctx context.Context, request PostDisputesDisputeRequestObject) (PostDisputesDisputeResponseObject, error)
+	// PostDisputesDisputeClose Close a dispute
+	// (POST /v1/disputes/{dispute}/close)
+	PostDisputesDisputeClose(ctx context.Context, request PostDisputesDisputeCloseRequestObject) (PostDisputesDisputeCloseResponseObject, error)
 	// GetEvents List events
 	// (GET /v1/events)
 	GetEvents(ctx context.Context, request GetEventsRequestObject) (GetEventsResponseObject, error)
 	// GetEventsId Retrieve an event
 	// (GET /v1/events/{id})
 	GetEventsId(ctx context.Context, request GetEventsIdRequestObject) (GetEventsIdResponseObject, error)
+	// PostFiles Create a file
+	// (POST /v1/files)
+	PostFiles(ctx context.Context, request PostFilesRequestObject) (PostFilesResponseObject, error)
+	// GetFilesFile Retrieve a file
+	// (GET /v1/files/{file})
+	GetFilesFile(ctx context.Context, request GetFilesFileRequestObject) (GetFilesFileResponseObject, error)
+	// PostPaymentIntents Create a PaymentIntent
+	// (POST /v1/payment_intents)
+	PostPaymentIntents(ctx context.Context, request PostPaymentIntentsRequestObject) (PostPaymentIntentsResponseObject, error)
+	// GetPaymentIntentsIntent Retrieve a PaymentIntent
+	// (GET /v1/payment_intents/{intent})
+	GetPaymentIntentsIntent(ctx context.Context, request GetPaymentIntentsIntentRequestObject) (GetPaymentIntentsIntentResponseObject, error)
 	// GetProducts List products
 	// (GET /v1/products)
 	GetProducts(ctx context.Context, request GetProductsRequestObject) (GetProductsResponseObject, error)
@@ -2049,6 +3373,58 @@ type strictHandler struct {
 	ssi         StrictServerInterface
 	middlewares []StrictMiddlewareFunc
 	options     StrictHTTPServerOptions
+}
+
+// GetCharges operation middleware
+func (sh *strictHandler) GetCharges(w http.ResponseWriter, r *http.Request, params GetChargesParams) {
+	var request GetChargesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetCharges(ctx, request.(GetChargesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetCharges")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetChargesResponseObject); ok {
+		if err := validResponse.VisitGetChargesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetChargesCharge operation middleware
+func (sh *strictHandler) GetChargesCharge(w http.ResponseWriter, r *http.Request, charge ChargeId) {
+	var request GetChargesChargeRequestObject
+
+	request.Charge = charge
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetChargesCharge(ctx, request.(GetChargesChargeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetChargesCharge")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetChargesChargeResponseObject); ok {
+		if err := validResponse.VisitGetChargesChargeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
 }
 
 // GetCustomers operation middleware
@@ -2201,6 +3577,121 @@ func (sh *strictHandler) PostCustomersCustomer(w http.ResponseWriter, r *http.Re
 	}
 }
 
+// GetDisputes operation middleware
+func (sh *strictHandler) GetDisputes(w http.ResponseWriter, r *http.Request, params GetDisputesParams) {
+	var request GetDisputesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetDisputes(ctx, request.(GetDisputesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetDisputes")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetDisputesResponseObject); ok {
+		if err := validResponse.VisitGetDisputesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetDisputesDispute operation middleware
+func (sh *strictHandler) GetDisputesDispute(w http.ResponseWriter, r *http.Request, dispute DisputeId) {
+	var request GetDisputesDisputeRequestObject
+
+	request.Dispute = dispute
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetDisputesDispute(ctx, request.(GetDisputesDisputeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetDisputesDispute")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetDisputesDisputeResponseObject); ok {
+		if err := validResponse.VisitGetDisputesDisputeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PostDisputesDispute operation middleware
+func (sh *strictHandler) PostDisputesDispute(w http.ResponseWriter, r *http.Request, dispute DisputeId) {
+	var request PostDisputesDisputeRequestObject
+
+	request.Dispute = dispute
+
+	if err := r.ParseForm(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode formdata: %w", err))
+		return
+	}
+	var body PostDisputesDisputeFormdataRequestBody
+	if err := runtime.BindForm(&body, r.Form, nil, nil); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't bind formdata: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PostDisputesDispute(ctx, request.(PostDisputesDisputeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PostDisputesDispute")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PostDisputesDisputeResponseObject); ok {
+		if err := validResponse.VisitPostDisputesDisputeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PostDisputesDisputeClose operation middleware
+func (sh *strictHandler) PostDisputesDisputeClose(w http.ResponseWriter, r *http.Request, dispute DisputeId) {
+	var request PostDisputesDisputeCloseRequestObject
+
+	request.Dispute = dispute
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PostDisputesDisputeClose(ctx, request.(PostDisputesDisputeCloseRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PostDisputesDisputeClose")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PostDisputesDisputeCloseResponseObject); ok {
+		if err := validResponse.VisitPostDisputesDisputeCloseResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // GetEvents operation middleware
 func (sh *strictHandler) GetEvents(w http.ResponseWriter, r *http.Request, params GetEventsParams) {
 	var request GetEventsRequestObject
@@ -2246,6 +3737,124 @@ func (sh *strictHandler) GetEventsId(w http.ResponseWriter, r *http.Request, id 
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(GetEventsIdResponseObject); ok {
 		if err := validResponse.VisitGetEventsIdResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PostFiles operation middleware
+func (sh *strictHandler) PostFiles(w http.ResponseWriter, r *http.Request) {
+	var request PostFilesRequestObject
+
+	if reader, err := r.MultipartReader(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+		return
+	} else {
+		request.Body = reader
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PostFiles(ctx, request.(PostFilesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PostFiles")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PostFilesResponseObject); ok {
+		if err := validResponse.VisitPostFilesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetFilesFile operation middleware
+func (sh *strictHandler) GetFilesFile(w http.ResponseWriter, r *http.Request, file FileId) {
+	var request GetFilesFileRequestObject
+
+	request.File = file
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetFilesFile(ctx, request.(GetFilesFileRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetFilesFile")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetFilesFileResponseObject); ok {
+		if err := validResponse.VisitGetFilesFileResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PostPaymentIntents operation middleware
+func (sh *strictHandler) PostPaymentIntents(w http.ResponseWriter, r *http.Request) {
+	var request PostPaymentIntentsRequestObject
+
+	if err := r.ParseForm(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode formdata: %w", err))
+		return
+	}
+	var body PostPaymentIntentsFormdataRequestBody
+	if err := runtime.BindForm(&body, r.Form, nil, nil); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't bind formdata: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PostPaymentIntents(ctx, request.(PostPaymentIntentsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PostPaymentIntents")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PostPaymentIntentsResponseObject); ok {
+		if err := validResponse.VisitPostPaymentIntentsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetPaymentIntentsIntent operation middleware
+func (sh *strictHandler) GetPaymentIntentsIntent(w http.ResponseWriter, r *http.Request, intent IntentId) {
+	var request GetPaymentIntentsIntentRequestObject
+
+	request.Intent = intent
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetPaymentIntentsIntent(ctx, request.(GetPaymentIntentsIntentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetPaymentIntentsIntent")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetPaymentIntentsIntentResponseObject); ok {
+		if err := validResponse.VisitGetPaymentIntentsIntentResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -2382,47 +3991,63 @@ func (sh *strictHandler) PostProductsId(w http.ResponseWriter, r *http.Request, 
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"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",
+	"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",
+	"UbiNtdqlsh9Zu2armt1s958AAAD//w==",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

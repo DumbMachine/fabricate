@@ -4,6 +4,18 @@
   "operations": [
     {
       "method": "GET",
+      "path": "/v1/charges",
+      "operationId": "GetCharges",
+      "summary": "List all charges"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/charges/{charge}",
+      "operationId": "GetChargesCharge",
+      "summary": "Retrieve a charge"
+    },
+    {
+      "method": "GET",
       "path": "/v1/customers",
       "operationId": "GetCustomers",
       "summary": "List customers"
@@ -34,6 +46,30 @@
     },
     {
       "method": "GET",
+      "path": "/v1/disputes",
+      "operationId": "GetDisputes",
+      "summary": "List all disputes"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/disputes/{dispute}",
+      "operationId": "GetDisputesDispute",
+      "summary": "Retrieve a dispute"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/disputes/{dispute}",
+      "operationId": "PostDisputesDispute",
+      "summary": "Update a dispute"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/disputes/{dispute}/close",
+      "operationId": "PostDisputesDisputeClose",
+      "summary": "Close a dispute"
+    },
+    {
+      "method": "GET",
       "path": "/v1/events",
       "operationId": "GetEvents",
       "summary": "List events"
@@ -43,6 +79,30 @@
       "path": "/v1/events/{id}",
       "operationId": "GetEventsId",
       "summary": "Retrieve an event"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/files",
+      "operationId": "PostFiles",
+      "summary": "Create a file"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/files/{file}",
+      "operationId": "GetFilesFile",
+      "summary": "Retrieve a file"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/payment_intents",
+      "operationId": "PostPaymentIntents",
+      "summary": "Create a PaymentIntent"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/payment_intents/{intent}",
+      "operationId": "GetPaymentIntentsIntent",
+      "summary": "Retrieve a PaymentIntent"
     },
     {
       "method": "GET",

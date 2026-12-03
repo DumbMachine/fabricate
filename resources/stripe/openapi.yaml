@@ -3,10 +3,12 @@ info:
   title: Stripe API
   version: 2026-09-30.endive
   description: >-
-    Curated Stripe API surface for customers, products, and events. Paths,
+    Curated Stripe API surface for customers, products, events, payment
+    intents, charges, disputes and dispute evidence files. Paths,
     list cursors, and error bodies follow the official OpenAPI document.
-    Request bodies are application/x-www-form-urlencoded. Nested keys use
-    Stripe bracket notation (metadata[key], created[gte], types[]).
+    Request bodies are application/x-www-form-urlencoded, except file uploads
+    (multipart/form-data on files.stripe.com). Nested keys use Stripe bracket
+    notation (metadata[key], evidence[receipt], created[gte], types[]).
 servers:
   - url: https://api.stripe.com
 security:
@@ -16,6 +18,10 @@ tags:
   - name: Events
   - name: Customers
   - name: Products
+  - name: PaymentIntents
+  - name: Charges
+  - name: Disputes
+  - name: Files
 paths:
   /v1/events:
     get:
@@ -219,6 +225,198 @@ paths:
               schema: {$ref: '#/components/schemas/Product'}
         default:
           $ref: '#/components/responses/Error'
+  /v1/payment_intents:
+    post:
+      operationId: PostPaymentIntents
+      summary: Create a PaymentIntent
+      description: >-
+        Test-mode payment methods decide the outcome on confirm, as in Stripe:
+        pm_card_visa succeeds; pm_card_createDispute succeeds and is then
+        disputed as fraudulent; pm_card_createDisputeProductNotReceived is
+        disputed as product_not_received.
+      tags: [PaymentIntents]
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema: {$ref: '#/components/schemas/PaymentIntentWrite'}
+      responses:
+        '200':
+          description: PaymentIntent.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StripeObject'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/payment_intents/{intent}:
+    get:
+      operationId: GetPaymentIntentsIntent
+      summary: Retrieve a PaymentIntent
+      tags: [PaymentIntents]
+      parameters:
+        - $ref: '#/components/parameters/IntentId'
+      responses:
+        '200':
+          description: PaymentIntent.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StripeObject'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/charges:
+    get:
+      operationId: GetCharges
+      summary: List all charges
+      tags: [Charges]
+      parameters:
+        - $ref: '#/components/parameters/Created'
+        - $ref: '#/components/parameters/CreatedGt'
+        - $ref: '#/components/parameters/CreatedGte'
+        - $ref: '#/components/parameters/CreatedLt'
+        - $ref: '#/components/parameters/CreatedLte'
+        - $ref: '#/components/parameters/CustomerFilter'
+        - $ref: '#/components/parameters/EndingBefore'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/PaymentIntentFilter'
+        - $ref: '#/components/parameters/StartingAfter'
+      responses:
+        '200':
+          description: Charges, newest first.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StripeObject'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/charges/{charge}:
+    get:
+      operationId: GetChargesCharge
+      summary: Retrieve a charge
+      tags: [Charges]
+      parameters:
+        - $ref: '#/components/parameters/ChargeId'
+      responses:
+        '200':
+          description: Charge.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StripeObject'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/disputes:
+    get:
+      operationId: GetDisputes
+      summary: List all disputes
+      tags: [Disputes]
+      parameters:
+        - $ref: '#/components/parameters/ChargeFilter'
+        - $ref: '#/components/parameters/Created'
+        - $ref: '#/components/parameters/CreatedGt'
+        - $ref: '#/components/parameters/CreatedGte'
+        - $ref: '#/components/parameters/CreatedLt'
+        - $ref: '#/components/parameters/CreatedLte'
+        - $ref: '#/components/parameters/EndingBefore'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/PaymentIntentFilter'
+        - $ref: '#/components/parameters/StartingAfter'
+      responses:
+        '200':
+          description: Disputes, newest first.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StripeObject'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/disputes/{dispute}:
+    get:
+      operationId: GetDisputesDispute
+      summary: Retrieve a dispute
+      tags: [Disputes]
+      parameters:
+        - $ref: '#/components/parameters/DisputeId'
+      responses:
+        '200':
+          description: Dispute.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StripeObject'}
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: PostDisputesDispute
+      summary: Update a dispute
+      description: >-
+        Saves evidence (evidence[field]) and metadata. submit=true submits it
+        and the dispute goes under review. In test mode, as in Stripe,
+        evidence[uncategorized_text]=winning_evidence closes it as won and
+        losing_evidence as lost.
+      tags: [Disputes]
+      parameters:
+        - $ref: '#/components/parameters/DisputeId'
+      requestBody:
+        required: false
+        content:
+          application/x-www-form-urlencoded:
+            schema: {$ref: '#/components/schemas/DisputeWrite'}
+      responses:
+        '200':
+          description: Updated dispute.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StripeObject'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/disputes/{dispute}/close:
+    post:
+      operationId: PostDisputesDisputeClose
+      summary: Close a dispute
+      description: Accepts the dispute as lost.
+      tags: [Disputes]
+      parameters:
+        - $ref: '#/components/parameters/DisputeId'
+      responses:
+        '200':
+          description: Closed dispute.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StripeObject'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/files:
+    post:
+      operationId: PostFiles
+      summary: Create a file
+      description: Uploads a file. Stripe serves this on files.stripe.com.
+      servers:
+        - url: https://files.stripe.com/
+      tags: [Files]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: {$ref: '#/components/schemas/FileWrite'}
+      responses:
+        '200':
+          description: File.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StripeObject'}
+        default:
+          $ref: '#/components/responses/Error'
+  /v1/files/{file}:
+    get:
+      operationId: GetFilesFile
+      summary: Retrieve a file
+      tags: [Files]
+      parameters:
+        - $ref: '#/components/parameters/FileId'
+      responses:
+        '200':
+          description: File.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StripeObject'}
+        default:
+          $ref: '#/components/responses/Error'
 components:
   securitySchemes:
     bearerAuth:
@@ -309,6 +507,41 @@ components:
       in: path
       required: true
       schema: {type: string}
+    IntentId:
+      name: intent
+      in: path
+      required: true
+      schema: {type: string, maxLength: 5000}
+    ChargeId:
+      name: charge
+      in: path
+      required: true
+      schema: {type: string, maxLength: 5000}
+    DisputeId:
+      name: dispute
+      in: path
+      required: true
+      schema: {type: string, maxLength: 5000}
+    FileId:
+      name: file
+      in: path
+      required: true
+      schema: {type: string, maxLength: 5000}
+    CustomerFilter:
+      name: customer
+      in: query
+      description: Only charges for this customer.
+      schema: {type: string, maxLength: 5000}
+    ChargeFilter:
+      name: charge
+      in: query
+      description: Only disputes of this charge.
+      schema: {type: string, maxLength: 5000}
+    PaymentIntentFilter:
+      name: payment_intent
+      in: query
+      description: Only objects of this PaymentIntent.
+      schema: {type: string, maxLength: 5000}
   responses:
     Error:
       description: Stripe error envelope.
@@ -316,6 +549,38 @@ components:
         application/json:
           schema: {$ref: '#/components/schemas/Error'}
   schemas:
+    StripeObject:
+      description: A Stripe object or list, encoded by the server from its stored document.
+      type: object
+      x-go-type: json.RawMessage
+    PaymentIntentWrite:
+      type: object
+      additionalProperties: true
+      required: [amount, currency]
+      properties:
+        amount: {type: string}
+        currency: {type: string}
+        confirm: {type: string}
+        customer: {type: string}
+        description: {type: string}
+        metadata: {$ref: '#/components/schemas/Metadata'}
+        payment_method: {type: string}
+        receipt_email: {type: string}
+    DisputeWrite:
+      type: object
+      additionalProperties: true
+      properties:
+        evidence:
+          type: object
+          additionalProperties: {type: string}
+        metadata: {$ref: '#/components/schemas/Metadata'}
+        submit: {type: string}
+    FileWrite:
+      type: object
+      required: [file, purpose]
+      properties:
+        file: {type: string, format: binary}
+        purpose: {type: string}
     Error:
       type: object
       additionalProperties: false

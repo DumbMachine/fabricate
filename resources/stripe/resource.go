@@ -30,7 +30,7 @@ func (*Resource) Descriptor() httpresource.Descriptor {
 	return httpresource.Descriptor{
 		ID: "stripe", DisplayName: "Stripe", Version: APIVersion, OpenAPIVersion: "3.0.3",
 		OpenAPIDigest: scenario.Digest(raw), ScenarioVersion: 1,
-		ProviderHosts: []string{"api.stripe.com"},
+		ProviderHosts: []string{"api.stripe.com", "files.stripe.com"},
 		SDK:           httpresource.SDKDescriptor{Package: "stripe", Language: "javascript", DirectTest: true, ProxyTest: true},
 	}
 }
