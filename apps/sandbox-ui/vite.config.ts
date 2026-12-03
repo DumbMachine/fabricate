@@ -10,7 +10,11 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
+        attio: "attio/index.html",
+        close: "close/index.html",
         gmail: "gmail/index.html",
+        hubspot: "hubspot/index.html",
+        pipedrive: "pipedrive/index.html",
         zohodesk: "zohodesk/index.html",
         zohocrm: "zohocrm/index.html",
       },

@@ -149,6 +149,28 @@ func TestScenarioRouteAndResourceIcons(t *testing.T) {
 	}
 }
 
+func TestCrmProductScreens(t *testing.T) {
+	manager := New(all.Registry())
+	cases := []struct {
+		id   string
+		name string
+	}{
+		{"hubspot.acme-pipeline.v1", "HubSpot"},
+		{"pipedrive.acme-pipeline.v1", "Pipedrive"},
+		{"close.acme-pipeline.v1", "Close"},
+		{"attio.acme-workspace.v1", "Attio"},
+	}
+	for _, tc := range cases {
+		view, err := manager.Scenario(tc.id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !view.Runnable || view.AppName != tc.name || view.AppURL != "/apps/"+view.Resource+"/"+tc.id+"/" {
+			t.Fatalf("%s product screen: %#v", tc.name, view)
+		}
+	}
+}
+
 func collectionByKey(t *testing.T, view ScenarioView, key string) ScenarioCollection {
 	t.Helper()
 	for _, collection := range view.Collections {
