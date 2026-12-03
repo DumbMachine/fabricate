@@ -8,9 +8,6 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
-
-	"github.com/dumbmachine/fabricate/sandboxui"
-	"github.com/dumbmachine/fabricate/scenario"
 )
 
 const (
@@ -52,79 +49,32 @@ type ScenarioCollection struct {
 }
 
 func (m *Manager) Scenario(id string) (ScenarioView, error) {
-	id = strings.TrimSpace(id)
-	resourceID, _, ok := strings.Cut(id, ".")
-	if !ok || resourceID == "" {
-		return ScenarioView{}, errUnknownScenario(id)
-	}
-	resource, ok := m.registry.Get(resourceID)
-	if !ok {
-		doc, found := sandboxui.Lookup(id)
-		if !found || doc.Resource != resourceID {
-			return ScenarioView{}, errUnknownScenario(id)
-		}
-		return uiScenario(doc, false)
-	}
-	docs, err := resource.ScenarioDocuments()
+	hit, err := openScenario(m.registry, id)
 	if err != nil {
 		return ScenarioView{}, err
 	}
-	doc, ok := scenario.Lookup(docs, id)
-	if !ok {
-		return ScenarioView{}, errUnknownScenario(id)
-	}
-	scalars, collections, err := summarizeState(doc.State)
-	if err != nil {
-		return ScenarioView{}, err
-	}
-	view := ScenarioView{
-		ID:              doc.ID,
-		Resource:        doc.Resource,
-		DisplayName:     resourceDisplayName(m.registry, doc.Resource),
-		Name:            scenarioName(doc.ID, doc.Resource),
-		Description:     scenarioDescription(scalars, collections),
-		ResourceVersion: doc.ResourceVersion,
-		ProviderHosts:   providerHosts(m.registry, doc.Resource),
-		Scalars:         scalars,
-		Collections:     collections,
-		Runnable:        true,
-	}
-	attachApp(&view)
-	return view, nil
+	return scenarioView(hit)
 }
 
-func uiScenario(doc scenario.Document, runnable bool) (ScenarioView, error) {
-	scalars, collections, err := summarizeState(doc.State)
+func scenarioView(hit scenarioHit) (ScenarioView, error) {
+	scalars, collections, err := summarizeState(hit.Doc.State)
 	if err != nil {
 		return ScenarioView{}, err
 	}
-	app, _ := sandboxui.LookupApp(doc.Resource)
-	view := ScenarioView{
-		ID:              doc.ID,
-		Resource:        doc.Resource,
-		DisplayName:     app.DisplayName,
-		Name:            scenarioName(doc.ID, doc.Resource),
+	return ScenarioView{
+		ID:              hit.Doc.ID,
+		Resource:        hit.Doc.Resource,
+		DisplayName:     hit.DisplayName,
+		Name:            scenarioName(hit.Doc.ID, hit.Doc.Resource),
 		Description:     scenarioDescription(scalars, collections),
-		ResourceVersion: doc.ResourceVersion,
-		ProviderHosts:   []string{},
+		ResourceVersion: hit.Doc.ResourceVersion,
+		ProviderHosts:   hit.Hosts,
 		Scalars:         scalars,
 		Collections:     collections,
-		Runnable:        runnable,
-	}
-	attachApp(&view)
-	return view, nil
-}
-
-func attachApp(view *ScenarioView) {
-	app, ok := sandboxui.LookupApp(view.Resource)
-	if !ok {
-		return
-	}
-	view.AppURL = sandboxui.AppPath(view.Resource, view.ID)
-	view.AppName = app.DisplayName
-	if view.DisplayName == "" || view.DisplayName == view.Resource {
-		view.DisplayName = app.DisplayName
-	}
+		AppURL:          hit.AppURL,
+		AppName:         hit.AppName,
+		Runnable:        hit.Runnable,
+	}, nil
 }
 
 func summarizeState(raw json.RawMessage) ([]ScenarioScalar, []ScenarioCollection, error) {

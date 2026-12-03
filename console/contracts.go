@@ -2,13 +2,13 @@ package console
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"net/url"
 	"strings"
 
-	"github.com/dumbmachine/fabricate/sandboxui"
 	"github.com/dumbmachine/fabricate/scenario"
 )
 
@@ -94,21 +94,17 @@ func (m *Manager) handleContract(w http.ResponseWriter, r *http.Request) {
 }
 
 func (m *Manager) handleDocument(w http.ResponseWriter, r *http.Request) {
-	resourceID, _, _ := strings.Cut(r.PathValue("id"), ".")
-	var doc scenario.Document
-	var err error
-	if resource, ok := m.registry.Get(resourceID); ok {
-		doc, err = resource.Scenario(r.PathValue("id"))
-		if err != nil {
-			writeError(w, 404, err)
-			return
+	hit, err := openScenario(m.registry, r.PathValue("id"))
+	if err != nil {
+		status := http.StatusInternalServerError
+		var unknown unknownScenarioError
+		if errors.As(err, &unknown) {
+			status = http.StatusNotFound
 		}
-	} else if found, ok := sandboxui.Lookup(r.PathValue("id")); ok && found.Resource == resourceID {
-		doc = found
-	} else {
-		writeError(w, 404, fmt.Errorf("unknown resource"))
+		writeError(w, status, err)
 		return
 	}
+	doc := hit.Doc
 	raw, err := scenario.CanonicalJSON(doc)
 	if err != nil {
 		writeError(w, 500, err)

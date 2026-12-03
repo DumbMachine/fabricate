@@ -56,18 +56,11 @@ func (m *Manager) controlRoutes() http.Handler {
 }
 
 func (m *Manager) allowApp(resource, scenarioID string) bool {
-	if !sandboxui.Has(resource) {
+	hit, err := openScenario(m.registry, scenarioID)
+	if err != nil || hit.AppURL == "" || hit.Doc.Resource != resource {
 		return false
 	}
-	if doc, ok := sandboxui.Lookup(scenarioID); ok && doc.Resource == resource {
-		return true
-	}
-	registered, ok := m.registry.Get(resource)
-	if !ok {
-		return false
-	}
-	_, err := registered.Scenario(scenarioID)
-	return err == nil
+	return true
 }
 
 func (m *Manager) handleAgentIndex(w http.ResponseWriter, r *http.Request) {

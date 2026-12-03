@@ -52,3 +52,25 @@ func TestEmbeddedLoadsSortedDocuments(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 }
+
+func TestEmbeddedGroupedRequiresResourceDirectory(t *testing.T) {
+	const envelope = `{"$contract":"fabricate.scenario","$contractVersion":1,"$resourceVersion":"v1","state":{"n":1},`
+	files := fstest.MapFS{
+		"scenarios/zohocrm/b.json":        {Data: []byte(envelope + `"$id":"zohocrm.b.v1","$resource":"zohocrm"}`)},
+		"scenarios/zohocrm/a.json":        {Data: []byte(envelope + `"$id":"zohocrm.a.v1","$resource":"zohocrm"}`)},
+		"scenarios/zohocrm/notes.txt":     {Data: []byte("skip")},
+		"scenarios/zohocrm/nested/c.json": {Data: []byte(envelope + `"$id":"zohocrm.c.v1","$resource":"zohocrm"}`)},
+		"scenarios/loose.json":            {Data: []byte(envelope + `"$id":"loose.v1","$resource":"loose"}`)},
+	}
+	docs, err := EmbeddedGrouped(files)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(IDs(docs), ","); got != "zohocrm.a.v1,zohocrm.b.v1" {
+		t.Fatalf("ids = %q", got)
+	}
+	files["scenarios/zohocrm/wrong.json"] = &fstest.MapFile{Data: []byte(envelope + `"$id":"gmail.x.v1","$resource":"gmail"}`)}
+	if _, err := EmbeddedGrouped(files); err == nil || !strings.Contains(err.Error(), "declares resource gmail") {
+		t.Fatalf("resource mismatch: %v", err)
+	}
+}

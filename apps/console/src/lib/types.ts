@@ -41,7 +41,7 @@ export type CatalogScenario = {
   providerHosts: string[]
   appUrl?: string
   appName?: string
-  runnable?: boolean
+  runnable: boolean
 }
 
 export type Catalog = {
@@ -74,7 +74,7 @@ export type ScenarioView = {
   collections: ScenarioCollection[]
   appUrl?: string
   appName?: string
-  runnable?: boolean
+  runnable: boolean
 }
 
 export type Variable = {

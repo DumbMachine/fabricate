@@ -57,7 +57,7 @@ export function ResourceSheet({
                   {resource.resource}
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  {scenarios.some((scenario) => scenario.runnable !== false)
+                  {scenarios.some((scenario) => scenario.runnable)
                     ? "Choose the scenario this sandbox loads."
                     : "Open a scenario to see it in the product."}
                 </p>
@@ -134,13 +134,13 @@ function ScenarioChoice({
           <LinkButton to="/scenarios/$id" params={{ id: scenario.id }}>
             Explore
           </LinkButton>
-          {scenario.runnable === false ? null : (
+          {scenario.runnable ? (
             <StartActions
               pending={pending}
               actionKey={`scenario:${scenario.id}`}
               onStart={onStart}
             />
-          )}
+          ) : null}
         </div>
         {error ? <ErrorNote compact>{error}</ErrorNote> : null}
       </div>

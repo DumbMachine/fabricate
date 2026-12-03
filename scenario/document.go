@@ -11,6 +11,7 @@ import (
 	"io"
 	"io/fs"
 	"sort"
+	"strings"
 )
 
 const Contract = "fabricate.scenario"
@@ -100,6 +101,52 @@ func Embedded(files fs.FS) ([]Document, error) {
 		}
 		seen[doc.ID] = struct{}{}
 		docs = append(docs, doc)
+	}
+	sort.Slice(docs, func(i, j int) bool { return docs[i].ID < docs[j].ID })
+	return docs, nil
+}
+
+// EmbeddedGrouped returns documents stored as scenarios/<resource>/*.json.
+// Each document's $resource must match its directory. Non-JSON files and
+// nested directories are skipped.
+func EmbeddedGrouped(files fs.FS) ([]Document, error) {
+	resources, err := fs.ReadDir(files, "scenarios")
+	if err != nil {
+		return nil, fmt.Errorf("scenario: list embedded scenarios: %w", err)
+	}
+	docs := make([]Document, 0)
+	seen := map[string]struct{}{}
+	for _, resource := range resources {
+		if !resource.IsDir() {
+			continue
+		}
+		dir := "scenarios/" + resource.Name()
+		entries, err := fs.ReadDir(files, dir)
+		if err != nil {
+			return nil, fmt.Errorf("scenario: list embedded scenarios %s: %w", dir, err)
+		}
+		for _, entry := range entries {
+			if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".json") {
+				continue
+			}
+			path := dir + "/" + entry.Name()
+			raw, err := fs.ReadFile(files, path)
+			if err != nil {
+				return nil, fmt.Errorf("scenario: read embedded scenario %s: %w", path, err)
+			}
+			doc, err := Parse(raw)
+			if err != nil {
+				return nil, fmt.Errorf("scenario: parse embedded scenario %s: %w", path, err)
+			}
+			if doc.Resource != resource.Name() {
+				return nil, fmt.Errorf("scenario: %s declares resource %s", path, doc.Resource)
+			}
+			if _, dup := seen[doc.ID]; dup {
+				return nil, fmt.Errorf("scenario: duplicate embedded scenario %q", doc.ID)
+			}
+			seen[doc.ID] = struct{}{}
+			docs = append(docs, doc)
+		}
 	}
 	sort.Slice(docs, func(i, j int) bool { return docs[i].ID < docs[j].ID })
 	return docs, nil

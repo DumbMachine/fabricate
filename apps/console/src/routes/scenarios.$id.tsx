@@ -90,9 +90,9 @@ function ScenarioPage() {
       description={`${view.description} ${view.id} · ${view.resourceVersion}. ${
         view.providerHosts.join(", ") || "No production hostnames"
       }. ${
-        view.runnable === false
-          ? "Open the product to see this scenario. It is not an API sandbox."
-          : "This is the seeded state a sandbox loads for this scenario."
+        view.runnable
+          ? "This is the seeded state a sandbox loads for this scenario."
+          : "Open the product to see this scenario. It is not an API sandbox."
       }`}
       actions={
         <div className="flex flex-wrap items-end gap-2">
@@ -102,20 +102,20 @@ function ScenarioPage() {
               href={view.appUrl}
               target="_blank"
               rel="noreferrer"
-              variant={view.runnable === false ? "primary" : "outline"}
+              variant={view.runnable ? "outline" : "primary"}
               size="md"
             >
               Open {view.appName ?? view.displayName}
             </ButtonLink>
           ) : null}
-          {view.runnable === false ? null : (
+          {view.runnable ? (
             <StartActions
               pending={pending}
               actionKey={key}
               onStart={() => void onStart()}
               label="Start scenario"
             />
-          )}
+          ) : null}
         </div>
       }
       tabs={

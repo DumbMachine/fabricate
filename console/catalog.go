@@ -9,7 +9,6 @@ import (
 	"github.com/dumbmachine/fabricate/environment"
 	"github.com/dumbmachine/fabricate/environments"
 	"github.com/dumbmachine/fabricate/httpresource"
-	"github.com/dumbmachine/fabricate/sandboxui"
 	"github.com/dumbmachine/fabricate/scenario"
 )
 
@@ -77,66 +76,26 @@ func buildCatalog(registry *httpresource.Registry) (Catalog, error) {
 		})
 	}
 
-	descriptors := registry.Descriptors()
-	for _, descriptor := range descriptors {
-		resource, ok := registry.Get(descriptor.ID)
-		if !ok {
-			continue
-		}
-		docs, err := resource.ScenarioDocuments()
-		if err != nil {
-			return Catalog{}, err
-		}
-		hosts := append([]string(nil), descriptor.ProviderHosts...)
-		sort.Strings(hosts)
-		for _, doc := range docs {
-			scalars, collections, err := summarizeState(doc.State)
-			if err != nil {
-				return Catalog{}, fmt.Errorf("catalog: describe scenario %s: %w", doc.ID, err)
-			}
-			item := CatalogScenario{
-				ID:              doc.ID,
-				Resource:        doc.Resource,
-				DisplayName:     descriptor.DisplayName,
-				Name:            scenarioName(doc.ID, doc.Resource),
-				Description:     scenarioDescription(scalars, collections),
-				ResourceVersion: doc.ResourceVersion,
-				ProviderHosts:   hosts,
-				Runnable:        true,
-			}
-			if app, ok := sandboxui.LookupApp(doc.Resource); ok {
-				item.AppURL = sandboxui.AppPath(doc.Resource, doc.ID)
-				item.AppName = app.DisplayName
-			}
-			catalog.Scenarios = append(catalog.Scenarios, item)
-		}
-	}
-	uiDocs, err := sandboxui.Documents()
+	hits, err := listScenarios(registry)
 	if err != nil {
 		return Catalog{}, err
 	}
-	for _, doc := range uiDocs {
-		if _, registered := registry.Get(doc.Resource); registered {
-			continue
-		}
-		app, ok := sandboxui.LookupApp(doc.Resource)
-		if !ok {
-			continue
-		}
-		scalars, collections, err := summarizeState(doc.State)
+	for _, hit := range hits {
+		scalars, collections, err := summarizeState(hit.Doc.State)
 		if err != nil {
-			return Catalog{}, fmt.Errorf("catalog: describe scenario %s: %w", doc.ID, err)
+			return Catalog{}, fmt.Errorf("catalog: describe scenario %s: %w", hit.Doc.ID, err)
 		}
 		catalog.Scenarios = append(catalog.Scenarios, CatalogScenario{
-			ID:              doc.ID,
-			Resource:        doc.Resource,
-			DisplayName:     app.DisplayName,
-			Name:            scenarioName(doc.ID, doc.Resource),
+			ID:              hit.Doc.ID,
+			Resource:        hit.Doc.Resource,
+			DisplayName:     hit.DisplayName,
+			Name:            scenarioName(hit.Doc.ID, hit.Doc.Resource),
 			Description:     scenarioDescription(scalars, collections),
-			ResourceVersion: doc.ResourceVersion,
-			ProviderHosts:   []string{},
-			AppURL:          sandboxui.AppPath(doc.Resource, doc.ID),
-			AppName:         app.DisplayName,
+			ResourceVersion: hit.Doc.ResourceVersion,
+			ProviderHosts:   hit.Hosts,
+			AppURL:          hit.AppURL,
+			AppName:         hit.AppName,
+			Runnable:        hit.Runnable,
 		})
 	}
 	sort.Slice(catalog.Scenarios, func(i, j int) bool {
