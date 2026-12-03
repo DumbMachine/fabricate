@@ -171,6 +171,17 @@ func TestCrmProductScreens(t *testing.T) {
 	}
 }
 
+func TestAsanaProductScreen(t *testing.T) {
+	manager := New(all.Registry())
+	view, err := manager.Scenario("asana.acme-sprint.v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !view.Runnable || view.AppName != "Asana" || view.AppURL != "/apps/asana/asana.acme-sprint.v1/" {
+		t.Fatalf("asana product screen: %#v", view)
+	}
+}
+
 func TestInfraProductScreens(t *testing.T) {
 	manager := New(all.Registry())
 	cases := []struct {
