@@ -171,6 +171,26 @@ func TestCrmProductScreens(t *testing.T) {
 	}
 }
 
+func TestInfraProductScreens(t *testing.T) {
+	manager := New(all.Registry())
+	cases := []struct {
+		id   string
+		name string
+	}{
+		{"cloudflare.acme-zones.v1", "Cloudflare"},
+		{"digitalocean.acme-droplets.v1", "DigitalOcean"},
+	}
+	for _, tc := range cases {
+		view, err := manager.Scenario(tc.id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !view.Runnable || view.AppName != tc.name || view.AppURL != "/apps/"+view.Resource+"/"+tc.id+"/" {
+			t.Fatalf("%s product screen: %#v", tc.name, view)
+		}
+	}
+}
+
 func TestEmailProductScreens(t *testing.T) {
 	manager := New(all.Registry())
 	cases := []struct {

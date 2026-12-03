@@ -1,0 +1,26 @@
+:root { color: #1d1f20; background: #f8f8f8; font-family: "Segoe UI", sans-serif; font-size: 14px; }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.sandbox-ui-status { min-height: 100vh; margin: 0; display: grid; place-items: center; }
+.cf { height: 100%; display: grid; grid-template-rows: 56px minmax(0, 1fr); }
+.cf header { display: flex; align-items: center; gap: 16px; background: #f38020; color: #fff; padding: 0 16px; }
+.cf header strong { font-size: 18px; }
+.cf header span { opacity: 0.9; }
+.cf header form { margin-left: auto; }
+.cf input { height: 34px; border: 0; border-radius: 4px; padding: 0 10px; width: 240px; color: #1d1f20; }
+.cf-body { display: grid; grid-template-columns: 180px minmax(0, 1fr); min-height: 0; }
+.cf nav { background: #fff; border-right: 1px solid #e6e6e6; padding: 12px; display: grid; align-content: start; gap: 4px; }
+.cf nav button { height: 34px; border: 0; background: transparent; text-align: left; padding: 0 10px; border-radius: 4px; }
+.cf nav button.is-active { background: #fff4eb; color: #c2410c; }
+.cf main { overflow: auto; padding: 16px; }
+.cf table { width: 100%; border-collapse: collapse; background: #fff; }
+.cf th, .cf td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eee; }
+.cf td button, .cf-back { border: 0; background: transparent; color: #f38020; padding: 0; }
+.cf ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cf li { background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 12px; }
+.cf h1 { margin: 8px 0; font-size: 22px; }
+.is-ok, .is-wait { border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+.is-ok { background: #dcfce7; color: #166534; }
+.is-wait { background: #fef3c7; color: #92400e; }
