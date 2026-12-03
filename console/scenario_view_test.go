@@ -171,6 +171,29 @@ func TestCrmProductScreens(t *testing.T) {
 	}
 }
 
+func TestEmailProductScreens(t *testing.T) {
+	manager := New(all.Registry())
+	cases := []struct {
+		id   string
+		name string
+	}{
+		{"mailgun.acme-outbox.v1", "Mailgun"},
+		{"mailchimp.acme-audience.v1", "Mailchimp"},
+		{"resend.acme-outbox.v1", "Resend"},
+		{"sendgrid.acme-outbox.v1", "SendGrid"},
+		{"sendgrid.acme-deliverability.v1", "SendGrid"},
+	}
+	for _, tc := range cases {
+		view, err := manager.Scenario(tc.id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !view.Runnable || view.AppName != tc.name || view.AppURL != "/apps/"+view.Resource+"/"+tc.id+"/" {
+			t.Fatalf("%s product screen: %#v", tc.name, view)
+		}
+	}
+}
+
 func TestIntercomProductScreen(t *testing.T) {
 	manager := New(all.Registry())
 	view, err := manager.Scenario("intercom.acme-inbox.v1")
