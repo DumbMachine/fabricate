@@ -18,6 +18,7 @@ export default defineConfig({
         mailchimp: "mailchimp/index.html",
         mailgun: "mailgun/index.html",
         pipedrive: "pipedrive/index.html",
+        resend: "resend/index.html",
         zohodesk: "zohodesk/index.html",
         zohocrm: "zohocrm/index.html",
       },
