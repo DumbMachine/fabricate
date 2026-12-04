@@ -10,6 +10,7 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
+        asana: "asana/index.html",
         attio: "attio/index.html",
         close: "close/index.html",
         cloudflare: "cloudflare/index.html",
