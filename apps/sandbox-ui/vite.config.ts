@@ -19,6 +19,7 @@ export default defineConfig({
         mailgun: "mailgun/index.html",
         pipedrive: "pipedrive/index.html",
         resend: "resend/index.html",
+        sendgrid: "sendgrid/index.html",
         zohodesk: "zohodesk/index.html",
         zohocrm: "zohocrm/index.html",
       },

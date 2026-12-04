@@ -35,6 +35,8 @@
     "pipedrive/**/*.tsx",
     "resend/**/*.ts",
     "resend/**/*.tsx",
+    "sendgrid/**/*.ts",
+    "sendgrid/**/*.tsx",
     "zohodesk/**/*.ts",
     "zohodesk/**/*.tsx",
     "zohocrm/**/*.ts",

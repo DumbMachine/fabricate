@@ -237,6 +237,19 @@ func TestResendProductScreen(t *testing.T) {
 	}
 }
 
+func TestSendGridProductScreen(t *testing.T) {
+	manager := New(all.Registry())
+	for _, id := range []string{"sendgrid.acme-outbox.v1", "sendgrid.acme-deliverability.v1"} {
+		view, err := manager.Scenario(id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !view.Runnable || view.AppName != "SendGrid" || view.AppURL != "/apps/sendgrid/"+id+"/" {
+			t.Fatalf("sendgrid product screen: %#v", view)
+		}
+	}
+}
+
 func collectionByKey(t *testing.T, view ScenarioView, key string) ScenarioCollection {
 	t.Helper()
 	for _, collection := range view.Collections {
