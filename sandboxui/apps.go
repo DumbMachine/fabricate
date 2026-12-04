@@ -13,6 +13,7 @@ type App struct {
 func Apps() []App {
 	return []App{
 		{Resource: "gmail", DisplayName: "Gmail"},
+		{Resource: "hubspot", DisplayName: "HubSpot"},
 		{Resource: "zohodesk", DisplayName: "Zoho Desk"},
 		{Resource: "zohocrm", DisplayName: "Zoho CRM"},
 	}

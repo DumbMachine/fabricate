@@ -11,6 +11,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         gmail: "gmail/index.html",
+        hubspot: "hubspot/index.html",
         zohodesk: "zohodesk/index.html",
         zohocrm: "zohocrm/index.html",
       },
