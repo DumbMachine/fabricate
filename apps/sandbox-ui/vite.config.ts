@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         gmail: "gmail/index.html",
         hubspot: "hubspot/index.html",
+        pipedrive: "pipedrive/index.html",
         zohodesk: "zohodesk/index.html",
         zohocrm: "zohocrm/index.html",
       },
