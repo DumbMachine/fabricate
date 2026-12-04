@@ -17,6 +17,8 @@
   },
   "include": [
     "vite.config.ts",
+    "close/**/*.ts",
+    "close/**/*.tsx",
     "gmail/**/*.ts",
     "gmail/**/*.tsx",
     "hubspot/**/*.ts",
