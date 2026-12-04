@@ -215,6 +215,17 @@ func TestMailgunProductScreen(t *testing.T) {
 	}
 }
 
+func TestMailchimpProductScreen(t *testing.T) {
+	manager := New(all.Registry())
+	view, err := manager.Scenario("mailchimp.acme-audience.v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !view.Runnable || view.AppName != "Mailchimp" || view.AppURL != "/apps/mailchimp/mailchimp.acme-audience.v1/" {
+		t.Fatalf("mailchimp product screen: %#v", view)
+	}
+}
+
 func collectionByKey(t *testing.T, view ScenarioView, key string) ScenarioCollection {
 	t.Helper()
 	for _, collection := range view.Collections {
