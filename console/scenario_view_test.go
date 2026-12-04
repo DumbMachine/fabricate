@@ -204,6 +204,17 @@ func TestIntercomProductScreen(t *testing.T) {
 	}
 }
 
+func TestMailgunProductScreen(t *testing.T) {
+	manager := New(all.Registry())
+	view, err := manager.Scenario("mailgun.acme-outbox.v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !view.Runnable || view.AppName != "Mailgun" || view.AppURL != "/apps/mailgun/mailgun.acme-outbox.v1/" {
+		t.Fatalf("mailgun product screen: %#v", view)
+	}
+}
+
 func collectionByKey(t *testing.T, view ScenarioView, key string) ScenarioCollection {
 	t.Helper()
 	for _, collection := range view.Collections {
