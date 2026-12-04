@@ -14,6 +14,7 @@ export default defineConfig({
         close: "close/index.html",
         gmail: "gmail/index.html",
         hubspot: "hubspot/index.html",
+        intercom: "intercom/index.html",
         pipedrive: "pipedrive/index.html",
         zohodesk: "zohodesk/index.html",
         zohocrm: "zohocrm/index.html",

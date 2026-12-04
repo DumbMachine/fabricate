@@ -193,6 +193,17 @@ func TestAttioProductScreen(t *testing.T) {
 	}
 }
 
+func TestIntercomProductScreen(t *testing.T) {
+	manager := New(all.Registry())
+	view, err := manager.Scenario("intercom.acme-inbox.v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !view.Runnable || view.AppName != "Intercom" || view.AppURL != "/apps/intercom/intercom.acme-inbox.v1/" {
+		t.Fatalf("intercom product screen: %#v", view)
+	}
+}
+
 func collectionByKey(t *testing.T, view ScenarioView, key string) ScenarioCollection {
 	t.Helper()
 	for _, collection := range view.Collections {
