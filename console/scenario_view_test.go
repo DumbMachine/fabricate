@@ -250,6 +250,17 @@ func TestSendGridProductScreen(t *testing.T) {
 	}
 }
 
+func TestCloudflareProductScreen(t *testing.T) {
+	manager := New(all.Registry())
+	view, err := manager.Scenario("cloudflare.acme-zones.v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !view.Runnable || view.AppName != "Cloudflare" || view.AppURL != "/apps/cloudflare/cloudflare.acme-zones.v1/" {
+		t.Fatalf("cloudflare product screen: %#v", view)
+	}
+}
+
 func collectionByKey(t *testing.T, view ScenarioView, key string) ScenarioCollection {
 	t.Helper()
 	for _, collection := range view.Collections {
