@@ -261,6 +261,17 @@ func TestCloudflareProductScreen(t *testing.T) {
 	}
 }
 
+func TestDigitalOceanProductScreen(t *testing.T) {
+	manager := New(all.Registry())
+	view, err := manager.Scenario("digitalocean.acme-droplets.v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !view.Runnable || view.AppName != "DigitalOcean" || view.AppURL != "/apps/digitalocean/digitalocean.acme-droplets.v1/" {
+		t.Fatalf("digitalocean product screen: %#v", view)
+	}
+}
+
 func collectionByKey(t *testing.T, view ScenarioView, key string) ScenarioCollection {
 	t.Helper()
 	for _, collection := range view.Collections {
