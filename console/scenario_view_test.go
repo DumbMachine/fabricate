@@ -182,6 +182,17 @@ func TestCloseProductScreen(t *testing.T) {
 	}
 }
 
+func TestAttioProductScreen(t *testing.T) {
+	manager := New(all.Registry())
+	view, err := manager.Scenario("attio.acme-workspace.v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !view.Runnable || view.AppName != "Attio" || view.AppURL != "/apps/attio/attio.acme-workspace.v1/" {
+		t.Fatalf("attio product screen: %#v", view)
+	}
+}
+
 func collectionByKey(t *testing.T, view ScenarioView, key string) ScenarioCollection {
 	t.Helper()
 	for _, collection := range view.Collections {

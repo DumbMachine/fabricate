@@ -10,6 +10,7 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
+        attio: "attio/index.html",
         close: "close/index.html",
         gmail: "gmail/index.html",
         hubspot: "hubspot/index.html",
