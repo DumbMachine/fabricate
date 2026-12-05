@@ -1,0 +1,25 @@
+:root { color: #1f2933; background: #f4f6f8; font-family: "Segoe UI", sans-serif; font-size: 14px; }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.sandbox-ui-status { min-height: 100vh; margin: 0; display: grid; place-items: center; }
+.mg { height: 100%; display: grid; grid-template-rows: 56px minmax(0, 1fr); }
+.mg header { display: flex; align-items: center; gap: 16px; background: #1c2b39; color: #fff; padding: 0 16px; }
+.mg header strong { color: #ff6600; font-size: 18px; }
+.mg header form { flex: 1; }
+.mg input { width: min(420px, 100%); height: 34px; border: 0; border-radius: 4px; padding: 0 10px; }
+.mg-body { display: grid; grid-template-columns: 180px minmax(0, 1fr); min-height: 0; }
+.mg nav { background: #fff; border-right: 1px solid #e5e7eb; padding: 12px; display: grid; align-content: start; gap: 4px; }
+.mg nav button { height: 34px; border: 0; background: transparent; text-align: left; padding: 0 10px; border-radius: 4px; }
+.mg nav button.is-active { background: #fff1e8; color: #c2410c; }
+.mg main { overflow: auto; padding: 16px; }
+.mg table { width: 100%; border-collapse: collapse; background: #fff; }
+.mg th, .mg td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+.mg th { color: #6b7280; font-weight: 600; font-size: 12px; }
+.mg td button, .mg-back { border: 0; background: transparent; color: #c2410c; padding: 0; }
+.is-ok, .is-bad { border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+.is-ok { background: #dcfce7; color: #166534; }
+.is-bad { background: #fee2e2; color: #991b1b; }
+.mg article h1 { margin: 8px 0; font-size: 22px; }
+.mg article p { color: #6b7280; }
