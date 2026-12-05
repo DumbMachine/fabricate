@@ -17,6 +17,8 @@
   },
   "include": [
     "vite.config.ts",
+    "attio/**/*.ts",
+    "attio/**/*.tsx",
     "close/**/*.ts",
     "close/**/*.tsx",
     "gmail/**/*.ts",

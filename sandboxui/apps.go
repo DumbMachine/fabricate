@@ -12,6 +12,7 @@ type App struct {
 // it here and adds an HTML entry in apps/sandbox-ui.
 func Apps() []App {
 	return []App{
+		{Resource: "attio", DisplayName: "Attio"},
 		{Resource: "close", DisplayName: "Close"},
 		{Resource: "gmail", DisplayName: "Gmail"},
 		{Resource: "hubspot", DisplayName: "HubSpot"},
