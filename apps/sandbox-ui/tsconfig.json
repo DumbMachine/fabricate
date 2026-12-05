@@ -21,6 +21,8 @@
     "gmail/**/*.tsx",
     "hubspot/**/*.ts",
     "hubspot/**/*.tsx",
+    "pipedrive/**/*.ts",
+    "pipedrive/**/*.tsx",
     "zohodesk/**/*.ts",
     "zohodesk/**/*.tsx",
     "zohocrm/**/*.ts",

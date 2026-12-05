@@ -160,6 +160,17 @@ func TestHubSpotProductScreen(t *testing.T) {
 	}
 }
 
+func TestPipedriveProductScreen(t *testing.T) {
+	manager := New(all.Registry())
+	view, err := manager.Scenario("pipedrive.acme-pipeline.v1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !view.Runnable || view.AppName != "Pipedrive" || view.AppURL != "/apps/pipedrive/pipedrive.acme-pipeline.v1/" {
+		t.Fatalf("pipedrive product screen: %#v", view)
+	}
+}
+
 func collectionByKey(t *testing.T, view ScenarioView, key string) ScenarioCollection {
 	t.Helper()
 	for _, collection := range view.Collections {

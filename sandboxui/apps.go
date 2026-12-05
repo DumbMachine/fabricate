@@ -14,6 +14,7 @@ func Apps() []App {
 	return []App{
 		{Resource: "gmail", DisplayName: "Gmail"},
 		{Resource: "hubspot", DisplayName: "HubSpot"},
+		{Resource: "pipedrive", DisplayName: "Pipedrive"},
 		{Resource: "zohodesk", DisplayName: "Zoho Desk"},
 		{Resource: "zohocrm", DisplayName: "Zoho CRM"},
 	}
