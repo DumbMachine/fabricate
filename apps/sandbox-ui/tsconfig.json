@@ -33,6 +33,8 @@
     "mailgun/**/*.tsx",
     "pipedrive/**/*.ts",
     "pipedrive/**/*.tsx",
+    "resend/**/*.ts",
+    "resend/**/*.tsx",
     "zohodesk/**/*.ts",
     "zohodesk/**/*.tsx",
     "zohocrm/**/*.ts",

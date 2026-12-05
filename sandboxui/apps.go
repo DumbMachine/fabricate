@@ -20,6 +20,7 @@ func Apps() []App {
 		{Resource: "mailchimp", DisplayName: "Mailchimp"},
 		{Resource: "mailgun", DisplayName: "Mailgun"},
 		{Resource: "pipedrive", DisplayName: "Pipedrive"},
+		{Resource: "resend", DisplayName: "Resend"},
 		{Resource: "zohodesk", DisplayName: "Zoho Desk"},
 		{Resource: "zohocrm", DisplayName: "Zoho CRM"},
 	}
