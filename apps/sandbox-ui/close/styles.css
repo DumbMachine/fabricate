@@ -1,0 +1,29 @@
+:root { color: #1c1e21; background: #f6f7f8; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 14px; }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.sandbox-ui-status { min-height: 100vh; margin: 0; display: grid; place-items: center; background: #222; color: #fff; }
+
+.cl { height: 100%; display: grid; grid-template-columns: 320px minmax(0, 1fr); }
+.cl aside { background: #26282c; color: #f3f4f5; display: flex; flex-direction: column; min-height: 0; }
+.cl aside header { padding: 16px 16px 8px; display: flex; justify-content: space-between; align-items: baseline; }
+.cl aside header strong { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; }
+.cl aside header span { color: #9aa0a6; font-size: 12px; }
+.cl aside form { padding: 8px 12px 12px; }
+.cl aside input { width: 100%; height: 34px; border: 0; border-radius: 4px; background: #3a3d42; color: #fff; padding: 0 10px; }
+.cl aside ul, .cl article ul { list-style: none; margin: 0; padding: 0; }
+.cl aside ul { overflow: auto; }
+.cl aside button { width: 100%; border: 0; background: transparent; color: inherit; text-align: left; padding: 10px 16px; display: flex; justify-content: space-between; gap: 8px; }
+.cl aside button.is-active { background: #1f8a4c; }
+.cl aside em, .cl article em { font-style: normal; color: #c5c8cc; font-size: 12px; }
+.cl-empty, .cl-blank { color: #9aa0a6; padding: 16px; }
+.cl main { min-width: 0; overflow: auto; background: #fff; }
+.cl article { padding: 24px 32px 40px; }
+.cl article header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.cl article h1 { margin: 0; font-size: 28px; }
+.cl article header span { background: #e8f6ee; color: #1f8a4c; border-radius: 12px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+.cl article h2 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #6b7076; }
+.cl article section { margin-bottom: 24px; }
+.cl article li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; border-top: 1px solid #eee; }
+.cl-owner { color: #6b7076; }

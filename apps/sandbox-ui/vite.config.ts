@@ -10,6 +10,7 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
+        close: "close/index.html",
         gmail: "gmail/index.html",
         hubspot: "hubspot/index.html",
         pipedrive: "pipedrive/index.html",
