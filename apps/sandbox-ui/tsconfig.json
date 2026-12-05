@@ -19,9 +19,11 @@
     "vite.config.ts",
     "gmail/**/*.ts",
     "gmail/**/*.tsx",
+    "hubspot/**/*.ts",
+    "hubspot/**/*.tsx",
     "zohodesk/**/*.ts",
     "zohodesk/**/*.tsx",
     "zohocrm/**/*.ts",
-    "zohocrm/**/*.tsx"
+    "zohocrm/**/*.tsx",
   ]
 }
