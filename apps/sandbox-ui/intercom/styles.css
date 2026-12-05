@@ -1,0 +1,35 @@
+:root { color: #1a1a1a; background: #f5f6f8; font-family: "Segoe UI", sans-serif; font-size: 14px; }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.sandbox-ui-status { min-height: 100vh; margin: 0; display: grid; place-items: center; background: #f5f6f8; color: #6b7280; }
+
+.ic { height: 100%; display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+.ic aside { background: #111827; color: #fff; padding: 16px 12px; }
+.ic aside strong { display: block; font-size: 18px; }
+.ic aside em { display: block; margin: 4px 0 16px; color: #9ca3af; font-style: normal; font-size: 12px; }
+.ic aside button { width: 100%; height: 34px; border: 0; border-radius: 8px; background: transparent; color: #e5e7eb; text-align: left; padding: 0 10px; }
+.ic aside button.is-active { background: #1f6feb; }
+.ic-main { min-width: 0; min-height: 0; }
+.ic-inbox { height: 100%; display: grid; grid-template-columns: 320px minmax(0, 1fr); }
+.ic-list { background: #fff; border-right: 1px solid #e5e7eb; overflow: auto; }
+.ic-list form, .ic-page form { padding: 12px; }
+.ic input { width: 100%; height: 34px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 0 10px; }
+.ic-list ul, .ic-page ul { list-style: none; margin: 0; padding: 0; }
+.ic-list button { width: 100%; border: 0; border-bottom: 1px solid #f3f4f6; background: #fff; text-align: left; padding: 12px; display: grid; }
+.ic-list button.is-active { background: #eff6ff; }
+.ic-list span, .ic-list em, .ic-page span { color: #6b7280; font-style: normal; font-size: 12px; }
+.ic-inbox article { overflow: auto; padding: 20px 24px 40px; }
+.ic-inbox article header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ic-inbox h1, .ic-page h1 { margin: 0; font-size: 22px; }
+.ic-inbox article header span, .ic-inbox article header em { background: #e0f2fe; color: #075985; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-style: normal; }
+.ic-inbox ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.ic-inbox li { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; max-width: 640px; }
+.ic-inbox li.is-admin { margin-left: 48px; background: #eff6ff; }
+.ic-inbox time { margin-left: 8px; color: #6b7280; font-size: 12px; }
+.ic-page { padding: 8px 20px 32px; }
+.ic-page li { display: grid; padding: 12px 0; border-bottom: 1px solid #e5e7eb; }
+.ic-page button { border: 0; background: transparent; text-align: left; padding: 0; }
+.ic-back { border: 0; background: transparent; color: #1f6feb; padding: 8px 0; }
+.ic-page p { color: #374151; }
