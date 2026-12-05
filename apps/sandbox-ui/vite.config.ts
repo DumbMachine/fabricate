@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         attio: "attio/index.html",
         close: "close/index.html",
+        cloudflare: "cloudflare/index.html",
         gmail: "gmail/index.html",
         hubspot: "hubspot/index.html",
         intercom: "intercom/index.html",

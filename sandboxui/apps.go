@@ -14,6 +14,7 @@ func Apps() []App {
 	return []App{
 		{Resource: "attio", DisplayName: "Attio"},
 		{Resource: "close", DisplayName: "Close"},
+		{Resource: "cloudflare", DisplayName: "Cloudflare"},
 		{Resource: "gmail", DisplayName: "Gmail"},
 		{Resource: "hubspot", DisplayName: "HubSpot"},
 		{Resource: "intercom", DisplayName: "Intercom"},

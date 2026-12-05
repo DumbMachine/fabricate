@@ -21,6 +21,8 @@
     "attio/**/*.tsx",
     "close/**/*.ts",
     "close/**/*.tsx",
+    "cloudflare/**/*.ts",
+    "cloudflare/**/*.tsx",
     "gmail/**/*.ts",
     "gmail/**/*.tsx",
     "hubspot/**/*.ts",
