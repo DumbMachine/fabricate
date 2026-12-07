@@ -29,13 +29,17 @@ Implemented integration pages use this order:
 2. `<ResourceCoverage resource="<id>" />` immediately after the heading, so
    scenario and endpoint counts are visible before the body copy. Planned
    pages use `<ResourceCoverage planned />`.
-3. `## Integration`: properties (API version, auth, `ProviderHosts`, direct
+3. `## Product screen` immediately before `## Integration`.
+   `<ProductScreen resource="<id>" />` says whether that resource has a
+   product screen and, when it does, shows the example screenshots. Do not
+   hand-write that sentence or the figures.
+4. `## Integration`: properties (API version, auth, `ProviderHosts`, direct
    URL, transparent proxy), then start commands.
-4. `## Scenarios` — `<ResourceScenarios resource="<id>" />`. Optional
+5. `## Scenarios` — `<ResourceScenarios resource="<id>" />`. Optional
    `descriptions` add qualitative copy; counts come from the generated catalog.
    Then `<ScenarioPeek />` for the populated Acme scenario.
-5. `## Compatibility verification`
-6. `## Supported operations`
+6. `## Compatibility verification`
+7. `## Supported operations`
 
 The Integrations sidebar starts with **All** (`index.mdx`), which renders
 `<IntegrationsCatalog />`. That grid is the catalog of every service: a large
@@ -56,6 +60,7 @@ files at build time; it never starts environments.
 ```mdx
 <CommandOutput id="<example-id>" showCommand={false} />
 <ResourceCoverage resource="<integration>" />
+<ProductScreen resource="<integration>" />
 <ResourceScenarios resource="<integration>" />
 <ScenarioPeek
   resource="<integration>"
