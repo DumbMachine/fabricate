@@ -17,6 +17,8 @@
   },
   "include": [
     "vite.config.ts",
+    "asana/**/*.ts",
+    "asana/**/*.tsx",
     "attio/**/*.ts",
     "attio/**/*.tsx",
     "close/**/*.ts",
