@@ -79,6 +79,23 @@ func TestBaselinesReadWriteIsolationAndProxy(t *testing.T) {
 			if status, control := call(b, "GET", "/"+adset, "", b.Token); status != 200 || control["daily_budget"] != state.Adsets[0].DailyBudget {
 				t.Fatal("cross-instance state leak", status, control)
 			}
+			// Pausing changes the status only, and only on this instance.
+			_, before := call(b, "GET", "/"+adset, "", b.Token)
+			if status, _ := call(a, "POST", "/"+adset, `{"status":"PAUSED"}`, a.Token); status != 200 {
+				t.Fatal(status)
+			}
+			if status, paused := call(a, "GET", "/"+adset, "", a.Token); status != 200 || paused["status"] != "PAUSED" || paused["daily_budget"] != "6400" {
+				t.Fatal(status, paused)
+			}
+			if status, control := call(b, "GET", "/"+adset, "", b.Token); status != 200 || control["status"] != before["status"] {
+				t.Fatal("cross-instance status leak", status, control)
+			}
+			if status, _ := call(a, "POST", "/"+adset, `{"daily_budget":6400,"status":"ACTIVE"}`, a.Token); status != 200 {
+				t.Fatal(status)
+			}
+			if status, resumed := call(a, "GET", "/"+adset, "", a.Token); status != 200 || resumed["status"] != "ACTIVE" {
+				t.Fatal(status, resumed)
+			}
 			if status, _ := call(b, "GET", "/"+adset, "", a.Token); status != 401 {
 				t.Fatal("cross-instance token admitted", status)
 			}
@@ -87,7 +104,10 @@ func TestBaselinesReadWriteIsolationAndProxy(t *testing.T) {
 				status             int
 			}{
 				{"POST", "/" + adset, `{"daily_budget":-1}`, 400},
-				{"POST", "/" + adset, `{"daily_budget":6400,"status":"PAUSED"}`, 400},
+				{"POST", "/" + adset, `{"daily_budget":-1,"status":"PAUSED"}`, 400},
+				{"POST", "/" + adset, `{"status":"DELETED"}`, 400},
+				{"POST", "/" + adset, `{"daily_budget":6400,"targeting":"all"}`, 400},
+				{"POST", "/" + adset, `{}`, 400},
 				{"POST", "/" + account, `{"daily_budget":6400}`, 404},
 				{"GET", "/" + account + "/ads", "", 404},
 				{"GET", "/" + account + "/adsets?fields=targeting", "", 400},

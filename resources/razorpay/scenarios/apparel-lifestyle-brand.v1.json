@@ -1,0 +1,20 @@
+{"$contract": "fabricate.scenario", "$contractVersion": 1, "$id": "razorpay.apparel-lifestyle-brand.v1", "$resource": "razorpay", "$resourceVersion": "v1", "state": {
+  "orders": [
+    {"id":"order_ALB20310","amount":288000,"amountPaid":288000,"amountDue":0,"currency":"INR","receipt":"20310","status":"paid","attempts":1,"notes":{"shop":"apparel-lifestyle-brand","order_id":"20310"},"createdAt":1786375800},
+    {"id":"order_ALB20350","amount":449000,"amountPaid":449000,"amountDue":0,"currency":"INR","receipt":"20350","status":"paid","attempts":1,"notes":{"shop":"apparel-lifestyle-brand","order_id":"20350"},"createdAt":1786702800},
+    {"id":"order_ALB20395","amount":448000,"amountPaid":448000,"amountDue":0,"currency":"INR","receipt":"20395","status":"paid","attempts":1,"notes":{"shop":"apparel-lifestyle-brand","order_id":"20395"},"createdAt":1787038920},
+    {"id":"order_ALB20475","amount":248000,"amountPaid":248000,"amountDue":0,"currency":"INR","receipt":"20475","status":"paid","attempts":1,"notes":{"shop":"apparel-lifestyle-brand","order_id":"20475"},"createdAt":1787595120},
+    {"id":"order_ALB20492","amount":518000,"amountPaid":518000,"amountDue":0,"currency":"INR","receipt":"20492","status":"paid","attempts":1,"notes":{"shop":"apparel-lifestyle-brand","order_id":"20492"},"createdAt":1787724600}
+  ],
+  "payments": [
+    {"id":"pay_ALB20310","amount":288000,"currency":"INR","status":"captured","orderId":"order_ALB20310","method":"card","amountRefunded":129000,"refundStatus":"partial","captured":true,"description":"Apparel Lifestyle Brand order 20310","email":"sneha.kulkarni@consumer.example","contact":"+91-98220-55104","vpa":"","notes":{"shop":"apparel-lifestyle-brand","order_id":"20310"},"fee":0,"tax":0,"international":false,"createdAt":1786375845},
+    {"id":"pay_ALB20350","amount":449000,"currency":"INR","status":"captured","orderId":"order_ALB20350","method":"card","amountRefunded":0,"refundStatus":"","captured":true,"description":"Apparel Lifestyle Brand order 20350","email":"kavya.menon@consumer.example","contact":"+91-98470-55103","vpa":"","notes":{"shop":"apparel-lifestyle-brand","order_id":"20350"},"fee":0,"tax":0,"international":false,"createdAt":1786702845},
+    {"id":"pay_ALB20395","amount":448000,"currency":"INR","status":"captured","orderId":"order_ALB20395","method":"upi","amountRefunded":0,"refundStatus":"","captured":true,"description":"Apparel Lifestyle Brand order 20395","email":"ananya.rao@consumer.example","contact":"+91-98450-55101","vpa":"","notes":{"shop":"apparel-lifestyle-brand","order_id":"20395"},"fee":0,"tax":0,"international":false,"createdAt":1787038965},
+    {"id":"pay_ALB20475","amount":248000,"currency":"INR","status":"captured","orderId":"order_ALB20475","method":"upi","amountRefunded":0,"refundStatus":"","captured":true,"description":"Apparel Lifestyle Brand order 20475","email":"ritu.bansal@consumer.example","contact":"+91-98100-55105","vpa":"","notes":{"shop":"apparel-lifestyle-brand","order_id":"20475"},"fee":0,"tax":0,"international":false,"createdAt":1787595165},
+    {"id":"pay_ALB20492","amount":518000,"currency":"INR","status":"captured","orderId":"order_ALB20492","method":"card","amountRefunded":0,"refundStatus":"","captured":true,"description":"Apparel Lifestyle Brand order 20492","email":"arjun.nair@consumer.example","contact":"+91-98400-55106","vpa":"","notes":{"shop":"apparel-lifestyle-brand","order_id":"20492"},"fee":0,"tax":0,"international":false,"createdAt":1787724645}
+  ],
+  "refunds": [
+    {"id":"rfnd_ALB20310","paymentId":"pay_ALB20310","amount":129000,"currency":"INR","status":"processed","speedRequested":"normal","speedProcessed":"normal","receipt":"","notes":{"order_id":"20310","reason":"Cushion covers arrived damaged"},"createdAt":1786612800}
+  ],
+  "paymentLinks": []
+}}

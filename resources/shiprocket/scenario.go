@@ -281,7 +281,7 @@ func (scenarioCodec) Validate(_ context.Context, doc scenario.Document) error {
 
 func validateOrderStatus(order fixtureOrder) error {
 	switch order.Status {
-	case "in_transit", "delivered", "ready_to_ship":
+	case "in_transit", "delivered", "ready_to_ship", "rto_initiated", "rto_delivered":
 		if order.Awb == "" || order.CourierID == 0 {
 			return fmt.Errorf("shiprocket scenario: order %q status %s requires an AWB and courier", order.ID, order.Status)
 		}

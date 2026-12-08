@@ -9,6 +9,20 @@
       }
     },
     {
+      "id": "gupshup.apparel-lifestyle-brand-scale.v1",
+      "counts": {
+        "messages": 4621,
+        "templates": 4
+      }
+    },
+    {
+      "id": "gupshup.apparel-lifestyle-brand.v1",
+      "counts": {
+        "messages": 7,
+        "templates": 4
+      }
+    },
+    {
       "id": "gupshup.minimal.v1",
       "counts": {
         "messages": 0,

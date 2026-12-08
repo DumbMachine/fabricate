@@ -27,10 +27,11 @@ var builtInScenarios embed.FS
 const resourceVersion = "2024-10"
 
 var shopNames = map[string]string{
-	"acme-goods.myshopify.com":       "Acme Goods",
-	"northwind-market.myshopify.com": "Northwind Market",
-	"tinyshop.myshopify.com":         "TinyShop",
-	"fernworks-studio.myshopify.com": "Fernworks Studio",
+	"acme-goods.myshopify.com":              "Acme Goods",
+	"northwind-market.myshopify.com":        "Northwind Market",
+	"tinyshop.myshopify.com":                "TinyShop",
+	"fernworks-studio.myshopify.com":        "Fernworks Studio",
+	"apparel-lifestyle-brand.myshopify.com": "Apparel Lifestyle Brand",
 }
 
 var compiledScenarioSchema = func() *jsonschema.Schema {

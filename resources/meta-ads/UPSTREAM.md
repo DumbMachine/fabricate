@@ -1,7 +1,7 @@
 # Meta Marketing API curated contract
 
-The supported paths, field names, read operations and absolute daily-budget POST
-follow Meta's official Business SDK:
+The supported paths, field names, read operations and the ad set POST (an
+absolute daily budget, a status of ACTIVE, PAUSED or ARCHIVED, or both) follow Meta's official Business SDK:
 
 - https://github.com/facebook/facebook-python-business-sdk/blob/main/facebook_business/adobjects/adaccount.py
 - https://github.com/facebook/facebook-python-business-sdk/blob/main/facebook_business/adobjects/adset.py
@@ -11,7 +11,7 @@ Contract reviewed 31 October 2026. This is an independently authored curated
 v23.0 surface, not a full vendor OpenAPI export. Bearer and synthetic query-token
 authentication are supported; JSON and form budget bodies use account minor
 units. Writes change stored configuration only. Insights are seeded observations
-and do not change when a budget is saved. No real ad delivery or money movement.
+and do not change when a budget or a status is saved. No real ad delivery or money movement.
 
 Lists support bounded `limit` (1–100) and opaque forward `after` cursors, in
 the `paging.cursors.after` / `paging.next` shape used by the official SDK.

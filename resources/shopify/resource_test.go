@@ -243,6 +243,7 @@ func TestCompiledOpenAPIContractIsValid(t *testing.T) {
 		"northwind-market.myshopify.com",
 		"tinyshop.myshopify.com",
 		"fernworks-studio.myshopify.com",
+		"apparel-lifestyle-brand.myshopify.com",
 	}
 	if len(descriptor.ProviderHosts) != len(wantHosts) {
 		t.Fatalf("hosts = %v", descriptor.ProviderHosts)
@@ -387,5 +388,27 @@ func TestTwoInstancesAreIsolated(t *testing.T) {
 	untouched := request(t, second, http.MethodGet, "/admin/api/2024-10/orders/100001.json", "", "", bearer())
 	if untouched.Code != http.StatusNotFound {
 		t.Fatalf("second instance leaked state = %d %s", untouched.Code, untouched.Body.String())
+	}
+}
+
+func TestFieldsAdminRESTAlwaysReturnsArePresent(t *testing.T) {
+	db := openTestDB(t, loadScenario(t, "apparel-lifestyle-brand.v1.json"))
+	handler := newTestHandler(t, db, &testIDs{})
+	const host = "apparel-lifestyle-brand.myshopify.com"
+	auth := http.Header{"Authorization": []string{"Bearer " + testToken}}
+
+	// Nothing has shipped for 20492: the field is null, not missing.
+	waiting := request(t, handler, http.MethodGet, "/admin/api/2024-10/orders/20492.json", "", host, auth)
+	if waiting.Code != http.StatusOK || !strings.Contains(waiting.Body.String(), `"fulfillment_status":null`) {
+		t.Fatalf("unshipped order = %d %s", waiting.Code, waiting.Body.String())
+	}
+	shipped := request(t, handler, http.MethodGet, "/admin/api/2024-10/orders/20395.json", "", host, auth)
+	if shipped.Code != http.StatusOK || !strings.Contains(shipped.Body.String(), `"fulfillment_status":"fulfilled"`) {
+		t.Fatalf("shipped order = %d %s", shipped.Code, shipped.Body.String())
+	}
+	// A sold-out size reports a stock of zero.
+	products := request(t, handler, http.MethodGet, "/admin/api/2024-10/products.json?limit=250", "", host, auth)
+	if products.Code != http.StatusOK || !strings.Contains(products.Body.String(), `"inventory_quantity":0`) || !strings.Contains(products.Body.String(), `"product_type":"Women"`) {
+		t.Fatalf("products = %d %s", products.Code, products.Body.String())
 	}
 }

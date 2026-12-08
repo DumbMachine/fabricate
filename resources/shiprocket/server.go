@@ -709,6 +709,10 @@ func activityFor(order fixtureOrder, origin, destination string) (string, string
 		return "Delivered", destination
 	case "cancelled":
 		return "Cancelled", origin
+	case "rto_initiated":
+		return "Return to origin initiated", destination
+	case "rto_delivered":
+		return "Returned to origin", origin
 	default:
 		return order.Status, origin
 	}
@@ -724,6 +728,10 @@ func statusCode(status string) int {
 		return 5
 	case "delivered":
 		return 7
+	case "rto_initiated":
+		return 9
+	case "rto_delivered":
+		return 10
 	case "in_transit":
 		return 18
 	case "ndr":

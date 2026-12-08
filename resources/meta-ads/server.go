@@ -232,16 +232,32 @@ func (s *server) GetInsights(ctx context.Context, r generated.GetInsightsRequest
 	return convert[generated.GetInsights200JSONResponse](page), nil
 }
 func (s *server) UpdateAdSet(ctx context.Context, r generated.UpdateAdSetRequestObject) (generated.UpdateAdSetResponseObject, error) {
-	var budget int
+	var update generated.AdSetUpdate
 	if r.JSONBody != nil {
-		budget = r.JSONBody.DailyBudget
+		update = *r.JSONBody
 	} else if r.FormdataBody != nil {
-		budget = r.FormdataBody.DailyBudget
+		update = *r.FormdataBody
 	}
-	if budget < 100 || budget > 100000000 {
-		return convert[generated.UpdateAdSetdefaultJSONResponse](providerError(400, "daily_budget outside supported range")), nil
+	if update.DailyBudget == nil && update.Status == nil {
+		return convert[generated.UpdateAdSetdefaultJSONResponse](providerError(400, "daily_budget or status is required")), nil
 	}
-	result, err := s.db.ExecContext(ctx, "UPDATE documents SET body=json_set(body,'$.daily_budget',?) WHERE collection='adsets' AND id=?", strconv.Itoa(budget), r.NodeId)
+	// One statement, so a rejected budget never leaves a changed status behind.
+	set, args := "body", []any{}
+	if update.DailyBudget != nil {
+		if *update.DailyBudget < 100 || *update.DailyBudget > 100000000 {
+			return convert[generated.UpdateAdSetdefaultJSONResponse](providerError(400, "daily_budget outside supported range")), nil
+		}
+		set, args = "json_set("+set+",'$.daily_budget',?)", append(args, strconv.Itoa(*update.DailyBudget))
+	}
+	if update.Status != nil {
+		switch *update.Status {
+		case generated.AdSetUpdateStatusACTIVE, generated.AdSetUpdateStatusPAUSED, generated.AdSetUpdateStatusARCHIVED:
+		default:
+			return convert[generated.UpdateAdSetdefaultJSONResponse](providerError(400, "status must be ACTIVE, PAUSED or ARCHIVED")), nil
+		}
+		set, args = "json_set("+set+",'$.status',?)", append(args, string(*update.Status))
+	}
+	result, err := s.db.ExecContext(ctx, "UPDATE documents SET body="+set+" WHERE collection='adsets' AND id=?", append(args, r.NodeId)...)
 	if err != nil {
 		return nil, err
 	}

@@ -2,6 +2,24 @@
   "integration": "meta-ads",
   "scenarios": [
     {
+      "id": "meta-ads.apparel-lifestyle-brand-scale.v1",
+      "counts": {
+        "accounts": 1,
+        "adsets": 14,
+        "campaigns": 6,
+        "insights": 1108
+      }
+    },
+    {
+      "id": "meta-ads.apparel-lifestyle-brand.v1",
+      "counts": {
+        "accounts": 1,
+        "adsets": 4,
+        "campaigns": 6,
+        "insights": 56
+      }
+    },
+    {
       "id": "meta-ads.food-publisher-scale.v1",
       "counts": {
         "accounts": 3,

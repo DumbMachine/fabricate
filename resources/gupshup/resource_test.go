@@ -185,7 +185,7 @@ func TestAcmeScenarioValidatesAndRoundTrips(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := strings.Join(scenario.IDs(docs), ","); got != "gupshup.acme-whatsapp.v1,gupshup.minimal.v1" {
+	if got := strings.Join(scenario.IDs(docs), ","); got != "gupshup.acme-whatsapp.v1,gupshup.apparel-lifestyle-brand-scale.v1,gupshup.apparel-lifestyle-brand.v1,gupshup.minimal.v1" {
 		t.Fatalf("scenario ids = %s", got)
 	}
 	if _, err := resource.Scenario("gupshup.missing.v1"); err == nil {

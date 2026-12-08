@@ -1,0 +1,25 @@
+apiVersion: fabricate.dev/v1alpha1
+kind: Environment
+metadata:
+  name: apparel-lifestyle-brand
+# One invented Indian apparel and lifestyle brand, seen from six APIs. Facts:
+# docs/apparel-lifestyle-brand-world.md. Order 20395 is the join key.
+services:
+  shopify:
+    resource: shopify
+    scenario: shopify.apparel-lifestyle-brand.v1
+  razorpay:
+    resource: razorpay
+    scenario: razorpay.apparel-lifestyle-brand.v1
+  shiprocket:
+    resource: shiprocket
+    scenario: shiprocket.apparel-lifestyle-brand.v1
+  gupshup:
+    resource: gupshup
+    scenario: gupshup.apparel-lifestyle-brand.v1
+  ga4:
+    resource: ga4
+    scenario: ga4.apparel-lifestyle-brand.v1
+  meta-ads:
+    resource: meta-ads
+    scenario: meta-ads.apparel-lifestyle-brand.v1
