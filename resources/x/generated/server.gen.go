@@ -23,6 +23,9 @@ import (
 
 // CreatePostJSONBody defines parameters for CreatePost.
 type CreatePostJSONBody struct {
+	Reply *struct {
+		InReplyToTweetId string `json:"in_reply_to_tweet_id"`
+	} `json:"reply,omitempty"`
 	Text string `json:"text"`
 }
 
@@ -508,14 +511,14 @@ func (sh *strictHandler) GetMe(w http.ResponseWriter, r *http.Request) {
 // const string: with thousands of chunks the chained `+` fold is several
 // times slower for the Go compiler than parsing a slice literal.
 var swaggerSpec = []string{
-	"7FTBbtswDP2VgGchdpLLoNu2w1BgAwLsMqDIQbUYW4UtaSSdpTD874PkZUu6bFmL9jLkZEgkn8jH9zyA",
-	"89sAegBx0iJo+DKrejKCdhb7u9Zx43w9e7u+AQU7JHbBg4bdAkYFIaI30YGG1bycr0BBNNJwQiuWhXxD",
-	"lHyIgSV9Q0Qy4oK/saDhPaERXKeYAsKvPbK8C/YhZVbBC/pcZGJsXZXLintOrw/AVYOdyVFrXQqZdk0J",
-	"Xhwy6K1pGRXEo6sBBPcZsDP7j+hraUAv35QKOucP54UCeYiJBRZyvoZxnFpzhBb07YSx+ZkV7u6xEhhP",
-	"04R6zBccg+fp8WW5eK25rJGnljj7iIjVJR7Ui9DnLKg/cniamqc6z7RFrshFmaT4ua8qZIYc2Jq+ldci",
-	"ukNmU+MjEhbLsnwiDQegfxlvTWHnLNIMiQKljFH9clcxODumhmo847APKD/sFQ2ZDgWJQd8mz4POXgUF",
-	"3nSpg7yaUw2rI5qOt3553M1v6i+v6r+q/+XU3zMSFx3+TfqfEP47GU5mPd1Aebks0XWmdPUcAWecI8ir",
-	"lp+v5VEBI+0Ov+WeWtDQiETWRWGim+/nVehg3IzfAwAA//8=",
+	"7FTBahsxEP0VM2fhXduXolvbQwm0YOilEIxRVmNbYVdSZ2Zdm2X/vUiuWztxm25ILsGnZTXznjRv3kwH",
+	"zq8C6A7ESY2g4duoaskI2lFs72rHG+fXo/fzG1CwRWIXPGjYTqBXECJ6Ex1omI3L8QwURCMbTmzFtJAf",
+	"iJJ/YmBJ3xCRjLjgbyxo+EhoBOcppoDwe4ssH4Ldp8wqeEGfQSbG2lUZVtxzur0DrjbYmBy11qWQqeeU",
+	"6MUhg16ZmlFBPDnqgDDW+4EY55cZtpSwzPUsnU3njdl9Rr+WDehZqaBx/vg7USD7mIRkIefX0PeH6hyh",
+	"BX17mXLxGxXu7rGSpK7gTh7cNX038LLM8Zj8PE2oxXzAMXg+FD4tJ6/VB2tkKGS46C8jn7Og/qrheWqu",
+	"6rLSFrkiF+UwOl/bqkJmyIGVaWt5LaEbZDZrfCDCZFqWA2U4Ev1PeXMKW2eRRkgUKGX06s82KDpn+/Sg",
+	"NV7YCJ9Qfq2DaMg0KEgM+jaNIei8W0CBN016QW7NuYfViUynXX+63MUj95dX91/d/3LubxmJiwb/Zf0v",
+	"CG/OhodhPe9A+TQsyXUBOnuOgTPPCeXVy8/3cq+AkbbHtdxSDRo2IpF1UZjoxrtxFRroF/3PAAAA//8=",
 }
 
 // decodeSpec returns the embedded OpenAPI spec as raw JSON bytes,

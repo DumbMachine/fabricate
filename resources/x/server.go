@@ -34,12 +34,22 @@ func (s *server) CreatePost(ctx context.Context, r generated.CreatePostRequestOb
 	if r.Body == nil || strings.TrimSpace(r.Body.Text) == "" || utf8.RuneCountInString(r.Body.Text) > 280 {
 		return socialstate.Convert[generated.CreatePostdefaultJSONResponse](map[string]any{"Body": map[string]string{"message": "Text must be 1 to 280 characters"}, "StatusCode": 400}), nil
 	}
+	stored := map[string]string{}
+	if r.Body.Reply != nil {
+		// X answers 400 when the post being replied to does not exist or
+		// was deleted, so a thread can only grow from a real post.
+		if _, err := s.Get(ctx, "post", r.Body.Reply.InReplyToTweetId); err != nil {
+			return socialstate.Convert[generated.CreatePostdefaultJSONResponse](map[string]any{"Body": map[string]string{"message": "Reply to a post that does not exist or has been deleted"}, "StatusCode": 400}), nil
+		}
+		stored["in_reply_to_tweet_id"] = r.Body.Reply.InReplyToTweetId
+	}
 	id, err := s.ID(ctx)
 	if err != nil {
 		return nil, err
 	}
 	v := map[string]string{"id": id, "text": r.Body.Text}
-	err = s.Put(ctx, "post", id, v)
+	stored["id"], stored["text"] = id, r.Body.Text
+	err = s.Put(ctx, "post", id, stored)
 	return socialstate.Convert[generated.CreatePost201JSONResponse](map[string]any{"data": v}), err
 }
 func (s *server) GetPost(ctx context.Context, r generated.GetPostRequestObject) (generated.GetPostResponseObject, error) {

@@ -60,6 +60,17 @@ func (s *server) GetPost(ctx context.Context, r generated.GetPostRequestObject) 
 	}
 	return socialstate.Convert[generated.GetPost200JSONResponse](v), nil
 }
+// GetUserinfo is LinkedIn's OpenID Connect userinfo: who the token signs in
+// as. sub is the member id, so the member's author URN is urn:li:person:<sub>.
+func (s *server) GetUserinfo(ctx context.Context, _ generated.GetUserinfoRequestObject) (generated.GetUserinfoResponseObject, error) {
+	a, err := s.Account(ctx)
+	if err != nil {
+		return nil, err
+	}
+	id := a["id"]
+	sub := id[strings.LastIndex(id, ":")+1:]
+	return socialstate.Convert[generated.GetUserinfo200JSONResponse](map[string]any{"sub": sub, "name": a["name"]}), nil
+}
 func (s *server) FindPosts(ctx context.Context, r generated.FindPostsRequestObject) (generated.FindPostsResponseObject, error) {
 	a, err := s.Account(ctx)
 	if err != nil {

@@ -84,6 +84,20 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 280
+                  },
+                  "reply": {
+                    "type": "object",
+                    "properties": {
+                      "in_reply_to_tweet_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 30
+                      }
+                    },
+                    "required": [
+                      "in_reply_to_tweet_id"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [

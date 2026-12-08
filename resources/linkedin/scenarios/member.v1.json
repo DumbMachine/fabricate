@@ -1,0 +1,15 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "linkedin.member.v1",
+  "$resource": "linkedin",
+  "$resourceVersion": "v1",
+  "state": {
+    "account": {
+      "id": "urn:li:person:Kq7Lm2Xa9B",
+      "name": "Maya Rao",
+      "username": "maya-rao"
+    },
+    "objects": []
+  }
+}
