@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "user",
+    "workspace",
+    "wallet",
+    "activities",
+    "categories",
+    "endpoints",
+    "results",
+    "runs"
+  ],
+  "properties": {
+    "user": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["userId", "username", "metadata", "createdAt", "updatedAt"],
+      "properties": {
+        "userId": {"type": "string", "minLength": 1},
+        "username": {"type": "string", "minLength": 1},
+        "email": {"type": "string"},
+        "metadata": {"type": "object"},
+        "createdAt": {"type": "string"},
+        "updatedAt": {"type": "string"}
+      }
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["workspaceId", "name", "slug", "metadata", "createdAt", "updatedAt"],
+      "properties": {
+        "workspaceId": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "slug": {"type": "string"},
+        "metadata": {"type": "object"},
+        "createdAt": {"type": "string"},
+        "updatedAt": {"type": "string"}
+      }
+    },
+    "wallet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["balance", "held"],
+      "properties": {
+        "balance": {"$ref": "#/$defs/money"},
+        "held": {"$ref": "#/$defs/money"}
+      }
+    },
+    "activities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "amount", "currency"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "type": {"type": "string"},
+          "amount": {"type": "number"},
+          "currency": {"type": "string", "minLength": 1},
+          "createdAt": {"type": "string"}
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "displayName", "description", "kind"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "displayName": {"type": "string", "minLength": 1},
+          "description": {"type": "string"},
+          "kind": {"type": "string", "minLength": 1},
+          "provider": {"type": "string"},
+          "parents": {"type": "array", "items": {"type": "string"}},
+          "children": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provider", "endpoint", "description", "tags", "categories"],
+        "properties": {
+          "provider": {"type": "string", "minLength": 1},
+          "providerName": {"type": "string"},
+          "providerDescription": {"type": "string"},
+          "endpoint": {"type": "string", "minLength": 1},
+          "description": {"type": "string"},
+          "summary": {"type": "string"},
+          "method": {"type": "string"},
+          "input": {"type": "object"},
+          "price": {"type": "object"},
+          "docUrl": {"type": "string"},
+          "notes": {"type": "array", "items": {"type": "string"}},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "categories": {"type": "array", "items": {"type": "string"}},
+          "supportedX402Networks": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "provider", "endpoint", "when", "httpStatus"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "provider": {"type": "string", "minLength": 1},
+          "endpoint": {"type": "string", "minLength": 1},
+          "when": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {"type": "string"}
+          },
+          "httpStatus": {"type": "integer"},
+          "output": true,
+          "error": {"type": "object"}
+        }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["runId", "provider", "endpoint", "status", "createdAt"],
+        "properties": {
+          "runId": {"type": "string", "minLength": 1},
+          "provider": {"type": "string", "minLength": 1},
+          "endpoint": {"type": "string", "minLength": 1},
+          "status": {"type": "string", "minLength": 1},
+          "createdAt": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "currency"],
+      "properties": {
+        "value": {"type": "number"},
+        "currency": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

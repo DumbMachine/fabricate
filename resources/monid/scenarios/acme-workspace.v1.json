@@ -1,0 +1,545 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "monid.acme-workspace.v1",
+  "$resource": "monid",
+  "$resourceVersion": "v1",
+  "state": {
+    "user": {
+      "userId": "user_val",
+      "username": "val",
+      "email": "val@acme.example",
+      "metadata": {},
+      "createdAt": "2026-01-15T09:00:00.000Z",
+      "updatedAt": "2026-03-01T12:00:00.000Z"
+    },
+    "workspace": {
+      "workspaceId": "org_acme",
+      "name": "Acme, Inc.",
+      "slug": "acme-inc",
+      "metadata": {},
+      "createdAt": "2026-01-15T09:00:00.000Z",
+      "updatedAt": "2026-03-01T12:00:00.000Z"
+    },
+    "wallet": {
+      "balance": {"value": 25, "currency": "USD"},
+      "held": {"value": 0, "currency": "USD"}
+    },
+    "activities": [
+      {
+        "id": "act_acme_topup",
+        "type": "Top-Up",
+        "amount": 25,
+        "currency": "USD",
+        "createdAt": "2026-08-01T10:00:00.000Z"
+      }
+    ],
+    "categories": [
+      {
+        "id": "apollo",
+        "displayName": "Apollo",
+        "description": "Apollo.io — B2B sales intelligence for agents: search people and companies, then enrich verified emails, firmographics, and employment history.",
+        "kind": "provider",
+        "provider": "apollo",
+        "parents": ["lead-generation"]
+      },
+      {
+        "id": "hunterio",
+        "displayName": "Hunter",
+        "description": "Hunter.io — email intelligence for agents: find domain emails, resolve a person from name and company, verify deliverability, and enrich from an email.",
+        "kind": "provider",
+        "provider": "hunterio",
+        "parents": ["lead-generation"]
+      },
+      {
+        "id": "lead-generation",
+        "displayName": "Lead Gen",
+        "description": "Tools to find and enrich people and companies, including contacts, firmographics, reviews, and more.",
+        "kind": "top",
+        "children": ["people-enrichment", "apollo", "hunterio", "pdl"]
+      },
+      {
+        "id": "pdl",
+        "displayName": "People Data Labs",
+        "description": "Person and company enrichment — resolve identities, work history, and firmographics from email, social handles, or company domains.",
+        "kind": "provider",
+        "provider": "pdl",
+        "parents": ["lead-generation"]
+      },
+      {
+        "id": "people-enrichment",
+        "displayName": "People Search & Enrichment",
+        "description": "Tools to find and enrich people, including contact data, profiles, work history, and more.",
+        "kind": "category",
+        "parents": ["lead-generation"]
+      }
+    ],
+    "endpoints": [
+      {
+        "provider": "apollo",
+        "providerName": "Apollo",
+        "providerDescription": "Apollo.io — B2B sales intelligence for agents: search 230M+ people and 30M+ companies, enrich people and organizations with verified emails, firmographics, and employment history.",
+        "endpoint": "/mixed_people/api_search",
+        "summary": "Apollo People Search",
+        "method": "POST",
+        "description": "Find new people and prospects by job title, seniority, location, employer, and technology.",
+        "price": {"type": "PER_CALL", "amount": {"value": 0, "currency": "USD"}},
+        "tags": ["verified"],
+        "categories": ["apollo", "people-enrichment"],
+        "supportedX402Networks": ["eip155:8453", "eip155:143"],
+        "input": {
+          "bodyType": "json",
+          "body": {
+            "type": "object",
+            "properties": {
+              "q_keywords": {"type": "string"},
+              "person_titles": {"type": "array", "items": {"type": "string"}},
+              "q_organization_domains": {"type": "string"},
+              "page": {"type": "integer"}
+            }
+          }
+        }
+      },
+      {
+        "provider": "apollo",
+        "providerName": "Apollo",
+        "providerDescription": "Apollo.io — B2B sales intelligence for agents: search 230M+ people and 30M+ companies, enrich people and organizations with verified emails, firmographics, and employment history.",
+        "endpoint": "/people/match",
+        "summary": "Apollo People Enrichment",
+        "method": "POST",
+        "description": "Enrich one person with verified contact and profile data from an email, name, LinkedIn URL, or Apollo id.",
+        "price": {"type": "TIERED", "amount": {"value": 0.05, "currency": "USD"}},
+        "tags": ["verified"],
+        "categories": ["apollo", "people-enrichment"],
+        "supportedX402Networks": ["eip155:8453", "eip155:143"],
+        "docUrl": "https://docs.apollo.io/reference/people-enrichment",
+        "input": {
+          "bodyType": "json",
+          "body": {
+            "type": "object",
+            "properties": {
+              "first_name": {"type": "string"},
+              "last_name": {"type": "string"},
+              "name": {"type": "string"},
+              "email": {"type": "string"},
+              "organization_name": {"type": "string"},
+              "domain": {"type": "string"},
+              "id": {"type": "string"},
+              "linkedin_url": {"type": "string"},
+              "reveal_personal_emails": {"type": "boolean"},
+              "reveal_phone_number": {"type": "boolean"}
+            }
+          }
+        }
+      },
+      {
+        "provider": "apollo",
+        "providerName": "Apollo",
+        "providerDescription": "Apollo.io — B2B sales intelligence for agents: search 230M+ people and 30M+ companies, enrich people and organizations with verified emails, firmographics, and employment history.",
+        "endpoint": "/people/{id}",
+        "summary": "Apollo Get Complete Person Info",
+        "method": "GET",
+        "description": "Get the complete record for a person by their Apollo person id.",
+        "price": {"type": "PER_CALL", "amount": {"value": 0.05, "currency": "USD"}},
+        "tags": ["verified"],
+        "categories": ["apollo", "people-enrichment"],
+        "supportedX402Networks": ["eip155:8453", "eip155:143"],
+        "input": {
+          "pathParams": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {"id": {"type": "string", "description": "Apollo person id"}}
+          }
+        }
+      },
+      {
+        "provider": "hunterio",
+        "providerName": "Hunter",
+        "providerDescription": "Hunter.io — email intelligence for agents: find every email address published for a domain, resolve a person's address from their name and company, and verify deliverability.",
+        "endpoint": "/domain-search",
+        "summary": "Find Domain Emails",
+        "method": "GET",
+        "description": "List all email addresses found for a domain, with sources and confidence scores.",
+        "price": {"type": "PER_RESULT", "amount": {"value": 0.02392, "currency": "USD"}},
+        "tags": ["verified"],
+        "categories": ["hunterio", "people-enrichment"],
+        "supportedX402Networks": ["eip155:8453", "eip155:143"],
+        "input": {
+          "queryParams": {
+            "type": "object",
+            "required": ["domain"],
+            "properties": {
+              "domain": {"type": "string"},
+              "limit": {"type": "integer"},
+              "offset": {"type": "integer"}
+            }
+          }
+        }
+      },
+      {
+        "provider": "hunterio",
+        "providerName": "Hunter",
+        "providerDescription": "Hunter.io — email intelligence for agents: find every email address published for a domain, resolve a person's address from their name and company, and verify deliverability.",
+        "endpoint": "/email-finder",
+        "summary": "Find Person's Email",
+        "method": "GET",
+        "description": "Find the most likely email address from a person's name and their company.",
+        "price": {"type": "PER_RESULT", "amount": {"value": 0.02392, "currency": "USD"}},
+        "tags": ["verified"],
+        "categories": ["hunterio", "people-enrichment"],
+        "supportedX402Networks": ["eip155:8453", "eip155:143"],
+        "input": {
+          "queryParams": {
+            "type": "object",
+            "required": ["domain"],
+            "properties": {
+              "domain": {"type": "string"},
+              "first_name": {"type": "string"},
+              "last_name": {"type": "string"},
+              "full_name": {"type": "string"},
+              "company": {"type": "string"}
+            }
+          }
+        }
+      },
+      {
+        "provider": "hunterio",
+        "providerName": "Hunter",
+        "providerDescription": "Hunter.io — email intelligence for agents: find every email address published for a domain, resolve a person's address from their name and company, and verify deliverability.",
+        "endpoint": "/email-verifier",
+        "summary": "Verify Email",
+        "method": "GET",
+        "description": "Verify whether an email address is deliverable, with a full SMTP-level breakdown.",
+        "price": {"type": "PER_RESULT", "amount": {"value": 0.01196, "currency": "USD"}},
+        "tags": ["verified"],
+        "categories": ["hunterio", "people-enrichment"],
+        "supportedX402Networks": ["eip155:8453", "eip155:143"],
+        "input": {
+          "queryParams": {
+            "type": "object",
+            "required": ["email"],
+            "properties": {"email": {"type": "string"}}
+          }
+        }
+      },
+      {
+        "provider": "hunterio",
+        "providerName": "Hunter",
+        "providerDescription": "Hunter.io — email intelligence for agents: find every email address published for a domain, resolve a person's address from their name and company, and verify deliverability.",
+        "endpoint": "/people/find",
+        "summary": "Enrich Person",
+        "method": "GET",
+        "description": "Look up a person's profile from their email address or LinkedIn handle.",
+        "price": {"type": "PER_CALL", "amount": {"value": 0.004784, "currency": "USD"}},
+        "tags": ["verified"],
+        "categories": ["hunterio", "people-enrichment"],
+        "supportedX402Networks": ["eip155:8453", "eip155:143"],
+        "input": {
+          "queryParams": {
+            "type": "object",
+            "properties": {
+              "email": {"type": "string"},
+              "linkedin_handle": {"type": "string"}
+            }
+          }
+        }
+      },
+      {
+        "provider": "pdl",
+        "providerName": "People Data Labs",
+        "providerDescription": "Person and company enrichment — resolve identities, work history, and firmographics from email, social handles, or company domains.",
+        "endpoint": "/v5/person/enrich",
+        "summary": "Enrich Person",
+        "method": "GET",
+        "description": "Enrich a person record from identifiers (email, phone, name+company, LinkedIn, or PDL ID).",
+        "price": {"type": "PER_CALL", "amount": {"value": 0.3, "currency": "USD"}},
+        "tags": ["verified"],
+        "categories": ["pdl", "people-enrichment"],
+        "supportedX402Networks": ["eip155:8453", "eip155:143"],
+        "docUrl": "https://docs.peopledatalabs.com/docs/person-enrichment-api",
+        "input": {
+          "queryParams": {
+            "type": "object",
+            "properties": {
+              "email": {"type": "string"},
+              "phone": {"type": "string"},
+              "profile": {"type": "string"},
+              "first_name": {"type": "string"},
+              "last_name": {"type": "string"},
+              "company": {"type": "string"}
+            }
+          }
+        }
+      }
+    ],
+    "results": [
+      {
+        "id": "apollo-match-dana",
+        "provider": "apollo",
+        "endpoint": "/people/match",
+        "when": {"email": "dana@northwind.example"},
+        "httpStatus": 200,
+        "output": {
+          "person": {
+            "id": "person_dana_whitfield",
+            "first_name": "Dana",
+            "last_name": "Whitfield",
+            "name": "Dana Whitfield",
+            "linkedin_url": "http://www.linkedin.com/in/dana-whitfield",
+            "title": "VP Finance",
+            "headline": "VP Finance at Northwind",
+            "email": "dana@northwind.example",
+            "email_status": "verified",
+            "photo_url": null,
+            "twitter_url": null,
+            "github_url": null,
+            "city": "Chicago",
+            "state": "Illinois",
+            "country": "United States",
+            "formatted_address": "Chicago, Illinois, United States",
+            "time_zone": "America/Chicago",
+            "seniority": "vp",
+            "departments": ["master_finance"],
+            "functions": ["finance"],
+            "organization_id": "org_northwind",
+            "organization": {
+              "id": "org_northwind",
+              "name": "Northwind",
+              "website_url": "http://www.northwind.example",
+              "primary_domain": "northwind.example"
+            },
+            "phone_numbers": [
+              {"raw_number": "+1-312-555-0148", "sanitized_number": "+13125550148", "type": "work", "position": 0, "status": "valid_number"}
+            ],
+            "employment_history": [
+              {"id": "emp_dana_northwind", "organization_name": "Northwind", "title": "VP Finance", "start_date": "2021-03", "end_date": null, "current": true}
+            ]
+          }
+        }
+      },
+      {
+        "id": "apollo-match-harper",
+        "provider": "apollo",
+        "endpoint": "/people/match",
+        "when": {"linkedin_url": "http://www.linkedin.com/in/harper-liu"},
+        "httpStatus": 200,
+        "output": {
+          "person": {
+            "id": "person_harper_liu",
+            "first_name": "Harper",
+            "last_name": "Liu",
+            "name": "Harper Liu",
+            "linkedin_url": "http://www.linkedin.com/in/harper-liu",
+            "title": "Customer Success Manager",
+            "headline": "Customer Success Manager at Acme",
+            "email": "harper@acme.example",
+            "email_status": "verified",
+            "city": "San Francisco",
+            "state": "California",
+            "country": "United States",
+            "seniority": "manager",
+            "organization_id": "org_acme",
+            "organization": {"id": "org_acme", "name": "Acme", "website_url": "http://www.acme.example", "primary_domain": "acme.example"}
+          }
+        }
+      },
+      {
+        "id": "apollo-match-priya",
+        "provider": "apollo",
+        "endpoint": "/people/match",
+        "when": {"first_name": "Priya", "last_name": "Nair", "organization_name": "Fernworks"},
+        "httpStatus": 200,
+        "output": {
+          "person": {
+            "id": "person_priya_nair",
+            "first_name": "Priya",
+            "last_name": "Nair",
+            "name": "Priya Nair",
+            "linkedin_url": "http://www.linkedin.com/in/priya-nair",
+            "title": "Head of Engineering",
+            "headline": "Head of Engineering at Fernworks",
+            "email": "priya@fernworks.example",
+            "email_status": "verified",
+            "city": "Austin",
+            "state": "Texas",
+            "country": "United States",
+            "seniority": "head",
+            "organization_id": "org_fernworks",
+            "organization": {"id": "org_fernworks", "name": "Fernworks", "website_url": "http://www.fernworks.example", "primary_domain": "fernworks.example"}
+          }
+        }
+      },
+      {
+        "id": "apollo-person-dana",
+        "provider": "apollo",
+        "endpoint": "/people/{id}",
+        "when": {"id": "person_dana_whitfield"},
+        "httpStatus": 200,
+        "output": {
+          "person": {
+            "id": "person_dana_whitfield",
+            "first_name": "Dana",
+            "last_name": "Whitfield",
+            "name": "Dana Whitfield",
+            "linkedin_url": "http://www.linkedin.com/in/dana-whitfield",
+            "title": "VP Finance",
+            "email": "dana@northwind.example",
+            "email_status": "verified",
+            "organization_id": "org_northwind"
+          }
+        }
+      },
+      {
+        "id": "apollo-search-northwind",
+        "provider": "apollo",
+        "endpoint": "/mixed_people/api_search",
+        "when": {"q_organization_domains": "northwind.example"},
+        "httpStatus": 200,
+        "output": {
+          "pagination": {"page": 1, "per_page": 10, "total_entries": 2, "total_pages": 1},
+          "people": [
+            {"id": "person_dana_whitfield", "first_name": "Dana", "last_name": "Whitfield", "name": "Dana Whitfield", "title": "VP Finance", "organization": {"name": "Northwind", "primary_domain": "northwind.example"}},
+            {"id": "person_jules_okonkwo", "first_name": "Jules", "last_name": "Okonkwo", "name": "Jules Okonkwo", "title": "Controller", "organization": {"name": "Northwind", "primary_domain": "northwind.example"}}
+          ]
+        }
+      },
+      {
+        "id": "hunter-domain-northwind",
+        "provider": "hunterio",
+        "endpoint": "/domain-search",
+        "when": {"domain": "northwind.example"},
+        "httpStatus": 200,
+        "output": {
+          "data": {
+            "domain": "northwind.example",
+            "disposable": false,
+            "webmail": false,
+            "accept_all": false,
+            "pattern": "{first}@{domain}",
+            "organization": "Northwind",
+            "emails": [
+              {"value": "dana@northwind.example", "type": "personal", "confidence": 94, "first_name": "Dana", "last_name": "Whitfield", "position": "VP Finance", "department": "executive", "linkedin": "https://www.linkedin.com/in/dana-whitfield", "verification": {"date": "2026-08-18", "status": "valid"}},
+              {"value": "jules@northwind.example", "type": "personal", "confidence": 88, "first_name": "Jules", "last_name": "Okonkwo", "position": "Controller", "department": "finance", "linkedin": null, "verification": {"date": "2026-08-18", "status": "valid"}}
+            ]
+          },
+          "meta": {"results": 2, "limit": 10, "offset": 0}
+        }
+      },
+      {
+        "id": "hunter-finder-dana",
+        "provider": "hunterio",
+        "endpoint": "/email-finder",
+        "when": {"first_name": "Dana", "last_name": "Whitfield", "domain": "northwind.example"},
+        "httpStatus": 200,
+        "output": {
+          "data": {
+            "first_name": "Dana",
+            "last_name": "Whitfield",
+            "email": "dana@northwind.example",
+            "score": 96,
+            "domain": "northwind.example",
+            "accept_all": false,
+            "position": "VP Finance",
+            "twitter": null,
+            "linkedin_url": "https://www.linkedin.com/in/dana-whitfield",
+            "phone_number": "+1-312-555-0148",
+            "company": "Northwind",
+            "sources": [{"domain": "northwind.example", "uri": "https://northwind.example/team", "extracted_on": "2026-08-01", "last_seen_on": "2026-08-18", "still_on_page": true}],
+            "verification": {"date": "2026-08-18", "status": "valid"}
+          }
+        }
+      },
+      {
+        "id": "hunter-people-dana",
+        "provider": "hunterio",
+        "endpoint": "/people/find",
+        "when": {"email": "dana@northwind.example"},
+        "httpStatus": 200,
+        "output": {
+          "data": {
+            "id": "hunter_dana",
+            "name": {"fullName": "Dana Whitfield", "givenName": "Dana", "familyName": "Whitfield"},
+            "email": "dana@northwind.example",
+            "location": "Chicago, Illinois, United States",
+            "geo": {"city": "Chicago", "state": "Illinois", "country": "United States", "countryCode": "US"},
+            "employment": {"domain": "northwind.example", "name": "Northwind", "title": "VP Finance", "role": "executive", "seniority": "executive"},
+            "linkedin": {"handle": "dana-whitfield"}
+          }
+        }
+      },
+      {
+        "id": "hunter-verify-dana",
+        "provider": "hunterio",
+        "endpoint": "/email-verifier",
+        "when": {"email": "dana@northwind.example"},
+        "httpStatus": 200,
+        "output": {
+          "data": {
+            "status": "valid",
+            "result": "deliverable",
+            "score": 96,
+            "email": "dana@northwind.example",
+            "regexp": true,
+            "gibberish": false,
+            "disposable": false,
+            "webmail": false,
+            "mx_records": true,
+            "smtp_server": true,
+            "smtp_check": true,
+            "accept_all": false,
+            "block": false
+          }
+        }
+      },
+      {
+        "id": "pdl-enrich-dana",
+        "provider": "pdl",
+        "endpoint": "/v5/person/enrich",
+        "when": {"email": "dana@northwind.example"},
+        "httpStatus": 200,
+        "output": {
+          "status": 200,
+          "likelihood": 10,
+          "data": {
+            "id": "pdl_dana_whitfield",
+            "full_name": "dana whitfield",
+            "first_name": "dana",
+            "last_name": "whitfield",
+            "linkedin_url": "linkedin.com/in/dana-whitfield",
+            "linkedin_username": "dana-whitfield",
+            "job_title": "vp finance",
+            "job_company_name": "northwind",
+            "job_company_website": "northwind.example",
+            "location_name": "chicago, illinois, united states",
+            "emails": [{"address": "dana@northwind.example", "type": "professional"}],
+            "phone_numbers": ["+13125550148"]
+          }
+        }
+      },
+      {
+        "id": "pdl-enrich-priya",
+        "provider": "pdl",
+        "endpoint": "/v5/person/enrich",
+        "when": {"profile": "linkedin.com/in/priya-nair"},
+        "httpStatus": 200,
+        "output": {
+          "status": 200,
+          "likelihood": 9,
+          "data": {
+            "id": "pdl_priya_nair",
+            "full_name": "priya nair",
+            "first_name": "priya",
+            "last_name": "nair",
+            "linkedin_url": "linkedin.com/in/priya-nair",
+            "job_title": "head of engineering",
+            "job_company_name": "fernworks",
+            "job_company_website": "fernworks.example",
+            "location_name": "austin, texas, united states",
+            "emails": [{"address": "priya@fernworks.example", "type": "professional"}]
+          }
+        }
+      }
+    ],
+    "runs": []
+  }
+}

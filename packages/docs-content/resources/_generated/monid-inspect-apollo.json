@@ -1,0 +1,109 @@
+{
+  "id": "monid-inspect-apollo",
+  "title": "Inspect Apollo people match",
+  "environment": {
+    "label": "Acme Monid",
+    "manifest": "environments/acme-monid.yaml"
+  },
+  "command": "curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-monid.yaml \\\n  | fab run /dev/stdin --proxy -- \\\n    curl -sS -H \"Content-Type: application/json\" -d '{\"provider\":\"apollo\",\"endpoint\":\"/people/match\"}' https://api.monid.ai/v1/inspect",
+  "output": {
+    "description": "Enrich one person with verified contact and profile data from an email, name, LinkedIn URL, or Apollo id.",
+    "docUrl": "https://docs.apollo.io/reference/people-enrichment",
+    "endpoint": "/people/match",
+    "id": "apollo:/people/match",
+    "input": {
+      "body": {
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "first_name": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          },
+          "linkedin_url": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_name": {
+            "type": "string"
+          },
+          "reveal_personal_emails": {
+            "type": "boolean"
+          },
+          "reveal_phone_number": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "bodyType": "json"
+    },
+    "method": "POST",
+    "price": {
+      "amount": {
+        "currency": "USD",
+        "value": 0.05
+      },
+      "type": "TIERED"
+    },
+    "provider": "apollo",
+    "providerName": "Apollo",
+    "summary": "Apollo People Enrichment",
+    "tags": [
+      "verified"
+    ]
+  },
+  "provenance": {
+    "algorithm": "docs-examples-root-v1",
+    "digest": "sha256:dff2554113ebf90142fa5fa8f8c685ed865a2675d965291cf76f59bf495780f9",
+    "roots": [
+      {
+        "path": "cli/run.go",
+        "digest": "sha256:952ee0374bd0bc40caac1e8808c2fb82eb385ead47dd40f9023d4910a0187623"
+      },
+      {
+        "path": "engine/http",
+        "digest": "sha256:634fdb247cc440ab8378d0a9333b8aa7d89bb3f00c8b3b8cc9f6041eb3869b5c"
+      },
+      {
+        "path": "environment",
+        "digest": "sha256:88bd4645954970ba3a3219e4006a0f56653b7a2ece326be41ab01c55fc70e948"
+      },
+      {
+        "path": "environments/acme-monid.yaml",
+        "digest": "sha256:5973b49fe5b5ad2f488fbda1841e1013f6491cb7c0544bef9e2d31b5dc3bae57"
+      },
+      {
+        "path": "httpresource",
+        "digest": "sha256:92cfde6e04e185db121b95c6fdddf6e00e450fc88f5edb3d1dd35a329d255dae"
+      },
+      {
+        "path": "packages/docs-content/resources/_examples/monid-inspect-apollo.json",
+        "digest": "sha256:58ed63308bf6f4a4f9f314e6c7db5c833cbffc9993b5fe56ef79d8a91c4dc7f8"
+      },
+      {
+        "path": "requestlog",
+        "digest": "sha256:fd3ddc6bbc63fc619cf24e179134455e2ae5787d60a627ae823525943d6be905"
+      },
+      {
+        "path": "resources/monid",
+        "digest": "sha256:6a93ed3bcf58a424c7c4829f5a39aa5d9bb9e8d4fd168d140a9bb781495fa32a"
+      },
+      {
+        "path": "scenario",
+        "digest": "sha256:d7b598291cfad6a1cbd287a7b94ed37f2508e5264b48de7c1ec24dc421f86104"
+      }
+    ]
+  }
+}

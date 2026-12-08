@@ -34,6 +34,7 @@ export const integrations: IntegrationEntry[] = [
   {id: "jsm", label: "Jira Service Management"},
   {id: "mailchimp", label: "Mailchimp"},
   {id: "mailgun", label: "Mailgun"},
+  {id: "monid", label: "Monid"},
   {id: "okta", label: "Okta"},
   {id: "outreach", label: "Outreach"},
   {id: "pipedrive", label: "Pipedrive"},
@@ -52,6 +53,7 @@ export const integrations: IntegrationEntry[] = [
 ];
 
 export function integrationIcon(id: string): string {
+  if (id === "monid") return "/logos/monid.png";
   const icon = integrations.find((entry) => entry.id === id)?.icon;
   return `/integrations/${icon ?? `${id}.svg`}`;
 }

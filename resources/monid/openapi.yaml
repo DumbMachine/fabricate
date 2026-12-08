@@ -1,0 +1,526 @@
+openapi: 3.0.3
+info:
+  title: Fabricate Monid API
+  version: v1
+  description: >-
+    Curated Monid HTTP API supported by Fabricate. Agents discover, inspect, and
+    run data endpoints against a seeded catalog. Undeclared Monid operations
+    are not advertised.
+servers:
+  - url: https://api.monid.ai
+security:
+  - bearerAuth: []
+tags:
+  - name: Auth
+  - name: Discover
+  - name: Inspect
+  - name: Runs
+  - name: Wallet
+  - name: Public Registry
+paths:
+  /v1/auth/whoami:
+    get:
+      operationId: AuthWhoami
+      summary: Return the identity behind the current credentials.
+      tags: [Auth]
+      responses:
+        '200':
+          description: Authenticated user and workspace.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WhoamiResponse'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/auth/workspaces:
+    get:
+      operationId: AuthWorkspaces
+      summary: List workspaces the caller can access.
+      tags: [Auth]
+      responses:
+        '200':
+          description: Workspace memberships.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WorkspaceListResponse'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/discover:
+    post:
+      operationId: Discover
+      summary: Search for data endpoints using natural language.
+      tags: [Discover]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DiscoverRequest'}
+            example: {query: people enrichment, limit: 5}
+      responses:
+        '200':
+          description: Ranked endpoint recommendations.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DiscoverResponse'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/inspect:
+    post:
+      operationId: Inspect
+      summary: Get full details for a specific data endpoint.
+      tags: [Inspect]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/InspectRequest'}
+            example: {provider: apollo, endpoint: /people/match}
+      responses:
+        '200':
+          description: Endpoint details including input schema and pricing.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/InspectResponse'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/run:
+    post:
+      operationId: RunCreate
+      summary: Execute a data endpoint.
+      tags: [Runs]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RunRequest'}
+            example:
+              provider: apollo
+              endpoint: /people/match
+              input: {email: dana@northwind.example}
+      responses:
+        '200':
+          description: >-
+            Terminal sync run. Always HTTP 200 with status COMPLETED; the
+            provider status is providerResponse.httpStatus.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Run'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/runs:
+    get:
+      operationId: RunsList
+      summary: List runs for the workspace.
+      tags: [Runs]
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [READY, RUNNING, STOPPING, COMPLETED, FAILED, BLOCKED, STOPPED, TIMED_OUT]
+      responses:
+        '200':
+          description: Run summaries.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RunListResponse'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/runs/{runId}:
+    get:
+      operationId: RunsGet
+      summary: Get the status and results of a specific run.
+      tags: [Runs]
+      parameters:
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '200':
+          description: Run, including output when terminal.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Run'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/runs/{runId}/stop:
+    post:
+      operationId: RunsStop
+      summary: Stop a queued or running run.
+      tags: [Runs]
+      parameters:
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '202':
+          description: Stop requested.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StopRunResponse'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/wallet/balance:
+    get:
+      operationId: WalletBalance
+      summary: Get the current wallet balance.
+      tags: [Wallet]
+      responses:
+        '200':
+          description: Spendable balance and held funds.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WalletBalance'}
+        default: {$ref: '#/components/responses/Error'}
+  /v1/wallet/activities:
+    get:
+      operationId: WalletActivities
+      summary: List wallet top-ups and credits.
+      tags: [Wallet]
+      parameters:
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 25, default: 25}
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Wallet activity page.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ActivityListResponse'}
+        default: {$ref: '#/components/responses/Error'}
+  /public/v1/categories:
+    get:
+      operationId: PublicCategories
+      summary: List public catalog categories.
+      tags: [Public Registry]
+      security: []
+      responses:
+        '200':
+          description: Category catalog.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CategoryListResponse'}
+        default: {$ref: '#/components/responses/Error'}
+  /public/v1/endpoints:
+    get:
+      operationId: PublicEndpoints
+      summary: Browse public catalog endpoints.
+      tags: [Public Registry]
+      security: []
+      parameters:
+        - name: category
+          in: query
+          schema: {type: string}
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 100, default: 24}
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Endpoint catalog page.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PublicEndpointListResponse'}
+        default: {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: "Monid API key (`Authorization: Bearer monid_live_...`) or OAuth access token."
+  parameters:
+    RunId:
+      name: runId
+      in: path
+      required: true
+      schema: {type: string, minLength: 1}
+    Limit:
+      name: limit
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 100, default: 10}
+    Cursor:
+      name: cursor
+      in: query
+      schema: {type: string}
+  responses:
+    Error:
+      description: Error.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  schemas:
+    Error:
+      type: object
+      additionalProperties: true
+      required: [code, message]
+      properties:
+        code: {type: integer}
+        message: {type: string}
+    Money:
+      type: object
+      additionalProperties: false
+      required: [value, currency]
+      properties:
+        value: {type: number}
+        currency: {type: string}
+    Price:
+      type: object
+      additionalProperties: true
+      required: [type]
+      properties:
+        type: {type: string}
+        amount: {$ref: '#/components/schemas/Money'}
+        flatFee: {$ref: '#/components/schemas/Money'}
+        notes:
+          type: array
+          items: {type: string}
+    JSONMap:
+      type: object
+      additionalProperties: true
+    AuthUser:
+      type: object
+      additionalProperties: true
+      required: [userId, username, metadata, createdAt, updatedAt]
+      properties:
+        userId: {type: string}
+        username: {type: string}
+        email: {type: string}
+        metadata: {$ref: '#/components/schemas/JSONMap'}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+    AuthWorkspace:
+      type: object
+      additionalProperties: true
+      required: [workspaceId, name, slug, metadata, createdAt, updatedAt]
+      properties:
+        workspaceId: {type: string}
+        name: {type: string}
+        slug: {type: string}
+        metadata: {$ref: '#/components/schemas/JSONMap'}
+        createdAt: {type: string, format: date-time}
+        updatedAt: {type: string, format: date-time}
+    WhoamiResponse:
+      type: object
+      additionalProperties: false
+      required: [user]
+      properties:
+        user: {$ref: '#/components/schemas/AuthUser'}
+        workspace: {$ref: '#/components/schemas/AuthWorkspace'}
+    WorkspaceListItem:
+      type: object
+      additionalProperties: false
+      required: [workspaceId]
+      properties:
+        workspaceId: {type: string}
+        slug: {type: string, nullable: true}
+    WorkspaceListResponse:
+      type: object
+      additionalProperties: false
+      required: [workspaces]
+      properties:
+        workspaces:
+          type: array
+          items: {$ref: '#/components/schemas/WorkspaceListItem'}
+    DiscoverRequest:
+      type: object
+      additionalProperties: false
+      required: [query]
+      properties:
+        query: {type: string, minLength: 1, maxLength: 1000}
+        limit: {type: integer, minimum: 1, maximum: 40, default: 5}
+        minScore: {type: number, default: 0.2}
+    DiscoverResult:
+      type: object
+      additionalProperties: true
+      required: [provider, endpoint, description, score, tags]
+      properties:
+        provider: {type: string}
+        providerName: {type: string}
+        endpoint: {type: string}
+        description: {type: string}
+        score: {type: number}
+        tags:
+          type: array
+          items: {type: string}
+        scoreBreakdown: {$ref: '#/components/schemas/JSONMap'}
+        price: {$ref: '#/components/schemas/Price'}
+        hints: {$ref: '#/components/schemas/JSONMap'}
+    DiscoverResponse:
+      type: object
+      additionalProperties: false
+      required: [results, query, count]
+      properties:
+        results:
+          type: array
+          items: {$ref: '#/components/schemas/DiscoverResult'}
+        query: {type: string}
+        count: {type: number}
+    InspectRequest:
+      type: object
+      additionalProperties: false
+      required: [provider, endpoint]
+      properties:
+        provider: {type: string, minLength: 1}
+        endpoint: {type: string, minLength: 1}
+    EndpointInput:
+      type: object
+      additionalProperties: true
+      properties:
+        pathParams: {$ref: '#/components/schemas/JSONMap'}
+        queryParams: {$ref: '#/components/schemas/JSONMap'}
+        body: {$ref: '#/components/schemas/JSONMap'}
+        bodyType: {type: string, enum: [json, form, multipart]}
+    InspectResponse:
+      type: object
+      additionalProperties: true
+      required: [id, provider, endpoint, description, tags]
+      properties:
+        id: {type: string}
+        provider: {type: string}
+        providerName: {type: string}
+        endpoint: {type: string}
+        method: {type: string}
+        description: {type: string}
+        summary: {type: string}
+        input: {$ref: '#/components/schemas/EndpointInput'}
+        price: {$ref: '#/components/schemas/Price'}
+        docUrl: {type: string}
+        notes:
+          type: array
+          items: {type: string}
+        tags:
+          type: array
+          items: {type: string}
+        hints: {$ref: '#/components/schemas/JSONMap'}
+    RunRequest:
+      type: object
+      additionalProperties: false
+      required: [provider, endpoint]
+      properties:
+        provider: {type: string, minLength: 1}
+        endpoint: {type: string, minLength: 1}
+        input: {$ref: '#/components/schemas/JSONMap'}
+    ProviderResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        httpStatus: {type: integer}
+        error: {$ref: '#/components/schemas/JSONMap'}
+    Run:
+      type: object
+      additionalProperties: true
+      required: [runId, provider, endpoint, status, createdAt]
+      properties:
+        runId: {type: string}
+        caller: {type: string}
+        provider: {type: string}
+        providerName: {type: string}
+        endpoint: {type: string}
+        status: {type: string}
+        stoppable: {type: boolean}
+        reason: {type: string}
+        input: {$ref: '#/components/schemas/JSONMap'}
+        output:
+          nullable: true
+          description: Provider output data.
+        providerResponse: {$ref: '#/components/schemas/ProviderResponse'}
+        price: {$ref: '#/components/schemas/Price'}
+        cost: {$ref: '#/components/schemas/Money'}
+        billing: {$ref: '#/components/schemas/JSONMap'}
+        billedUnits: {type: number}
+        resultCount: {type: number}
+        hints: {$ref: '#/components/schemas/JSONMap'}
+        createdAt: {type: string, format: date-time}
+        startedAt: {type: string, format: date-time}
+        completedAt: {type: string, format: date-time}
+    RunListResponse:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/Run'}
+        cursor: {type: string, nullable: true}
+    StopRunResponse:
+      type: object
+      additionalProperties: false
+      required: [runId, status, message]
+      properties:
+        runId: {type: string}
+        status: {type: string}
+        message: {type: string}
+    WalletBalance:
+      type: object
+      additionalProperties: false
+      required: [balance, held]
+      properties:
+        balance: {$ref: '#/components/schemas/Money'}
+        held: {$ref: '#/components/schemas/Money'}
+    WalletActivity:
+      type: object
+      additionalProperties: true
+      required: [id, amount, currency]
+      properties:
+        id: {type: string}
+        type: {type: string}
+        amount: {type: number}
+        currency: {type: string}
+        expiredAt: {type: string, format: date-time}
+        createdAt: {type: string, format: date-time}
+    ActivityListResponse:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/WalletActivity'}
+        cursor: {type: string, nullable: true}
+    Category:
+      type: object
+      additionalProperties: true
+      required: [id, displayName, description, endpointCount, kind]
+      properties:
+        id: {type: string}
+        displayName: {type: string}
+        description: {type: string}
+        endpointCount: {type: integer}
+        kind: {type: string}
+        provider: {type: string}
+        parents:
+          type: array
+          items: {type: string}
+        children:
+          type: array
+          items: {type: string}
+    CategoryListResponse:
+      type: object
+      additionalProperties: false
+      required: [items, totalEndpointCount]
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/Category'}
+        totalEndpointCount: {type: integer}
+    PublicEndpoint:
+      type: object
+      additionalProperties: true
+      required: [provider, endpoint]
+      properties:
+        provider: {type: string}
+        providerDisplayName: {type: string}
+        providerDisplayDescription: {type: string}
+        endpoint: {type: string}
+        displayName: {type: string}
+        displayDescription: {type: string}
+        price: {$ref: '#/components/schemas/Price'}
+        tags:
+          type: array
+          items: {type: string}
+        categories:
+          type: array
+          items: {type: string}
+        supportedX402Networks:
+          type: array
+          items: {type: string}
+    PublicEndpointListResponse:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: {$ref: '#/components/schemas/PublicEndpoint'}
+        cursor: {type: string, nullable: true}
+        total: {type: integer}

@@ -79,7 +79,10 @@ const showcase = [
   ["Mailchimp", "mailchimp"],
   ["SendGrid", "sendgrid"],
   ["Resend", "resend"],
+  ["Monid", "monid"],
 ];
+const showcaseIcon = (icon: string) =>
+  icon === "monid" ? "/logos/monid.png" : `https://logos.composio.dev/api/${icon}`;
 
 const pillars = [
   ["Open source", "MIT licensed. Read the code, add an API, host it yourself."],
@@ -285,7 +288,7 @@ const faqs: [string, string][] = [
                       <li class="service">
                         <img
                           class="service-icon"
-                          src={`https://logos.composio.dev/api/${icon}`}
+                          src={showcaseIcon(icon)}
                           width="28"
                           height="28"
                           alt=""

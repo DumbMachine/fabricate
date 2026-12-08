@@ -40,6 +40,7 @@ import (
 	"github.com/dumbmachine/fabricate/resources/jsm"
 	"github.com/dumbmachine/fabricate/resources/mailchimp"
 	"github.com/dumbmachine/fabricate/resources/mailgun"
+	"github.com/dumbmachine/fabricate/resources/monid"
 	"github.com/dumbmachine/fabricate/resources/okta"
 	"github.com/dumbmachine/fabricate/resources/outreach"
 	"github.com/dumbmachine/fabricate/resources/pipedrive"
@@ -96,6 +97,7 @@ func Registry() *httpresource.Registry {
 		jsm.NewResource(),
 		mailchimp.NewResource(),
 		mailgun.NewResource(),
+		monid.NewResource(),
 		okta.NewResource(),
 		outreach.NewResource(),
 		pipedrive.NewResource(),

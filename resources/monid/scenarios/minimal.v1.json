@@ -1,0 +1,34 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "monid.minimal.v1",
+  "$resource": "monid",
+  "$resourceVersion": "v1",
+  "state": {
+    "user": {
+      "userId": "user_minimal",
+      "username": "minimal",
+      "email": "minimal@acme.example",
+      "metadata": {},
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    "workspace": {
+      "workspaceId": "org_minimal",
+      "name": "Minimal",
+      "slug": "minimal",
+      "metadata": {},
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    "wallet": {
+      "balance": {"value": 0, "currency": "USD"},
+      "held": {"value": 0, "currency": "USD"}
+    },
+    "activities": [],
+    "categories": [],
+    "endpoints": [],
+    "results": [],
+    "runs": []
+  }
+}

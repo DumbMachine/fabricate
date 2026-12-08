@@ -1,0 +1,44 @@
+{
+  "api": "Monid API",
+  "environment": {
+    "label": "Acme Monid",
+    "manifest": "environments/acme-monid.yaml",
+    "messages": 0
+  },
+  "integration": "monid",
+  "modes": {
+    "direct": {
+      "messagesAfter": 0,
+      "messagesBefore": 0,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    },
+    "proxy": {
+      "messagesAfter": 0,
+      "messagesBefore": 0,
+      "operations": {
+        "read": "passed",
+        "write": "passed",
+        "persistence": "passed"
+      },
+      "status": "passed"
+    }
+  },
+  "operationLabels": {
+    "read": "Inspect Apollo people match",
+    "write": "Enrich Dana Whitfield",
+    "persistence": "Confirm the run"
+  },
+  "verification": {
+    "kind": "curl",
+    "label": "HTTP client",
+    "client": "curl@8",
+    "title": "HTTP API verification"
+  },
+  "testedAt": "2026-09-11T15:26:45.253Z",
+  "testedCommit": "4c28ba72e07f305633825c04e7204221b7175f12"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "monid-inspect-apollo",
+  "title": "Inspect Apollo people match",
+  "environment": "environments/acme-monid.yaml",
+  "environmentLabel": "Acme Monid",
+  "proxy": true,
+  "outputPath": "packages/docs-content/resources/_generated/monid-inspect-apollo.json",
+  "publishedCommand": "curl -fsSL https://raw.githubusercontent.com/DumbMachine/fabricate/main/environments/acme-monid.yaml \\\n  | fab run /dev/stdin --proxy -- \\\n    curl -sS -H \"Content-Type: application/json\" -d '{\"provider\":\"apollo\",\"endpoint\":\"/people/match\"}' https://api.monid.ai/v1/inspect",
+  "argv": [
+    "curl",
+    "-sS",
+    "-H",
+    "Content-Type: application/json",
+    "-d",
+    "{\"provider\":\"apollo\",\"endpoint\":\"/people/match\"}",
+    "https://api.monid.ai/v1/inspect"
+  ]
+}
