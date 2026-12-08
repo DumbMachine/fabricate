@@ -5,7 +5,7 @@ import { ErrorNote } from "@/components/feedback"
 import { Drawer } from "@/components/ui/drawer"
 import { ResourceIcon } from "@/components/resource-icon"
 import { StartActions } from "@/components/start-actions"
-import { Button, LinkButton } from "@/components/ui/button"
+import { Button, ButtonLink, LinkButton } from "@/components/ui/button"
 import { resourceAgentBrief } from "@/lib/agent-brief"
 import type { ScenarioGroup } from "@/lib/catalog"
 import type { CatalogScenario, Session } from "@/lib/types"
@@ -57,7 +57,9 @@ export function ResourceSheet({
                   {resource.resource}
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Choose the scenario this sandbox loads.
+                  {scenarios.some((scenario) => scenario.runnable)
+                    ? "Choose the scenario this sandbox loads."
+                    : "Open a scenario to see it in the product."}
                 </p>
                 <div className="mt-3">
                   <AgentCopy brief={resourceAgentBrief(resource, sessions)} />
@@ -118,14 +120,27 @@ function ScenarioChoice({
           </p>
         </div>
         <div className="flex items-center justify-end gap-2">
+          {scenario.appUrl ? (
+            <ButtonLink
+              href={scenario.appUrl}
+              target="_blank"
+              rel="noreferrer"
+              variant="outline"
+              size="sm"
+            >
+              Open
+            </ButtonLink>
+          ) : null}
           <LinkButton to="/scenarios/$id" params={{ id: scenario.id }}>
             Explore
           </LinkButton>
-          <StartActions
-            pending={pending}
-            actionKey={`scenario:${scenario.id}`}
-            onStart={onStart}
-          />
+          {scenario.runnable ? (
+            <StartActions
+              pending={pending}
+              actionKey={`scenario:${scenario.id}`}
+              onStart={onStart}
+            />
+          ) : null}
         </div>
         {error ? <ErrorNote compact>{error}</ErrorNote> : null}
       </div>

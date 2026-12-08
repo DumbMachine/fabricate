@@ -1,0 +1,28 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "zohocrm.minimal.v1",
+  "$resource": "zohocrm",
+  "$resourceVersion": "v1",
+  "state": {
+    "orgName": "Acme",
+    "email": "val@acme.example",
+    "currency": "USD",
+    "currentUserId": "crm-user-val",
+    "users": [
+      {
+        "id": "crm-user-val",
+        "firstName": "Val",
+        "lastName": "Ortega",
+        "email": "val@acme.example",
+        "role": "Administrator"
+      }
+    ],
+    "leads": [],
+    "accounts": [],
+    "contacts": [],
+    "deals": [],
+    "tasks": [],
+    "notes": []
+  }
+}

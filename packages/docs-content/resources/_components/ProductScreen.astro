@@ -1,0 +1,24 @@
+---
+import {productScreen} from "./product-screens";
+
+interface Props {
+  resource?: string;
+}
+
+const screen = productScreen(Astro.props.resource);
+---
+
+{
+  screen ? (
+    <>
+      <p>This resource has a product screen. Opening a scenario shows it as {screen.product}.</p>
+      {screen.shots.map((shot) => (
+        <figure class="docs-screenshot">
+          <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} />
+        </figure>
+      ))}
+    </>
+  ) : (
+    <p>This resource has no product screen.</p>
+  )
+}

@@ -1,0 +1,25 @@
+:root { color: #031b4e; background: #f3f5f9; font-family: "Segoe UI", sans-serif; font-size: 14px; }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.sandbox-ui-status { min-height: 100vh; margin: 0; display: grid; place-items: center; }
+.do { height: 100%; display: grid; grid-template-rows: 56px minmax(0, 1fr); }
+.do header { display: flex; align-items: center; gap: 16px; background: #0069ff; color: #fff; padding: 0 16px; }
+.do header strong { font-size: 18px; }
+.do header form { margin-left: auto; }
+.do input { height: 34px; border: 0; border-radius: 4px; padding: 0 10px; width: 240px; color: #031b4e; }
+.do-body { display: grid; grid-template-columns: 180px minmax(0, 1fr); min-height: 0; }
+.do nav { background: #fff; border-right: 1px solid #e6eaf2; padding: 12px; display: grid; align-content: start; gap: 4px; }
+.do nav button { height: 34px; border: 0; background: transparent; text-align: left; padding: 0 10px; border-radius: 4px; }
+.do nav button.is-active { background: #e8f1ff; color: #0069ff; }
+.do main { overflow: auto; padding: 16px; }
+.do table { width: 100%; border-collapse: collapse; background: #fff; }
+.do th, .do td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e6eaf2; }
+.do td button, .do-back { border: 0; background: transparent; color: #0069ff; padding: 0; }
+.do ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.do li { background: #fff; border: 1px solid #e6eaf2; border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; gap: 12px; }
+.do h1 { margin: 8px 0; font-size: 22px; }
+.is-on, .is-off { border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+.is-on { background: #dcfce7; color: #166534; }
+.is-off { background: #e5e7eb; color: #374151; }

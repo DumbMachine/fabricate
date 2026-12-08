@@ -12,7 +12,7 @@ import { CopyButton } from "@/components/copy-button"
 import { AgentCopy } from "@/components/agent-copy"
 import { SecretValue } from "@/components/secret-value"
 import { ErrorNote, LoadingLine } from "@/components/feedback"
-import { LinkButton } from "@/components/ui/button"
+import { ButtonLink, LinkButton } from "@/components/ui/button"
 import { RequestLog } from "@/components/request-log"
 import { ServiceIdentity } from "@/components/service-identity"
 import { StatusPill } from "@/components/status-pill"
@@ -179,6 +179,19 @@ function SandboxPage() {
                         scenario={service.scenario}
                         detail={service.name}
                       />
+                      {service.appUrl ? (
+                        <div className="mt-2">
+                          <ButtonLink
+                            href={service.appUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            variant="outline"
+                            size="sm"
+                          >
+                            Open {service.displayName}
+                          </ButtonLink>
+                        </div>
+                      ) : null}
                     </td>
                     <td className="px-3 py-5">
                       <code className="block max-w-sm text-xs leading-5 break-all text-muted-foreground">

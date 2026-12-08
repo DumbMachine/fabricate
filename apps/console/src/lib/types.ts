@@ -39,6 +39,9 @@ export type CatalogScenario = {
   description: string
   resourceVersion: string
   providerHosts: string[]
+  appUrl?: string
+  appName?: string
+  runnable: boolean
 }
 
 export type Catalog = {
@@ -69,6 +72,9 @@ export type ScenarioView = {
   providerHosts: string[]
   scalars: ScenarioScalar[]
   collections: ScenarioCollection[]
+  appUrl?: string
+  appName?: string
+  runnable: boolean
 }
 
 export type Variable = {
@@ -86,6 +92,7 @@ export type SessionService = {
   urlVariable: string
   tokenVariable: string
   providerHosts: string[]
+  appUrl?: string
 }
 
 export type ProxyConnection = {

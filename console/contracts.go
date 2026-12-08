@@ -2,6 +2,7 @@ package console
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -93,17 +94,17 @@ func (m *Manager) handleContract(w http.ResponseWriter, r *http.Request) {
 }
 
 func (m *Manager) handleDocument(w http.ResponseWriter, r *http.Request) {
-	resourceID, _, _ := strings.Cut(r.PathValue("id"), ".")
-	resource, ok := m.registry.Get(resourceID)
-	if !ok {
-		writeError(w, 404, fmt.Errorf("unknown resource"))
-		return
-	}
-	doc, err := resource.Scenario(r.PathValue("id"))
+	hit, err := openScenario(m.registry, r.PathValue("id"))
 	if err != nil {
-		writeError(w, 404, err)
+		status := http.StatusInternalServerError
+		var unknown unknownScenarioError
+		if errors.As(err, &unknown) {
+			status = http.StatusNotFound
+		}
+		writeError(w, status, err)
 		return
 	}
+	doc := hit.Doc
 	raw, err := scenario.CanonicalJSON(doc)
 	if err != nil {
 		writeError(w, 500, err)

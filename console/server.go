@@ -12,6 +12,8 @@ import (
 	"net/url"
 	"path"
 	"strings"
+
+	"github.com/dumbmachine/fabricate/sandboxui"
 )
 
 func (m *Manager) Handler() http.Handler {
@@ -48,8 +50,17 @@ func (m *Manager) controlRoutes() http.Handler {
 	mux.HandleFunc("DELETE /api/sessions/{id}", m.handleDelete)
 	mux.HandleFunc("/s/", m.proxyService)
 	mux.Handle("/api/", http.NotFoundHandler())
+	mux.Handle("/apps/", sandboxui.Handler(m.allowApp))
 	mux.Handle("/", spaHandler(uiSub()))
 	return m.scopeControl(mux)
+}
+
+func (m *Manager) allowApp(resource, scenarioID string) bool {
+	hit, err := openScenario(m.registry, scenarioID)
+	if err != nil || hit.AppURL == "" || hit.Doc.Resource != resource {
+		return false
+	}
+	return true
 }
 
 func (m *Manager) handleAgentIndex(w http.ResponseWriter, r *http.Request) {

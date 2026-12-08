@@ -1,0 +1,23 @@
+:root { color: #241c15; background: #f6f6f4; font-family: "Avenir Next", "Trebuchet MS", sans-serif; font-size: 14px; }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.sandbox-ui-status { min-height: 100vh; margin: 0; display: grid; place-items: center; }
+.mc { height: 100%; display: grid; grid-template-rows: 64px minmax(0, 1fr); }
+.mc header { display: flex; align-items: center; gap: 16px; background: #ffe01b; padding: 0 16px; }
+.mc header strong { font-size: 20px; }
+.mc nav { display: flex; gap: 4px; }
+.mc nav button { height: 32px; border: 0; background: transparent; border-radius: 999px; padding: 0 12px; }
+.mc nav button.is-active { background: #241c15; color: #ffe01b; }
+.mc header form { margin-left: auto; }
+.mc input { height: 34px; border: 0; border-radius: 999px; padding: 0 12px; width: 220px; }
+.mc main { overflow: auto; padding: 16px; }
+.mc table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+.mc th, .mc td { text-align: left; padding: 12px; border-bottom: 1px solid #eee; }
+.mc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.mc li { background: #fff; border-radius: 12px; padding: 16px; display: grid; gap: 4px; }
+.mc li span, .mc li em { color: #6b6259; font-style: normal; font-size: 13px; }
+.is-on, .is-off { border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+.is-on { background: #dcfce7; }
+.is-off { background: #f3f4f6; }

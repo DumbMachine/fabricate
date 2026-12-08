@@ -39,6 +39,9 @@ type CatalogScenario struct {
 	Description     string   `json:"description"`
 	ResourceVersion string   `json:"resourceVersion"`
 	ProviderHosts   []string `json:"providerHosts"`
+	AppURL          string   `json:"appUrl,omitempty"`
+	AppName         string   `json:"appName,omitempty"`
+	Runnable        bool     `json:"runnable"`
 }
 
 func buildCatalog(registry *httpresource.Registry) (Catalog, error) {
@@ -73,33 +76,27 @@ func buildCatalog(registry *httpresource.Registry) (Catalog, error) {
 		})
 	}
 
-	descriptors := registry.Descriptors()
-	for _, descriptor := range descriptors {
-		resource, ok := registry.Get(descriptor.ID)
-		if !ok {
-			continue
-		}
-		docs, err := resource.ScenarioDocuments()
+	hits, err := listScenarios(registry)
+	if err != nil {
+		return Catalog{}, err
+	}
+	for _, hit := range hits {
+		scalars, collections, err := summarizeState(hit.Doc.State)
 		if err != nil {
-			return Catalog{}, err
+			return Catalog{}, fmt.Errorf("catalog: describe scenario %s: %w", hit.Doc.ID, err)
 		}
-		hosts := append([]string(nil), descriptor.ProviderHosts...)
-		sort.Strings(hosts)
-		for _, doc := range docs {
-			scalars, collections, err := summarizeState(doc.State)
-			if err != nil {
-				return Catalog{}, fmt.Errorf("catalog: describe scenario %s: %w", doc.ID, err)
-			}
-			catalog.Scenarios = append(catalog.Scenarios, CatalogScenario{
-				ID:              doc.ID,
-				Resource:        doc.Resource,
-				DisplayName:     descriptor.DisplayName,
-				Name:            scenarioName(doc.ID, doc.Resource),
-				Description:     scenarioDescription(scalars, collections),
-				ResourceVersion: doc.ResourceVersion,
-				ProviderHosts:   hosts,
-			})
-		}
+		catalog.Scenarios = append(catalog.Scenarios, CatalogScenario{
+			ID:              hit.Doc.ID,
+			Resource:        hit.Doc.Resource,
+			DisplayName:     hit.DisplayName,
+			Name:            scenarioName(hit.Doc.ID, hit.Doc.Resource),
+			Description:     scenarioDescription(scalars, collections),
+			ResourceVersion: hit.Doc.ResourceVersion,
+			ProviderHosts:   hit.Hosts,
+			AppURL:          hit.AppURL,
+			AppName:         hit.AppName,
+			Runnable:        hit.Runnable,
+		})
 	}
 	sort.Slice(catalog.Scenarios, func(i, j int) bool {
 		if catalog.Scenarios[i].Resource == catalog.Scenarios[j].Resource {

@@ -8,8 +8,6 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
-
-	"github.com/dumbmachine/fabricate/scenario"
 )
 
 const (
@@ -32,6 +30,9 @@ type ScenarioView struct {
 	ProviderHosts   []string             `json:"providerHosts"`
 	Scalars         []ScenarioScalar     `json:"scalars"`
 	Collections     []ScenarioCollection `json:"collections"`
+	AppURL          string               `json:"appUrl,omitempty"`
+	AppName         string               `json:"appName,omitempty"`
+	Runnable        bool                 `json:"runnable"`
 }
 
 type ScenarioScalar struct {
@@ -48,37 +49,31 @@ type ScenarioCollection struct {
 }
 
 func (m *Manager) Scenario(id string) (ScenarioView, error) {
-	id = strings.TrimSpace(id)
-	resourceID, _, ok := strings.Cut(id, ".")
-	if !ok || resourceID == "" {
-		return ScenarioView{}, errUnknownScenario(id)
-	}
-	resource, ok := m.registry.Get(resourceID)
-	if !ok {
-		return ScenarioView{}, errUnknownScenario(id)
-	}
-	docs, err := resource.ScenarioDocuments()
+	hit, err := openScenario(m.registry, id)
 	if err != nil {
 		return ScenarioView{}, err
 	}
-	doc, ok := scenario.Lookup(docs, id)
-	if !ok {
-		return ScenarioView{}, errUnknownScenario(id)
-	}
-	scalars, collections, err := summarizeState(doc.State)
+	return scenarioView(hit)
+}
+
+func scenarioView(hit scenarioHit) (ScenarioView, error) {
+	scalars, collections, err := summarizeState(hit.Doc.State)
 	if err != nil {
 		return ScenarioView{}, err
 	}
 	return ScenarioView{
-		ID:              doc.ID,
-		Resource:        doc.Resource,
-		DisplayName:     resourceDisplayName(m.registry, doc.Resource),
-		Name:            scenarioName(doc.ID, doc.Resource),
+		ID:              hit.Doc.ID,
+		Resource:        hit.Doc.Resource,
+		DisplayName:     hit.DisplayName,
+		Name:            scenarioName(hit.Doc.ID, hit.Doc.Resource),
 		Description:     scenarioDescription(scalars, collections),
-		ResourceVersion: doc.ResourceVersion,
-		ProviderHosts:   providerHosts(m.registry, doc.Resource),
+		ResourceVersion: hit.Doc.ResourceVersion,
+		ProviderHosts:   hit.Hosts,
 		Scalars:         scalars,
 		Collections:     collections,
+		AppURL:          hit.AppURL,
+		AppName:         hit.AppName,
+		Runnable:        hit.Runnable,
 	}, nil
 }
 

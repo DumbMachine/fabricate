@@ -1,0 +1,61 @@
+{
+  "$contract": "fabricate.scenario",
+  "$contractVersion": 1,
+  "$id": "zohocrm.acme-pipeline.v1",
+  "$resource": "zohocrm",
+  "$resourceVersion": "v1",
+  "state": {
+    "orgName": "Acme",
+    "email": "val@acme.example",
+    "currency": "USD",
+    "currentUserId": "crm-user-val",
+    "users": [
+      {"id": "crm-user-val", "firstName": "Val", "lastName": "Ortega", "email": "val@acme.example", "role": "Administrator"},
+      {"id": "crm-user-harper", "firstName": "Harper", "lastName": "Liu", "email": "harper@acme.example", "role": "Sales"},
+      {"id": "crm-user-mina", "firstName": "Mina", "lastName": "Cho", "email": "mina@acme.example", "role": "Customer Success"}
+    ],
+    "accounts": [
+      {"id": "acct-northwind", "name": "Northwind", "website": "northwind.example", "industry": "Retail", "phone": "+1 415 555 0100", "billingCity": "San Francisco", "ownerId": "crm-user-val", "createdTime": "2026-09-02T15:00:00.000Z"},
+      {"id": "acct-laketech", "name": "Lake Tech", "website": "laketech.example", "industry": "Software", "phone": "+1 312 555 0188", "billingCity": "Chicago", "ownerId": "crm-user-harper", "createdTime": "2026-09-14T15:00:00.000Z"},
+      {"id": "acct-brightline", "name": "Brightline Health", "website": "brightline.example", "industry": "Healthcare", "phone": "+1 512 555 0164", "billingCity": "Austin", "ownerId": "crm-user-mina", "createdTime": "2026-08-20T15:00:00.000Z"},
+      {"id": "acct-fieldnote", "name": "Fieldnote", "website": "fieldnote.example", "industry": "Media", "phone": "+1 503 555 0119", "billingCity": "Portland", "ownerId": "crm-user-harper", "createdTime": "2026-10-03T15:00:00.000Z"}
+    ],
+    "contacts": [
+      {"id": "con-dana", "firstName": "Dana", "lastName": "Whitfield", "email": "dana@northwind.example", "phone": "+1 415 555 0142", "title": "Billing Manager", "accountId": "acct-northwind", "ownerId": "crm-user-val", "createdTime": "2026-09-04T15:00:00.000Z"},
+      {"id": "con-luis", "firstName": "Luis", "lastName": "Romero", "email": "luis@northwind.example", "phone": "+1 415 555 0177", "title": "Procurement", "accountId": "acct-northwind", "ownerId": "crm-user-val", "createdTime": "2026-09-18T15:00:00.000Z"},
+      {"id": "con-ben", "firstName": "Ben", "lastName": "Okafor", "email": "ben@laketech.example", "phone": "+1 312 555 0144", "title": "IT Director", "accountId": "acct-laketech", "ownerId": "crm-user-harper", "createdTime": "2026-09-16T15:00:00.000Z"},
+      {"id": "con-priya", "firstName": "Priya", "lastName": "Shah", "email": "priya@brightline.example", "phone": "+1 512 555 0130", "title": "VP Operations", "accountId": "acct-brightline", "ownerId": "crm-user-mina", "createdTime": "2026-08-22T15:00:00.000Z"},
+      {"id": "con-noah", "firstName": "Noah", "lastName": "Patel", "email": "noah@brightline.example", "title": "Finance", "accountId": "acct-brightline", "ownerId": "crm-user-mina", "createdTime": "2026-08-28T15:00:00.000Z"},
+      {"id": "con-adele", "firstName": "Adele", "lastName": "Frost", "email": "adele@fieldnote.example", "title": "Founder", "accountId": "acct-fieldnote", "ownerId": "crm-user-harper", "createdTime": "2026-10-04T15:00:00.000Z"}
+    ],
+    "leads": [
+      {"id": "lead-jordan", "firstName": "Jordan", "lastName": "Hale", "company": "Harbor & Co", "email": "jordan@harborco.example", "phone": "+1 206 555 0190", "status": "Not Contacted", "source": "Web", "ownerId": "crm-user-val", "createdTime": "2026-11-12T16:00:00.000Z"},
+      {"id": "lead-samir", "firstName": "Samir", "lastName": "Qureshi", "company": "Cobalt Analytics", "email": "samir@cobalt.example", "phone": "+1 617 555 0108", "status": "Contacted", "source": "Trade Show", "ownerId": "crm-user-harper", "createdTime": "2026-11-08T16:00:00.000Z"},
+      {"id": "lead-elena", "firstName": "Elena", "lastName": "Voss", "company": "Northline Freight", "email": "elena@northline.example", "status": "Attempted to Contact", "source": "Cold Call", "ownerId": "crm-user-mina", "createdTime": "2026-11-09T16:00:00.000Z"},
+      {"id": "lead-chris", "firstName": "Chris", "lastName": "Adelman", "company": "Paperkite", "email": "chris@paperkite.example", "phone": "+1 347 555 0161", "status": "Pre-Qualified", "source": "Partner", "ownerId": "crm-user-val", "createdTime": "2026-11-01T16:00:00.000Z"},
+      {"id": "lead-robin", "firstName": "Robin", "lastName": "Ellis", "company": "Paperweight", "email": "robin@paperweight.example", "status": "Lost Lead", "source": "Web Research", "ownerId": "crm-user-harper", "createdTime": "2026-10-22T16:00:00.000Z"}
+    ],
+    "deals": [
+      {"id": "deal-northwind-renewal", "name": "Northwind renewal", "amount": 72000, "stage": "Negotiation/Review", "closingDate": "2026-12-15", "accountId": "acct-northwind", "contactId": "con-dana", "ownerId": "crm-user-val", "probability": 70, "createdTime": "2026-10-01T15:00:00.000Z"},
+      {"id": "deal-northwind-checkout", "name": "Northwind checkout expansion", "amount": 24000, "stage": "Value Proposition", "closingDate": "2026-12-20", "accountId": "acct-northwind", "contactId": "con-luis", "ownerId": "crm-user-val", "probability": 50, "createdTime": "2026-10-12T15:00:00.000Z"},
+      {"id": "deal-laketech-sso", "name": "Lake Tech SSO rollout", "amount": 18500, "stage": "Proposal/Price Quote", "closingDate": "2026-12-01", "accountId": "acct-laketech", "contactId": "con-ben", "ownerId": "crm-user-harper", "probability": 60, "createdTime": "2026-10-18T15:00:00.000Z"},
+      {"id": "deal-brightline-expansion", "name": "Brightline expansion", "amount": 48000, "stage": "Needs Analysis", "closingDate": "2027-01-20", "accountId": "acct-brightline", "contactId": "con-priya", "ownerId": "crm-user-mina", "probability": 40, "createdTime": "2026-11-02T15:00:00.000Z"},
+      {"id": "deal-brightline-q3", "name": "Brightline Q3 renewal", "amount": 36000, "stage": "Closed Won", "closingDate": "2026-10-02", "accountId": "acct-brightline", "contactId": "con-noah", "ownerId": "crm-user-mina", "probability": 100, "createdTime": "2026-07-15T15:00:00.000Z"},
+      {"id": "deal-fieldnote-pilot", "name": "Fieldnote pilot", "amount": 6400, "stage": "Qualification", "closingDate": "2026-11-30", "accountId": "acct-fieldnote", "contactId": "con-adele", "ownerId": "crm-user-harper", "probability": 20, "createdTime": "2026-10-20T15:00:00.000Z"},
+      {"id": "deal-harbor", "name": "Harbor inbound", "amount": 9200, "stage": "Closed Lost", "closingDate": "2026-11-12", "ownerId": "crm-user-val", "probability": 0, "createdTime": "2026-10-28T15:00:00.000Z"}
+    ],
+    "tasks": [
+      {"id": "task-inv-4812", "subject": "Call Dana about duplicate invoice INV-4812", "status": "Not Started", "dueDate": "2026-11-14", "priority": "High", "ownerId": "crm-user-val", "relatedModule": "Contacts", "relatedId": "con-dana"},
+      {"id": "task-sso", "subject": "Send SSO metadata to Ben", "status": "In Progress", "dueDate": "2026-11-13", "priority": "High", "ownerId": "crm-user-harper", "relatedModule": "Deals", "relatedId": "deal-laketech-sso"},
+      {"id": "task-brightline-quote", "subject": "Prepare Brightline expansion quote", "status": "Not Started", "dueDate": "2026-11-18", "priority": "Medium", "ownerId": "crm-user-mina", "relatedModule": "Deals", "relatedId": "deal-brightline-expansion"},
+      {"id": "task-paperkite", "subject": "Qualify Paperkite lead", "status": "Completed", "dueDate": "2026-11-08", "priority": "Low", "ownerId": "crm-user-val", "relatedModule": "Leads", "relatedId": "lead-chris"},
+      {"id": "task-fieldnote", "subject": "Review Fieldnote pilot scope", "status": "Not Started", "dueDate": "2026-11-16", "priority": "Medium", "ownerId": "crm-user-harper", "relatedModule": "Accounts", "relatedId": "acct-fieldnote"}
+    ],
+    "notes": [
+      {"id": "note-renewal", "title": "Renewal blocker", "body": "Dana confirmed the duplicate charge on INV-4812 is the blocker for the renewal signature.", "parentModule": "Deals", "parentId": "deal-northwind-renewal", "ownerId": "crm-user-val", "createdTime": "2026-11-10T18:00:00.000Z"},
+      {"id": "note-sso", "title": "Certificate rotation", "body": "Okta certificate rotation caused their login loop. Desk ticket 102 is tracking it.", "parentModule": "Deals", "parentId": "deal-laketech-sso", "ownerId": "crm-user-harper", "createdTime": "2026-11-11T16:30:00.000Z"},
+      {"id": "note-priya", "title": "Buying process", "body": "Priya prefers a quarterly business review before any expansion.", "parentModule": "Contacts", "parentId": "con-priya", "ownerId": "crm-user-mina", "createdTime": "2026-11-04T15:00:00.000Z"},
+      {"id": "note-fieldnote", "title": "Pilot shape", "body": "Pilot is one newsroom and three seats.", "parentModule": "Accounts", "parentId": "acct-fieldnote", "ownerId": "crm-user-harper", "createdTime": "2026-10-21T15:00:00.000Z"}
+    ]
+  }
+}

@@ -30,9 +30,10 @@ export function scenarioAgentBrief(
   const running = (sessions ?? []).filter((session) =>
     session.services.some((service) => service.scenario === view.id)
   )
+  const copy = scenarioCopy(view)
   return {
     details: join([
-      "Use this Fabricate scenario for provider calls in this task.",
+      copy.opening,
       handoff,
       "",
       `Scenario: ${view.name}`,
@@ -41,13 +42,14 @@ export function scenarioAgentBrief(
       `Description: ${view.description}`,
       `Version: ${view.resourceVersion}`,
       `Production hostnames: ${hosts(view.providerHosts)}`,
+      ...productLine(view.appUrl),
       "",
       "Seed:",
       ...seedLines(view),
       "",
-      startRequest("scenario", view.id),
+      copy.start,
       "",
-      runningDetails(sessions, running),
+      runningDetails(sessions, running, view.runnable),
     ]),
     secrets: secretsBlock(running),
   }
@@ -65,9 +67,10 @@ export function resourceAgentBrief(
     if (byName !== 0) return byName
     return left.id.localeCompare(right.id)
   })
+  const runnable = scenarios.some((scenario) => scenario.runnable)
   return {
     details: join([
-      "Use this Fabricate resource for provider calls in this task.",
+      resourceOpening(runnable),
       handoff,
       "",
       `Resource: ${resource.displayName} (${resource.resource})`,
@@ -79,10 +82,11 @@ export function resourceAgentBrief(
         `  Description: ${scenario.description}`,
         `  Version: ${scenario.resourceVersion}`,
         `  Production hostnames: ${hosts(scenario.providerHosts)}`,
-        `  ${startRequest("scenario", scenario.id)}`,
+        ...productLine(scenario.appUrl).map((line) => `  ${line}`),
+        `  ${scenarioCopy(scenario).start}`,
       ]),
       "",
-      runningDetails(sessions, running),
+      runningDetails(sessions, running, runnable),
     ]),
     secrets: secretsBlock(running),
   }
@@ -112,7 +116,7 @@ export function environmentAgentBrief(
       "",
       startRequest("environment", environment.name),
       "",
-      runningDetails(sessions, running),
+      runningDetails(sessions, running, true),
     ]),
     secrets: secretsBlock(running),
   }
@@ -124,19 +128,49 @@ export function sandboxAgentBrief(session: Session): AgentBrief {
       "A Fabricate sandbox is running. Use it for provider calls in this task.",
       handoff,
       "",
-      runningDetails([session], [session]),
+      runningDetails([session], [session], true),
     ]),
     secrets: secretsBlock([session]),
   }
+}
+
+function scenarioCopy(scenario: { id: string; runnable: boolean }): {
+  opening: string
+  start: string
+} {
+  if (scenario.runnable) {
+    return {
+      opening: "Use this Fabricate scenario for provider calls in this task.",
+      start: startRequest("scenario", scenario.id),
+    }
+  }
+  return {
+    opening:
+      "Use this Fabricate scenario to view the product. It is not an API sandbox.",
+    start:
+      "This scenario opens in the product UI. It cannot be started as an API sandbox.",
+  }
+}
+
+function resourceOpening(runnable: boolean): string {
+  if (runnable) {
+    return "Use this Fabricate resource for provider calls in this task."
+  }
+  return "Use this Fabricate resource to view the product. It is not an API sandbox."
 }
 
 function startRequest(kind: SandboxKind, id: string): string {
   return `Start: POST ${apiPath("/api/sessions")} {"kind":"${kind}","id":"${id}"}`
 }
 
-function runningDetails(known: Session[] | null, sessions: Session[]): string {
+function runningDetails(
+  known: Session[] | null,
+  sessions: Session[],
+  runnable: boolean
+): string {
   if (known === null) return "Running sandboxes are still loading."
   if (sessions.length === 0) {
+    if (!runnable) return "Nothing is running. This is not an API sandbox."
     return "Nothing is running yet. Start it with the request above, then call the service URL in the response."
   }
   return join([
@@ -177,6 +211,7 @@ function serviceDetails(session: Session, service: SessionService): string[] {
     `  URL name: ${service.urlVariable}`,
     `  Secret name: ${service.tokenVariable}`,
     `  Production hostnames: ${hosts(service.providerHosts)}`,
+    ...productLine(service.appUrl).map((line) => `  ${line}`),
   ]
   if (session.proxy) {
     lines.push(
@@ -256,6 +291,11 @@ function seedLines(view: ScenarioView): string[] {
 
 function hosts(values: string[]): string {
   return values.length > 0 ? values.join(", ") : "none"
+}
+
+function productLine(path: string | undefined): string[] {
+  if (!path) return []
+  return [`Product UI: ${apiPath(path)}`]
 }
 
 function apiPath(path: string): string {
